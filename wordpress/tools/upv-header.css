@@ -96,3 +96,7 @@
 @media(max-width:639px){.upvh-in{padding:0 20px}.upvh-logo svg{height:36px}}
 @media(prefers-reduced-motion:reduce){.upvh *{transition:none!important}}
 body.upvh-lock{overflow:hidden}
+/* fit mega panels on low laptop screens without scrolling */
+.upvh-sol .upvh-card{height:clamp(112px,calc((100dvh - 232px) / 4),160px)}
+.upvh-svc .upvh-card{height:clamp(100px,calc((100dvh - 330px) / 3),160px)}
+@media(max-height:820px){.upvh-mega-in{padding-top:24px;padding-bottom:24px}.upvh-card{padding:10px 28px 10px 16px}.upvh-card>svg:first-child{margin-bottom:6px}.upvh-card-d{margin-top:4px;line-height:1.45}.upvh-sol .upvh-cat{margin-bottom:12px}.upvh-svc-l{gap:16px}.upvh-grid{margin-top:16px}.upvh-more{margin-top:16px}}
