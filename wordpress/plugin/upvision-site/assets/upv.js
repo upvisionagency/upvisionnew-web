@@ -134,7 +134,7 @@ $$('.upv-calc').forEach(function(c){var f=function(n){return new Intl.NumberForm
 /* form placeholder until sending is wired */
 /* forms: validate, send to the site's own endpoint, show the result next to the button */
 var upvTok=null,upvTokAt=0;
-function upvToken(){if(upvTok&&Date.now()-upvTokAt<6e5)return upvTok;upvTokAt=Date.now();upvTok=fetch('/wp-json/upv/v1/form-token',{credentials:'omit',cache:'no-store'}).then(function(r){return r.json();}).catch(function(){upvTok=null;return null;});return upvTok;}
+function upvToken(){if(upvTok&&Date.now()-upvTokAt<6e5)return upvTok;upvTokAt=Date.now();upvTok=fetch('/wp-json/upv/v1/form-token',{cache:'no-store'}).then(function(r){return r.json();}).catch(function(){upvTok=null;return null;});return upvTok;}
 var FAIL='Správu sa nepodarilo odoslať. Skúste to znova alebo nám napíšte na jan.majek@upvision.sk.';
 $$('.upv-form').forEach(function(f){
  var m=f.querySelector('.upv-msg'),btn=f.querySelector('button[type=submit]'),busy=false,tsBox=null,tsId=null;
@@ -158,7 +158,7 @@ $$('.upv-form').forEach(function(f){
   busy=true;btn.disabled=true;btn.setAttribute('aria-busy','true');say('Odosielam…');
   var data={formType:type,fax:v('fax'),name:v('name'),email:v('email'),phone:v('phone'),web:v('web'),industry:v('industry'),goal:v('goal'),position:v('position'),message:v('message'),consent:true,page:location.pathname,lang:document.documentElement.lang.slice(0,2)||'sk'};
   upvToken().then(function(t){data.ts=t?t.ts:'';if(tsId!==null&&window.turnstile)data.turnstile=window.turnstile.getResponse(tsId)||'';
-   return fetch('/wp-json/upv/v1/form',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});})
+   return fetch('/wp-json/upv/v1/form',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});})
   .then(function(r){return r.json().then(function(j){return{s:r.status,j:j};});})
   .then(function(x){if(x.s===200&&x.j&&x.j.ok){f.reset();say(OK);upvTok=null;(window.dataLayer=window.dataLayer||[]).push({event:'form_submit_success',form_type:type,page_path:location.pathname});}
    else if(x.s===422&&x.j.errors){var er=x.j.errors;if(er.name)bad(E.name,er.name);if(er.email)bad(E.email,er.email);if(er.consent)bad(c,er.consent);say('Skontrolujte prosím označené polia.',true);}
