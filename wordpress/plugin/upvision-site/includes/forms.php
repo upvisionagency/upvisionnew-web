@@ -2,7 +2,7 @@
 /**
  * Form delivery: POST /wp-json/upv/v1/form.
  * Every valid submission is stored in wp-admin (Dopyty) first and then e-mailed, so nothing is lost when mail fails.
- * Spam protection: hidden trap field, minimum fill time, per-IP rate limit and, once its keys are set, Cloudflare Turnstile.
+ * Spam protection: hidden trap field, minimum fill time, per-IP rate limit and, once its keys are set, Google reCAPTCHA v3.
  */
 if (!defined('ABSPATH')) exit;
 
@@ -28,19 +28,19 @@ function upv_form_ts_ok(string $ts): bool {
     $age = time() - (int) $t;
     return $age >= 3 && $age < DAY_IN_SECONDS; // nobody fills a form in under 3 seconds
 }
-function upv_turnstile_ok(string $token): bool {
-    $secret = trim((string) get_option('upv_turnstile_secret', ''));
-    if ($secret === '' || trim((string) get_option('upv_turnstile_site', '')) === '') return true; // not configured yet
+function upv_recaptcha_ok(string $token): bool {
+    $secret = trim((string) get_option('upv_recaptcha_secret', ''));
+    if ($secret === '' || trim((string) get_option('upv_recaptcha_site', '')) === '') return true; // not configured yet
     if ($token === '') return false;
-    $r = wp_remote_post('https://challenges.cloudflare.com/turnstile/v0/siteverify', ['timeout' => 8, 'body' => ['secret' => $secret, 'response' => $token]]);
-    if (is_wp_error($r)) return false;
+    $r = wp_remote_post('https://www.google.com/recaptcha/api/siteverify', ['timeout' => 8, 'body' => ['secret' => $secret, 'response' => $token]]);
+    if (is_wp_error($r)) return true; // Google unreachable: the other protections still apply, do not lose a real enquiry
     $b = json_decode((string) wp_remote_retrieve_body($r), true);
-    return !empty($b['success']);
+    return !empty($b['success']) && (float) ($b['score'] ?? 0) >= 0.5 && ($b['action'] ?? 'form') === 'form';
 }
 
 add_action('rest_api_init', function () {
     register_rest_route('upv/v1', '/form-token', ['methods' => 'GET', 'permission_callback' => '__return_true', 'callback' => function () {
-        $res = new WP_REST_Response(['ts' => upv_form_ts(), 'turnstile' => trim((string) get_option('upv_turnstile_secret', '')) !== '' ? trim((string) get_option('upv_turnstile_site', '')) : '']);
+        $res = new WP_REST_Response(['ts' => upv_form_ts(), 'recaptcha' => trim((string) get_option('upv_recaptcha_secret', '')) !== '' ? trim((string) get_option('upv_recaptcha_site', '')) : '']);
         $res->header('Cache-Control', 'no-store');
         return $res;
     }]);
@@ -64,7 +64,7 @@ add_action('rest_api_init', function () {
         if ($type !== 'newsletter' && $s('name') === '') $errors['name'] = 'Zadajte meno.';
         if (empty($p['consent'])) $errors['consent'] = 'Bez súhlasu správu nemôžeme prijať.';
         if ($errors) return new WP_REST_Response(['ok' => false, 'errors' => $errors], 422);
-        if (!upv_turnstile_ok((string) ($p['turnstile'] ?? ''))) return new WP_Error('upv_spam', 'Overenie proti spamu zlyhalo. Skúste to znova.', ['status' => 403]);
+        if (!upv_recaptcha_ok((string) ($p['recaptcha'] ?? ''))) return new WP_Error('upv_spam', 'Overenie proti spamu zlyhalo. Skúste to znova.', ['status' => 403]);
         set_transient($key, $n + 1, 10 * MINUTE_IN_SECONDS);
 
         $message = mb_substr(trim(sanitize_textarea_field((string) ($p['message'] ?? ''))), 0, 5000);

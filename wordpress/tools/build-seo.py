@@ -8,6 +8,7 @@ P=[
  ("/o-nas","Marketingová agentúra Senica a Bratislava","Marketingová agentúra zo Senice a Bratislavy, na trhu od roku 2015. Google Partner, klienti ako Deutsche Telekom a Syngenta. Priamy kontakt so zakladateľom."),
  ("/informacna-povinnost-gdpr","Zásady ochrany osobných údajov","Informácie o tom, ako spoločnosť upvision.s.r.o. spracúva osobné údaje a aké sú vaše práva."),
  ("/cookies","Cookies","Čo web upvision.sk ukladá vo vašom prehliadači, čo o návštevách meriame a ako zmeníte svoju voľbu."),
+ ("/kariera","Kariéra: voľné pracovné pozície","Pracovné ponuky v online marketingovej agentúre UPVISION v Senici. Pozrite si otvorené pozície alebo nám pošlite životopis."),
  ("/kontakt","Kontakt: bezplatný marketingový audit","Kontakt na marketingovú agentúru UPVISION v Senici. Dohodnite si bezplatný marketingový audit, ozveme sa do 24 hodín. Tel. +421 918 995 516."),
  ("/pre-marketingovych-riaditelov","Outsourcing marketingu pre marketingové tímy","Outsourcing marketingu pre marketingových riaditeľov: PPC, video a weby podľa vašej stratégie a reporty pre vedenie. Robili sme pre Deutsche Telekom aj Syngentu."),
  ("/reklamy","Video reklamy a Reels pre sociálne siete – portfólio","Portfólio video reklám a Instagram Reels od UPVISION: celkový dosah 12 videí: 1 136 834. Scenár, natáčanie, strih aj reklama v jednom tíme."),

@@ -29,7 +29,7 @@ function upv_register_content_types(): void {
     register_post_type('upv_kariera', [
         'labels' => upv_labels('Kariéra', 'Pracovná ponuka', 'Pridať ponuku'),
         'public' => true, 'show_in_rest' => true, 'menu_position' => 8, 'menu_icon' => 'dashicons-groups',
-        'has_archive' => false, 'rewrite' => ['slug' => 'kariera', 'with_front' => false],
+        'has_archive' => false, 'rewrite' => ['slug' => 'pracovna-pozicia', 'with_front' => false],
         'supports' => ['title', 'editor', 'excerpt', 'custom-fields', 'revisions'],
     ]);
     $meta = [
@@ -52,6 +52,7 @@ add_action('add_meta_boxes', function () {
         'upv_video' => ['upv_video_url' => 'Adresa videa (MP4 z knižnice médií)', 'upv_client' => 'Klient', 'upv_reach' => 'Dosah (napr. 120 000)'],
         'upv_kariera' => ['upv_location' => 'Miesto práce', 'upv_type' => 'Typ úväzku'],
     ];
+    $boxes = apply_filters('upv_admin_fields', $boxes);
     foreach ($boxes as $type => $fields) {
         add_meta_box('upv_fields', 'Údaje', function ($post) use ($fields) {
             wp_nonce_field('upv_fields', 'upv_fields_nonce');

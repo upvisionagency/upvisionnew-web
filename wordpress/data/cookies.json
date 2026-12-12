@@ -59,7 +59,8 @@
  {
   "t": "ul",
   "items": [
-   "Mapa Google na úvodnej stránke a na stránke Kontakt sa načíta iba po povolení externých médií. Tento súhlas je oddelený od analytiky. Google pri načítaní dostane vašu IP adresu a môže si vo vašom prehliadači uložiť vlastné cookies. Povolenie môžete kedykoľvek odvolať cez Nastavenia cookies; mapa sa potom odstráni. Už uložené cookies Google môžete zmazať v prehliadači. Spracúvanie údajov spoločnosťou Google vysvetľujú jej zásady ochrany súkromia na https://policies.google.com/privacy.",
+   "Mapa Google na úvodnej stránke a na stránke Kontakt. Mapa sa načíta, keď sa k nej na stránke dostanete. Google pri tom dostane vašu IP adresu a môže si vo vašom prehliadači uložiť vlastné cookies. Tie môžete zmazať alebo zablokovať v nastaveniach prehliadača. Spracúvanie údajov spoločnosťou Google vysvetľujú jej zásady ochrany súkromia na https://policies.google.com/privacy.",
+   "Google reCAPTCHA. Formuláre chráni pred spamom služba reCAPTCHA od spoločnosti Google. Načíta sa, až keď začnete vypĺňať formulár, a Google pri tom dostane vašu IP adresu a údaje o prehliadači.",
    "Písma Google Fonts. Písmo webu sa načítava zo serverov spoločnosti Google, ktorá pri tom dostane vašu IP adresu.",
    "Odkazy na iné weby a sociálne siete. Po kliknutí sa riadite pravidlami daného webu."
   ]

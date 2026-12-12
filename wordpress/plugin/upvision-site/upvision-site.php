@@ -2,14 +2,14 @@
 /**
  * Plugin Name: UPVISION web
  * Description: Obsahové sekcie (Články, Referencie, Videá, Kariéra), šablóny článkov a referencií, štýly a skripty webu, import obsahu z pôvodného webu.
- * Version: 0.2.1
+ * Version: 0.2.3
  * Author: upvision.s.r.o.
  * Text Domain: upvision
  * Requires PHP: 8.0
  */
 if (!defined('ABSPATH')) exit;
 
-define('UPV_VER', '0.2.1');
+define('UPV_VER', '0.2.3');
 define('UPV_DIR', plugin_dir_path(__FILE__));
 define('UPV_URL', plugin_dir_url(__FILE__));
 
@@ -21,6 +21,7 @@ require UPV_DIR . 'includes/case-study.php';
 require UPV_DIR . 'includes/seo.php';
 require UPV_DIR . 'includes/consent.php';
 require UPV_DIR . 'includes/forms.php';
+require UPV_DIR . 'includes/jobs.php';
 
 register_activation_hook(__FILE__, function () {
     upv_register_content_types();
@@ -43,6 +44,7 @@ add_action('wp_enqueue_scripts', function () {
 add_filter('template_include', function ($template) {
     if (is_singular('post')) return UPV_DIR . 'templates/single-post.php';
     if (is_singular('upv_referencia')) return UPV_DIR . 'templates/single-referencia.php';
+    if (is_singular('upv_kariera')) return UPV_DIR . 'templates/single-kariera.php';
     return $template;
 }, 99);
 
@@ -68,3 +70,8 @@ add_filter('pings_open', '__return_false', 20);
 add_filter('comments_array', '__return_empty_array', 10);
 add_action('admin_menu', function () { remove_menu_page('edit-comments.php'); });
 add_filter('xmlrpc_enabled', '__return_false');
+
+/* Rewrite rules are rebuilt once after every plugin update (address changes of content types). */
+add_action('init', function () {
+    if (get_option('upv_rewrite_ver') !== UPV_VER) { flush_rewrite_rules(); update_option('upv_rewrite_ver', UPV_VER); }
+}, 99);

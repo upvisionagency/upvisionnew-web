@@ -133,6 +133,14 @@ def referencie():
         cta_band("Chcete byť ďalší príbeh s číslami?","Na bezplatnom audite vám ukážeme, aký výsledok je reálny pre vašu firmu a rozpočet. Ozveme sa do 24 hodín."),
     ]
 
+@page("kariera","Kariéra")
+def kariera():
+    return [
+        page_hero([("Kariéra",None)],["Unlockni nový kariérny"],"level","Máš hype pre marketing? Ak túžiš rásť na hustých projektoch a pracovať s najmodernejšími nástrojmi, nenechaj si ujsť svoj dream job."),
+        section([sheader("Aktuálne máme focus na","Otvorené pozície"),SC("[upv_jobs]","Pracovné ponuky (automaticky z Kariéra)")],"light",title="Otvorené pozície",cls="upv-page"),
+        section([sheader("Nenašli ste svoju pozíciu? Pošlite nám Vaše CV.","Napíšte nám"),SC("[upv_job_form]","Formulár")],"surface",title="Pošlite CV",cls="upv-page"),
+    ]
+
 # ---------- Služby ----------
 def find_area(slug):
     for g in CONTENT["serviceGroups"]:

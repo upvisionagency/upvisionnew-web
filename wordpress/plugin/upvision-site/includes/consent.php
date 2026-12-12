@@ -32,7 +32,7 @@ add_action('wp_enqueue_scripts', function () {
 
 /* Nastavenia > UPVISION: IDs the owner fills in without touching code. */
 add_action('admin_init', function () {
-    foreach (['upv_gtm_id', 'upv_gsc_verification', 'upv_turnstile_site', 'upv_turnstile_secret', 'upv_form_to'] as $k) register_setting('upv_settings', $k, ['sanitize_callback' => 'sanitize_text_field']);
+    foreach (['upv_gtm_id', 'upv_gsc_verification', 'upv_recaptcha_site', 'upv_recaptcha_secret', 'upv_form_to'] as $k) register_setting('upv_settings', $k, ['sanitize_callback' => 'sanitize_text_field']);
 });
 add_action('admin_menu', function () {
     add_options_page('UPVISION', 'UPVISION', 'manage_options', 'upv-settings', function () {
@@ -40,14 +40,14 @@ add_action('admin_menu', function () {
             'upv_gtm_id' => ['Google Tag Manager ID', 'Napr. GTM-XXXXXXX. Cez GTM sa nasadzuje GA4, Google Ads aj Meta pixel. Značky sa spustia až po súhlase v cookie lište.'],
             'upv_gsc_verification' => ['Google Search Console – overovací kód', 'Hodnota z meta značky google-site-verification (len kód, nie celá značka).'],
             'upv_form_to' => ['E-mail pre formuláre', 'Kam chodia správy z formulárov. Prázdne = e-mail správcu webu.'],
-            'upv_turnstile_site' => ['Cloudflare Turnstile – site key', 'Ochrana formulárov pred spamom. Prázdne = len skrytá pasca a časový limit.'],
-            'upv_turnstile_secret' => ['Cloudflare Turnstile – secret key', ''],
+            'upv_recaptcha_site' => ['Google reCAPTCHA v3 – kľúč webu (site key)', 'Ochrana formulárov pred spamom. Kľúče vytvoríte na google.com/recaptcha/admin (typ „Score based (v3)“, doména webu). Prázdne = len skrytá pasca a časový limit.'],
+            'upv_recaptcha_secret' => ['Google reCAPTCHA v3 – tajný kľúč (secret key)', ''],
         ];
         echo '<div class="wrap"><h1>UPVISION – nastavenia webu</h1><form method="post" action="options.php">';
         settings_fields('upv_settings');
         echo '<table class="form-table" role="presentation">';
         foreach ($fields as $k => [$label, $help]) {
-            echo '<tr><th scope="row"><label for="' . esc_attr($k) . '">' . esc_html($label) . '</label></th><td><input type="' . ($k === 'upv_turnstile_secret' ? 'password' : 'text') . '" class="regular-text" id="' . esc_attr($k) . '" name="' . esc_attr($k) . '" value="' . esc_attr((string) get_option($k, '')) . '" autocomplete="off">'
+            echo '<tr><th scope="row"><label for="' . esc_attr($k) . '">' . esc_html($label) . '</label></th><td><input type="' . ($k === 'upv_recaptcha_secret' ? 'password' : 'text') . '" class="regular-text" id="' . esc_attr($k) . '" name="' . esc_attr($k) . '" value="' . esc_attr((string) get_option($k, '')) . '" autocomplete="off">'
                 . ($help ? '<p class="description">' . esc_html($help) . '</p>' : '') . '</td></tr>';
         }
         echo '</table>';

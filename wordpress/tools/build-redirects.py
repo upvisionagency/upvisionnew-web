@@ -19,9 +19,6 @@ svc={
 for k,v in svc.items(): add(S+k,N+v)
 add(S+"ppc-reklama/lead-generation-ads/","/riesenia/viac-dopytov/")
 add("/blog/","/tipy/"); add("/hr-ebook/","/tipy/",note="e-book už nie je")
-add("/kariera/","/kariera/",note="rovnaká adresa, stránku Kariéra treba ešte postaviť")
-for j in ["junior-social-media-manazer","asistent-ka-riaditela-v-digitalnej-agenture","online-marketer-performance-specialist","graficky-dizajner-ka"]:
-    add(f"/pracovna-pozicia/{j}/",f"/kariera/{j}/",note="platí, ak inzerát ostáva; inak na /kariera/")
 for c in ["marketing","social-media","web-a-it"]: add(f"/category/{c}/","/tipy/")
 add("/category/case-studies/","/referencie/")
 add("^/kategoria/(.*)","/tipy/",note="regex: všetky staré kategórie článkov")
