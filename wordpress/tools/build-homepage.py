@@ -32,6 +32,10 @@ def typo(prefix,size,weight="400",lh=None,m=None,t=None,lh_unit="em"):
     if t: d[p+"font_size_tablet"]=px(t)
     return d
 def el(et,s,kids=None,w=None):
+    for k in ("_max_width","max_width"):
+        if k in s:
+            mw=s.pop(k)["size"]; ck="css_classes" if et=="container" else "_css_classes"
+            s[ck]=(s.get(ck,"")+f" upv-mw-{mw}").strip()
     e={"id":uid(),"elType":et,"isInner":True,"settings":s,"elements":kids or []}
     if w: e["widgetType"]=w
     return e
@@ -133,7 +137,7 @@ def header(eb,title,lead=None,action=None,tone="light",lead_size=18):
     fg=FG_D if isdark(tone) else FG_L; mf=MFG_D if isdark(tone) else MFG_L
     left=[eyebrow(eb),H(title,color=fg)]
     if lead: left.append(T(f"<p>{lead}</p>",color=mf,size=lead_size,extra={"_margin":mt(20),"_max_width":px(672)},cls="upv-lead"))
-    kids=[con(left,w=None,extra={"_flex_size":"grow","max_width":px(896)})]
+    kids=[con(left,w=None,cls="upv-sh",extra={"_flex_size":"grow"})]
     if action: kids.append(con([action],w=None,extra={"_flex_size":"none"}))
     return con(kids,d="row",d_t="column",d_m="column",justify="space-between",align="flex-end",g=24,
                extra={"flex_align_items_tablet":"flex-start","flex_align_items_mobile":"flex-start","margin":mb(64),"margin_mobile":mb(48)})
@@ -302,7 +306,7 @@ sol_left=con([con(tabs,cls="upv-sol-tabs"),
                 extra={"_element_width":"","border_border":"none","text_padding":box(26,20),"align":"justify",**typo("",18,"500",1.4,16),"button_hover_border_color":"rgba(0,0,0,0)"})],
              bg=LIGHT,pad=box(32),pad_t=box(24),pad_m=box(16),w=45,w_t=100,w_m=100,cls="upv-sol-list",extra={"flex_justify_content":"space-between"})
 content.append(section([
-    con([eyebrow("Riešenia"),H('S čím vám pomôžeme? Vy poviete cieľ, <strong style="color:#EC1B35;font-weight:700">my postavíme cestu.</strong>'),
+    con([eyebrow("Riešenia"),H('S čím vám pomôžeme? Vy poviete cieľ, <strong style="font-weight:700">my postavíme cestu.</strong>'),
          T("<p>Žiadne univerzálne balíčky. Každé riešenie skladáme podľa toho, čo má vašej firme priniesť.</p>",size=16,extra={"_margin":mt(20),"_max_width":px(672)})],
         extra={"max_width":px(896),"margin":mb(48),"margin_mobile":mb(40)}),
     con([sol_left,con(panes,w=None,cls="upv-sol-panes",extra={"_flex_size":"grow"})],d="row",d_t="column",cls="upv-sol",g=0)
@@ -366,7 +370,7 @@ reels=[con([
                T(f'<p><span class="upv-k">Impresie</span><span class="upv-v">{im}</span></p>',color=MFG_D,size=14,cls="upv-count")],2,2,2,g=12,extra={"margin":mt(16)})],
         bg="#1F1F1F",pad=box(24),pad_m=box(20),cls="upv-reel-cap",extra={"border_border":"solid","border_width":{"unit":"px","top":"1","right":"0","bottom":"0","left":"0","isLinked":False},"border_color":BORDER_D})
 ],cls="upv-reel") for c,r,im,cover,v in vids]
-content.append(section([header("Video reklamy a Reels",'Videá, ktoré si ľudia naozaj pozrú. Celkový dosah 12 videí: <span class="upv-nowrap" style="color:#EC1B35;font-weight:700">1 136 834</span>',
+content.append(section([header("Video reklamy a Reels",'Videá, ktoré si ľudia naozaj pozrú. Celkový dosah 12 videí: <span class="upv-nowrap" style="font-weight:700">1 136 834</span>',
         action=B("Všetky video reklamy","/reklamy",style="outline",tone="dark"),tone="dark"),
     con(reels,d="row",d_t="row",d_m="row",g=20,cls="upv-reels")],"deep",title="Video reklamy",cls="upv-page"))
 
@@ -378,10 +382,10 @@ art=con([con([IMG(BASE+"/__l5e/assets-v1/0a539118-44be-47ef-ab44-f5b1ac0d3e41/bl
         T('<p style="font-size:14px;font-weight:500;color:#161616;margin:0">Alena Šimeková</p><p style="font-size:12px;margin:4px 0 0">8. decembra 2026</p>',size=14,
           extra={"_margin":mt(20),"_padding":box(16,0,0,0),"_border_border":"solid","_border_width":{"unit":"px","top":"1","right":"0","bottom":"0","left":"0","isLinked":False},"_border_color":BORDER_L})],
        pad=box(32),pad_m=box(28))],bg=WHITE,w=58,w_t=100,w_m=100,cls="upv-tip upv-hover upv-hover-l upv-arrow-card upv-arrow-red",extra={"_title":"Najnovší článok (upraviť ručne)"})
-faq=con([IB("fas fa-question-circle","Koľko stojí PPC reklama a za ako dlho prinesie výsledky?","Odpovede na časté otázky o PPC reklame, Googli, sociálnych sieťach, remarketingu a meraní výsledkov.","light",
-            ts=18,stacked=True,isz=20,extra={"title_bottom_space":px(12)})],
+Q_ICON='<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>'
+faq=con([T(f'<span class="upv-faq-ic">{Q_ICON}</span><p class="upv-faq-k">Časté otázky</p><p class="upv-faq-t">Koľko stojí PPC reklama a za ako dlho prinesie výsledky?</p><p class="upv-faq-d">Odpovede na časté otázky o PPC reklame, Googli, sociálnych sieťach, remarketingu a meraní výsledkov.</p>',size=14,cls="upv-faq")],
         bg=WHITE,pad=box(28),pad_m=box(24),w=None,cls="upv-hover upv-hover-l upv-arrow-card upv-arrow-red",
-        extra={"html_tag":"a","link":{"url":"/tipy/caste-otazky","is_external":"","nofollow":""}})
+        extra={"html_tag":"a","link":{"url":"/tipy/caste-otazky","is_external":"","nofollow":""},"_title":"Časté otázky"})
 content.append(section([header("Tipy","Tipy na online marketing z našej praxe",action=B("Všetky tipy","/tipy",style="outline",tone="light"),tone="light"),
     con([art,con([faq],w=None,extra={"_flex_size":"grow"})],d="row",d_t="column",g=12)],"surface",title="Tipy",cls="upv-page"))
 

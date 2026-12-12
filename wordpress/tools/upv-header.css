@@ -1,5 +1,5 @@
 /* UPVISION header – port of Header.tsx */
-#masthead{position:sticky;top:calc(var(--wp-admin--admin-bar--height,0px) - 16px);z-index:50}
+#masthead,.ehf-header #masthead{position:sticky!important;top:calc(var(--wp-admin--admin-bar--height,0px) - 16px);z-index:50}
 #masthead .elementor-widget-html,#masthead .e-con{--padding-top:0;--padding-bottom:0;--padding-left:0;--padding-right:0}
 .upvh,.upvh *{box-sizing:border-box}
 .upvh{font-family:Poppins,sans-serif;-webkit-font-smoothing:antialiased;--fg:#FAFAFA;--fg85:rgba(250,250,250,.85);--mfg:#A4A4A4;--bd:rgba(255,255,255,.11);--acc:#2E2E2E;--bg:#171717}
