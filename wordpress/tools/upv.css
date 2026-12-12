@@ -274,3 +274,7 @@ a.upv-dproof:hover{text-decoration-color:#EC1B35}a.upv-dproof svg{flex:none;widt
 .upvt-prose table tbody>tr:nth-child(odd)>td,.upvt-prose table tbody tr:hover>td{background:none}
 .upvt-prose td{color:rgba(22,22,22,.85)}
 .upvt-prose.upv-legal>*:first-child{margin-top:24px!important}
+.upv-page .elementor-widget-text-editor .upvt-prose p{margin:24px 0 0}
+.upv-page .elementor-widget-text-editor .upvt-prose li p{margin:0}
+.upv-page .elementor-widget-text-editor .upvt-prose>*:first-child{margin-top:0}
+.upv-page .elementor-widget-text-editor .upvt-prose.upv-legal>*:first-child{margin-top:24px}
