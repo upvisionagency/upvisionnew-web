@@ -1,0 +1,112 @@
+﻿Stará adresa;Nová adresa;Kód;Poznámka
+/sluzba/ppc-reklama/;/sluzby/ppc-reklama/;301;
+/sluzba/ppc-reklama/ppc-strategie/;/sluzby/ppc-reklama/;301;
+/sluzba/ppc-reklama/remarketing/;/sluzby/ppc-reklama/;301;
+/sluzba/ppc-reklama/google-reklama/;/sluzby/google-ads/;301;
+/sluzba/ppc-reklama/facebook-reklama/;/sluzby/meta-ads/;301;
+/sluzba/ppc-reklama/reklama-na-instagrame/;/sluzby/meta-ads/;301;
+/sluzba/ppc-reklama/webova-analytika/;/sluzby/analytika/;301;
+/sluzba/marketing-na-socialnych-sietach/;/sluzby/socialne-siete/;301;
+/sluzba/marketing-na-socialnych-sietach/komunikacna-strategia-na-socialnych-sietach/;/sluzby/socialne-siete/;301;
+/sluzba/marketing-na-socialnych-sietach/sprava-socialnych-sieti/;/sluzby/socialne-siete/#sprava-socialnych-sieti;301;
+/sluzba/marketing-na-socialnych-sietach/reklamne-kampane-pre-socialne-siete/;/sluzby/meta-ads/;301;
+/sluzba/marketing-na-socialnych-sietach/video-na-socialne-siete/;/sluzby/video-reklamy/;301;
+/sluzba/copywriting/;/sluzby/socialne-siete/#copywriting;301;
+/sluzba/seo-optimalizacia/;/sluzby/seo/;301;
+/sluzba/graficky-dizajn/;/sluzby/branding/#graficky-dizajn;301;
+/sluzba/branding/;/sluzby/branding/;301;
+/sluzba/tvorba-web-stranok/;/sluzby/weby-a-eshopy/;301;
+/sluzba/tvorba-web-stranok/frontend-a-backend-programovanie/;/sluzby/weby-a-eshopy/#tvorba-webovych-stranok;301;
+/sluzba/tvorba-web-stranok/sprava-web-stranok/;/sluzby/weby-a-eshopy/#sprava-webu;301;
+/sluzba/tvorba-web-stranok/ecommerce-a-tvorba-e-shopov/;/sluzby/weby-a-eshopy/#eshopy;301;
+/sluzba/tvorba-web-stranok/implementacia-gdpr-a-cookies-na-web/;/sluzby/weby-a-eshopy/;301;
+/sluzba/ai-riesenia/;/sluzby/ai-riesenia/;301;
+/sluzba/ppc-reklama/lead-generation-ads/;/riesenia/viac-dopytov/;301;
+/blog/;/tipy/;301;
+/hr-ebook/;/tipy/;301;e-book už nie je
+/kariera/;/kariera/;301;rovnaká adresa, stránku Kariéra treba ešte postaviť
+/pracovna-pozicia/junior-social-media-manazer/;/kariera/junior-social-media-manazer/;301;"platí, ak inzerát ostáva; inak na /kariera/"
+/pracovna-pozicia/asistent-ka-riaditela-v-digitalnej-agenture/;/kariera/asistent-ka-riaditela-v-digitalnej-agenture/;301;"platí, ak inzerát ostáva; inak na /kariera/"
+/pracovna-pozicia/online-marketer-performance-specialist/;/kariera/online-marketer-performance-specialist/;301;"platí, ak inzerát ostáva; inak na /kariera/"
+/pracovna-pozicia/graficky-dizajner-ka/;/kariera/graficky-dizajner-ka/;301;"platí, ak inzerát ostáva; inak na /kariera/"
+/category/marketing/;/tipy/;301;
+/category/social-media/;/tipy/;301;
+/category/web-a-it/;/tipy/;301;
+/category/case-studies/;/referencie/;301;
+^/kategoria/(.*);/tipy/;301;regex: všetky staré kategórie článkov
+/kategoria-referencie/case-studies/;/referencie/;301;
+/kategoria-referencie/ppc-reklama/;/referencie/;301;
+/kategoria-referencie/socialne-siete/;/referencie/;301;
+/kategoria-referencie/trendy-a-tipy/;/referencie/;301;
+/kategoria-referencie/weby-a-webove-aplikacie/;/referencie/;301;
+/en/;/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/contact/;/kontakt/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/careers/;/kariera/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/privacy-policy/;/informacna-povinnost-gdpr/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/cookies-2/;/cookies/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/references/;/referencie/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/blog/;/tipy/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/services/;/sluzby/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/about-us/;/o-nas/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/graphic-design/;/sluzby/branding/#graficky-dizajn;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/branding-2/;/sluzby/branding/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/copywriting-2/;/sluzby/socialne-siete/#copywriting;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/social-media-marketing/;/sluzby/socialne-siete/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/social-media-marketing/video-on-social-networks/;/sluzby/video-reklamy/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/social-media-marketing/social-network-management/;/sluzby/socialne-siete/#sprava-socialnych-sieti;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/social-media-marketing/advertising-campaigns-for-social-networks/;/sluzby/meta-ads/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/social-media-marketing/communication-strategy-on-social-networks/;/sluzby/socialne-siete/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/seo-optimization/;/sluzby/seo/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/creation-of-web-pages/;/sluzby/weby-a-eshopy/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/creation-of-web-pages/ecommerce-and-e-shop-creation/;/sluzby/weby-a-eshopy/#eshopy;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/creation-of-web-pages/frontend-and-backend-programming/;/sluzby/weby-a-eshopy/#tvorba-webovych-stranok;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/creation-of-web-pages/website-management/;/sluzby/weby-a-eshopy/#sprava-webu;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/creation-of-web-pages/implementation-of-gdpr-and-cookies-on-the-web/;/sluzby/weby-a-eshopy/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/ppc-advertising/;/sluzby/ppc-reklama/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/ppc-advertising/web-analytics/;/sluzby/analytika/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/ppc-advertising/remarketing/;/sluzby/ppc-reklama/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/ppc-advertising/facebook-advertising/;/sluzby/meta-ads/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/ppc-advertising/advertising-on-instagram/;/sluzby/meta-ads/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/ppc-advertising/google-advertising/;/sluzby/google-ads/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/ppc-advertising/ppc-strategy/;/sluzby/ppc-reklama/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/ai-solutions/;/sluzby/ai-riesenia/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/service/ppc-advertising/lead-generation-ads/;/riesenia/viac-dopytov/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/google-ads-for-gepard-finance/;/referencia/google-ads-pre-gepard-finance/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/website-for-talent-solutions-recruitment-agency/;/referencia/webova-stranka-pre-personalnu-agenturu-talent-solutions/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/website-for-the-accounting-firm-bps-group/;/referencia/webova-stranka-pre-uctovnu-firmu-bps-group/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/we-have-mixed-up-an-experience-for-schweppes-behind-the-tma-campaign/;/referencia/namiesali-sme-zazitok-pre-schweppes-behind-the-tma-campaign/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/booking-engine-website-for-storange-sk/;/referencia/rezervacny-system-webova-stranka-pre-storange-sk/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/creating-a-website-for-windowglass/;/referencia/vytvorenie-webovej-stranky/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/website-development-for-industrial-services/;/referencie/;302;"dočasne na SK, po spustení EN verzie zmeniť na EN adresu; SK náprotivok som nenašiel, prosím o kontrolu"
+/en/reference/website-of-the-hotel-industry-segment/;/referencia/webova-stranka-segment-hotelierstvo/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/website-for-recruitment-agency-storadis-hr/;/referencia/webova-stranka-pre-personalnu-agenturu-storadis-hr/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/fintech-startup-website-for-mortgage-from-mobile/;/referencia/webova-stranka-fintech-startup-pre-hypoteka-z-mobilu/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/social-networks-facebook-and-instagram-for-kancelaria-ba-sk/;/referencia/socialne-siete-facebook-a-instagram-pre-kancelaria-ba-sk/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/web-application-esignature-for-finanzpartner/;/referencia/webova-aplikacia-epodpis-pre-finanzpartner/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/presentation-website-for-digfin-fintech-platform/;/referencia/prezentacny-web-pre-fintech-platformu-digfin/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/web-content-management-for-syngenta/;/referencia/obsahova-sprava-webu-pre-syngenta/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/website-for-devens-law-firm/;/referencia/webova-stranka-pre-advokatsku-kancelariu-devens/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/ppc-advertising-google-ads-for-stylish-acupiercing/;/referencia/ppc-reklama-google-ads-pre-stylovy-akupiercing/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/adwords-advertising-for-aluminium-systems-manufacturer/;/referencia/adwords-reklama/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/social-network-management-for-self-storage-warehouses/;/referencia/sprava-social-media-pre-self-storage-sklady/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/social-media-marketing-for-a-global-producer-of-plant-protection-products/;/referencia/sprava-socials-pre-svetoveho-producenta-pripravkov-na-ochranu-rastlin/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/social-media-management-facebook-and-instagram/;/referencia/sprava-socialnych-sieti-facebook-a-instagram/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/instagram-advertising-and-social-media-management/;/referencia/instagram-reklama-a-sprava-social-media/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/online-advertising-on-social-networks-segment-glazing/;/referencia/online-reklama-na-socialnych-sietach/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/website-development-for-lugera-croatia-effective-job-portal/;/referencia/tvorba-webstranky-pre-lugera-chorvatsko-efektivny-job-portal/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/advertising-portal-web-for-bridee-sk/;/referencia/inzertny-portal-web-pre-bridee-sk/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference/website-for-ok-mont/;/referencia/webova-stranka-pre-firmu-ok-mont/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/social-networks-psychology-and-marketing-in-practice/;/tipy/;302;"dočasne na SK, po spustení EN verzie zmeniť na EN adresu; doplním SK článok, ak ho určíte"
+/en/google-ai-overviews-the-new-era-of-google-search/;/tipy/;302;"dočasne na SK, po spustení EN verzie zmeniť na EN adresu; doplním SK článok, ak ho určíte"
+/en/creating-a-website-based-on-wcag/;/tipy/;302;"dočasne na SK, po spustení EN verzie zmeniť na EN adresu; doplním SK článok, ak ho určíte"
+/en/job-position/assistant-director-in-a-digital-agency/;/kariera/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/job-position/junior-social-media-manager/;/kariera/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/job-position/online-marketer-performance-specialist/;/kariera/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/job-position/graphic-designer/;/kariera/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/category/marketing-en/;/tipy/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/category/social-media-en/;/tipy/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference-category/case-studies-en/;/referencie/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference-category/ppc-ads/;/referencie/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference-category/social-media/;/referencie/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference-category/trends-and-tips/;/referencie/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
+/en/reference-category/websites-and-web-apps/;/referencie/;302;dočasne na SK, po spustení EN verzie zmeniť na EN adresu
