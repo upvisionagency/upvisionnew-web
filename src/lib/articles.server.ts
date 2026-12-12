@@ -7,8 +7,10 @@ type SummaryRow = Pick<Database["public"]["Tables"]["articles"]["Row"], "slug" |
 
 /** Public read-only client: articles are readable by anyone, so no visitor session is involved. */
 function db() {
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
-  return createClient<Database>(process.env["SUPABASE_URL"]!, key, {
+  // Fall back to the build-time public values when the host sets no runtime env (e.g. Vercel).
+  const key = (process.env["SUPABASE_PUBLISHABLE_KEY"] || import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"])!;
+  const url = (process.env["SUPABASE_URL"] || import.meta.env["VITE_SUPABASE_URL"])!;
+  return createClient<Database>(url, key, {
     auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
     global: {
       fetch: (input, init) => {

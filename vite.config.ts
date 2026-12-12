@@ -10,6 +10,12 @@
 import path from "node:path";
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// Public build-time defaults for hosts without Environment Variables (e.g. Vercel).
+// Only browser-safe values: Supabase URL, publishable key, and the forms endpoint on Lovable.
+process.env.VITE_SUPABASE_URL ||= "https://walpqrsgejwecfldrhfa.supabase.co";
+process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||= "sb_publishable_XbTtuXe7laiLQT9wCTpTdQ_QKvFhvhF";
+process.env.VITE_FORMS_ENDPOINT ||= "https://upvisionnew.lovable.app/api/public/forms";
+
 // App code builds its elements through src/lib/jsx, which keeps prepositions off line ends
 // identically on the server and in the browser (see src/lib/typography.ts). The pragma is the one
 // switch every JSX compiler honours, so dev, SSR and the production build all agree.
