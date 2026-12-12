@@ -286,7 +286,7 @@ a.upv-dproof:hover{text-decoration-color:#EC1B35}a.upv-dproof svg{flex:none;widt
 .upv-faqlink svg{flex:none;width:24px;height:24px;color:#EC1B35;opacity:0;transition:opacity .2s}.upv-faqlink:hover svg{opacity:1}
 .upv-facts{display:flex;flex-wrap:wrap;gap:8px 12px;margin:0;padding:0;list-style:none;font-size:14px;line-height:20px;color:#A4A4A4}.upv-facts li{display:flex;gap:12px;margin:0}
 /* services ecosystem: current area, detailed tiles */
-.upv-ring{box-shadow:inset 0 0 0 1px #EC1B35}
+.upv-ring{box-shadow:inset 0 0 0 1px #EC1B35!important}
 .upv-mt-auto{margin-top:auto!important}
 .upv-here{position:absolute!important;top:28px;right:28px;width:auto!important}.upv-here p{margin:0;line-height:1}
 @media(max-width:639px){.upv-here{top:24px;right:24px}}

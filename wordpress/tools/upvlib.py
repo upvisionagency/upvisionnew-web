@@ -493,7 +493,7 @@ def hero_proof(p):
         kids.append(H(p["v"],tag="p",size=48,t=48,m=36,weight="700",lh=1,color=FG_D,cls="upv-count upv-num"))
         kids.append(T(f"<p>{lab}</p>",color=MFG_D,size=14,cls="upv-hproof",extra={"_margin":mt(8)}))
     else:
-        kids.append(T(f"<p>{lab}</p>",color=MFG_D,size=20,weight="600",lh=1.375,cls="upv-hproof"))
+        kids.append(T(f"<p>{lab}</p>",color=FG_D,size=20,weight="600",lh=1.375,cls="upv-hproof"))
     return glow_panel(kids,pad=box(32),pad_m=box(24),extra={"max_width":px(576)})
 def area_items(area,sections):
     n=len(area["items"])
