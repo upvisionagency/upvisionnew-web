@@ -33,6 +33,7 @@ CSS='''
 .upvf-badges{opacity:1}.upvf-badges img{height:24px!important;width:auto!important;opacity:.8;filter:brightness(0) invert(1)}
 .upvf-badges .upvf-sep{width:1px;height:20px;background:rgba(255,255,255,.11)}
 .upvf-top-btn{position:fixed;right:20px;bottom:20px;z-index:40;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:#EC1B35!important;color:#fff!important;border:0;border-radius:0;padding:0;cursor:pointer;transition:background-color .2s}.upvf-top-btn[hidden]{display:none}.upvf-top-btn:hover{background:#D6182F!important}
+@media(max-width:767px){.upvf-badges{justify-content:center!important;--justify-content:center!important}}
 @media(min-width:640px){.upvf-top-btn{right:32px;bottom:32px}.upvf-cols{grid-template-columns:repeat(4,minmax(0,1fr))}.upvf-bot{flex-direction:row;align-items:center;justify-content:space-between}}
 @media(min-width:1024px){.upvf-top{flex-direction:row;gap:64px}.upvf-brand{width:300px;flex-shrink:0}}
 '''

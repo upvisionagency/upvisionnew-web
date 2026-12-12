@@ -211,3 +211,4 @@ body{font-family:Poppins,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothi
 .upv-form-light .upv-form input::placeholder,.upv-form-light .upv-form textarea::placeholder{color:rgba(91,91,91,.7)}
 .upv-form-light .upv-form .upv-consent,.upv-form-light .upv-form p{color:#5B5B5B!important}
 .upv-form-light .upv-form .upv-consent a{text-decoration-color:#DEDEDE}
+@media(max-width:767px){.upv-clutch{align-items:center!important;text-align:center}.upv-clutch .elementor-widget-image{text-align:center!important}.upv-clutch .elementor-widget-image img{margin:0 auto}.upv-clutch .elementor-heading-title,.upv-clutch p{text-align:center}}

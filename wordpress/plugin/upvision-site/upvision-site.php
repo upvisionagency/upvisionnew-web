@@ -1,0 +1,63 @@
+<?php
+/**
+ * Plugin Name: UPVISION web
+ * Description: Obsahové sekcie (Články, Referencie, Videá, Kariéra), šablóny článkov a referencií, štýly a skripty webu, import obsahu z pôvodného webu.
+ * Version: 0.1.0
+ * Author: upvision.s.r.o.
+ * Text Domain: upvision
+ * Requires PHP: 8.0
+ */
+if (!defined('ABSPATH')) exit;
+
+define('UPV_VER', '0.1.0');
+define('UPV_DIR', plugin_dir_path(__FILE__));
+define('UPV_URL', plugin_dir_url(__FILE__));
+
+require UPV_DIR . 'includes/content-types.php';
+require UPV_DIR . 'includes/render.php';
+require UPV_DIR . 'includes/import.php';
+
+register_activation_hook(__FILE__, function () {
+    upv_register_content_types();
+    if (get_option('permalink_structure') !== '/%postname%/') update_option('permalink_structure', '/%postname%/');
+    flush_rewrite_rules();
+});
+register_deactivation_hook(__FILE__, 'flush_rewrite_rules');
+
+/* Site-wide styles and behaviour shared by Elementor pages and the PHP templates. */
+add_action('wp_enqueue_scripts', function () {
+    wp_enqueue_style('upv-fonts', 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap', [], null);
+    wp_enqueue_style('upv', UPV_URL . 'assets/upv.css', [], UPV_VER);
+    wp_enqueue_style('upv-templates', UPV_URL . 'assets/templates.css', ['upv'], UPV_VER);
+    wp_enqueue_script('upv', UPV_URL . 'assets/upv.js', [], UPV_VER, ['in_footer' => true, 'strategy' => 'defer']);
+});
+
+/* Templates for articles and references; header and footer still come from the site templates. */
+add_filter('template_include', function ($template) {
+    if (is_singular('post')) return UPV_DIR . 'templates/single-post.php';
+    if (is_singular('upv_referencia')) return UPV_DIR . 'templates/single-referencia.php';
+    return $template;
+}, 99);
+
+/* Admin wording: posts are "Články". */
+add_action('init', function () {
+    global $wp_post_types;
+    if (empty($wp_post_types['post'])) return;
+    $l = $wp_post_types['post']->labels;
+    $l->name = $l->menu_name = $l->name_admin_bar = 'Články';
+    $l->singular_name = 'Článok';
+    $l->add_new = $l->add_new_item = 'Pridať článok';
+    $l->edit_item = 'Upraviť článok';
+    $l->all_items = 'Všetky články';
+    $l->search_items = 'Hľadať články';
+}, 20);
+
+/* No comments anywhere (spam surface, not used on the site). */
+add_action('init', function () {
+    foreach (get_post_types() as $type) { remove_post_type_support($type, 'comments'); remove_post_type_support($type, 'trackbacks'); }
+}, 100);
+add_filter('comments_open', '__return_false', 20);
+add_filter('pings_open', '__return_false', 20);
+add_filter('comments_array', '__return_empty_array', 10);
+add_action('admin_menu', function () { remove_menu_page('edit-comments.php'); });
+add_filter('xmlrpc_enabled', '__return_false');

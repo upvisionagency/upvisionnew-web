@@ -166,7 +166,7 @@ clutch=glow_panel([
     con([H('<span class="upv-count-n">4,8</span><span style="font-size:14px;font-weight:400;color:#A4A4A4;margin-left:4px">/ 5</span> <span style="color:#EC1B35;font-size:13px;letter-spacing:1px;margin-left:6px">★★★★★</span>',
            tag="p",size=20,m=20,weight="600",lh=1,color=FG_D,cls="upv-count"),
          T("<p>8 recenzií</p>",color=MFG_D,size=14,extra={"_margin":mt(8)})])
-],pad=box(24),pad_m=box(20),extra={"justify_content":"space-between","flex_justify_content":"space-between","min_height":px(144)})
+],pad=box(24),pad_m=box(20),cls="upv-clutch",extra={"justify_content":"space-between","flex_justify_content":"space-between","min_height":px(144)})
 google=glow_panel([IMG(asset("partners/google-partner-dark.png"),"Google Partner",cls="upv-gp",extra={"align":"center","width":px(100,"%"),"height":px(128),"object-fit":"contain"})],
                   pad=box(16),pad_m=box(12),extra={"flex_justify_content":"center","flex_align_items":"center","min_height":px(144)})
 trust=con([grid([clutch,google],2,2,1)],w=None,extra={"_flex_size":"grow","flex_justify_content":"flex-end","align_self":"flex-end"},cls="upv-rise upv-rise-2")
