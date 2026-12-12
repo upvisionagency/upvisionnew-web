@@ -43,7 +43,7 @@ def gap(v): return {"column":str(v),"row":str(v),"isLinked":True,"unit":"px","si
 def con(kids,d="column",g=0,bg=None,pad=None,pad_t=None,pad_m=None,w=None,w_t=None,w_m=None,cls="",align=None,justify=None,
         wrap=False,g_t=None,g_m=None,d_t=None,d_m=None,extra=None,boxed=False):
     s={"content_width":"boxed" if boxed else "full","flex_direction":d,"flex_gap":gap(g),"padding":pad or box(0)}
-    if boxed: s["boxed_width"]=px(1280)
+    if boxed: s["boxed_width"]=px(1216)
     if g_t is not None: s["flex_gap_tablet"]=gap(g_t)
     if g_m is not None: s["flex_gap_mobile"]=gap(g_m)
     if d_t: s["flex_direction_tablet"]=d_t
@@ -378,10 +378,10 @@ content.append(section([header("Video reklamy a Reels",'Videá, ktoré si ľudia
 art=con([con([IMG(BASE+"/__l5e/assets-v1/0a539118-44be-47ef-ab44-f5b1ac0d3e41/blog-d5be1ef45bd0.webp","",cls="upv-tip-img",link="/backend-co-je-skryte-pozadie-webu-a-preco-je-dolezite")]),
    con([T('<p>Článok · 5 min čítania</p>',color=RED,size=14,weight="500"),
         H('<a href="/backend-co-je-skryte-pozadie-webu-a-preco-je-dolezite">Backend: Čo je skryté pozadie webu a prečo je dôležité?</a>',tag="h3",size=28,m=24,weight="600",lh=1.375,extra={"_margin":mt(12),"_max_width":px(576)}),
-        T("<p>Backend je časť webu, ktorú návštevník nevidí. Prijíma požiadavky, overuje údaje, ukladá ich a posiela späť výsledok. Beží na serveri, teda na počítači, ktorý je stále pripojený na internet. Údaje ukladá do databázy, ktorú si môžete…</p>",size=14,extra={"_margin":mt(12)}),
-        T('<p style="font-size:14px;font-weight:500;color:#161616;margin:0">Alena Šimeková</p><p style="font-size:12px;margin:4px 0 0">8. decembra 2026</p>',size=14,
-          extra={"_margin":mt(20),"_padding":box(16,0,0,0),"_border_border":"solid","_border_width":{"unit":"px","top":"1","right":"0","bottom":"0","left":"0","isLinked":False},"_border_color":BORDER_L})],
-       pad=box(32),pad_m=box(28))],bg=WHITE,w=58,w_t=100,w_m=100,cls="upv-tip upv-hover upv-hover-l upv-arrow-card upv-arrow-red",extra={"_title":"Najnovší článok (upraviť ručne)"})
+        T("<p>Backend je časť webu, ktorú návštevník nevidí. Prijíma požiadavky, overuje údaje, ukladá ich a posiela späť výsledok. Beží na serveri, teda na počítači, ktorý je stále pripojený na internet. Údaje ukladá do databázy, ktorú si môžete…</p>",size=14,cls="upv-clamp3",extra={"_margin":mt(12)}),
+        T('<div class="upv-byline"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><div><p class="upv-by-n">Alena Šimeková</p><p class="upv-by-d">8. decembra 2026</p></div></div>',size=14,
+          extra={"_margin":mt(20)})],
+       pad=box(32,80,32,32),pad_m=box(28,76,28,28),cls="upv-tip-body upv-arrow-card upv-arrow-red")],bg=WHITE,w=58,w_t=100,w_m=100,cls="upv-tip upv-hover upv-hover-l",extra={"_title":"Najnovší článok (upraviť ručne)"})
 Q_ICON='<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>'
 faq=con([T(f'<span class="upv-faq-ic">{Q_ICON}</span><p class="upv-faq-k">Časté otázky</p><p class="upv-faq-t">Koľko stojí PPC reklama a za ako dlho prinesie výsledky?</p><p class="upv-faq-d">Odpovede na časté otázky o PPC reklame, Googli, sociálnych sieťach, remarketingu a meraní výsledkov.</p>',size=14,cls="upv-faq")],
         bg=WHITE,pad=box(28),pad_m=box(24),w=None,cls="upv-hover upv-hover-l upv-arrow-card upv-arrow-red",
@@ -393,7 +393,8 @@ content.append(section([header("Tipy","Tipy na online marketing z našej praxe",
 pts=[("Stratégia:","komu predávate, s akým odkazom a ako sa odlišujete"),("Kanály a rozpočet:","Google Ads, Meta, SEO, video. Ktoré zarábajú a ktoré len míňajú"),
      ("Meranie:","či GA4 a reklamné účty správne zapíšu objednávky a dopyty"),("Proces od dopytu k obchodu:","kam dopyty padajú a ako rýchlo sa obchod ozve"),("Web:","či z návštevy spraví objednávku alebo dopyt")]
 pc=[con([H(f"{i+1:02d}",tag="span",size=14,m=14,weight="600",lh=1.7,color=RED,extra={"_element_width":"auto","_flex_size":"none"}),
-         T(f'<p><strong style="color:#FAFAFA;font-weight:600">{l}</strong> {t}</p>',color=MFG_D,size=16)],d="row",d_m="row",g=16,bg="rgba(38,38,38,0.5)",pad=box(16)) for i,(l,t) in enumerate(pts)]
+         T(f'<p><strong style="color:#FAFAFA;font-weight:600">{l}</strong> {t}</p>',color=MFG_D,size=16,extra={"_flex_size":"grow"})],d="row",d_m="row",g=16,bg="rgba(38,38,38,0.5)",pad=box(16),
+         extra={"flex_wrap":"nowrap","flex_wrap_tablet":"nowrap","flex_wrap_mobile":"nowrap"}) for i,(l,t) in enumerate(pts)]
 FORM='''<form class="upv-form" method="post" novalidate>
 <input type="hidden" name="formType" value="audit"><input type="text" name="fax" class="upv-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label><span class="upv-lbl">Meno</span><input required name="name" autocomplete="name" type="text"></label>
@@ -409,7 +410,7 @@ content.append(section([con([
     con([eyebrow("Zadarmo"),H("Bezplatný marketingový audit vašej firmy",color=FG_D),
          T("<p>Prejdeme váš marketing od stratégie po poslednú reklamu a ukážeme vám, kde strácate peniaze a dopyty. Na stretnutí dostanete zoznam konkrétnych krokov zoradených podľa dopadu. Audit robí senior špecialista spolu so zakladateľom, nie automat.</p>",color=MFG_D,size=18,extra={"_margin":mt(20)}),
          con(pc,g=12,extra={"margin":mt(40)}),
-         T("<p>Termín stretnutia dohodneme pri prvom telefonáte, osobne v Senici alebo online.</p>",color=MFG_D,size=14,extra={"_margin":mt(32)})],w=46,w_t=100,w_m=100),
+         T("<p>Termín stretnutia dohodneme pri prvom telefonáte, osobne v Senici alebo online.</p>",color=MFG_D,size=14,extra={"_margin":mt(32)})],w=45,w_t=100,w_m=100),
     con([H("Chcem bezplatný audit",tag="h3",size=30,m=24,weight="600",lh=1.25,color=FG_D,extra={"_margin":mb(32)}),
          el("widget",{"html":FORM,"_title":"Formulár audit (odosielanie doplníme)"},w="html")],
         bg="rgba(38,38,38,0.5)",pad=box(40),pad_m=box(24),w=None,extra={"_flex_size":"grow","align_self":"flex-start"})],
