@@ -5,7 +5,7 @@
 .upvt p{margin:0}
 .upvt-wrap{max-width:1280px;margin:0 auto;padding:0 20px}
 @media(min-width:640px){.upvt-wrap{padding:0 32px}}
-.upvt-narrow{max-width:calc(896px + 64px)}
+.upvt-narrow{max-width:896px}
 .upvt-wide{max-width:calc(1024px + 64px);margin-top:40px}
 .upvt-sec{padding:80px 0}
 @media(min-width:640px){.upvt-sec{padding:112px 0}}
@@ -83,3 +83,4 @@
 .upvt-btn-light{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;min-height:48px;padding:12px 20px;background:#fff;color:#161616!important;font:600 14px/20px Poppins,sans-serif;flex-shrink:0;transition:background-color .2s}
 @media(min-width:1024px){.upvt-btn-light{align-self:auto}}
 .upvt-btn-light:hover{background:#F5F5F5}
+.upvt-display{text-wrap:balance}
