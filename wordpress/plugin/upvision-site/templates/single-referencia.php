@@ -1,21 +1,47 @@
 <?php
+/** Reference detail: mirrors the Lovable route /referencia/$slug (dark hero, numbered chapters, quote, more references). */
 if (!defined('ABSPATH')) exit;
 get_header();
-while (have_posts()) : the_post(); $id = get_the_ID(); ?>
-<main id="content" class="upvt upv-page">
-  <article>
-    <header class="upvt-art-head upv-tone-light">
-      <div class="upvt-wrap upvt-narrow">
-        <?php echo upv_breadcrumbs(['Referencie' => home_url('/referencie'), get_the_title() => '']); ?>
-        <p class="upvt-kicker"><?php echo esc_html((string) get_post_meta($id, 'upv_service', true)); ?></p>
-        <h1 class="upvt-display"><?php the_title(); ?></h1>
-        <?php if (has_excerpt()) : ?><p class="upvt-lead"><?php echo esc_html(get_the_excerpt()); ?></p><?php endif; ?>
+while (have_posts()) : the_post();
+    $id = get_the_ID();
+    $slug = get_post_field('post_name', $id);
+    $client = (string) get_post_meta($id, 'upv_client', true) ?: get_the_title();
+    $category = (string) get_post_meta($id, 'upv_service', true);
+    $tag = (string) get_post_meta($id, 'upv_tag', true);
+    $stats = json_decode((string) get_post_meta($id, 'upv_stats', true), true) ?: [];
+    $quote = json_decode((string) get_post_meta($id, 'upv_quote', true), true) ?: null;
+    $full = $slug === 'ppc-reklamy-pre-x-bionic';
+    $lead = $full ? 'Ako sme pre prémiovú športovú značku postavili výkonnostný systém na Meta Ads a Google Ads, riadený podľa reálnej návratnosti investície.' : get_the_excerpt();
+    $content = apply_filters('the_content', get_the_content());
+    ?>
+<main id="content" class="upvt upv-page upv-ref">
+  <section class="upv-ref-hero upv-page-hero upv-tone-dark">
+    <div class="upv-ref-wrap">
+      <?php echo str_replace('upvt-crumbs', 'upv-crumbs', upv_breadcrumbs(['Referencie' => home_url('/referencie/'), $client => ''])); ?>
+      <p class="upv-ref-eb">Referencia · <?php echo esc_html($category); ?></p>
+      <h1 class="upv-ref-h1 upv-dt"><span class="upv-line"><?php echo esc_html($full ? 'X-BIONIC:' : $client); ?></span><?php if ($full) : ?><span class="upv-line upv-hl-line"><span class="upv-hl">Výkon bez kompromisov</span></span><?php endif; ?></h1>
+      <?php if ($lead) : ?><p class="upv-ref-lead"><?php echo esc_html($lead); ?></p><?php endif; ?>
+      <div class="upv-ref-kids">
+        <div class="upv-ref-meta"><span><?php echo esc_html($category); ?></span><span><?php echo esc_html($tag); ?></span></div>
+        <?php if (has_post_thumbnail()) the_post_thumbnail('full', ['class' => 'upv-ref-img', 'alt' => get_the_title(), 'fetchpriority' => 'high']); ?>
+        <?php if ($stats) : ?><div class="upv-ref-stats<?php echo count($stats) >= 3 ? ' upv-ref-stats-3' : ''; ?>">
+          <?php foreach ($stats as $s) : ?><div class="upv-ref-stat upv-glow"><span class="upv-ref-stat-ic"><?php echo upv_stat_icon((string) ($s['l'] ?? '')); ?></span>
+            <p class="upv-ref-stat-v upv-count upv-num"><?php echo esc_html((string) ($s['v'] ?? '')); ?></p><p class="upv-ref-stat-l"><?php echo esc_html((string) ($s['l'] ?? '')); ?></p></div><?php endforeach; ?>
+        </div><?php endif; ?>
       </div>
-      <?php if (has_post_thumbnail()) : ?><div class="upvt-wrap upvt-wide"><?php the_post_thumbnail('full', ['class' => 'upvt-hero-img', 'alt' => '', 'fetchpriority' => 'high']); ?></div><?php endif; ?>
-    </header>
-    <section class="upvt-sec upvt-art-body upv-tone-light"><div class="upvt-wrap"><div class="upvt-prose"><?php the_content(); ?></div></div></section>
-  </article>
-  <?php echo upv_cta_band('Chcete podobné výsledky?', 'Povedzte nám, čo chcete dosiahnuť, a navrhneme vám konkrétny postup.'); ?>
+    </div>
+  </section>
+  <section class="upv-ref-body upv-tone-white"><div class="upv-ref-wrap"><div class="upv-ref-chapters"><?php echo upv_case_study($content, $category); ?></div></div></section>
+  <?php if ($quote && !empty($quote['text'])) : ?>
+  <section class="upv-ref-quote upv-tone-soft"><div class="upv-ref-wrap"><figure><blockquote>„<?php echo esc_html($quote['text']); ?>“</blockquote>
+    <?php if (!empty($quote['name'])) : ?><figcaption><p class="upv-ref-qn"><?php echo esc_html($quote['name']); ?></p><?php if (!empty($quote['role'])) : ?><p class="upv-ref-qr"><?php echo esc_html($quote['role']); ?></p><?php endif; ?></figcaption><?php endif; ?>
+  </figure></div></section>
+  <?php endif; ?>
+  <section class="upv-ref-more upv-tone-dark"><div class="upv-ref-wrap">
+    <div class="upv-ref-more-h"><h2>Ďalšie referencie</h2><a class="upv-obtn upv-obtn-dark" href="<?php echo esc_url(home_url('/referencie/')); ?>">Všetky referencie<?php echo upv_icon('arrow-up-right', 16); ?></a></div>
+    <?php echo upv_ref_showcase($id); ?>
+  </div></section>
+  <?php echo upv_cta_band('Chcete podobné výsledky?'); ?>
 </main>
 <?php endwhile;
 get_footer();
