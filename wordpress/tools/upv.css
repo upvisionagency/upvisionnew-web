@@ -19,6 +19,7 @@ body{font-family:Poppins,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothi
 .upv-ulink a{text-decoration:underline;text-decoration-color:var(--upv-border-d);text-underline-offset:4px;font-weight:600;display:inline-flex;align-items:center;gap:8px;min-height:48px}
 .upv-ulink-l a{text-decoration-color:var(--upv-border-l)}
 .upv-ulink a:hover{text-decoration-color:currentColor}
+.upv-auto{--width:auto!important;width:auto!important}
 /* glass + glow */
 .upv-glass{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .upv-glow{position:relative;isolation:isolate;overflow:hidden}

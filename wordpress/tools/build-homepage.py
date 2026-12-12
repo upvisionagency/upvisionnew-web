@@ -56,6 +56,11 @@ def con(kids,d="column",g=0,bg=None,pad=None,pad_t=None,pad_m=None,w=None,w_t=No
     if wrap: s["flex_wrap"]="wrap"
     if cls: s["css_classes"]=cls
     if extra: s.update(extra)
+    fs=s.get("_flex_size")
+    if fs=="grow" and w is None:
+        s["width"]=px(1,"%"); s.setdefault("width_tablet",px(100,"%")); s.setdefault("width_mobile",px(100,"%"))
+    if fs=="none" and w is None:
+        s["css_classes"]=(s.get("css_classes","")+" upv-auto").strip()
     return el("container",s,kids)
 def grid(kids,c,c_t=2,c_m=1,g=12,cls="",extra=None):
     s={"container_type":"grid","content_width":"full","padding":box(0),
@@ -321,7 +326,7 @@ content.append(section([
               T("<p>V týchto oblastiach máme najviac skúseností a výsledkov. Kliknite na svoje odvetvie a pripravíme vám návrh na mieru.</p>",size=18,extra={"_margin":mt(20)}),
               con([B("Bezplatný marketingový audit","#audit")],extra={"margin":mt(32)}),
               T('<p>Vaše odvetvie tu nie je? <a href="/kontakt">Napíšte nám aj tak.</a></p>',size=14,cls="upv-quiet-l",extra={"_margin":mt(16)})],
-             w=px(340,"px"),w_t=100,w_m=100,extra={"_flex_size":"none","position":"sticky"} ),
+             w=px(340,"px"),w_t=100,w_m=100,extra={"_flex_size":"none"} ),
          con([grid(ind_cards,3,2,1)],w=None,extra={"_flex_size":"grow"})],d="row",d_t="column",g=48,align="flex-start",extra={"flex_align_items_tablet":"stretch"})
 ],"surface",title="Odvetvia",cls="upv-page"))
 
@@ -375,7 +380,7 @@ art=con([con([IMG(BASE+"/__l5e/assets-v1/0a539118-44be-47ef-ab44-f5b1ac0d3e41/bl
 faq=con([IB("fas fa-question-circle","Koľko stojí PPC reklama a za ako dlho prinesie výsledky?","Odpovede na časté otázky o PPC reklame, Googli, sociálnych sieťach, remarketingu a meraní výsledkov.","light",
             ts=18,stacked=True,isz=20,link="/tipy/caste-otazky",extra={"title_bottom_space":px(12)})],
         bg=WHITE,pad=box(28),pad_m=box(24),w=None,cls="upv-hover upv-hover-l upv-arrow-card upv-arrow-red",
-        extra={"_flex_size":"grow","html_tag":"a","link":{"url":"/tipy/caste-otazky","is_external":"","nofollow":""},"align_self":"flex-start"})
+        extra={"html_tag":"a","link":{"url":"/tipy/caste-otazky","is_external":"","nofollow":""}})
 content.append(section([header("Tipy","Tipy na online marketing z našej praxe",action=B("Všetky tipy","/tipy",style="outline",tone="light"),tone="light"),
     con([art,con([faq],w=None,extra={"_flex_size":"grow"})],d="row",d_t="column",g=12)],"surface",title="Tipy",cls="upv-page"))
 
