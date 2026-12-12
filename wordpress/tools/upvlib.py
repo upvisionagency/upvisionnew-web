@@ -264,7 +264,16 @@ def contact_section(title="Prediskutujme vaše ciele.",lead="Napíšte nám, čo
     if anchor: ex["_element_id"]=anchor
     e=con([con([left,right],d="row",d_t="column",g=64,g_t=48,g_m=48)],bg=WHITE,pad=box(112,32),pad_m=box(80,20),boxed=True,cls="upv-page upv-tone-white",extra=ex)
     e["isInner"]=False; return e
+def fix_widths(els,parent_dir="column"):
+    """A grow container gets width 1% so it can shrink inside a row; inside a column that would collapse it, so use 100%."""
+    for e in els:
+        st=e.get("settings",{})
+        if e.get("elType")=="container":
+            if parent_dir=="column" and st.get("width")==px(1,"%"): st["width"]=px(100,"%")
+            fix_widths(e.get("elements",[]),"grid" if st.get("container_type")=="grid" else st.get("flex_direction","column"))
+    return els
 def page_doc(title,content):
+    fix_widths(content)
     return {"version":"0.4","title":title,"type":"page",
             "page_settings":{"hide_title":"yes","background_background":"classic","background_color":LIGHT,"template":"elementor_header_footer"},"content":content}
 import html as _html, re as _re
