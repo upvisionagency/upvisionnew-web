@@ -105,7 +105,7 @@ function upv_import(WP_REST_Request $req) {
             wp_set_post_categories($id, $cats);
         }
         if (!empty($it['areas']) && $post_type === 'upv_referencia') wp_set_object_terms($id, array_values((array) $it['areas']), 'upv_obor');
-        foreach ((array) ($it['meta'] ?? []) as $k => $v) if (str_starts_with($k, 'upv_')) update_post_meta($id, $k, is_scalar($v) ? $v : wp_json_encode($v));
+        foreach ((array) ($it['meta'] ?? []) as $k => $v) if (str_starts_with($k, 'upv_')) update_post_meta($id, $k, is_scalar($v) ? $v : wp_slash(wp_json_encode($v, JSON_UNESCAPED_UNICODE)));
         if (!empty($it['image'])) {
             $img = upv_sideload($it['image'], $id, $it['title'] ?? '');
             if ($img) set_post_thumbnail($id, $img);

@@ -1,6 +1,15 @@
 <?php
 if (!defined('ABSPATH')) exit;
 
+/** JSON post meta; repairs values saved before the importer kept backslashes (\\u00fd stored as u00fd). */
+function upv_meta_json(int $id, string $key): array {
+    $raw = (string) get_post_meta($id, $key, true);
+    if ($raw === '') return [];
+    $v = json_decode(preg_replace('/(?<!\\\\)u(00[0-9a-f]{2}|01[0-9a-f]{2}|20[0-9a-f]{2})/', '\\\\u$1', $raw), true);
+    if (!is_array($v)) $v = json_decode($raw, true);
+    return is_array($v) ? $v : [];
+}
+
 /** Icon chosen from what a result measures (same rules as the Lovable reference page). */
 function upv_stat_icon(string $label): string {
     $map = [

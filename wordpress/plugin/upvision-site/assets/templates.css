@@ -234,3 +234,4 @@
 .upv-strip-copy .upv-obtn{margin-top:20px}
 .upv-strip-stat{min-width:0;background:#262626;padding:20px}@media(min-width:1024px){.upv-strip-stat{width:208px;flex:none}}
 .upv-strip-stat p:first-child{white-space:nowrap;font-size:30px;font-weight:600;line-height:1;color:#FAFAFA;font-variant-numeric:tabular-nums}.upv-strip-stat p:last-child{margin-top:12px!important;font-size:14px;line-height:20px;color:#A4A4A4}
+.upv-obtn.upv-obtn-dark{height:48px;padding:0 24px}
