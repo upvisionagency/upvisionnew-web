@@ -439,3 +439,16 @@ a.upv-dproof:hover{text-decoration-color:#EC1B35}a.upv-dproof svg{flex:none;widt
 .upv-form-light .upv-dd-l{background:#fff;border-color:#DEDEDE;box-shadow:0 16px 40px rgba(22,22,22,.12)}
 .upv-form-light .upv-dd-o{color:#161616}.upv-form-light .upv-dd-o:first-child{color:rgba(91,91,91,.8)}
 .upv-form-light .upv-dd-o.upv-on{background:#F5F5F5}.upv-form-light .upv-dd-o[aria-selected=true]{color:#161616}
+
+/* own checkbox (no system look) */
+.upv-form .upv-consent{cursor:pointer}
+.upv-form .upv-consent input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:18px;height:18px;margin:3px 0 0;padding:0;border:1px solid rgba(255,255,255,.32);border-radius:0;background:#202020 center/14px no-repeat;cursor:pointer;transition:background-color .15s,border-color .15s,box-shadow .15s}
+.upv-form .upv-consent:hover input[type=checkbox]{border-color:rgba(255,255,255,.6)}
+.upv-form .upv-consent input[type=checkbox]:checked{background-color:var(--upv-red);border-color:var(--upv-red);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+.upv-form .upv-consent input[type=checkbox]:focus-visible{outline:none;border-color:var(--upv-red);box-shadow:0 0 0 2px rgba(236,27,53,.25)}
+.upv-form-light .upv-form .upv-consent input[type=checkbox]{background-color:#fff;border-color:#BDBDBD}
+.upv-form-light .upv-form .upv-consent:hover input[type=checkbox]{border-color:#161616}
+.upv-form-light .upv-form .upv-consent input[type=checkbox]:checked,.upv-form-light .upv-form .upv-consent:hover input[type=checkbox]:checked{background-color:var(--upv-red);border-color:var(--upv-red)}
+/* error state, shared by fields, dropdown and checkbox */
+.upv-form .upv-bad,.upv-form .upv-bad+.upv-dd .upv-dd-b,.upv-form .upv-consent input[type=checkbox].upv-bad{border-color:#EC1B35!important}
+.upv-form .upv-ferr{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:#FF6B7D}.upv-form-light .upv-form .upv-ferr{color:#C8102A!important}
