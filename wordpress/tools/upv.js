@@ -1,0 +1,87 @@
+/* UPVISION – správanie prenesené z Lovable verzie. Nemazať. */
+(function(){
+if(window.__upv)return;window.__upv=1;
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function ready(f){if(document.readyState!=='loading')f();else document.addEventListener('DOMContentLoaded',f);}
+ready(function(){
+/* cursor glow */
+$$('.upv-glow').forEach(function(el){
+ el.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var b=el.getBoundingClientRect();el.style.setProperty('--gx',(e.clientX-b.left)+'px');el.style.setProperty('--gy',(e.clientY-b.top)+'px');el.dataset.glow='on';});
+ ['pointerleave','pointercancel'].forEach(function(t){el.addEventListener(t,function(){el.removeAttribute('data-glow');});});
+});
+/* count-up */
+var NUM=/(?:\d{1,3}(?: \d{3})+|\d+)(?:[.,]\d+)?/g;
+function parse(t){var s=[],last=0,m;NUM.lastIndex=0;while((m=NUM.exec(t))){var raw=m[0];if(m.index>last)s.push({t:t.slice(last,m.index)});var fr=(/[.,](\d+)$/.exec(raw)||[])[1]||'';s.push({n:Number(raw.replace(/\D/g,''))/(fr?Math.pow(10,fr.length):1),sep:raw.indexOf(' ')>-1?' ':'',dec:fr?(raw.indexOf(',')>-1?',':'.'):'',d:fr.length});last=m.index+raw.length;}if(last<t.length)s.push({t:t.slice(last)});return s;}
+function fmt(v,g){var f=Math.max(0,v).toFixed(g.d).split('.'),o=f[0];if(g.sep)o=o.replace(/\B(?=(\d{3})+(?!\d))/g,g.sep);if(g.d&&f[1])o+=g.dec+f[1];return o;}
+function render(s,p){return s.map(function(g){return g.t!==undefined?g.t:fmt(g.n*p,g);}).join('');}
+function textNode(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n;while((n=w.nextNode())){if(/\d/.test(n.nodeValue))return n;}return null;}
+var counters=$$('.upv-count').map(function(w){var t=w.querySelector('.elementor-heading-title,.elementor-icon-box-title')||w;return textNode(t);}).filter(Boolean);
+if(!RM&&counters.length&&'IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var n=e.target.__n,txt=n.__final,s=parse(txt),t0=performance.now();
+  (function tick(now){var p=Math.min(1,(now-t0)/1500);n.nodeValue=render(s,1-Math.pow(1-p,3));if(p<1)requestAnimationFrame(tick);else n.nodeValue=txt;})(t0);});},{threshold:0.1});
+ counters.forEach(function(n){n.__final=n.nodeValue;var el=n.parentElement;var r=el.getBoundingClientRect();el.style.minWidth=Math.ceil(r.width)+'px';el.__n=n;n.nodeValue=render(parse(n.__final),0);io.observe(el);});
+}
+/* hero typing */
+$$('.upv-typing').forEach(function(w){
+ var h=w.querySelector('.elementor-heading-title');if(!h||RM)return;
+ var lines=$$('.upv-line',h);var segs=[];lines.forEach(function(l){var hl=l.querySelector('.upv-hl')||l;var n=hl.firstChild;if(n&&n.nodeType===3){var ends=[],o=0;Array.from(n.nodeValue).forEach(function(c){o+=c.length;ends.push(o);});segs.push({line:l,node:n,ends:ends});}});
+ var total=segs.reduce(function(a,s){return a+s.ends.length;},0);if(!total)return;
+ var caret=document.createElement('span');caret.className='upv-caret';caret.setAttribute('aria-hidden','true');h.appendChild(caret);
+ segs.forEach(function(s){s.line.style.clipPath='inset(0 100% 0 0)';});
+ w.classList.add('is-typing');
+ var start=function(){var dur=Math.min(1300,Math.max(650,total*24)),prev=-1,b0=performance.now();
+  (function paint(now){var c=Math.min(total,Math.floor((now-b0)/dur*total));if(c!==prev){prev=c;var rem=c,cr;segs.forEach(function(s){var v=Math.min(rem,s.ends.length);rem-=v;if(!v){s.line.style.clipPath='inset(0 100% 0 0)';return;}var r=document.createRange();r.setStart(s.node,0);r.setEnd(s.node,s.ends[v-1]);var rs=r.getClientRects(),last=rs[rs.length-1];if(!last)return;cr=last;var bx=s.line.getBoundingClientRect(),top=Math.max(0,last.top-bx.top),bot=Math.min(bx.height,last.bottom-bx.top+2),right=Math.min(bx.width,last.right-bx.left+2);s.line.style.clipPath=v===s.ends.length?'none':'polygon(0 0,100% 0,100% '+top+'px,'+right+'px '+top+'px,'+right+'px '+bot+'px,0 '+bot+'px)';});
+   if(cr){var hb=h.getBoundingClientRect();caret.style.left=Math.min(cr.right-hb.left,hb.width-2)+'px';caret.style.top=(cr.top-hb.top)+'px';caret.style.height=cr.height+'px';caret.style.visibility='visible';}}
+   if(c<total)requestAnimationFrame(paint);else setTimeout(function(){caret.style.visibility='hidden';setTimeout(function(){w.classList.remove('is-typing');w.classList.add('is-done');},180);},1000);})(b0);};
+ (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(start,80);});
+});
+/* logo marquee from gallery widget */
+$$('.upv-logos').forEach(function(w){
+ var imgs=$$('img',w);if(!imgs.length)return;
+ var mk=function(hidden){var set=document.createElement('div');set.className='upv-logo-set';if(hidden)set.setAttribute('aria-hidden','true');imgs.forEach(function(i){var d=document.createElement('div');d.className='upv-logo-item';var c=document.createElement('img');c.src=i.currentSrc||i.src;c.alt=hidden?'':(i.alt||'');c.loading='lazy';c.draggable=false;d.appendChild(c);set.appendChild(d);});return set;};
+ var win=document.createElement('div');win.className='upv-logo-window';var tr=document.createElement('div');tr.className='upv-logo-track';tr.appendChild(mk(false));tr.appendChild(mk(true));win.appendChild(tr);
+ var host=w.querySelector('.elementor-widget-container')||w;host.innerHTML='';host.appendChild(win);w.classList.add('is-ready');
+ var drag=null;win.addEventListener('pointerdown',function(e){if(e.button!==0)return;var a=tr.getAnimations&&tr.getAnimations()[0];if(!a)return;var dur=a.effect.getComputedTiming().duration,width=tr.scrollWidth/2;drag={x:e.clientX,t:a.currentTime,a:a,mpp:dur/width,dur:dur};a.pause();win.setPointerCapture(e.pointerId);win.dataset.dragging='1';});
+ win.addEventListener('pointermove',function(e){if(!drag)return;var t=drag.t-(e.clientX-drag.x)*drag.mpp;drag.a.currentTime=((t%drag.dur)+drag.dur)%drag.dur;});
+ var end=function(){if(!drag)return;drag.a.play();drag=null;win.removeAttribute('data-dragging');};win.addEventListener('pointerup',end);win.addEventListener('pointercancel',end);
+});
+/* reference showcase */
+$$('.upv-showcase').forEach(function(root){
+ var strips=$$(':scope > .upv-strip',root);root.style.setProperty('--strips',strips.length);
+ var open=function(s){strips.forEach(function(x){if(x===s)x.setAttribute('data-open','');else x.removeAttribute('data-open');var d=x.querySelector('.upv-strip-detail');if(d){if(x===s){d.removeAttribute('inert');d.removeAttribute('aria-hidden');}else{d.setAttribute('inert','');d.setAttribute('aria-hidden','true');}}});};
+ var measure=function(){var tall=0;strips.forEach(function(s){var d=s.querySelector(':scope > .upv-strip-detail');if(!d)return;var body=d.querySelector('.upv-strip-body')||d.firstElementChild;var cs=getComputedStyle(d);var h=Math.ceil((body?body.offsetHeight:0)+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom));s.style.setProperty('--detail-h',h+'px');tall=Math.max(tall,h);});root.style.setProperty('--detail-max',tall+'px');};
+ strips.forEach(function(s,i){s.setAttribute('tabindex','0');s.setAttribute('role','group');
+  s.addEventListener('mouseenter',function(){if(matchMedia('(hover: hover)').matches)open(s);});
+  s.addEventListener('click',function(e){if(!s.hasAttribute('data-open')){e.preventDefault();open(s);}});
+  s.addEventListener('focusin',function(){open(s);});});
+ open(strips[0]);measure();if('ResizeObserver' in window){var ro=new ResizeObserver(measure);strips.forEach(function(s){var b=s.querySelector('.upv-strip-body');if(b)ro.observe(b);});}
+});
+/* solutions tabs */
+$$('.upv-sol').forEach(function(root){
+ var tabs=$$('.upv-sol-tab',root),panes=$$('.upv-sol-pane',root);
+ var act=function(i){tabs.forEach(function(t,j){if(i===j){t.setAttribute('data-active','');t.setAttribute('aria-selected','true');}else{t.removeAttribute('data-active');t.setAttribute('aria-selected','false');}});panes.forEach(function(p,j){p.setAttribute('data-ready','');if(i===j)p.setAttribute('data-active','');else p.removeAttribute('data-active');});};
+ tabs.forEach(function(t,i){t.setAttribute('role','tab');t.setAttribute('tabindex','0');t.addEventListener('click',function(){act(i);});t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();act(i);}if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();var n=tabs[(i+1)%tabs.length];n.focus();}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();tabs[(i-1+tabs.length)%tabs.length].focus();}});});
+ act(0);
+});
+/* process steps */
+$$('.upv-steps').forEach(function(root){
+ var steps=$$(':scope > .upv-step',root);if(!steps.length)return;
+ var act=function(i){root.style.setProperty('--p',(i+1)/steps.length);steps.forEach(function(s,j){if(j===i)s.setAttribute('data-active','');else s.removeAttribute('data-active');if(j<=i)s.setAttribute('data-complete','');else s.removeAttribute('data-complete');});};
+ steps.forEach(function(s,i){s.addEventListener('mouseenter',function(){act(i);});s.addEventListener('click',function(){act(i);});var n=s.querySelector('.upv-step-num .elementor-heading-title');if(n){n.setAttribute('tabindex','0');n.addEventListener('focus',function(){act(i);});}});
+ act(0);
+});
+/* reels: drag scroll, one video at a time */
+$$('.upv-reels').forEach(function(tr){
+ var d=null,moved=false;tr.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;d={x:e.clientX,l:tr.scrollLeft};moved=false;});
+ tr.addEventListener('pointermove',function(e){if(!d)return;var dx=e.clientX-d.x;if(Math.abs(dx)>5){moved=true;tr.dataset.dragging='1';}if(moved)tr.scrollLeft=d.l-dx;});
+ var up=function(){d=null;setTimeout(function(){tr.removeAttribute('data-dragging');},0);};tr.addEventListener('pointerup',up);tr.addEventListener('pointerleave',up);
+ tr.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+});
+document.addEventListener('play',function(e){var v=e.target;if(v.tagName!=='VIDEO')return;$$('.upv-reel video').forEach(function(o){if(o!==v)o.pause();});var r=v.closest('.upv-reel');if(r)r.setAttribute('data-playing','');},true);
+/* map: load only after click */
+$$('.upv-map-load').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var box=b.closest('.upv-map');if(!box)return;var q=b.getAttribute('data-q')||'Hurbanova 40, 905 01 Senica';box.innerHTML='<iframe title="Mapa kancelárie UPVISION v Senici" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=16&hl=sk&output=embed" allowfullscreen></iframe>';});});
+/* form placeholder until sending is wired */
+$$('.upv-form').forEach(function(f){f.addEventListener('submit',function(e){if(f.getAttribute('action'))return;e.preventDefault();var m=f.querySelector('.upv-msg');if(m)m.textContent='Odosielanie formulára sa ešte nastavuje.';});});
+});
+})();
