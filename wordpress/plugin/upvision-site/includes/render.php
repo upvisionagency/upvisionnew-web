@@ -48,7 +48,7 @@ function upv_article_card(int $id): string {
         . '<div class="upvt-card-body"><p class="upvt-kicker">' . esc_html(implode(' · ', upv_topics($id))) . '</p>'
         . '<h3 class="upvt-card-t">' . esc_html(get_the_title($id)) . '</h3>'
         . '<p class="upvt-card-x">' . esc_html(get_the_excerpt($id)) . '</p>'
-        . '<div class="upvt-card-foot">' . upv_byline($id) . upv_icon('arrow-up-right', 20, 'upvt-arrow') . '</div></div></a>';
+        . '<div class="upvt-card-foot"><div class="upvt-foot-row">' . upv_byline($id) . upv_icon('arrow-up-right', 20, 'upvt-arrow') . '</div></div></div></a>';
 }
 
 function upv_cta_band(string $title, string $lead = '', string $cta = 'Bezplatný marketingový audit', string $url = '/kontakt'): string {

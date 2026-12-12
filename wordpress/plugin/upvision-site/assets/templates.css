@@ -128,3 +128,6 @@
 .upvt-ref-v{margin:0;white-space:nowrap;font-size:30px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
 .upvt-ref-l{margin:12px 0 0;font-size:14px;color:#A4A4A4}
 .upv-latest{display:flex;flex-direction:column;background:#fff;color:#161616;text-decoration:none}
+.upvt-byline p{margin:0}.upvt-byline .upvt-by-d{margin-top:4px!important}
+.upvt-foot-row{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #DEDEDE;padding-top:16px}
+.upvt-foot-row .upvt-byline,.upvt-card-foot .upvt-foot-row .upvt-byline{flex:1;min-width:0;margin:0;border:0;padding:0}
