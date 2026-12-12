@@ -479,10 +479,17 @@ def faq_list(items,open_=0):
         h+=(f'<div class="upv-fq"{" data-open" if o else ""}><button type="button" class="upv-fq-b" aria-expanded="{"true" if o else "false"}"><span>{f["q"]}</span>{pm}</button>'
             f'<div class="upv-fq-a"><div>'+"".join(f"<p>{p}</p>" for p in f["a"])+'</div></div></div>')
     return h+'</div>'
+def faq_schema(items):
+    """FAQPage structured data for the questions shown on the page."""
+    import re as _re
+    plain=lambda t:_re.sub(r"<[^>]+>","",t)
+    data={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":plain(f["q"]),"acceptedAnswer":{"@type":"Answer","text":" ".join(plain(p) for p in f["a"])}} for f in items]}
+    js=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
+    return el("widget",{"html":f'<script type="application/ld+json">{js}</script>',"_title":"Štruktúrované dáta FAQ (pre Google a AI)"},w="html")
 def faq_section(title,items,eb="Časté otázky"):
     hd=sheader(title,eb); hd["settings"]["margin"]=mb(40); hd["settings"]["margin_mobile"]=mb(40)
     left=con([hd,con([B("Všetky otázky","/tipy/caste-otazky",style="outline",tone="light")],d="row",d_m="row")],w=px(360,"px"),w_t=100,w_m=100,extra={"_flex_size":"none"})
-    right=con([T(faq_list(items),extra={"_title":"Otázky (accordion)"})],w=None,extra={"_flex_size":"grow"})
+    right=con([T(faq_list(items),extra={"_title":"Otázky (accordion)"}),faq_schema(items)],w=None,extra={"_flex_size":"grow"})
     return section([con([left,right],d="row",d_t="column",g=48)],"light",title="Časté otázky",cls="upv-page")
 def hero_proof(p):
     lab=p["l"]

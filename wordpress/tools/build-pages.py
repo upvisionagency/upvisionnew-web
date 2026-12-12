@@ -394,7 +394,7 @@ def caste_otazky():
              d="row",d_t="column",g=24,justify="space-between",align="center",extra={"flex_align_items_tablet":"flex-start","flex_align_items_mobile":"flex-start"})
     return [
         page_hero([("Tipy","/tipy/"),("Časté otázky",None)],["Časté otázky"],"o online marketingu","Prehľadne a zrozumiteľne o PPC reklame, Googli, sociálnych sieťach, remarketingu aj meraní výsledkov. Ak tu odpoveď nenájdete, radi vám ju povieme osobne."),
-        section([body],"light",title="Otázky",cls="upv-page"),
+        section([body,faq_schema(allq)],"light",title="Otázky",cls="upv-page"),
         section([dark],"dark",title="Nenašli ste odpoveď?",cls="upv-page"),
     ]
 

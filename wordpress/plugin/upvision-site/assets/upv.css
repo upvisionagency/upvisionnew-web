@@ -413,3 +413,5 @@ a.upv-dproof:hover{text-decoration-color:#EC1B35}a.upv-dproof svg{flex:none;widt
 .upv-page-hero .upv-hl-line{margin-top:.18em}
 .upv-tile p{line-height:24px!important}.upv-tile .upv-ai-tags{line-height:16px!important}.upv-tile-cta{line-height:20px}
 .upv-proof dt{line-height:20px}
+.upv-page.upv-tone-red .elementor-widget-text-editor{line-height:1.556!important}
+.upv-page.upv-tone-red .e-con>.e-con:last-child{--row-gap:12px;row-gap:12px!important}
