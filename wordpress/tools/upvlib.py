@@ -303,7 +303,7 @@ def legal_page(label,lines,blocks,lead=None,after=None):
 def process_steps(steps,cols=None,tone="light"):
     fg=FG_D if isdark(tone) else FG_L
     sc=[con([H(f"{i+1:02d}",tag="span",size=15,m=15,weight="500",lh=1,color=MFG_L,cls="upv-step-num"),
-             H(t,tag="h3",size=18,m=18,weight="600",lh=1.4,color=fg,extra={"_margin":mt(20)})]+([T(f"<p>{d}</p>",size=14,extra={"_margin":mt(12)})] if d else []),cls="upv-step") for i,(t,d) in enumerate(steps)]
+             H(t,tag="h3",size=18,m=18,weight="600",lh=1.556,color=fg,extra={"_margin":mt(20)})]+([T(f"<p>{d}</p>",size=14,extra={"_margin":mt(12)})] if d else []),cls="upv-step") for i,(t,d) in enumerate(steps)]
     n=cols or len(steps)
     return grid(sc,n,n,1,g=0,cls="upv-steps")
 MAP_HTML=('<div style="display:flex;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 24px;text-align:center;font-family:Poppins,sans-serif">'
