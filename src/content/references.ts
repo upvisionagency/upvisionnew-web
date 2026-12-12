@@ -69,13 +69,13 @@ const referenceDetails: Omit<Reference, "n">[] = [
 
 export const references: Reference[] = referenceDetails.map((reference, index) => ({ ...reference, n: String(index + 1).padStart(2, "0") }));
 
-// Curated independently of catalog order: the owner's order, leading with results in orders and leads.
+// Curated independently of catalog order, following the opening order of the client logo strip.
 const homeReferenceSlugs = [
-  "ppc-kampane-pre-eshop-s-prirodnou-kozmetikou",
-  "ppc-reklamy-pre-x-bionic",
-  "generovanie-leadov-pre-markizy-sk",
-  "generovanie-leadov-pre-slnco-sk",
   "webova-platforma-s-integraciou-hr-systemu-pre-dtse",
+  "webova-aplikacia-epodpis-pre-finanzpartner",
+  "generovanie-leadov-pre-slnco-sk",
+  "sprava-socials-pre-svetoveho-producenta-pripravkov-na-ochranu-rastlin",
+  "namiesali-sme-zazitok-pre-schweppes-behind-the-tma-campaign",
 ];
 
 export const homeReferences: Reference[] = homeReferenceSlugs.flatMap((slug) => {

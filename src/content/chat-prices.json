@@ -1,0 +1,352 @@
+{
+  "source": "Schválený cenník UPVISION: pôvodný súbor, jednorazový SEO/GEO balík a UPVISION_mesacne_sluzby_cennik.xlsx (nové mesačné ceny majú prednosť)",
+  "currency": "EUR",
+  "vat": "bez DPH",
+  "priceType": "od",
+  "items": [
+    {
+      "id": 1,
+      "category": "PPC reklama",
+      "service": "Setup Google Ads",
+      "description": "Založenie účtu, nastavenie konverzií a GA4, Merchant Center, štruktúra prvých kampaní.",
+      "payment": "jednorazovo",
+      "priceFrom": 390,
+      "note": "vrátane GA4 konverzií a Merchant Center"
+    },
+    {
+      "id": 2,
+      "category": "PPC reklama",
+      "service": "Správa Google Ads",
+      "description": "Správa a optimalizácia kampaní (Search, Shopping, Performance Max), kľúčové slová, rozpočty, A/B testy reklám, sledovanie ROAS a PNO, mesačný report",
+      "payment": "mesačne",
+      "priceFrom": 290,
+      "note": "",
+      "fixedPrice": true
+    },
+    {
+      "id": 3,
+      "category": "PPC reklama",
+      "service": "Setup Meta Ads",
+      "description": "Business Manager, pixel a Conversions API, publiká, štruktúra prvých kampaní.",
+      "payment": "jednorazovo",
+      "priceFrom": 290,
+      "note": "vrátane pixelu a Conversions API"
+    },
+    {
+      "id": 4,
+      "category": "PPC reklama",
+      "service": "Správa Meta Ads",
+      "description": "Kampane na Facebooku a Instagrame (akvizícia a retargeting), nové kreatívy, optimalizácia publík, kontrola frekvencie a nákladov, mesačný report",
+      "payment": "mesačne",
+      "priceFrom": 290,
+      "note": "",
+      "fixedPrice": true
+    },
+    {
+      "id": 5,
+      "category": "PPC reklama",
+      "service": "Setup ChatGPT Ads",
+      "description": "Založenie účtu, nastavenie merania a prvých kampaní.",
+      "payment": "jednorazovo",
+      "priceFrom": 390,
+      "note": "nová platforma – vyššia náročnosť nastavenia"
+    },
+    {
+      "id": 10,
+      "category": "SEO a AI vyhľadávanie",
+      "service": "Technické SEO",
+      "description": "Rýchlosť webu, indexácia a štruktúrované dáta.",
+      "payment": "jednorazovo",
+      "priceFrom": 490,
+      "note": "podľa rozsahu zistení z auditu"
+    },
+    {
+      "id": 11,
+      "category": "SEO a AI vyhľadávanie",
+      "service": "Obsahová stratégia a plán",
+      "description": "Analýza kľúčových slov a obsahový plán.",
+      "payment": "jednorazovo",
+      "priceFrom": 490,
+      "note": ""
+    },
+    {
+      "id": 14,
+      "category": "SEO a AI vyhľadávanie",
+      "service": "Setup lokálneho SEO",
+      "description": "Založenie / optimalizácia Google Business Profilu, zápisy do katalógov.",
+      "payment": "jednorazovo",
+      "priceFrom": 190,
+      "note": "1 prevádzka"
+    },
+    {
+      "id": 17,
+      "category": "SEO a AI vyhľadávanie",
+      "service": "SEO + GEO monitoring a vylepšovanie rankingov",
+      "description": "Sledovanie pozícií a viditeľnosti v AI, technické opravy, optimalizácia stránok tesne pod prvou stranou, mesačný report (doplnok k balíku)",
+      "payment": "mesačne",
+      "priceFrom": 270,
+      "note": "Doplnok k mesačnému balíku; nezamieňať s jednorazovým SEO/GEO auditom a opravami",
+      "fixedPrice": true
+    },
+    {
+      "id": 18,
+      "category": "Sociálne siete a video",
+      "service": "Setup sociálnych sietí",
+      "description": "Založenie / optimalizácia profilov, vizuálny štýl, komunikačná stratégia.",
+      "payment": "jednorazovo",
+      "priceFrom": 390,
+      "note": "FB + IG"
+    },
+    {
+      "id": 19,
+      "category": "Sociálne siete a video",
+      "service": "Správa sociálnych sietí a content (8 postov)",
+      "description": "8 príspevkov mesačne: obsahový plán, grafika a texty, publikovanie, odpovede na komentáre a správy, mesačné vyhodnotenie",
+      "payment": "mesačne",
+      "priceFrom": 290,
+      "note": "",
+      "fixedPrice": true
+    },
+    {
+      "id": 20,
+      "category": "Sociálne siete a video",
+      "service": "Natáčanie Reels so strihom",
+      "description": "1 krátke video: natočenie, strih, titulky a hudba, export pre Instagram a Facebook",
+      "payment": "za video",
+      "priceFrom": 140,
+      "note": "",
+      "fixedPrice": true
+    },
+    {
+      "id": 21,
+      "category": "Sociálne siete a video",
+      "service": "Foto a video produkcia",
+      "description": "Produktové a firemné zábery.",
+      "payment": "za deň",
+      "priceFrom": 590,
+      "note": "pol dňa od 350 €"
+    },
+    {
+      "id": 22,
+      "category": "Sociálne siete a video",
+      "service": "Copywriting",
+      "description": "Texty pre príspevky, reklamy aj web.",
+      "payment": "za kus",
+      "priceFrom": 40,
+      "note": "1 príspevok / reklamný text; texty na web podľa rozsahu"
+    },
+    {
+      "id": 23,
+      "category": "Weby a e-shopy",
+      "service": "Tvorba webových stránok",
+      "description": "Firemné a prezentačné weby na mieru.",
+      "payment": "jednorazovo",
+      "priceFrom": 1490,
+      "note": "prezentačný web do 5 podstránok"
+    },
+    {
+      "id": 24,
+      "category": "Weby a e-shopy",
+      "service": "E-shopy",
+      "description": "Predajné riešenia prepojené s marketingom.",
+      "payment": "jednorazovo",
+      "priceFrom": 3490,
+      "note": "podľa platformy a počtu produktov"
+    },
+    {
+      "id": 25,
+      "category": "Weby a e-shopy",
+      "service": "UX/UI dizajn",
+      "description": "Štruktúra a rozhranie, ktoré konvertuje.",
+      "payment": "jednorazovo",
+      "priceFrom": 890,
+      "note": ""
+    },
+    {
+      "id": 26,
+      "category": "Weby a e-shopy",
+      "service": "Landing pages",
+      "description": "Stránky pre kampane a zber leadov.",
+      "payment": "jednorazovo",
+      "priceFrom": 590,
+      "note": ""
+    },
+    {
+      "id": 27,
+      "category": "Weby a e-shopy",
+      "service": "Integrácie a API",
+      "description": "Napojenie na CRM, HR a interné systémy.",
+      "payment": "jednorazovo",
+      "priceFrom": 490,
+      "note": "jednoduchá integrácia; zložitejšie individuálne"
+    },
+    {
+      "id": 28,
+      "category": "Weby a e-shopy",
+      "service": "Úvodný audit a nastavenie údržby",
+      "description": "Úvodný technický audit, nastavenie záloh a monitoringu.",
+      "payment": "jednorazovo",
+      "priceFrom": 190,
+      "note": ""
+    },
+    {
+      "id": 30,
+      "category": "Branding a kreatíva",
+      "service": "Stratégia značky",
+      "description": "Positioning, hodnoty a tón komunikácie.",
+      "payment": "jednorazovo",
+      "priceFrom": 990,
+      "note": ""
+    },
+    {
+      "id": 31,
+      "category": "Branding a kreatíva",
+      "service": "Logo a vizuálna identita",
+      "description": "Logo, farby, písmo a brand manuál.",
+      "payment": "jednorazovo",
+      "priceFrom": 1290,
+      "note": "logo + základný brand manuál"
+    },
+    {
+      "id": 32,
+      "category": "Branding a kreatíva",
+      "service": "Grafický dizajn",
+      "description": "Vizuály pre online aj tlač.",
+      "payment": "za kus",
+      "priceFrom": 50,
+      "note": "jednoduchý vizuál / banner"
+    },
+    {
+      "id": 33,
+      "category": "Branding a kreatíva",
+      "service": "Reklamné kampane",
+      "description": "Nadlinkové (TMA) a integrované kampane.",
+      "payment": "jednorazovo",
+      "priceFrom": 2990,
+      "note": "kreatívny koncept; produkcia a média zvlášť"
+    },
+    {
+      "id": 34,
+      "category": "Branding a kreatíva",
+      "service": "POS a tlačoviny",
+      "description": "Materiály do predajní a na eventy.",
+      "payment": "za kus",
+      "priceFrom": 90,
+      "note": "návrh 1 materiálu, bez tlače"
+    },
+    {
+      "id": 35,
+      "category": "AI a automatizácia",
+      "service": "Analýza procesov",
+      "description": "Zistíme, kde AI ušetrí čas a peniaze.",
+      "payment": "jednorazovo",
+      "priceFrom": 690,
+      "note": ""
+    },
+    {
+      "id": 36,
+      "category": "AI a automatizácia",
+      "service": "Tvorba a nasadenie AI asistenta / chatbota",
+      "description": "Návrh, natrénovanie a nasadenie asistenta (prípadne + mesačná prevádzka).",
+      "payment": "jednorazovo",
+      "priceFrom": 1490,
+      "note": ""
+    },
+    {
+      "id": 38,
+      "category": "AI a automatizácia",
+      "service": "Automatizácia marketingu",
+      "description": "E-mailing, spracovanie leadov a reporting bez manuálnej práce.",
+      "payment": "jednorazovo",
+      "priceFrom": 790,
+      "note": ""
+    },
+    {
+      "id": 39,
+      "category": "AI a automatizácia",
+      "service": "AI školenia pre tímy",
+      "description": "Ako využívať AI v každodennej práci.",
+      "payment": "za školenie",
+      "priceFrom": 690,
+      "note": "polodenné školenie do 15 osôb"
+    },
+    {
+      "id": 40,
+      "category": "Analytika a meranie",
+      "service": "GA4 a meranie konverzií",
+      "description": "Správne nastavené ciele a udalosti.",
+      "payment": "jednorazovo",
+      "priceFrom": 390,
+      "note": ""
+    },
+    {
+      "id": 41,
+      "category": "Analytika a meranie",
+      "service": "Server-side tracking",
+      "description": "Presné dáta aj pri obmedzení cookies.",
+      "payment": "jednorazovo",
+      "priceFrom": 690,
+      "note": "bez nákladov na server"
+    },
+    {
+      "id": 42,
+      "category": "Analytika a meranie",
+      "service": "Tvorba dashboardu",
+      "description": "Napojenie dátových zdrojov a návrh dashboardu.",
+      "payment": "jednorazovo",
+      "priceFrom": 490,
+      "note": "Looker Studio"
+    },
+    {
+      "id": 44,
+      "category": "SEO a AI vyhľadávanie",
+      "service": "SEO a GEO audit a vyriešenie rankingov",
+      "description": "SEO audit: Technický audit webu: indexácia, rýchlosť (mobil aj desktop), Core Web Vitals, štruktúra URL, presmerovania, duplicitný obsah, chyby 404. Kontrola meta údajov, nadpisov H1 až H3, alt textov a interného prelinkovania. Analýza kľúčových slov pre SK aj CZ a porovnanie s konkurenciou. Kontrola hreflang značiek a správneho oddelenia SK a CZ verzie. Kontrola sitemap, robots.txt a schém (Product, Organization, FAQPage, BreadcrumbList).\n\nGEO audit (viditeľnosť v AI): Meranie viditeľnosti značky v odpovediach AI (Claude, ChatGPT, Perplexity, Gemini). GEO skóre, počet zmienok a citácií webu. Porovnanie s konkurenciou: kto je odporúčaný namiesto vás a z akých zdrojov AI čerpá. Kontrola, či robots.txt nebráni AI botom (GPTBot, ClaudeBot, PerplexityBot), a návrh súboru llms.txt.\n\nVyriešenie rankingov: Oprava zistených technických chýb (indexácia, rýchlosť, presmerovania, schémy). Úprava meta údajov a nadpisov na najdôležitejších stránkach a kategóriách. Optimalizácia obsahu kategórií a produktov na prioritné kľúčové slová. Doplnenie chýbajúceho obsahu (FAQ, informačné články) podľa nájdených medzier. Úprava faktov a štruktúry tak, aby ich AI vedela správne citovať. Kontrolné meranie po úpravách a priorizovaný plán ďalších krokov.",
+      "payment": "jednorazovo",
+      "priceFrom": 2490,
+      "fixedPrice": true,
+      "note": "Výstup: písomný report s nálezmi, vykonanými opravami a odporúčaniami na ďalšie obdobie"
+    },
+    {
+      "id": 45,
+      "category": "SEO a AI vyhľadávanie",
+      "service": "Písanie článkov",
+      "description": "SEO a GEO článok s rešeršou kľúčových slov, nadpismi, meta údajmi a internými odkazmi",
+      "priceFrom": 45,
+      "payment": "za článok",
+      "fixedPrice": true,
+      "note": ""
+    },
+    {
+      "id": 46,
+      "category": "Mesačné balíky",
+      "service": "Balík Malý klient",
+      "description": "Google Ads + Meta Ads + 8 príspevkov mesačne",
+      "priceFrom": 420,
+      "payment": "mesačne",
+      "fixedPrice": true,
+      "note": "Google Ads + Meta Ads + 8 príspevkov mesačne"
+    },
+    {
+      "id": 47,
+      "category": "Mesačné balíky",
+      "service": "Balík Malý klient + SEO a GEO",
+      "description": "Google Ads + Meta Ads + 8 príspevkov mesačne + SEO a GEO aktivity",
+      "priceFrom": 690,
+      "payment": "mesačne",
+      "fixedPrice": true,
+      "note": "Google Ads + Meta Ads + 8 príspevkov mesačne + SEO a GEO aktivity"
+    },
+    {
+      "id": 48,
+      "category": "Mesačné balíky",
+      "service": "Balík E-shop",
+      "description": "Kompletná správa podľa veľkosti klienta (reklamy, sociálne siete, SEO a GEO, newsletter, reporting)",
+      "priceFrom": 990,
+      "payment": "mesačne",
+      "fixedPrice": true,
+      "note": "Kompletná správa podľa veľkosti klienta (reklamy, sociálne siete, SEO a GEO, newsletter, reporting)",
+      "priceTo": 2450
+    }
+  ]
+}
