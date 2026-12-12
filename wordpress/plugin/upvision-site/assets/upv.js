@@ -140,6 +140,11 @@ $$('.upv-form').forEach(function(f){
  var m=f.querySelector('.upv-msg'),btn=f.querySelector('button[type=submit]'),busy=false,tsBox=null,tsId=null;
  var type=(f.elements.formType||{}).value||'contact',nl=type==='newsletter';
  var OK=nl?'Ďakujeme, ste prihlásený na odber tipov.':'Ďakujeme! Ozveme sa vám do 24 hodín.';
+ function thanks(){var old=f.querySelector('.upv-thanks');if(old)old.remove();var d=document.createElement('div');d.className='upv-thanks upv-span'+(nl?' upv-thanks-s':'');d.setAttribute('role','status');d.tabIndex=-1;
+  d.innerHTML='<span class="upv-thanks-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><p class="upv-thanks-t">'+(nl?'Ďakujeme, ste prihlásený na odber tipov.':'Ďakujeme, správa je odoslaná')+'</p>'+(nl?'':'<p class="upv-thanks-d">Ozveme sa vám do 24 hodín v pracovný deň. Ak to ponáhľa, zavolajte na <a href="tel:+421918995516">+421 918 995 516</a>.</p><button type="button" class="upv-thanks-b">Poslať ďalšiu správu</button>')+'</div>';
+  f.classList.add('upv-sent');f.appendChild(d);d.focus({preventScroll:true});var r=d.getBoundingClientRect();if(r.top<110||r.bottom>innerHeight)window.scrollTo({top:r.top+scrollY-140,behavior:'smooth'});
+  var bb=d.querySelector('.upv-thanks-b');if(bb)bb.addEventListener('click',function(){d.remove();f.classList.remove('upv-sent');var i=f.querySelector('input[name=name]');if(i)i.focus();});
+  if(nl)setTimeout(function(){d.remove();f.classList.remove('upv-sent');},8000);}
  function say(t,bad){if(!m)return;m.textContent=t;m.setAttribute('role',bad?'alert':'status');m.classList.toggle('upv-msg-bad',!!bad);}
  function clear(el){el.classList.remove('upv-bad');el.removeAttribute('aria-invalid');var h=el.closest('label');var x=h&&h.querySelector('.upv-ferr');if(x)x.remove();}
  function bad(el,t){if(!el)return;el.classList.add('upv-bad');el.setAttribute('aria-invalid','true');var h=el.closest('label');if(h&&!h.querySelector('.upv-ferr')){var x=document.createElement('span');x.className='upv-ferr';x.textContent=t;h.appendChild(x);}}
@@ -160,7 +165,7 @@ $$('.upv-form').forEach(function(f){
   upvToken().then(function(t){data.ts=t?t.ts:'';if(tsId!==null&&window.turnstile)data.turnstile=window.turnstile.getResponse(tsId)||'';
    return fetch('/wp-json/upv/v1/form',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});})
   .then(function(r){return r.json().then(function(j){return{s:r.status,j:j};});})
-  .then(function(x){if(x.s===200&&x.j&&x.j.ok){f.reset();say(OK);upvTok=null;(window.dataLayer=window.dataLayer||[]).push({event:'form_submit_success',form_type:type,page_path:location.pathname});}
+  .then(function(x){if(x.s===200&&x.j&&x.j.ok){f.reset();say('');thanks();upvTok=null;(window.dataLayer=window.dataLayer||[]).push({event:'form_submit_success',form_type:type,page_path:location.pathname});}
    else if(x.s===422&&x.j.errors){var er=x.j.errors;if(er.name)bad(E.name,er.name);if(er.email)bad(E.email,er.email);if(er.consent)bad(c,er.consent);say('Skontrolujte prosím označené polia.',true);}
    else say((x.j&&x.j.message&&x.s!==500)?x.j.message:FAIL,true);})
   .catch(function(){say(FAIL,true);})

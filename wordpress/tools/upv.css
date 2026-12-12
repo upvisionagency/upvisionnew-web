@@ -456,3 +456,22 @@ a.upv-dproof:hover{text-decoration-color:#EC1B35}a.upv-dproof svg{flex:none;widt
 .upv-form .upv-msg.upv-msg-bad{color:#FF6B7D!important}.upv-form-light .upv-form .upv-msg.upv-msg-bad{color:#C8102A!important}
 .upv-form button[type=submit][disabled]{opacity:.6;cursor:progress}
 .upv-form .upv-ts{min-height:65px}
+
+/* thank-you block after a sent form */
+.upv-form.upv-sent>:not(.upv-thanks){display:none!important}
+.upv-thanks{display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:16px 0;outline:0;animation:upv-thanks-in .35s ease both}
+@keyframes upv-thanks-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.upv-thanks{animation:none}}
+.upv-thanks-ic{display:grid;place-items:center;flex:none;width:64px;height:64px;background:var(--upv-red);color:#fff}.upv-thanks-ic svg{width:32px;height:32px}
+.upv-form .upv-thanks .upv-thanks-t{margin:0;font:600 28px/1.25 Poppins,sans-serif;letter-spacing:-.01em;color:#FAFAFA!important}
+@media(min-width:1024px){.upv-form .upv-thanks .upv-thanks-t{font-size:32px}}
+.upv-form .upv-thanks .upv-thanks-d{margin:12px 0 0;font-size:17px;line-height:1.6;color:var(--upv-mfg-d)!important}
+.upv-form .upv-thanks .upv-thanks-d a{color:inherit;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.upv-form .upv-thanks .upv-thanks-b{margin-top:28px;min-height:48px;padding:10px 20px;border:1px solid rgba(255,255,255,.24);border-radius:0;background:transparent;color:#FAFAFA;font:500 15px/1.5 Poppins,sans-serif;cursor:pointer;transition:background-color .2s,border-color .2s}
+.upv-form .upv-thanks .upv-thanks-b:hover,.upv-form .upv-thanks .upv-thanks-b:focus{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5);color:#FAFAFA}
+.upv-form-light .upv-form .upv-thanks .upv-thanks-t{color:#161616!important}
+.upv-form-light .upv-form .upv-thanks .upv-thanks-d{color:#5B5B5B!important}
+.upv-form-light .upv-form .upv-thanks .upv-thanks-b{border-color:#DEDEDE;color:#161616;background:#fff}
+.upv-form-light .upv-form .upv-thanks .upv-thanks-b:hover,.upv-form-light .upv-form .upv-thanks .upv-thanks-b:focus{background:#F5F5F5;border-color:#BDBDBD;color:#161616}
+.upv-thanks.upv-thanks-s{flex-direction:row;align-items:center;gap:16px;padding:0}.upv-thanks-s .upv-thanks-ic{width:44px;height:44px}.upv-thanks-s .upv-thanks-ic svg{width:22px;height:22px}
+.upv-form .upv-thanks.upv-thanks-s .upv-thanks-t{font-size:18px;line-height:1.4}
