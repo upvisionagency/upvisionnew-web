@@ -359,3 +359,5 @@ a.upv-dproof:hover{text-decoration-color:#EC1B35}a.upv-dproof svg{flex:none;widt
 .upv-tile-cta{margin-top:auto;display:inline-flex;align-items:center;gap:8px;padding-top:28px;font-size:14px;font-weight:600;opacity:0;transition:opacity .2s}.upv-tile>a:hover .upv-tile-cta{opacity:1}.upv-tile-cta svg{width:16px;height:16px;color:#EC1B35}
 .upv-arrow-card .elementor-icon-box-title,.upv-ring .elementor-icon-box-title{min-height:2lh}
 .upv-proof-top{line-height:20px}
+.upv-form .upv-form-h{margin:0 0 4px;font-size:24px;font-weight:600;line-height:1.375;color:#161616;text-wrap:pretty}@media(min-width:640px){.upv-form .upv-form-h{font-size:30px;line-height:1.25}}
+.upv-page figcaption,.upv-page figure blockquote{font-style:normal}

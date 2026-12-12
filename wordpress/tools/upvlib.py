@@ -238,6 +238,7 @@ def contact_row(ic,label,value,href,wrap=False):
 GOALS=["Viac predajov z e-shopu","Viac dopytov","Silnejšia značka","Nový web","Kompletný marketing na kľúč","Iné"]
 def lead_form(variant="full",submit="Odoslať správu",form_type="contact",note=None):
     f=[f'<form class="upv-form" method="post" novalidate><input type="hidden" name="formType" value="{form_type}"><input type="text" name="fax" class="upv-hp" tabindex="-1" autocomplete="off" aria-hidden="true">',
+       ('<h2 class="upv-span upv-form-h">Čo vás na marketingu dnes najviac trápi?</h2>' if variant=="contact" else ""),
        '<label><span class="upv-lbl">Meno</span><input required name="name" autocomplete="name" type="text"></label>',
        '<label><span class="upv-lbl">E-mail</span><input required type="email" name="email" autocomplete="email"></label>',
        '<label><span class="upv-lbl">Telefón</span><input type="tel" name="phone" autocomplete="tel"></label>',
