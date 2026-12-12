@@ -14,6 +14,7 @@ P=[
  ("/sluzby","Marketingové služby od stratégie po reklamu","Marketingové služby v jednom tíme: stratégia, PPC reklama, video, weby, SEO a meranie. Ku každej službe výsledok konkrétneho klienta. Bezplatný audit."),
  ("/sluzby/ppc-reklama","PPC reklama, ktorá sa vám vráti","PPC reklama na Googli, Facebooku a Instagrame riadená podľa ROAS a reálnych objednávok. 1 166 % ROAS pre Annemarie Börlind. Bezplatný audit účtu."),
  ("/sluzby/google-ads","Google Ads správa kampaní s výsledkami","Správa Google Ads: vyhľadávanie, Shopping, Performance Max a YouTube. Google Partner. Bezplatný audit Google Ads a merania, ozveme sa do 24 hodín."),
+ ("/sluzby/chatgpt-ads","ChatGPT Ads: reklama v ChatGPT pre firmy","Reklama v ChatGPT (ChatGPT Ads) pre slovenské firmy: nastavenie účtu, meranie konverzií, reklamy a vyhodnotenie spolu s Google Ads a Meta Ads. Bezplatný audit."),
  ("/sluzby/video-reklamy","Video reklamy a Reels, ktoré si ľudia pozrú","Video reklamy a Reels od scenára po kampaň. Celkový dosah 12 videí: 1 136 834. Natáčame, strihame aj spustíme reklamu."),
  ("/riesenia","Online marketingová stratégia podľa vášho cieľa","Online marketingová stratégia podľa toho, čo potrebujete: viac predajov, viac dopytov, silnejšia značka. Výsledky klientov a bezplatný audit."),
  ("/riesenia/kompletny-marketing-na-kluc",C["turnkey"]["seoTitle"],C["turnkey"]["description"]),

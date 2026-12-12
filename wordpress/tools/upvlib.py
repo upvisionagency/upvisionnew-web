@@ -534,7 +534,7 @@ def svc_href(slug):
                 if it["slug"]==slug:
                     return f"/sluzby/{slug}/" if slug in OWN_PAGES else f"/sluzby/{a['slug']}/#{slug}"
     return f"/sluzby/{slug}/"
-OWN_PAGES={"google-ads","meta-ads","video-reklamy","ppc-reklama"}
+OWN_PAGES={"google-ads","meta-ads","chatgpt-ads","video-reklamy","ppc-reklama"}
 def related_cards(title,items):
     cards="".join(f'<a href="{svc_href(i["slug"])}"><span class="upv-rel-t"><span>{i["name"]}</span>{icon("ArrowUpRight")}</span><span class="upv-rel-d">{i["desc"]}</span></a>' for i in items)
     return section([sheader(title,"Prepojené služby"),T(f'<div class="upv-rel">{cards}</div>',extra={"_title":"Prepojené služby"})],"white",title="Prepojené služby",cls="upv-page")

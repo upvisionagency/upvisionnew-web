@@ -415,3 +415,27 @@ a.upv-dproof:hover{text-decoration-color:#EC1B35}a.upv-dproof svg{flex:none;widt
 .upv-proof dt{line-height:20px}
 .upv-page.upv-tone-red .elementor-widget-text-editor{line-height:1.556!important}
 .upv-page.upv-tone-red .e-con>.e-con:last-child{--row-gap:12px;row-gap:12px!important}
+
+/* own dropdown (replaces the system select list) */
+.upv-form select.upv-dd-native{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;border:0!important;opacity:0!important;pointer-events:none!important}
+.upv-dd{position:relative}
+.upv-form .upv-dd-b{display:block;width:100%;box-sizing:border-box;height:49px;margin:0;border:1px solid rgba(255,255,255,.16);border-radius:0;background:#202020 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px;padding:12px 44px 12px 16px;font:400 15px/1.5 Poppins,sans-serif;color:var(--upv-fg-d);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.upv-form .upv-dd-b:hover{background-color:#202020;color:var(--upv-fg-d);border-color:rgba(255,255,255,.32)}
+.upv-form .upv-dd-b:focus,.upv-form .upv-dd.upv-open .upv-dd-b{outline:none;background-color:#202020;color:var(--upv-fg-d);border-color:var(--upv-red);box-shadow:0 0 0 2px rgba(236,27,53,.25)}
+.upv-form .upv-dd-b.upv-empty,.upv-form .upv-dd-b.upv-empty:hover,.upv-form .upv-dd-b.upv-empty:focus{color:rgba(164,164,164,.7)}
+.upv-form .upv-dd.upv-open .upv-dd-b{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18 15-6-6-6 6'/%3E%3C/svg%3E")}
+.upv-dd-l{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 6px);max-height:320px;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:6px;border:1px solid rgba(255,255,255,.16);background:#202020;box-shadow:0 16px 40px rgba(0,0,0,.35);outline:0}
+.upv-dd-l[hidden]{display:none}
+.upv-dd.upv-up .upv-dd-l{top:auto;bottom:calc(100% + 6px)}
+.upv-dd-o{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:10px 12px;font:400 15px/1.5 Poppins,sans-serif;color:var(--upv-fg-d);cursor:pointer;user-select:none}
+.upv-dd-o:first-child{color:rgba(164,164,164,.8)}
+.upv-dd-o.upv-on{background:rgba(255,255,255,.08)}
+.upv-dd-o[aria-selected=true]{font-weight:500;color:#fff}
+.upv-dd-o[aria-selected=true]::after{content:"";flex:none;width:16px;height:16px;background:var(--upv-red);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat}
+.upv-form-light .upv-form .upv-dd-b,.upv-form-light .upv-form .upv-dd-b:hover,.upv-form-light .upv-form .upv-dd-b:focus,.upv-form-light .upv-form .upv-dd.upv-open .upv-dd-b{background-color:#fff;color:#161616}
+.upv-form-light .upv-form .upv-dd-b{border-color:#DEDEDE}.upv-form-light .upv-form .upv-dd-b:hover{border-color:#BDBDBD}
+.upv-form-light .upv-form .upv-dd-b:focus,.upv-form-light .upv-form .upv-dd.upv-open .upv-dd-b{border-color:var(--upv-red)}
+.upv-form-light .upv-form .upv-dd-b.upv-empty,.upv-form-light .upv-form .upv-dd-b.upv-empty:hover,.upv-form-light .upv-form .upv-dd-b.upv-empty:focus{color:rgba(91,91,91,.7)}
+.upv-form-light .upv-dd-l{background:#fff;border-color:#DEDEDE;box-shadow:0 16px 40px rgba(22,22,22,.12)}
+.upv-form-light .upv-dd-o{color:#161616}.upv-form-light .upv-dd-o:first-child{color:rgba(91,91,91,.8)}
+.upv-form-light .upv-dd-o.upv-on{background:#F5F5F5}.upv-form-light .upv-dd-o[aria-selected=true]{color:#161616}

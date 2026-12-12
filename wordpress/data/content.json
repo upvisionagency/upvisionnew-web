@@ -7,7 +7,7 @@
     {
      "slug": "ppc-reklama",
      "name": "PPC reklama",
-     "short": "Google Ads a Meta Ads riadené podľa marže a návratnosti, nie podľa klikov. Pripravujeme aj reklamu v ChatGPT, keď bude na Slovensku dostupná.",
+     "short": "Google Ads a Meta Ads riadené podľa marže a návratnosti, nie podľa klikov. Spravujeme aj reklamu v ChatGPT.",
      "proof": "Priemerný mesačný ROAS 1 166 % pre Annemarie Börlind",
      "summary": "Google Ads · Meta Ads · ChatGPT Ads",
      "items": [
@@ -24,7 +24,7 @@
       {
        "slug": "chatgpt-ads",
        "name": "ChatGPT Ads",
-       "desc": "Reklama v odpovediach AI asistentov",
+       "desc": "Reklama pri rozhovoroch v ChatGPT",
        "isNew": true
       }
      ]

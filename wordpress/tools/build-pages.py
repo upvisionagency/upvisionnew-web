@@ -263,7 +263,7 @@ def ppc_calc():
 def ppc():
     a,_=find_area("ppc-reklama")
     tags={"google-ads":"Vyhľadávanie · Shopping · Performance Max · YouTube","meta-ads":"Kampane na predaj · Získavanie dopytov · Remarketing · Reels","chatgpt-ads":"Nový reklamný kanál"}
-    descs={"google-ads":"Buďte na prvých miestach, keď vás zákazníci hľadajú.","meta-ads":"Oslovte správnych ľudí na Facebooku a Instagrame a získajte predaje aj nové dopyty.","chatgpt-ads":"Pripravujeme aj reklamu v ChatGPT, keď bude na Slovensku dostupná."}
+    descs={"google-ads":"Buďte na prvých miestach, keď vás zákazníci hľadajú.","meta-ads":"Oslovte správnych ľudí na Facebooku a Instagrame a získajte predaje aj nové dopyty.","chatgpt-ads":"Reklama pri rozhovoroch v ChatGPT, keď sa ľudia rozhodujú, čo si vybrať."}
     a=dict(a,items=[dict(i,desc=descs.get(i["slug"],i.get("desc","")),tags=tags.get(i["slug"],"")) for i in a["items"]])
     pains=[("Reklama míňa peniaze, ale nepredáva","Kampane nastavíme podľa marží a cieľovej návratnosti, nie podľa počtu kliknutí."),
            ("Neviem, ktorý kanál mi zarába","Nastavíme presné meranie konverzií, takže uvidíte výsledok každého kanála."),
@@ -281,7 +281,7 @@ def ppc():
     calc=con([con([T(ppc_calc(),extra={"_title":"PPC kalkulačka"})],w=None,extra={"_flex_size":"grow"}),price],d="row",d_t="column",g=24,align="stretch")
     return [
         page_hero([("Služby","/sluzby/"),("PPC reklama",None)],["PPC reklama,"],"ktorá sa vám vráti",
-                  "PPC reklamu na Googli, Facebooku a Instagrame riadime podľa marže, ROAS a počtu dopytov. Každý mesiac uvidíte, koľko objednávok priniesla každá investovaná suma. Pripravujeme aj reklamu v ChatGPT, keď bude na Slovensku dostupná.",
+                  "PPC reklamu na Googli, Facebooku a Instagrame riadime podľa marže, ROAS a počtu dopytov. Každý mesiac uvidíte, koľko objednávok priniesla každá investovaná suma. Spravujeme aj reklamu v ChatGPT.",
                   actions=[B("Bezplatný audit PPC kampaní","/kontakt",lg=True),T("<p>Ozveme sa do 24 hodín · Google Partner · 4,8 na Clutch</p>",color=MFG_D,size=14,extra={"_element_width":"auto"})],
                   eyebrow_text="PPC reklama",aside=[trust_badges()],
                   children=[stats_row([("1 166 %","priemerný mesačný ROAS (Annemarie Börlind)"),("+440 %","nákupov z PPC (X-BIONIC)"),("190+","dopytov mesačne (Markízy)")])]),
@@ -329,6 +329,44 @@ def google_ads():
         faq_section("Časté otázky o Google reklame",CONTENT["faq"]["googleAdsFaq"]),
         related_cards("Google Ads funguje najlepšie v kombinácii",[{"slug":"meta-ads","name":"Meta Ads","desc":"Oslovte ľudí, ktorí vás ešte nehľadajú."},{"slug":"seo","name":"SEO a AI vyhľadávanie","desc":"Pozície na Googli aj bez platenia za kliknutie."},{"slug":"weby-a-eshopy","name":"Weby a e-shopy","desc":"Web, ktorý z návštevy spraví objednávku."}]),
         cta_band("Platíte za Google Ads a neviete, čo vám prinášajú?","Do 24 hodín sa ozveme a dohodneme audit.",cta="Chcem audit Google Ads"),
+    ]
+
+CHATGPT_FAQ=[
+ {"q":"Je reklama v ChatGPT dostupná na Slovensku?","a":["Áno. OpenAI spustilo reklamy v ChatGPT v európskych krajinách v auguste 2026 a Slovensko patrí medzi krajiny, kde si firma môže založiť reklamný účet v nástroji Ads Manager. Podmienkou je, aby firma, ktorá inzeruje a platí, mala sídlo v podporovanej krajine."]},
+ {"q":"Kde presne sa reklama zobrazí?","a":["Pri rozhovore s ChatGPT, keď téma súvisí s vašou ponukou. Reklama je označená ako sponzorovaná a oddelená od odpovede. Vidia ju používatelia plánov Free a Go, platené plány Plus, Pro a Enterprise sú bez reklám."]},
+ {"q":"Ovplyvní reklama to, čo ChatGPT o mojej firme povie?","a":["Nie. OpenAI uvádza, že reklamy nemajú vplyv na odpovede ChatGPT. Či vás ChatGPT spomenie v samotnej odpovedi, závisí od obsahu a dôveryhodnosti vášho webu. Tomu sa venujeme v službe SEO a AI vyhľadávanie."]},
+ {"q":"Vidí inzerent rozhovory používateľov?","a":["Nie. OpenAI rozhovory inzerentom nesprístupňuje a údaje používateľov nepredáva. K dispozícii máte súhrnné výsledky kampaní: zobrazenia, kliky a konverzie."]},
+ {"q":"Koľko stojí reklama v ChatGPT?","a":["Platí sa za zobrazenia (CPM) alebo za kliky (CPC) a rozpočet si určujete sami. Je to nový kanál, preto odporúčame začať testom s vyhradeným rozpočtom. Jeho výšku navrhneme po bezplatnom audite."]},
+ {"q":"Nahradí ChatGPT Ads reklamu na Googli?","a":["Nie. Je to ďalší kanál popri Google Ads a Meta Ads. Vyhodnocujeme ho v jednom reporte s ostatnými kanálmi, aby ste videli, kde sa rozpočet vracia najviac."]},
+]
+@page("sluzby-chatgpt-ads","ChatGPT Ads")
+def chatgpt_ads():
+    how=[("Zobrazuje sa pri rozhovore","Reklama sa objaví pri odpovedi ChatGPT vtedy, keď téma rozhovoru súvisí s vašou ponukou."),
+         ("Je jasne označená","Reklama je označená ako sponzorovaná a oddelená od odpovede. Na samotnú odpoveď ChatGPT nemá vplyv."),
+         ("Vidia ju bezplatné plány","Reklamy sa zobrazujú používateľom plánov Free a Go. Platené plány Plus, Pro a Enterprise sú bez reklám."),
+         ("Cieli podľa zámeru","ChatGPT vyberá reklamu podľa toho, čo človek v rozhovore rieši, nie podľa kľúčových slov. Doplniť sa dá cielenie na krajinu a vlastné publiká."),
+         ("Platíte za zobrazenia alebo kliky","Kampane sa nakupujú v modeli CPM alebo CPC a dajú sa optimalizovať na konverzie."),
+         ("Výsledky sa dajú merať","OpenAI Pixel a Conversions API zaznamenajú nákupy, dopyty aj registrácie z reklamy.")]
+    inc=[("ClipboardCheck","Založenie a overenie účtu","Reklamný účet v OpenAI Ads Manageri založíme na vašu firmu, takže účet aj dáta zostávajú vaše."),("Target","Meranie konverzií","Nasadíme OpenAI Pixel a Conversions API, aby ste videli objednávky a dopyty, nielen kliknutia."),
+         ("FileText","Reklamy vo viacerých variantoch","Pripravíme titulky, texty a obrázky vo viacerých verziách, každú s iným argumentom."),("MousePointerClick","Cieľové stránky","Reklamu pošleme na stránku, ktorá odpovedá na to, čo človek práve rieši, nie na všeobecnú homepage."),
+         ("Gauge","Priebežná optimalizácia","Sledujeme, ktoré reklamy a témy prinášajú výsledok, a rozpočet presúvame k nim."),("BarChart3","Jeden report so všetkými kanálmi","ChatGPT Ads vyhodnocujeme spolu s Google Ads a Meta Ads, aby ste ich vedeli porovnať.")]
+    checks=["Je to nový kanál, preto odporúčame začať testom s vyhradeným rozpočtom a jasným vyhodnotením.","Reklamy sa nezobrazujú pri citlivých témach, ako sú zdravie, duševné zdravie alebo politika.","Reklamy nevidia používatelia mladší ako 18 rokov ani používatelia platených plánov.",
+            "Reklamou si nekupujete miesto v odpovedi ChatGPT. Odporúčania v odpovediach riešime v službe SEO a AI vyhľadávanie."]
+    tgrid='<div class="upv-types">'+"".join(f'<div><span class="upv-types-n">{i+1:02d}</span><h3>{t}</h3><p>{d}</p></div>' for i,(t,d) in enumerate(how))+'</div>'
+    know=con([con([H("Čo treba vedieť, kým do ChatGPT Ads investujete"),con([B("Bezplatný marketingový audit","/kontakt")],d="row",d_m="row",extra={"margin":mt(32)})],w=None,extra={"_flex_size":"grow","width":px(47.6,"%"),"width_tablet":px(100,"%"),"width_mobile":px(100,"%")}),
+              con([checklist(checks,tone="light",size=18)],bg=WHITE,pad=box(40),pad_m=box(24),w=None,extra={"_flex_size":"grow","width":px(52.4,"%"),"width_tablet":px(100,"%"),"width_mobile":px(100,"%")})],
+             d="row",d_t="column",g=64,g_t=40,g_m=40,align="center",extra={"flex_align_items_tablet":"stretch"})
+    return [
+        page_hero([("Služby","/sluzby/"),("PPC reklama","/sluzby/ppc-reklama/"),("ChatGPT Ads",None)],["ChatGPT Ads: reklama tam,"],"kde sa ľudia rozhodujú",
+                  "ChatGPT Ads je nový reklamný kanál od OpenAI. Reklama sa zobrazuje pri rozhovore s ChatGPT vo chvíli, keď človek rieši, čo si vybrať alebo kúpiť. Na Slovensku je dostupná od augusta 2026. Kampane nastavíme, zmeriame a vyhodnotíme rovnako dôsledne ako Google Ads a Meta Ads.",
+                  actions=audit_actions("Bezplatný marketingový audit"),eyebrow_text="PPC reklama · ChatGPT Ads",aside=[trust_badges()]),
+        section([sheader("Ako funguje reklama v ChatGPT","Ako to funguje","Stručne to, čo o novom kanáli potrebuje vedieť majiteľ firmy."),T(tgrid,extra={"_title":"Ako to funguje"})],"light",title="Ako to funguje",cls="upv-page"),
+        section([sheader("Čo zahŕňa správa ChatGPT Ads","Čo dostanete",tone="dark"),
+                 dark_cards([f'<div class="upv-dcard upv-dcard-i">{icon(i)}<h3>{t}</h3><p>{d}</p></div>' for i,t,d in inc],"upv-dcards-3")],"dark",title="Čo dostanete",cls="upv-page"),
+        section([know],"light",title="Čo treba vedieť",cls="upv-page"),
+        faq_section("Časté otázky o reklame v ChatGPT",CHATGPT_FAQ),
+        related_cards("ChatGPT Ads funguje najlepšie v kombinácii",[{"slug":"google-ads","name":"Google Ads","desc":"Buďte prví, keď vás zákazníci hľadajú na Googli."},{"slug":"meta-ads","name":"Meta Ads","desc":"Oslovte ľudí, ktorí vás ešte nehľadajú."},{"slug":"seo","name":"SEO a AI vyhľadávanie","desc":"Aby vás ChatGPT a Gemini odporúčali aj bez reklamy."}]),
+        cta_band("Chcete vyskúšať reklamu v ChatGPT?","Do 24 hodín sa ozveme a prejdeme, či dáva pre vašu firmu zmysel.",cta="Bezplatný marketingový audit"),
     ]
 
 REELS="reklama-okmont-vyska,reklama-solo-spirits,reklama-proktovena-1,reklama-akupiercing,reklama-okmont-morava,reklama-henima"
