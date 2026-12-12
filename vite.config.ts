@@ -27,6 +27,13 @@ const typesetJsx = {
 
 export default defineConfig({
   vite: { plugins: [typesetJsx] },
+  // Outside Lovable hosting (e.g. Vercel) images and videos still live in Lovable storage:
+  // asset pointers use relative /__l5e/ URLs, so proxy them to the published Lovable site.
+  nitro: {
+    routeRules: {
+      "/__l5e/**": { proxy: "https://upvisionnew.lovable.app/__l5e/**" },
+    },
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
