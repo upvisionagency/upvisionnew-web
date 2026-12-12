@@ -132,6 +132,40 @@ $$('.upv-calc').forEach(function(c){var f=function(n){return new Intl.NumberForm
   c.querySelector('[data-o=rev]').textContent=f(rev)+' \u20ac';c.querySelector('[data-o=orders]').textContent=f(a>0?Math.round(rev/a):0);};
  $$('input[type=range]',c).forEach(function(i){i.addEventListener('input',u);});u();});
 /* form placeholder until sending is wired */
-$$('.upv-form').forEach(function(f){f.addEventListener('submit',function(e){if(f.getAttribute('action'))return;e.preventDefault();var m=f.querySelector('.upv-msg');if(m)m.textContent='Odosielanie formulára sa ešte nastavuje.';});});
+/* forms: validate, send to the site's own endpoint, show the result next to the button */
+var upvTok=null,upvTokAt=0;
+function upvToken(){if(upvTok&&Date.now()-upvTokAt<6e5)return upvTok;upvTokAt=Date.now();upvTok=fetch('/wp-json/upv/v1/form-token',{credentials:'omit',cache:'no-store'}).then(function(r){return r.json();}).catch(function(){upvTok=null;return null;});return upvTok;}
+var FAIL='Správu sa nepodarilo odoslať. Skúste to znova alebo nám napíšte na jan.majek@upvision.sk.';
+$$('.upv-form').forEach(function(f){
+ var m=f.querySelector('.upv-msg'),btn=f.querySelector('button[type=submit]'),busy=false,tsBox=null,tsId=null;
+ var type=(f.elements.formType||{}).value||'contact',nl=type==='newsletter';
+ var OK=nl?'Ďakujeme, ste prihlásený na odber tipov.':'Ďakujeme! Ozveme sa vám do 24 hodín.';
+ function say(t,bad){if(!m)return;m.textContent=t;m.setAttribute('role',bad?'alert':'status');m.classList.toggle('upv-msg-bad',!!bad);}
+ function clear(el){el.classList.remove('upv-bad');el.removeAttribute('aria-invalid');var h=el.closest('label');var x=h&&h.querySelector('.upv-ferr');if(x)x.remove();}
+ function bad(el,t){if(!el)return;el.classList.add('upv-bad');el.setAttribute('aria-invalid','true');var h=el.closest('label');if(h&&!h.querySelector('.upv-ferr')){var x=document.createElement('span');x.className='upv-ferr';x.textContent=t;h.appendChild(x);}}
+ f.addEventListener('input',function(e){if(e.target.classList)clear(e.target);});f.addEventListener('change',function(e){if(e.target.classList)clear(e.target);});
+ f.addEventListener('focusin',function(){upvToken().then(function(t){if(!t||!t.turnstile||tsBox)return;tsBox=document.createElement('div');tsBox.className='upv-span upv-ts';(btn.closest('.upv-span,.upv-nl-row')||btn).before(tsBox);
+  var go=function(){tsId=window.turnstile.render(tsBox,{sitekey:t.turnstile,theme:f.closest('.upv-form-light')?'light':'dark',language:'sk'});};
+  if(window.turnstile)go();else{var sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.async=true;sc.onload=go;document.head.appendChild(sc);}});},{once:true});
+ f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;
+  var E=f.elements,first=null,v=function(n){return E[n]?String(E[n].value||'').trim():'';};
+  [].forEach.call(f.querySelectorAll('.upv-bad'),clear);
+  function need(el,t){bad(el,t);first=first||el;}
+  if(E.name&&E.name.type==='text'&&!v('name'))need(E.name,'Zadajte meno.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')))need(E.email,'Zadajte platný e-mail.');
+  var c=f.querySelector('.upv-consent input');if(c&&!c.checked)need(c,'Bez súhlasu správu nemôžeme prijať.');
+  if(first){say('Skontrolujte prosím označené polia.',true);first.focus();return;}
+  busy=true;btn.disabled=true;btn.setAttribute('aria-busy','true');say('Odosielam…');
+  var data={formType:type,fax:v('fax'),name:v('name'),email:v('email'),phone:v('phone'),web:v('web'),industry:v('industry'),goal:v('goal'),position:v('position'),message:v('message'),consent:true,page:location.pathname,lang:document.documentElement.lang.slice(0,2)||'sk'};
+  upvToken().then(function(t){data.ts=t?t.ts:'';if(tsId!==null&&window.turnstile)data.turnstile=window.turnstile.getResponse(tsId)||'';
+   return fetch('/wp-json/upv/v1/form',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});})
+  .then(function(r){return r.json().then(function(j){return{s:r.status,j:j};});})
+  .then(function(x){if(x.s===200&&x.j&&x.j.ok){f.reset();say(OK);upvTok=null;(window.dataLayer=window.dataLayer||[]).push({event:'form_submit_success',form_type:type,page_path:location.pathname});}
+   else if(x.s===422&&x.j.errors){var er=x.j.errors;if(er.name)bad(E.name,er.name);if(er.email)bad(E.email,er.email);if(er.consent)bad(c,er.consent);say('Skontrolujte prosím označené polia.',true);}
+   else say((x.j&&x.j.message&&x.s!==500)?x.j.message:FAIL,true);})
+  .catch(function(){say(FAIL,true);})
+  .then(function(){busy=false;btn.disabled=false;btn.removeAttribute('aria-busy');if(tsId!==null&&window.turnstile)window.turnstile.reset(tsId);});
+ });
+});
 });
 })();

@@ -1,0 +1,96 @@
+<?php
+/**
+ * Form delivery: POST /wp-json/upv/v1/form.
+ * Every valid submission is stored in wp-admin (Dopyty) first and then e-mailed, so nothing is lost when mail fails.
+ * Spam protection: hidden trap field, minimum fill time, per-IP rate limit and, once its keys are set, Cloudflare Turnstile.
+ */
+if (!defined('ABSPATH')) exit;
+
+add_action('init', function () {
+    register_post_type('upv_dopyt', [
+        'labels' => ['name' => 'Dopyty', 'singular_name' => 'Dopyt', 'menu_name' => 'Dopyty', 'all_items' => 'Všetky dopyty', 'edit_item' => 'Dopyt', 'search_items' => 'Hľadať v dopytoch', 'not_found' => 'Zatiaľ žiadne dopyty'],
+        'public' => false, 'show_ui' => true, 'show_in_menu' => true, 'menu_icon' => 'dashicons-email-alt', 'menu_position' => 26,
+        'supports' => ['title', 'editor'], 'capability_type' => 'post', 'capabilities' => ['create_posts' => 'do_not_allow'], 'map_meta_cap' => true,
+        'exclude_from_search' => true, 'show_in_rest' => false,
+    ]);
+});
+
+function upv_form_types(): array {
+    return ['contact' => 'Kontakt', 'audit' => 'Bezplatný audit', 'full' => 'Dopyt', 'short' => 'Krátky dopyt', 'newsletter' => 'Newsletter', 'career' => 'Kariéra'];
+}
+function upv_form_ts(): string {
+    $t = (string) time();
+    return $t . '.' . substr(hash_hmac('sha256', $t, wp_salt('nonce')), 0, 16);
+}
+function upv_form_ts_ok(string $ts): bool {
+    [$t, $sig] = array_pad(explode('.', $ts, 2), 2, '');
+    if (!ctype_digit($t) || !hash_equals(substr(hash_hmac('sha256', $t, wp_salt('nonce')), 0, 16), $sig)) return false;
+    $age = time() - (int) $t;
+    return $age >= 3 && $age < DAY_IN_SECONDS; // nobody fills a form in under 3 seconds
+}
+function upv_turnstile_ok(string $token): bool {
+    $secret = trim((string) get_option('upv_turnstile_secret', ''));
+    if ($secret === '' || trim((string) get_option('upv_turnstile_site', '')) === '') return true; // not configured yet
+    if ($token === '') return false;
+    $r = wp_remote_post('https://challenges.cloudflare.com/turnstile/v0/siteverify', ['timeout' => 8, 'body' => ['secret' => $secret, 'response' => $token]]);
+    if (is_wp_error($r)) return false;
+    $b = json_decode((string) wp_remote_retrieve_body($r), true);
+    return !empty($b['success']);
+}
+
+add_action('rest_api_init', function () {
+    register_rest_route('upv/v1', '/form-token', ['methods' => 'GET', 'permission_callback' => '__return_true', 'callback' => function () {
+        $res = new WP_REST_Response(['ts' => upv_form_ts(), 'turnstile' => trim((string) get_option('upv_turnstile_secret', '')) !== '' ? trim((string) get_option('upv_turnstile_site', '')) : '']);
+        $res->header('Cache-Control', 'no-store');
+        return $res;
+    }]);
+    register_rest_route('upv/v1', '/form', ['methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => function (WP_REST_Request $r) {
+        $p = (array) $r->get_json_params();
+        $s = fn(string $k, int $max = 200) => mb_substr(trim(sanitize_text_field((string) ($p[$k] ?? ''))), 0, $max);
+        $type = $s('formType', 20);
+        $types = upv_form_types();
+        if (!isset($types[$type])) return new WP_Error('upv_type', 'Neznámy formulár.', ['status' => 400]);
+        // Bots get a success answer and nothing is stored or sent.
+        if ($s('fax') !== '' || !upv_form_ts_ok((string) ($p['ts'] ?? ''))) return ['ok' => true];
+
+        $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
+        $key = 'upv_form_' . md5($ip);
+        $n = (int) get_transient($key);
+        if ($n >= 5) return new WP_Error('upv_rate', 'Priveľa pokusov. Skúste to prosím o chvíľu.', ['status' => 429]);
+
+        $email = sanitize_email((string) ($p['email'] ?? ''));
+        $errors = [];
+        if (!is_email($email)) $errors['email'] = 'Zadajte platný e-mail.';
+        if ($type !== 'newsletter' && $s('name') === '') $errors['name'] = 'Zadajte meno.';
+        if (empty($p['consent'])) $errors['consent'] = 'Bez súhlasu správu nemôžeme prijať.';
+        if ($errors) return new WP_REST_Response(['ok' => false, 'errors' => $errors], 422);
+        if (!upv_turnstile_ok((string) ($p['turnstile'] ?? ''))) return new WP_Error('upv_spam', 'Overenie proti spamu zlyhalo. Skúste to znova.', ['status' => 403]);
+        set_transient($key, $n + 1, 10 * MINUTE_IN_SECONDS);
+
+        $message = mb_substr(trim(sanitize_textarea_field((string) ($p['message'] ?? ''))), 0, 5000);
+        $rows = array_filter([
+            'Formulár' => $types[$type], 'Meno' => $s('name'), 'E-mail' => $email, 'Telefón' => $s('phone', 40), 'Web' => $s('web'),
+            'Odvetvie' => $s('industry'), 'Cieľ' => $s('goal'), 'Pozícia' => $s('position'), 'Správa' => $message,
+            'Stránka' => $s('page', 300), 'Jazyk' => $s('lang', 5),
+        ], fn($v) => $v !== '');
+        $body = '';
+        foreach ($rows as $k => $v) $body .= $k . ': ' . $v . "\n";
+
+        $who = $s('name') !== '' ? $s('name') : $email;
+        $id = wp_insert_post(['post_type' => 'upv_dopyt', 'post_status' => 'private', 'post_title' => $types[$type] . ': ' . $who, 'post_content' => wp_slash($body)], true);
+        if (is_wp_error($id)) return new WP_Error('upv_store', 'Správu sa nepodarilo uložiť.', ['status' => 500]);
+        update_post_meta($id, '_upv_form_type', $type);
+        update_post_meta($id, '_upv_email', $email);
+
+        $to = sanitize_email((string) get_option('upv_form_to', '')) ?: get_option('admin_email');
+        $sent = wp_mail($to, '[UPVISION web] ' . $types[$type] . ': ' . $who, $body, ['Reply-To: ' . $email]);
+        update_post_meta($id, '_upv_mailed', $sent ? '1' : '0');
+        return ['ok' => true];
+    }]);
+});
+
+/* Dopyty list: show whether the e-mail went out. */
+add_filter('manage_upv_dopyt_posts_columns', fn($c) => array_merge(array_slice($c, 0, 2), ['upv_mail' => 'E-mail odoslaný'], array_slice($c, 2)));
+add_action('manage_upv_dopyt_posts_custom_column', function ($col, $id) {
+    if ($col === 'upv_mail') echo get_post_meta($id, '_upv_mailed', true) === '1' ? 'áno' : 'NIE (skontrolujte SMTP)';
+}, 10, 2);

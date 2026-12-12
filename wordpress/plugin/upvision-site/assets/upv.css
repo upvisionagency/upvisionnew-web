@@ -452,3 +452,7 @@ a.upv-dproof:hover{text-decoration-color:#EC1B35}a.upv-dproof svg{flex:none;widt
 /* error state, shared by fields, dropdown and checkbox */
 .upv-form .upv-bad,.upv-form .upv-bad+.upv-dd .upv-dd-b,.upv-form .upv-consent input[type=checkbox].upv-bad{border-color:#EC1B35!important}
 .upv-form .upv-ferr{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:#FF6B7D}.upv-form-light .upv-form .upv-ferr{color:#C8102A!important}
+
+.upv-form .upv-msg.upv-msg-bad{color:#FF6B7D!important}.upv-form-light .upv-form .upv-msg.upv-msg-bad{color:#C8102A!important}
+.upv-form button[type=submit][disabled]{opacity:.6;cursor:progress}
+.upv-form .upv-ts{min-height:65px}
