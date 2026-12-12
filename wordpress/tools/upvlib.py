@@ -1,0 +1,267 @@
+"""Shared Elementor builders for the UPVISION pages (Lovable 1:1)."""
+
+import json, os, random, sys
+from urllib.parse import quote
+HERE = os.path.dirname(os.path.abspath(__file__))
+R = os.path.join(HERE, "..", "..", "src", "assets")
+BASE = "https://upvisionnew.lovable.app"
+random.seed(7)
+def uid(): return "%07x" % random.getrandbits(28)
+def asset(path):
+    p = os.path.join(R, path + ".asset.json")
+    if not os.path.exists(p): sys.exit("missing " + p)
+    return BASE + json.load(open(p))["url"]
+
+RED="#EC1B35"; RED_H="#D6182F"; DARK="#171717"; SOFT="#202020"; MUTED_D="#262626"
+LIGHT="#F9F9F9"; WHITE="#FFFFFF"; MUTED_L="#F5F5F5"; PANEL_L="#FAFAFA"
+FG_D="#FAFAFA"; FG_L="#161616"; MFG_D="#A4A4A4"; MFG_L="#5B5B5B"
+BORDER_D="rgba(255,255,255,0.11)"; BORDER_L="#DEDEDE"; GLASS="rgba(38,38,38,0.75)"
+FONT="Poppins"
+def isdark(t): return t in ("dark","deep","soft")
+def px(v,u="px"): return {"unit":u,"size":v,"sizes":[]}
+def box(t,r=None,b=None,l=None,u="px"):
+    r=t if r is None else r; b=t if b is None else b; l=r if l is None else l
+    return {"unit":u,"top":str(t),"right":str(r),"bottom":str(b),"left":str(l),"isLinked":t==r==b==l}
+def mt(v): return {"unit":"px","top":str(v),"right":"0","bottom":"0","left":"0","isLinked":False}
+def mb(v): return {"unit":"px","top":"0","right":"0","bottom":str(v),"left":"0","isLinked":False}
+def typo(prefix,size,weight="400",lh=None,m=None,t=None,lh_unit="em"):
+    p=prefix+"typography_"
+    d={p+"typography":"custom",p+"font_family":FONT,p+"font_size":px(size),p+"font_weight":str(weight)}
+    if lh: d[p+"line_height"]=px(lh,lh_unit)
+    if m: d[p+"font_size_mobile"]=px(m)
+    if t: d[p+"font_size_tablet"]=px(t)
+    return d
+def el(et,s,kids=None,w=None):
+    for k in ("_max_width","max_width"):
+        if k in s:
+            mw=s.pop(k)["size"]; ck="css_classes" if et=="container" else "_css_classes"
+            s[ck]=(s.get(ck,"")+f" upv-mw-{mw}").strip()
+    e={"id":uid(),"elType":et,"isInner":True,"settings":s,"elements":kids or []}
+    if w: e["widgetType"]=w
+    return e
+def gap(v): return {"column":str(v),"row":str(v),"isLinked":True,"unit":"px","size":v}
+def con(kids,d="column",g=0,bg=None,pad=None,pad_t=None,pad_m=None,w=None,w_t=None,w_m=None,cls="",align=None,justify=None,
+        wrap=False,g_t=None,g_m=None,d_t=None,d_m=None,extra=None,boxed=False):
+    s={"content_width":"boxed" if boxed else "full","flex_direction":d,"flex_gap":gap(g),"padding":pad or box(0)}
+    if boxed: s["boxed_width"]=px(1216)
+    if g_t is not None: s["flex_gap_tablet"]=gap(g_t)
+    if g_m is not None: s["flex_gap_mobile"]=gap(g_m)
+    if d_t: s["flex_direction_tablet"]=d_t
+    if d_m: s["flex_direction_mobile"]=d_m
+    elif d=="row" and not d_t: s["flex_direction_mobile"]="column"
+    if bg: s.update({"background_background":"classic","background_color":bg})
+    if pad_t: s["padding_tablet"]=pad_t
+    if pad_m: s["padding_mobile"]=pad_m
+    if w is not None: s["width"]=w if isinstance(w,dict) else px(w,"%")
+    if w_t is not None: s["width_tablet"]=w_t if isinstance(w_t,dict) else px(w_t,"%")
+    if w_m is not None: s["width_mobile"]=w_m if isinstance(w_m,dict) else px(w_m,"%")
+    if align: s["flex_align_items"]=align
+    if justify: s["flex_justify_content"]=justify
+    if wrap: s["flex_wrap"]="wrap"
+    if cls: s["css_classes"]=cls
+    if extra: s.update(extra)
+    fs=s.get("_flex_size")
+    if fs=="grow" and w is None:
+        s["width"]=px(1,"%"); s.setdefault("width_tablet",px(100,"%")); s.setdefault("width_mobile",px(100,"%"))
+    if fs=="none" and w is None:
+        s["css_classes"]=(s.get("css_classes","")+" upv-auto").strip()
+    return el("container",s,kids)
+def grid(kids,c,c_t=2,c_m=1,g=12,cls="",extra=None):
+    s={"container_type":"grid","content_width":"full","padding":box(0),
+       "grid_columns_grid":{"unit":"fr","size":c,"sizes":[]},"grid_columns_grid_tablet":{"unit":"fr","size":c_t,"sizes":[]},
+       "grid_columns_grid_mobile":{"unit":"fr","size":c_m,"sizes":[]},"grid_rows_grid":{"unit":"fr","size":1,"sizes":[]},
+       "grid_rows_grid_tablet":{"unit":"fr","size":1,"sizes":[]},"grid_rows_grid_mobile":{"unit":"fr","size":1,"sizes":[]},
+       "grid_auto_flow":"row","grid_gaps":{"column":str(g),"row":str(g),"isLinked":True,"unit":"px"}}
+    if cls: s["css_classes"]=cls
+    if extra: s.update(extra)
+    return el("container",s,kids)
+def section(kids,tone,anchor=None,title=None,cls=""):
+    bg={"dark":DARK,"deep":DARK,"soft":SOFT,"light":LIGHT,"surface":LIGHT,"white":WHITE}[tone]
+    ex={"html_tag":"section"}
+    if anchor: ex["_element_id"]=anchor
+    if title: ex["_title"]=title
+    tc={"deep":"dark","surface":"light"}.get(tone,tone)
+    e=con(kids,bg=bg,pad=box(112,32),pad_m=box(80,20),boxed=True,cls=(cls+" upv-tone-"+tc).strip(),extra=ex); e["isInner"]=False; return e
+def H(text,tag="h2",size=44,m=32,t=None,weight="500",lh=1.22,color=FG_L,cls="",extra=None,lh_unit="em"):
+    s={"title":text,"header_size":tag,"title_color":color}; s.update(typo("",size,weight,lh,m,t,lh_unit))
+    if cls: s["_css_classes"]=cls
+    if extra: s.update(extra)
+    return el("widget",s,w="heading")
+def T(html,color=MFG_L,size=16,lh=1.625,m=None,t=None,weight="400",cls="",extra=None):
+    s={"editor":html,"text_color":color}; s.update(typo("",size,weight,lh,m,t))
+    if cls: s["_css_classes"]=cls
+    if extra: s.update(extra)
+    return el("widget",s,w="text-editor")
+def eyebrow(label,extra=None):
+    s={"title":label,"header_size":"p","title_color":WHITE,"_element_width":"auto","_flex_align_self":"flex-start",
+       "_background_background":"classic","_background_color":RED,"_padding":box(5.6,10.5),"_margin":mb(24)}
+    s.update(typo("",14,"600",1.35))
+    if extra: s.update(extra)
+    return el("widget",s,w="heading")
+ARROW={"value":"fas fa-arrow-right","library":"fa-solid"}
+def B(label,url,style="primary",tone="dark",lg=False,icon=True,cls="",ext=False,extra=None):
+    s={"text":label,"link":{"url":url,"is_external":"on" if ext else "","nofollow":""},"border_radius":box(0),
+       "text_padding":box(16,24) if lg else box(12,20),"_element_width":"auto","icon_align":"row-reverse","icon_indent":px(8)}
+    s.update(typo("",16 if lg else 14,"600",1.25))
+    if icon: s["selected_icon"]=ARROW
+    fg=FG_D if isdark(tone) else FG_L
+    if style=="primary":
+        s.update({"background_color":RED,"button_text_color":WHITE,"button_background_hover_color":RED_H,"hover_color":WHITE,
+                  "border_border":"solid","border_width":box(1),"border_color":RED})
+    else:
+        s.update({"background_color":"rgba(0,0,0,0)","button_text_color":fg,"border_border":"solid","border_width":box(1),
+                  "border_color":BORDER_D if isdark(tone) else BORDER_L,"button_background_hover_color":"#2B2B2B" if isdark(tone) else MUTED_L,
+                  "hover_color":fg,"button_hover_border_color":fg})
+    c=("upv-lg " if lg else "")+cls
+    if c.strip(): s["_css_classes"]=c.strip()
+    if extra: s.update(extra)
+    return el("widget",s,w="button")
+def IMG(url,alt="",cls="",extra=None,link=None):
+    s={"image":{"url":url,"id":"","alt":alt,"source":"library"},"image_size":"full","align":"left","width":px(100,"%")}
+    if cls: s["_css_classes"]=cls
+    if link: s.update({"link_to":"custom","link":{"url":link,"is_external":"","nofollow":""}})
+    if extra: s.update(extra)
+    return el("widget",s,w="image")
+def IB(icon,title,desc,tone,ts=20,tw="600",stacked=False,link=None,isz=20,ds=14,cls="",extra=None,tm=None,dcol=None):
+    fg=FG_D if isdark(tone) else FG_L; mf=MFG_D if isdark(tone) else MFG_L
+    s={"selected_icon":{"value":icon,"library":"fa-solid"},"title_text":title,"description_text":desc,"position":"top",
+       "text_align":"left","title_size":"h3","primary_color":RED,"icon_size":px(isz),"icon_space":px(20),
+       "title_color":fg,"description_color":dcol or mf,"title_bottom_space":px(12)}
+    if stacked: s.update({"view":"stacked","shape":"square","secondary_color":WHITE,"icon_padding":px(12)})
+    s.update(typo("title_",ts,tw,1.3,tm)); s.update(typo("description_",ds,"400",1.625))
+    if link: s["link"]={"url":link,"is_external":"","nofollow":""}
+    if cls: s["_css_classes"]=cls
+    if extra: s.update(extra)
+    return el("widget",s,w="icon-box")
+def header(eb,title,lead=None,action=None,tone="light",lead_size=18):
+    fg=FG_D if isdark(tone) else FG_L; mf=MFG_D if isdark(tone) else MFG_L
+    left=[eyebrow(eb),H(title,color=fg)]
+    if lead: left.append(T(f"<p>{lead}</p>",color=mf,size=lead_size,extra={"_margin":mt(20),"_max_width":px(672)},cls="upv-lead"))
+    kids=[con(left,w=None,cls="upv-sh",extra={"_flex_size":"grow"})]
+    if action: kids.append(con([action],w=None,extra={"_flex_size":"none"}))
+    return con(kids,d="row",d_t="column",d_m="column",justify="space-between",align="flex-end",g=24,
+               extra={"flex_align_items_tablet":"flex-start","flex_align_items_mobile":"flex-start","margin":mb(64),"margin_mobile":mb(48)})
+def glow_panel(kids,pad=box(32),pad_m=box(24),g=0,extra=None,cls=""):
+    return con(kids,g=g,bg=GLASS,pad=pad,pad_m=pad_m,cls=("upv-glass upv-glow "+cls).strip(),extra=extra)
+
+CSS=open(os.path.join(HERE,"upv.css")).read(); JS=open(os.path.join(HERE,"upv.js")).read()
+assets_widget=el("widget",{"html":"<style>\n"+CSS+"\n</style>\n<script>\n"+JS+"\n</script>","_title":"UPVISION štýly a skripty (nemazať)",
+                            "_css_classes":"upv-assets","_element_width":"initial","_element_custom_width":px(0),"_position":"absolute"},w="html")
+CLUTCH="https://clutch.co/profile/upvision"
+CLUTCH="https://clutch.co/profile/upvision"
+# ---------- REFERENCES (expanding strips) ----------
+refs=[("Deutsche Telekom","Web a integrácia","Komplexné online riešenie prepája vizuálne príťažlivý web s HR CRM systémom Datacruit – od štruktúry a dizajnu cez WordPress až po API integráciu.",None,None,"wf/reference_telekom_wide.webp","webova-platforma-s-integraciou-hr-systemu-pre-dtse"),
+ ("Finanzpartner","Webstránka","Webová aplikácia ePodpis pre Finanzpartner zjednodušuje a digitalizuje celý proces uzatvárania zmlúv vo finančnom sprostredkovaní.",None,None,"refs/ref-4406858c99-wide.webp","webova-aplikacia-epodpis-pre-finanzpartner"),
+ ("SLNCO","Získavanie dopytov","Prémiová fotovoltika si zaslúži prémiový marketing. Pre SLNCO sme vybudovali lead generation, ktorý hovorí jazykom regiónu. Doslova.","160+","leadov mesačne","refs/ref-slnco-wide-16x9.webp","generovanie-leadov-pre-slnco-sk"),
+ ("Syngenta","Sociálne siete","Social media marketing pre popredného svetového producenta prípravkov na ochranu rastlín a osív. Syngenta potrebovala posilniť svoju online komunikáciu na českom a slovenskom trhu. Cieľom bolo zvýšiť povedomie o značke, zlepšiť interakciu so zákazníkmi a efektívne propagovať dôležité kampane prostredníctvom Facebook reklám a optimalizovaného obsahu.","6,5 mil.+","impresií ročne","refs/ref-c9ab6fbb03-wide.webp","sprava-socials-pre-svetoveho-producenta-pripravkov-na-ochranu-rastlin"),
+ ("Schweppes","Kampaň a web","Sezónna TMA kampaň prepája nákup produktov Schweppes s letnou súťažou, hudobným zážitkom a gastro prevádzkami.",None,None,"wf/reference_schweppes_wide.webp","namiesali-sme-zazitok-pre-schweppes-behind-the-tma-campaign")]
+def strip(r):
+    client,cat,summ,stat,statl,img,slug=r
+    copy=con([T(f"<p>{cat}</p>",color=MFG_D,size=12),
+              H(client,tag="h3",size=30,m=24,weight="600",lh=1.2,color=FG_D,extra={"_margin":mt(8)}),
+              T(f"<p>{summ}</p>",color=MFG_D,size=14,extra={"_margin":mt(16),"_max_width":px(576)}),
+              con([B("Pozrieť referenciu",f"/referencia/{slug}/",style="outline",tone="dark")],extra={"margin":mt(20)})],
+             w=None,extra={"_flex_size":"grow"})
+    body=[copy]
+    if stat:
+        body.append(glow_panel([H(stat,tag="p",size=30,m=30,weight="600",lh=1,color=FG_D,cls="upv-count upv-num",extra={"_css_classes":"upv-count upv-num"}),
+                                T(f"<p>{statl}</p>",color=MFG_D,size=14,extra={"_margin":mt(12)})],
+                               pad=box(20),pad_m=box(20),extra={"background_color":MUTED_D,"width":px(208,"px"),"width_tablet":px(100,"%"),"width_mobile":px(100,"%"),"_flex_size":"none"},cls=""))
+    detail=con([con(body,d="row",d_t="column",g=24,g_t=24,align="center",cls="upv-strip-body",extra={"flex_align_items_tablet":"flex-start"})],
+               bg=DARK,pad=box(28),pad_m=box(24),cls="upv-strip-detail")
+    return con([IMG(asset(img),f"Referencia {client}",cls="upv-strip-img"),
+                H(client,tag="p",size=16,m=16,weight="500",lh=1.3,color=FG_D,cls="upv-strip-name"),
+                detail],bg=DARK,cls="upv-strip")
+def refs_section(title="Výsledky, ktoré vieme ukázať aj s menom klienta",lead="Každé číslo na tomto webe pochádza z kampane, ktorú sme sami nastavili a riadime. Žiadne priemery za celú agentúru.",cta="Všetky prípadové štúdie"):
+    return section([
+    header("Referencie",title,lead,B(cta,"/referencie",style="outline",tone="dark"),tone="dark"),
+    con([strip(r) for r in refs],cls="upv-showcase",g=8),
+],"dark",title="Referencie",cls="upv-page")
+
+# ---------- shared subpage components (mirror src/components/site) ----------
+ICONS=json.load(open(os.path.join(HERE,"icons.json")))
+ICONS["Clock"]='<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>'
+ICONS["ChevronRight"]='<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>'
+def icon(name): return ICONS[name]
+LOGOS=[("Deutsche Telekom","05"),("Finanzpartner reality","08"),("SLNCO","25"),("Syngenta","29"),("Schweppes","19"),
+ ("Annemarie Börlind","01"),("Bauer","02"),("Henima","03"),("Komparz.tv","06"),("Digfin","07"),("Gepard","09"),("Grand Castle","10"),
+ ("Hypotéka z mobilu","11"),("Devens","12"),("Lux Prešov","13"),("Poctivá limonáda","14"),("Markízy","15"),("Euro Sports","16"),
+ ("Keylight Group","17"),("Akupiercing","18"),("Lugera","20"),("OKMONT Moravia","21"),("OKMONT","22"),("RE/MAX Vista","23"),
+ ("Sentop","24"),("Solo Spirits","26"),("S.R-Weldingsteel","27"),("Storadis","28"),("Talent Solutions","30"),("Adonea","31"),
+ ("WindowGlass","32"),("X-BIONIC","33"),("Žiža","34")]
+def logo_gallery():
+    return el("widget",{"wp_gallery":[{"id":"","url":asset(f"clients/client-supplied-{n}.png")} for _,n in LOGOS],
+                     "thumbnail_size":"medium","gallery_columns":"10","gallery_link":"none","gallery_display_caption":"none",
+                     "_css_classes":"upv-logos","_title":"Logá klientov (pás)"},w="image-gallery")
+def logo_marquee():
+    """LogoMarquee: dark band (hero-band) with the client logo loop."""
+    e=con([con([logo_gallery()],boxed=True,pad=box(0,32),pad_m=box(0,20))],bg="#1E1E1E",cls="upv-tone-dark",pad=box(40,0),pad_m=box(40,0),extra={"_title":"Logá klientov"})
+    e["isInner"]=False; return e
+def crumbs_html(items):
+    out=['<nav aria-label="Omrvinky" class="upv-crumbs"><a href="/">Domov</a>']
+    for label,url in items:
+        out.append(icon("ChevronRight")+(f'<a href="{url}">{label}</a>' if url else f'<span aria-current="page">{label}</span>'))
+    return "".join(out)+"</nav>"
+def display_title(lines,highlight=None,tag="h1",small=False):
+    html="".join(f'<span class="upv-line">{l}</span>' for l in lines)
+    if highlight: html+=f'<span class="upv-line upv-hl-line"><span class="upv-hl">{highlight}</span></span>'
+    if small: return H(html,tag=tag,size=48,t=48,m=40,weight="600",lh=1.1,color=FG_D,cls="upv-dt")
+    return H(html,tag=tag,size=72,t=60,m=40,weight="600",lh=1.1,color=FG_D,cls="upv-dt")
+def page_hero(crumbs,lines,highlight=None,lead=None,actions=None,eyebrow_text=None,children=None,aside=None,title="Úvod"):
+    left=[]
+    if eyebrow_text: left.append(eyebrow(eyebrow_text))
+    left.append(display_title(lines,highlight,small=bool(aside)))
+    if lead: left.append(T(f"<p>{lead}</p>",color=MFG_D,size=18,extra={"_margin":mt(32),"_max_width":px(672)},cls="upv-lead"))
+    if actions: left.append(con(actions,d="row",d_m="row",wrap=True,g=12,align="center",extra={"margin":mt(36),"flex_wrap_mobile":"wrap"}))
+    body=con(left,w=None,extra={"_flex_size":"grow"})
+    if aside: body=con([body,con(aside,w=None,extra={"width":px(360,"px"),"width_tablet":px(100,"%"),"width_mobile":px(100,"%"),"_flex_size":"none"})],d="row",d_t="column",g=48,align="flex-end",extra={"flex_align_items_tablet":"stretch"})
+    kids=[T(crumbs_html(crumbs),color=MFG_D,size=12,extra={"_margin":mb(40)}),body]
+    if children: kids.append(con(children,extra={"margin":mt(64)}))
+    e=con(kids,bg=DARK,boxed=True,pad=box(40,32,96,32),pad_m=box(40,20,64,20),cls="upv-page upv-page-hero upv-tone-dark",extra={"html_tag":"section","_title":title})
+    e["isInner"]=False; return e
+def sheader(title,eb=None,lead=None,action=None,tone="light"):
+    """SectionHeader: eyebrow is optional on subpages."""
+    fg=FG_D if isdark(tone) else FG_L; mf=MFG_D if isdark(tone) else MFG_L
+    left=([eyebrow(eb)] if eb else [])+[H(title,color=fg)]
+    if lead: left.append(T(f"<p>{lead}</p>",color=mf,size=18,extra={"_margin":mt(20),"_max_width":px(672)},cls="upv-lead"))
+    kids=[con(left,w=None,cls="upv-sh",extra={"_flex_size":"grow"})]
+    if action: kids.append(con([action],w=None,extra={"_flex_size":"none"}))
+    return con(kids,d="row",d_t="column",d_m="column",justify="space-between",align="flex-end",g=24,
+               extra={"flex_align_items_tablet":"flex-start","flex_align_items_mobile":"flex-start","margin":mb(64),"margin_mobile":mb(48)})
+def checklist(items,tone="dark",size=18,cls=""):
+    fg=FG_D if isdark(tone) else FG_L
+    lis="".join(f'<li>{icon("Check")}<span>{i}</span></li>' for i in items)
+    return T(f'<ul class="upv-check">{lis}</ul>',color=fg,size=size,cls=("upv-mw-768 "+cls).strip())
+def contact_row(ic,label,value,href):
+    ext=' target="_blank" rel="noreferrer"' if href.startswith("http") else ""
+    return f'<a class="upv-crow" href="{href}"{ext}><span class="upv-crow-ic">{icon(ic)}</span><span class="upv-crow-t"><span class="upv-crow-l">{label}</span><span class="upv-crow-v">{value}</span></span></a>'
+GOALS=["Viac predajov z e-shopu","Viac dopytov","Silnejšia značka","Nový web","Kompletný marketing na kľúč","Iné"]
+def lead_form(variant="full",submit="Odoslať správu",form_type="contact"):
+    f=[f'<form class="upv-form" method="post" novalidate><input type="hidden" name="formType" value="{form_type}"><input type="text" name="fax" class="upv-hp" tabindex="-1" autocomplete="off" aria-hidden="true">',
+       '<label><span class="upv-lbl">Meno</span><input required name="name" autocomplete="name" type="text"></label>',
+       '<label><span class="upv-lbl">E-mail</span><input required type="email" name="email" autocomplete="email"></label>',
+       '<label><span class="upv-lbl">Telefón</span><input type="tel" name="phone" autocomplete="tel"></label>',
+       f'<label><span class="upv-lbl">{"Adresa webu" if variant in ("audit","contact") else "Váš web"}</span><input name="web" type="text" placeholder="www.vasafirma.sk"></label>']
+    if variant=="full": f.append('<label class="upv-span"><span class="upv-lbl">Odvetvie</span><input type="text" name="industry"></label>')
+    if variant=="contact": f.append('<label class="upv-span"><span class="upv-lbl">Aký výsledok potrebujete?</span><select name="goal"><option value="">Vyberte</option>'+"".join(f"<option>{g}</option>" for g in GOALS)+'</select></label>')
+    if variant!="short":
+        lbl={"audit":"Čo vás na marketingu dnes najviac trápi? (nepovinné)","contact":"Správa (nepovinné)"}.get(variant,"Čo chcete dosiahnuť?")
+        f.append(f'<label class="upv-span"><span class="upv-lbl">{lbl}</span><textarea name="message" rows="4"></textarea></label>')
+    f.append('<label class="upv-consent upv-span"><input type="checkbox" required name="privacyConsent"><span><a href="/informacna-povinnost-gdpr" target="_blank">Súhlasím so spracovaním osobných údajov na účely odpovede na dopyt.</a></span></label>')
+    f.append(f'<div class="upv-span" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px"><button type="submit">{submit}</button><p class="upv-msg" role="status" style="margin:0"></p></div></form>')
+    return "".join(f)
+CONTACT={"phone":"+421 918 995 516","phoneHref":"tel:+421918995516","email":"jan.majek@upvision.sk","office":"Hurbanova 40/2941, 905 01 Senica","maps":"https://maps.google.com/?q=Hurbanova+40,+905+01+Senica"}
+def contact_section(title="Prediskutujme vaše ciele.",lead="Napíšte nám, čo chcete dosiahnuť. Do 24 hodín vám zavoláme a dohodneme si nezáväzné stretnutie.",anchor=None,submit=None,variant="full"):
+    rows=contact_row("Phone","Zavolajte nám",CONTACT["phone"],CONTACT["phoneHref"])+contact_row("Mail","Napíšte e-mail",CONTACT["email"],"mailto:"+CONTACT["email"])+contact_row("MapPin","Kancelária",CONTACT["office"],CONTACT["maps"])
+    left=con([eyebrow("Kontakt"),H(title,color=FG_L),T(f"<p>{lead}</p>",size=18,extra={"_margin":mt(20),"_max_width":px(448)}),
+              T(f'<div class="upv-crows">{rows}</div>',cls="upv-crows-w",extra={"_margin":mt(40)})],w=None,cls="upv-contact-l",extra={"_flex_size":"grow"})
+    right=con([T(f'<p class="upv-24">{icon("Clock")} Odpovedáme do 24 hodín</p>',size=14,extra={"_margin":mb(32)}),
+               el("widget",{"html":lead_form(variant,submit or ("Odoslať" if variant=="short" else "Odoslať správu")),"_title":"Formulár (odosielanie doplníme)"},w="html")],
+              bg="#FAFAFA",pad=box(40),pad_m=box(24),w=55,w_t=100,w_m=100,cls="upv-form-light",extra={"_flex_size":"none","align_self":"flex-start"})
+    ex={"html_tag":"section","_title":"Kontakt"}
+    if anchor: ex["_element_id"]=anchor
+    e=con([con([left,right],d="row",d_t="column",g=64,g_t=48,g_m=48)],bg=WHITE,pad=box(112,32),pad_m=box(80,20),boxed=True,cls="upv-page upv-tone-white",extra=ex)
+    e["isInner"]=False; return e
+def page_doc(title,content):
+    return {"version":"0.4","title":title,"type":"page",
+            "page_settings":{"hide_title":"yes","background_background":"classic","background_color":LIGHT,"template":"elementor_header_footer"},"content":content}
