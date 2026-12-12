@@ -340,7 +340,7 @@ def trust_badges():
 def stats_row(stats):
     n=len(stats)
     cards=[glow_panel([H(v,tag="p",size=36 if n==4 else 48,t=48,m=36,weight="700",lh=1.1,color=FG_D,cls="upv-count upv-num"),
-                       T(f"<p>{l}</p>",color=MFG_D,size=14,extra={"_margin":mt(8),"_max_width":px(288)})],pad=box(32),pad_m=box(24)) for v,l in stats]
+                       T(f"<p>{l}</p>",color=MFG_D,size=14,lh=1.43,extra={"_margin":mt(8),"_max_width":px(288)})],pad=box(32),pad_m=box(24)) for v,l in stats]
     return grid(cards,n,2 if n==4 else n,1)
 def cta_band(title,lead=None,cta="Bezplatný marketingový audit",url="/kontakt",aside=None):
     left=[H(title,color=WHITE)]
