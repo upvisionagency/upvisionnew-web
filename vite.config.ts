@@ -1,0 +1,35 @@
+// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
+// or the app will break with duplicate plugins:
+//   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
+//     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
+//     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
+// Never set ssr.external or resolve.external: the Worker has no runtime module resolution, so
+// the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
+// hosting already compresses at the edge.
+// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
+import path from "node:path";
+import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+
+// App code builds its elements through src/lib/jsx, which keeps prepositions off line ends
+// identically on the server and in the browser (see src/lib/typography.ts). The pragma is the one
+// switch every JSX compiler honours, so dev, SSR and the production build all agree.
+const jsxDir = path.resolve(import.meta.dirname, "src/lib/jsx");
+const srcDir = path.resolve(import.meta.dirname, "src") + path.sep;
+const typesetJsx = {
+  name: "upvision-typeset-jsx",
+  enforce: "pre" as const,
+  transform(code: string, id: string) {
+    const file = id.split("?")[0] ?? id;
+    if (!file.endsWith(".tsx") || !file.startsWith(srcDir) || file.startsWith(jsxDir)) return null;
+    return { code: `/** @jsxImportSource @/lib/jsx */ ${code}`, map: null };
+  },
+};
+
+export default defineConfig({
+  vite: { plugins: [typesetJsx] },
+  tanstackStart: {
+    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
+    // nitro/vite builds from this
+    server: { entry: "server" },
+  },
+});

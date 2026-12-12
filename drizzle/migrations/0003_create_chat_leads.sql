@@ -1,0 +1,11 @@
+CREATE TABLE public.chat_leads (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), created_at timestamptz NOT NULL DEFAULT now(), name text NOT NULL, email text, phone text, message text NOT NULL, consent boolean NOT NULL, notification_sent boolean NOT NULL DEFAULT false);
+GRANT ALL ON public.chat_leads TO service_role;
+ALTER TABLE public.chat_leads ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Server manages chat leads" ON public.chat_leads FOR ALL TO service_role USING (true) WITH CHECK (true);
+CREATE TABLE public.chat_request_limits (key text PRIMARY KEY, window_started_at timestamptz NOT NULL DEFAULT now(), requests integer NOT NULL DEFAULT 1);
+GRANT ALL ON public.chat_request_limits TO service_role;
+ALTER TABLE public.chat_request_limits ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Server manages chat limits" ON public.chat_request_limits FOR ALL TO service_role USING (true) WITH CHECK (true);
+CREATE FUNCTION public.claim_chat_request(p_key text, p_limit integer, p_seconds integer) RETURNS boolean LANGUAGE plpgsql SET search_path = public AS $$ DECLARE n integer; BEGIN INSERT INTO public.chat_request_limits(key) VALUES (p_key) ON CONFLICT(key) DO UPDATE SET requests = CASE WHEN chat_request_limits.window_started_at < now() - make_interval(secs => p_seconds) THEN 1 ELSE chat_request_limits.requests + 1 END, window_started_at = CASE WHEN chat_request_limits.window_started_at < now() - make_interval(secs => p_seconds) THEN now() ELSE chat_request_limits.window_started_at END RETURNING requests INTO n; RETURN n <= p_limit; END; $$;
+REVOKE ALL ON FUNCTION public.claim_chat_request(text,integer,integer) FROM public, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.claim_chat_request(text,integer,integer) TO service_role;

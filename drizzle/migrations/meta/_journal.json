@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796909040718,
+      "tag": "0000_create_articles",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796909444090,
+      "tag": "0001_enable_pg_net",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796913014686,
+      "tag": "0002_create_article_translations",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797066385289,
+      "tag": "0003_create_chat_leads",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797076056747,
+      "tag": "0004_create_contact_leads_and_newsletter_subscribers",
+      "breakpoints": true
+    }
+  ]
+}
