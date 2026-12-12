@@ -40,6 +40,75 @@ def marketing_directors():
                         anchor="hovor",submit="Dohodnúť hovor so špecialistom"),
     ]
 
+DATA=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..")
+@page("informacna-povinnost-gdpr","Zásady ochrany osobných údajov")
+def gdpr():
+    return legal_page("GDPR",["Zásady ochrany osobných údajov"],json.load(open(os.path.join(DATA,"src/content/legal/gdpr.json"))))
+
+@page("cookies","Cookies")
+def cookies():
+    btn=B("Nastavenia cookies","#nastavenia-cookies",style="outline",tone="light",icon=False,cls="upv-cookie-settings",extra={"_margin":mt(40)})
+    wrap=con([btn],extra={"max_width":px(896),"margin":{"unit":"px","top":"0","right":"auto","bottom":"0","left":"auto","isLinked":False},"width":px(896,"px"),"width_tablet":px(100,"%"),"width_mobile":px(100,"%")})
+    return legal_page("Cookies",["Cookies"],json.load(open(os.path.join(DATA,"wordpress/data/cookies.json"))),
+                      lead="Čo ukladáme vo vašom prehliadači, čo meriame a ako to zmeníte.",after=[wrap])
+
+@page("kontakt","Kontakt")
+def kontakt():
+    C=CONTACT
+    avatar=T(f'<div class="upv-avatar"><div class="upv-avatar-img"><img src="{asset("wf/jan-majek-portrait.png")}" alt="Ján Májek"></div><div><h2>Ján Májek</h2><p>zakladateľ</p><p>Radšej telefonujete? Zavolajte mi priamo. Ak nedvíham, ozvem sa späť do 24 hodín.</p></div></div>')
+    rows=T('<div class="upv-crows">'+contact_row("Phone","Zavolajte nám",C["phone"],C["phoneHref"])+contact_row("Mail","Napíšte e-mail",C["email"],"mailto:"+C["email"])
+           +contact_row("MapPin","Kancelária","upvision.s.r.o., Hurbanova 40/2941, 905 01 Senica",C["maps"],wrap=True)+'</div>')
+    bill=T('<div class="upv-bill"><h3>Fakturačné údaje</h3><address><p>upvision.s.r.o.</p><p>Šajdíkove Humence 844</p><p>906 07 Šajdíkove Humence</p></address>'
+           '<dl><div><dt>IČO</dt><dd>48067989</dd></div><div><dt>DIČ</dt><dd>2120042111</dd></div><div><dt>IČ DPH</dt><dd>SK2120042111</dd></div></dl></div>',cls="upv-bill-w",extra={"_margin":mt(8)})
+    left=con([avatar,rows,bill],g=40,w=None,cls="upv-contact-l upv-kontakt-l",extra={"_flex_size":"grow"})
+    right=con([el("widget",{"html":lead_form("contact","Chcem bezplatný audit",note="Ozveme sa do 24 hodín v pracovný deň."),"_title":"Formulár kontakt (odosielanie doplníme)"},w="html")],
+              bg="#FAFAFA",pad=box(40),pad_m=box(24),w=55,w_t=100,w_m=100,cls="upv-form-light",extra={"_flex_size":"none","align_self":"flex-start"})
+    office=con([H("Kde nás nájdete?",color=FG_L),T("<p>Sme v Senici a stretneme sa kdekoľvek na Slovensku aj online. Pracujeme pre klientov zo Slovenska, Česka a Chorvátska.</p>",size=18,extra={"_margin":mt(20),"_max_width":px(576)}),
+                T('<address class="upv-addr"><p>UPVISION – marketingová agentúra</p><p>Hurbanova 40/2941</p><p>905 01 Senica</p></address>')],w=None,extra={"_flex_size":"grow"})
+    nav=con([B("Navigovať",C["maps"],style="outline",tone="light",ext=True,extra={"selected_icon":{"value":"fas fa-external-link-alt","library":"fa-solid"}})],w=None,extra={"_flex_size":"none"})
+    cards=grid([icon_card('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20H2"/><path d="M11 4.562v16.157a1 1 0 0 0 1.242.97L19 20V5.562a2 2 0 0 0-1.515-1.94l-4-1A2 2 0 0 0 11 4.561z"/><path d="M11 4H8a2 2 0 0 0-2 2v14"/><path d="M14 12h.01"/><path d="M22 20h-3"/></svg>',"Ako sa k nám dostanete?","Využite prvý vchod do budovy zo strany kruhového objazdu. Naša kancelária sa nachádza na 3. poschodí. Na dverách nájdete označenie UPVISION, podľa ktorého nás jednoducho spoznáte."),
+                 icon_card('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>',"Parkovanie a dostupnosť","Priamo pri budove máme k dispozícii vyhradené parkovacie miesta. Zaparkovať môžete aj v bezprostrednej blízkosti budovy alebo na parkoviskách pri predajniach Tesco a Kaufland v súlade s ich parkovacími podmienkami."),
+                 icon_card('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>',"Dohodnite si stretnutie","Hoci naša marketingová agentúra sídli v Senici, spolupracujeme s klientmi z celého Slovenska aj zahraničia. Stretnutie si s nami môžete dohodnúť osobne v našej kancelárii alebo online.")],3,1,1,extra={"margin":mt(48)})
+    steps=[("Ozveme sa vám","Do 24 hodín vám zavoláme a prejdeme, čo potrebujete."),("Nezáväzné stretnutie","Osobne v našej kancelárii v Senici alebo online prejdeme vaše ciele a možnosti."),("Návrh riešenia","Pripravíme konkrétny návrh a cenovú ponuku. Bez záväzkov.")]
+    last=section([H("Čo bude nasledovať?",color=FG_L,extra={"_margin":mb(40)}),process_steps(steps)],"white",title="Čo bude nasledovať?",cls="upv-page")
+    last["settings"].update({"border_border":"solid","border_width":{"unit":"px","top":"1","right":"0","bottom":"0","left":"0","isLinked":False},"border_color":BORDER_L})
+    return [
+        page_hero([("Kontakt",None)],["Dohodnime si bezplatný audit"],"vášho marketingu","Napíšte nám, čo má marketing vašej firme priniesť. Do 24 hodín sa ozveme a dohodneme stretnutie osobne v Senici alebo online. Prvé stretnutie je zadarmo a bez záväzkov.",compact=True),
+        section([con([left,right],d="row",d_t="column",g=64,g_t=48,g_m=48)],"white",title="Kontakt a formulár",cls="upv-page"),
+        section([con([office,nav],d="row",d_t="column",g=64,g_t=32,g_m=32,justify="space-between",align="flex-end",extra={"flex_align_items_tablet":"flex-start","flex_align_items_mobile":"flex-start","margin":mb(40)}),
+                 map_box(),cards],"surface",title="Kde nás nájdete",cls="upv-page"),
+        last,
+    ]
+
+TEAM=[("Ján Májek","Zakladateľ a majiteľ, stratégia a obchod","jan-majek-portrait.png"),("Natália","Výkonná riaditeľka","1c090b31ad92bfae29644de1b862715b.webp"),
+      ("Sophia","Sociálne siete a redakcia","82ec59e8549f6c9f3e7e42019ca94c46.webp"),("Alenka","Sociálne siete a reklamy","1629eb0f523d7a608d216c0d213488a6.webp"),
+      ("Michal","Grafický dizajnér","a105f457222a2f58de6106b7d41d36b0.webp"),("Marek","Foto a video","53c388914a5784ea83cb341ed4738f83.webp"),
+      ("Matúš","Programátor","5adf9396fb33862f68eff15f38ef0678.webp"),("Martin","Programátor","86ede6435fa3c2de1e343ad53d64adc7.webp")]
+@page("o-nas","O nás")
+def o_nas():
+    principles=[("Začíname cieľom, nie službou.","Najprv pomenujeme, čo má marketing priniesť."),("Meriame v eurách.","Objednávky, dopyty a tržby, nie impresie."),
+                ("Účty a dáta sú vaše.","Reklamné účty, GA4 aj web zostávajú na vašej firme."),("Jeden tím na všetko.","Marketing aj vývoj robí jeden tím, takže reklama, web a dáta fungujú ako jeden systém.")]
+    team="".join(f'<figure><div class="upv-ti"><img src="{asset("wf/"+f)}" alt="{n}" loading="lazy"></div><figcaption><p class="upv-tn">{n}</p><p class="upv-tr">{r}</p></figcaption></figure>' for n,r,f in TEAM)
+    quote=con([T("<p>„Staráme sa o projekty klientov s rovnakou vášňou ako o vlastnú firmu. Nech ide o jednorazovú kampaň alebo dlhodobú spoluprácu, každý projekt má jasné a merateľné ciele.“</p>",color=FG_L,size=24,m=20,weight="500",lh=1.375),
+               T("<p>Ján Májek, zakladateľ UPVISION</p>",size=14,extra={"_margin":mt(16)})],bg=WHITE,pad=box(32),pad_m=box(24),w=50,w_t=100,w_m=100,extra={"html_tag":"figure"})
+    kar=section([con([con([eyebrow("Kariéra",extra={"_margin":mb(8)}),H("Chcete robiť marketing, ktorý má výsledky?",color=FG_L),T("<p>Hľadáme ľudí, ktorí sa nevzdávajú pri prvom probléme a radi sa učia nové veci.</p>",extra={"_margin":mt(12)})],w=None,extra={"_flex_size":"grow"}),
+                      con([B("Napíšte nám","/kontakt")],w=None,extra={"_flex_size":"none"})],d="row",d_t="column",g=32,align="center",justify="space-between",extra={"flex_align_items_tablet":"flex-start","flex_align_items_mobile":"flex-start"})],
+                "surface",anchor="kariera",title="Kariéra",cls="upv-page")
+    return [
+        page_hero([("O nás",None)],["Veľké značky, malý tím,"],"priamy kontakt",
+                  "UPVISION je online marketingová a IT agentúra z Bratislavy a Senice, ktorá funguje od roku 2015. Firmám na Slovensku, v Česku a Chorvátsku spravujeme Google Ads a Meta Ads, sociálne siete, tvoríme weby a e-shopy, robíme SEO a nasadzujeme AI riešenia. Marketing aj vývoj robí jeden tím, takže reklama, web a dáta fungujú ako jeden systém.",
+                  actions=[B("Bezplatný marketingový audit","/kontakt",lg=True),B("Spoznajte náš tím","#tim",style="outline",tone="dark",lg=True,icon=False)],
+                  aside=[trust_badges()],children=[stats_row([("2015","na trhu od roku"),("SK · CZ · HR","klienti v troch krajinách"),("1 166 %","priemerný mesačný ROAS pre Annemarie Börlind"),("4,8","hodnotenie na Clutch")])]),
+        section([sheader("Ľudia, ktorí stoja za výsledkami","Tím","Marketingoví špecialisti, PPC špecialisti, grafik, kameraman a programátori pod jednou strechou. Každý projekt má tím zostavený podľa toho, čo potrebuje, a jedného človeka, ktorý zaň zodpovedá.",tone="dark"),
+                 T(f'<div class="upv-team">{team}</div>',extra={"_title":"Tím (fotky)"})],"dark",anchor="tim",title="Tím",cls="upv-page"),
+        section([con([eyebrow("Náš príbeh"),H("Za každým projektom stojí zakladateľ",color=FG_L)],cls="upv-sh",extra={"margin":mb(24)}),
+                 con([con([T("<p>Ján Májek založil UPVISION v roku 2015 a dodnes osobne vedie stratégiu pre klientov. Online marketingu sa venujeme od roku 2015 a máme za sebou projekty pre X-BIONIC, Schweppes a Deutsche Telekom Services Europe Slovakia. Keď s nami začnete spolupracovať, máte na neho priamy kontakt.</p>",size=18)],w=50,w_t=100,w_m=100),quote],d="row",d_t="column",g=56,g_t=32,g_m=32)],
+                "light",title="Náš príbeh",cls="upv-page"),
+        section([sheader("Ako pracujeme"),grid([T(f'<div class="upv-card50"><h3>{t}</h3><p>{d}</p></div>') for t,d in principles],4,2,1)],"white",title="Ako pracujeme",cls="upv-page"),
+        kar,
+        cta_band("Spoznajme sa osobne","Kancelária Hurbanova 40, Senica, alebo online. Prvé stretnutie je bezplatný audit vášho marketingu."),
+    ]
+
 if __name__=="__main__":
     out=sys.argv[1]; want=sys.argv[2:] or list(PAGES)
     os.makedirs(out,exist_ok=True)

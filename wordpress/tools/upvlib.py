@@ -207,7 +207,7 @@ def display_title(lines,highlight=None,tag="h1",small=False):
     if highlight: html+=f'<span class="upv-line upv-hl-line"><span class="upv-hl">{highlight}</span></span>'
     if small: return H(html,tag=tag,size=48,t=48,m=40,weight="600",lh=1.1,color=FG_D,cls="upv-dt")
     return H(html,tag=tag,size=72,t=60,m=40,weight="600",lh=1.1,color=FG_D,cls="upv-dt")
-def page_hero(crumbs,lines,highlight=None,lead=None,actions=None,eyebrow_text=None,children=None,aside=None,title="Úvod"):
+def page_hero(crumbs,lines,highlight=None,lead=None,actions=None,eyebrow_text=None,children=None,aside=None,title="Úvod",compact=False):
     left=[]
     if eyebrow_text: left.append(eyebrow(eyebrow_text))
     left.append(display_title(lines,highlight,small=bool(aside)))
@@ -215,9 +215,9 @@ def page_hero(crumbs,lines,highlight=None,lead=None,actions=None,eyebrow_text=No
     if actions: left.append(con(actions,d="row",d_m="row",wrap=True,g=12,align="center",extra={"margin":mt(36),"flex_wrap_mobile":"wrap"}))
     body=con(left,w=None,extra={"_flex_size":"grow"})
     if aside: body=con([body,con(aside,w=None,extra={"width":px(360,"px"),"width_tablet":px(100,"%"),"width_mobile":px(100,"%"),"_flex_size":"none"})],d="row",d_t="column",g=48,align="flex-end",extra={"flex_align_items_tablet":"stretch"})
-    kids=[T(crumbs_html(crumbs),color=MFG_D,size=12,extra={"_margin":mb(40)}),body]
+    kids=[T(crumbs_html(crumbs),color=MFG_D,size=12,extra={"_margin":mb(24 if compact else 40)}),body]
     if children: kids.append(con(children,extra={"margin":mt(64)}))
-    e=con(kids,bg=DARK,boxed=True,pad=box(40,32,96,32),pad_m=box(40,20,64,20),cls="upv-page upv-page-hero upv-tone-dark",extra={"html_tag":"section","_title":title})
+    e=con(kids,bg=DARK,boxed=True,pad=box(24,32,40,32) if compact else box(40,32,96,32),pad_m=box(24,20,32,20) if compact else box(40,20,64,20),cls="upv-page upv-page-hero upv-tone-dark",extra={"html_tag":"section","_title":title})
     e["isInner"]=False; return e
 def sheader(title,eb=None,lead=None,action=None,tone="light"):
     """SectionHeader: eyebrow is optional on subpages."""
@@ -232,11 +232,11 @@ def checklist(items,tone="dark",size=18,cls=""):
     fg=FG_D if isdark(tone) else FG_L
     lis="".join(f'<li>{icon("Check")}<span>{i}</span></li>' for i in items)
     return T(f'<ul class="upv-check">{lis}</ul>',color=fg,size=size,cls=("upv-mw-768 "+cls).strip())
-def contact_row(ic,label,value,href):
+def contact_row(ic,label,value,href,wrap=False):
     ext=' target="_blank" rel="noreferrer"' if href.startswith("http") else ""
-    return f'<a class="upv-crow" href="{href}"{ext}><span class="upv-crow-ic">{icon(ic)}</span><span class="upv-crow-t"><span class="upv-crow-l">{label}</span><span class="upv-crow-v">{value}</span></span></a>'
+    return f'<a class="upv-crow" href="{href}"{ext}><span class="upv-crow-ic">{icon(ic)}</span><span class="upv-crow-t"><span class="upv-crow-l">{label}</span><span class="upv-crow-v{" upv-wrap" if wrap else ""}">{value}</span></span></a>'
 GOALS=["Viac predajov z e-shopu","Viac dopytov","Silnejšia značka","Nový web","Kompletný marketing na kľúč","Iné"]
-def lead_form(variant="full",submit="Odoslať správu",form_type="contact"):
+def lead_form(variant="full",submit="Odoslať správu",form_type="contact",note=None):
     f=[f'<form class="upv-form" method="post" novalidate><input type="hidden" name="formType" value="{form_type}"><input type="text" name="fax" class="upv-hp" tabindex="-1" autocomplete="off" aria-hidden="true">',
        '<label><span class="upv-lbl">Meno</span><input required name="name" autocomplete="name" type="text"></label>',
        '<label><span class="upv-lbl">E-mail</span><input required type="email" name="email" autocomplete="email"></label>',
@@ -248,7 +248,9 @@ def lead_form(variant="full",submit="Odoslať správu",form_type="contact"):
         lbl={"audit":"Čo vás na marketingu dnes najviac trápi? (nepovinné)","contact":"Správa (nepovinné)"}.get(variant,"Čo chcete dosiahnuť?")
         f.append(f'<label class="upv-span"><span class="upv-lbl">{lbl}</span><textarea name="message" rows="4"></textarea></label>')
     f.append('<label class="upv-consent upv-span"><input type="checkbox" required name="privacyConsent"><span><a href="/informacna-povinnost-gdpr" target="_blank">Súhlasím so spracovaním osobných údajov na účely odpovede na dopyt.</a></span></label>')
-    f.append(f'<div class="upv-span" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px"><button type="submit">{submit}</button><p class="upv-msg" role="status" style="margin:0"></p></div></form>')
+    f.append(f'<div class="upv-span" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px"><button type="submit">{submit}</button><p class="upv-msg" role="status" style="margin:0"></p></div>')
+    if note: f.append(f'<p class="upv-span upv-note">{note}</p>')
+    f.append('</form>')
     return "".join(f)
 CONTACT={"phone":"+421 918 995 516","phoneHref":"tel:+421918995516","email":"jan.majek@upvision.sk","office":"Hurbanova 40/2941, 905 01 Senica","maps":"https://maps.google.com/?q=Hurbanova+40,+905+01+Senica"}
 def contact_section(title="Prediskutujme vaše ciele.",lead="Napíšte nám, čo chcete dosiahnuť. Do 24 hodín vám zavoláme a dohodneme si nezáväzné stretnutie.",anchor=None,submit=None,variant="full"):
@@ -265,3 +267,76 @@ def contact_section(title="Prediskutujme vaše ciele.",lead="Napíšte nám, čo
 def page_doc(title,content):
     return {"version":"0.4","title":title,"type":"page",
             "page_settings":{"hide_title":"yes","background_background":"classic","background_color":LIGHT,"template":"elementor_header_footer"},"content":content}
+import html as _html, re as _re
+def legal_name(s):
+    return _re.sub(r"(?i)\bupvision\.? ?s\.r\.o\.", "upvision.s.r.o.", s)
+def _inline(t):
+    t=_html.escape(legal_name(t),quote=False)
+    return _re.sub(r"(https?://[^\s<]+)",r'<a href="\1" target="_blank" rel="noreferrer">\1</a>',t)
+def blocks_html(blocks):
+    out=[]
+    for b in blocks:
+        t=b["t"]
+        if t=="p": out.append(f"<p>{legal_name(b['html']) if b.get('html') else _inline(b['text'])}</p>")
+        elif t in("h2","h3"): out.append(f"<{t}>{_inline(b['text'])}</{t}>")
+        elif t in("ul","ol"):
+            hs=b.get("html") or []
+            out.append(f"<{t}>"+"".join(f"<li>{legal_name(hs[i]) if i<len(hs) and hs[i] else _inline(x)}</li>" for i,x in enumerate(b["items"]))+f"</{t}>")
+        elif t=="quote": out.append(f"<blockquote><p>{_inline(b['text'])}</p></blockquote>")
+        elif t=="dl": out.append("".join(f"<p><strong>{_inline(i['term'])}</strong> {_inline(i['text'])}</p>" for i in b["items"]))
+        elif t=="table":
+            head=b.get("head") or []; rows=b["rows"]
+            if not head and rows: head,rows=rows[0],rows[1:]
+            out.append('<figure class="wp-block-table"><table><thead><tr>'+"".join(f'<th scope="col">{_inline(c)}</th>' for c in head)+"</tr></thead><tbody>"
+                       +"".join("<tr>"+"".join(f"<td>{_inline(c)}</td>" for c in r)+"</tr>" for r in rows)+"</tbody></table></figure>")
+        elif t=="image": out.append(f'<figure><img src="{b["src"]}" alt="{_html.escape(b.get("alt",""))}" loading="lazy"></figure>')
+    return "".join(out)
+def prose(blocks,cls=""):
+    return T(f'<div class="upvt-prose {cls}">{blocks_html(blocks)}</div>',color=FG_L,size=18,extra={"_title":"Text"})
+def legal_page(label,lines,blocks,lead=None,after=None):
+    kids=[prose(blocks,"upv-legal")]
+    if after: kids+=after
+    body=con(kids,bg=LIGHT,boxed=True,pad=box(40,32,112,32),pad_m=box(24,20,80,20),cls="upv-page upv-tone-light",extra={"html_tag":"section","_title":"Text"})
+    body["isInner"]=False
+    return [page_hero([(label,None)],lines,lead=lead),body]
+
+def process_steps(steps,cols=None):
+    sc=[con([H(f"{i+1:02d}",tag="span",size=15,m=15,weight="500",lh=1,color=MFG_L,cls="upv-step-num"),
+             H(t,tag="h3",size=18,m=18,weight="600",lh=1.4,extra={"_margin":mt(20)})]+([T(f"<p>{d}</p>",size=14,extra={"_margin":mt(12)})] if d else []),cls="upv-step") for i,(t,d) in enumerate(steps)]
+    n=cols or len(steps)
+    return grid(sc,n,n,1,g=0,cls="upv-steps")
+MAP_HTML=('<div style="display:flex;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 24px;text-align:center;font-family:Poppins,sans-serif">'
+    '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#EC1B35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>'
+    '<p style="margin:0;font-weight:600;color:#161616">Hurbanova 40/2941, 905 01 Senica</p>'
+    '<p style="margin:0;max-width:32rem;font-size:14px;line-height:1.6;color:#5B5B5B">Google mapa sa načíta až po kliknutí. Pri načítaní Google dostane vašu IP adresu a môže uložiť cookies.</p>'
+    '<a href="#" class="upv-map-load" data-q="Hurbanova 40, 905 01 Senica" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border:1px solid #DEDEDE;color:#161616;font-size:14px;font-weight:500;text-decoration:none">Zobraziť mapu</a></div>')
+def map_box(h=420,hm=320):
+    return con([el("widget",{"html":MAP_HTML,"_title":"Mapa (načíta sa po kliknutí)"},w="html")],cls="upv-map upv-tone-light",bg="rgba(245,245,245,0.5)",
+               extra={"min_height":px(h),"min_height_tablet":px(h),"min_height_mobile":px(hm),"height":px(h),"_title":"Mapa"})
+def icon_card(ic,title,text,bg=WHITE):
+    return con([T(f'<span class="upv-ic44">{icon(ic) if ic in ICONS else ic}</span>',extra={"_margin":mb(24)}),
+                H(title,tag="h3",size=20,m=20,weight="600",lh=1.375,cls="upv-min2"),T(f"<p>{text}</p>",size=14,extra={"_margin":mt(12)})],bg=bg,pad=box(28))
+def trust_badges():
+    clutch=glow_panel([
+        IMG(asset("wf/21a8b6e8364658e249407cd83bd0d521.png"),"Clutch",extra={"width":px(128),"height":px(36),"object-fit":"contain","align":"left"}),
+        con([H('<span class="upv-count-n">4,8</span><span style="font-size:14px;font-weight:400;color:#A4A4A4;margin-left:4px">/ 5</span> <span style="color:#EC1B35;font-size:13px;letter-spacing:1px;margin-left:6px">★★★★★</span>',
+               tag="p",size=20,m=20,weight="600",lh=1,color=FG_D,cls="upv-count"),
+             T("<p>8 recenzií</p>",color=MFG_D,size=14,extra={"_margin":mt(8)})])
+    ],pad=box(24),pad_m=box(20),cls="upv-clutch",extra={"justify_content":"space-between","flex_justify_content":"space-between","min_height":px(144)})
+    google=glow_panel([IMG(asset("partners/google-partner-dark.png"),"Google Partner",cls="upv-gp",extra={"align":"center","width":px(100,"%"),"height":px(128),"object-fit":"contain"})],
+                      pad=box(16),pad_m=box(12),extra={"flex_justify_content":"center","flex_align_items":"center","min_height":px(144)})
+    return grid([clutch,google],2,2,1)
+def stats_row(stats):
+    n=len(stats)
+    cards=[glow_panel([H(v,tag="p",size=36,t=48 if n!=4 else 36,m=36,weight="700",lh=1.1,color=FG_D,cls="upv-count upv-num"),
+                       T(f"<p>{l}</p>",color=MFG_D,size=14,extra={"_margin":mt(8),"_max_width":px(288)})],pad=box(32),pad_m=box(24)) for v,l in stats]
+    return grid(cards,n,2 if n==4 else n,1)
+def cta_band(title,lead=None,cta="Bezplatný marketingový audit",url="/kontakt",aside=None):
+    left=[H(title,color=WHITE)]
+    if lead: left.append(T(f"<p>{lead}</p>",color="rgba(255,255,255,0.85)",size=18,extra={"_margin":mt(16)}))
+    btn=B(cta,url,style="primary",extra={"background_color":WHITE,"button_text_color":FG_L,"border_color":WHITE,"button_background_hover_color":"#F5F5F5","hover_color":FG_L,"button_hover_border_color":"#F5F5F5"})
+    right=[btn]+([T(f"<p>{aside}</p>",color="rgba(255,255,255,0.85)")] if aside else [])
+    inner=con([con(left,w=None,cls="upv-mw-672",extra={"_flex_size":"grow"}),con(right,d="row",d_m="row",wrap=True,g=20,align="center",w=None,extra={"_flex_size":"none"})],
+              d="row",d_t="column",g=32,justify="space-between",align="center",extra={"flex_align_items_tablet":"flex-start","flex_align_items_mobile":"flex-start"})
+    e=con([inner],bg=RED,boxed=True,pad=box(80,32),pad_m=box(64,20),cls="upv-page upv-tone-red",extra={"html_tag":"section","_title":"Výzva (CTA)"})
+    e["isInner"]=False; return e
