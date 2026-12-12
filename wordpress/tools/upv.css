@@ -195,3 +195,4 @@ body{font-family:Poppins,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothi
 .upv-by-n{font-size:14px;font-weight:500;line-height:1.375;color:#161616}.upv-by-d{margin-top:4px!important;font-size:12px;line-height:1.625}
 .upv-tip-body.upv-arrow-card::after{width:24px;height:24px;top:32px;right:32px}.upv-tip:hover .upv-tip-body::after{opacity:1;transform:translate(2px,-2px)}
 @media(max-width:767px){.upv-tip-body.upv-arrow-card::after{top:28px;right:28px}}
+.upv-pt>.elementor-widget-text-editor{flex:1 1 0%!important;min-width:0;width:auto!important}.upv-pt p{margin:0}

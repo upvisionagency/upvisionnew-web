@@ -393,7 +393,7 @@ content.append(section([header("Tipy","Tipy na online marketing z našej praxe",
 pts=[("Stratégia:","komu predávate, s akým odkazom a ako sa odlišujete"),("Kanály a rozpočet:","Google Ads, Meta, SEO, video. Ktoré zarábajú a ktoré len míňajú"),
      ("Meranie:","či GA4 a reklamné účty správne zapíšu objednávky a dopyty"),("Proces od dopytu k obchodu:","kam dopyty padajú a ako rýchlo sa obchod ozve"),("Web:","či z návštevy spraví objednávku alebo dopyt")]
 pc=[con([H(f"{i+1:02d}",tag="span",size=14,m=14,weight="600",lh=1.7,color=RED,extra={"_element_width":"auto","_flex_size":"none"}),
-         T(f'<p><strong style="color:#FAFAFA;font-weight:600">{l}</strong> {t}</p>',color=MFG_D,size=16,extra={"_flex_size":"grow"})],d="row",d_m="row",g=16,bg="rgba(38,38,38,0.5)",pad=box(16),
+         T(f'<p><strong style="color:#FAFAFA;font-weight:600">{l}</strong> {t}</p>',color=MFG_D,size=16,extra={"_flex_size":"grow"})],d="row",d_m="row",g=16,bg="rgba(38,38,38,0.5)",pad=box(16),cls="upv-pt",
          extra={"flex_wrap":"nowrap","flex_wrap_tablet":"nowrap","flex_wrap_mobile":"nowrap"}) for i,(l,t) in enumerate(pts)]
 FORM='''<form class="upv-form" method="post" novalidate>
 <input type="hidden" name="formType" value="audit"><input type="text" name="fax" class="upv-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
