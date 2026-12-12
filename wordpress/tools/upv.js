@@ -86,6 +86,7 @@ $$('.upv-reels').forEach(function(tr){
 document.addEventListener('play',function(e){var v=e.target;if(v.tagName!=='VIDEO')return;$$('.upv-reel video').forEach(function(o){if(o!==v)o.pause();});var r=v.closest('.upv-reel');if(r)r.setAttribute('data-playing','');},true);
 /* map: load only after click */
 $$('.upv-map-load').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var box=b.closest('.upv-map');if(!box)return;var q=b.getAttribute('data-q')||'Hurbanova 40, 905 01 Senica';box.innerHTML='<iframe title="Mapa kancelárie UPVISION v Senici" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=16&hl=sk&output=embed" allowfullscreen></iframe>';});});
+$$('.upv-form select').forEach(function(s){function u(){s.classList.toggle('upv-empty',!s.value)}u();s.addEventListener('change',u)});
 /* form placeholder until sending is wired */
 $$('.upv-form').forEach(function(f){f.addEventListener('submit',function(e){if(f.getAttribute('action'))return;e.preventDefault();var m=f.querySelector('.upv-msg');if(m)m.textContent='Odosielanie formulára sa ešte nastavuje.';});});
 });

@@ -401,7 +401,7 @@ FORM='''<form class="upv-form" method="post" novalidate>
 <label><span class="upv-lbl">E-mail</span><input required type="email" name="email" autocomplete="email"></label>
 <label><span class="upv-lbl">Telefón</span><input type="tel" name="phone" autocomplete="tel"></label>
 <label><span class="upv-lbl">Adresa webu</span><input name="web" type="text" placeholder="www.vasafirma.sk"></label>
-<fieldset class="upv-span upv-chips"><legend class="upv-lbl">Čo chcete vyriešiť? (môžete vybrať viac)</legend><div><label class="upv-chip"><input type="checkbox" name="goals[]" value="Viac predajov z e-shopu"><span>Viac predajov z e-shopu</span></label><label class="upv-chip"><input type="checkbox" name="goals[]" value="Viac dopytov od zákazníkov"><span>Viac dopytov od zákazníkov</span></label><label class="upv-chip"><input type="checkbox" name="goals[]" value="Prvá strana na Googli"><span>Prvá strana na Googli</span></label><label class="upv-chip"><input type="checkbox" name="goals[]" value="Silná a známa značka"><span>Silná a známa značka</span></label><label class="upv-chip"><input type="checkbox" name="goals[]" value="Nový web alebo e-shop"><span>Nový web alebo e-shop</span></label><label class="upv-chip"><input type="checkbox" name="goals[]" value="Firma s AI"><span>Firma s AI</span></label><label class="upv-chip"><input type="checkbox" name="goals[]" value="Kompletný marketing na kľúč"><span>Kompletný marketing na kľúč</span></label></div></fieldset>
+<label class="upv-span"><span class="upv-lbl">Aký výsledok potrebujete?</span><select name="goal"><option value="">Vyberte</option><option>Viac predajov z e-shopu</option><option>Viac dopytov</option><option>Silnejšia značka</option><option>Nový web</option><option>Kompletný marketing na kľúč</option><option>Iné</option></select></label>
 <label class="upv-span"><span class="upv-lbl">Čo vás na marketingu dnes najviac trápi? (nepovinné)</span><textarea name="message" rows="4"></textarea></label>
 <label class="upv-consent upv-span"><input type="checkbox" required name="privacyConsent"><span><a href="/informacna-povinnost-gdpr" target="_blank">Súhlasím so spracovaním osobných údajov na účely odpovede na dopyt.</a></span></label>
 <div class="upv-span" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px"><button type="submit">Chcem bezplatný audit</button><p class="upv-msg" role="status" style="margin:0"></p></div>
@@ -412,9 +412,9 @@ content.append(section([con([
          T("<p>Prejdeme váš marketing od stratégie po poslednú reklamu a ukážeme vám, kde strácate peniaze a dopyty. Na stretnutí dostanete zoznam konkrétnych krokov zoradených podľa dopadu. Audit robí senior špecialista spolu so zakladateľom, nie automat.</p>",color=MFG_D,size=18,extra={"_margin":mt(20)}),
          con(pc,g=12,extra={"margin":mt(40)}),
          T("<p>Termín stretnutia dohodneme pri prvom telefonáte, osobne v Senici alebo online.</p>",color=MFG_D,size=14,extra={"_margin":mt(32)})],w=45,w_t=100,w_m=100),
-    con([H("Chcem bezplatný audit",tag="h3",size=30,m=24,weight="600",lh=1.25,color=FG_D,extra={"_margin":mb(32)}),
+    con([H("Chcem bezplatný audit",tag="h3",size=30,m=24,weight="600",lh=1.25,color=FG_L,extra={"_margin":mb(32)}),
          el("widget",{"html":FORM,"_title":"Formulár audit (odosielanie doplníme)"},w="html")],
-        bg="rgba(38,38,38,0.5)",pad=box(40),pad_m=box(24),w=None,extra={"_flex_size":"grow","align_self":"flex-start"})],
+        bg="#FBFBFB",pad=box(40),pad_m=box(24),w=None,cls="upv-form-light",extra={"_flex_size":"grow","align_self":"flex-start"})],
     d="row",d_t="column",g=64,g_t=48,g_m=48)],"dark",anchor="audit",title="Bezplatný audit",cls="upv-page"))
 
 # ---------- MAP ----------

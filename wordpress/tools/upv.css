@@ -203,3 +203,11 @@ body{font-family:Poppins,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothi
 .upv-chip:hover span{border-color:rgba(255,255,255,.4)}
 .upv-chip input:checked+span{background:#EC1B35;border-color:#EC1B35;color:#fff}
 .upv-chip input:focus-visible+span{outline:2px solid #EC1B35;outline-offset:2px}
+.upv-form select{width:100%;box-sizing:border-box;height:49px;border:1px solid rgba(255,255,255,.16);border-radius:0;background-color:#202020;padding:12px 40px 12px 16px;font:400 15px/1.5 Poppins,sans-serif;color:var(--upv-fg-d);appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.upv-form select:focus{outline:none;border-color:var(--upv-red);box-shadow:0 0 0 2px rgba(236,27,53,.25)}
+.upv-form-light .upv-form .upv-lbl{color:#161616}
+.upv-form-light .upv-form input[type=text],.upv-form-light .upv-form input[type=email],.upv-form-light .upv-form input[type=tel],.upv-form-light .upv-form textarea,.upv-form-light .upv-form select{background-color:#fff;border-color:#DEDEDE;color:#161616}
+.upv-form-light .upv-form select:invalid,.upv-form-light .upv-form select.upv-empty{color:rgba(91,91,91,.7)}
+.upv-form-light .upv-form input::placeholder,.upv-form-light .upv-form textarea::placeholder{color:rgba(91,91,91,.7)}
+.upv-form-light .upv-form .upv-consent,.upv-form-light .upv-form p{color:#5B5B5B!important}
+.upv-form-light .upv-form .upv-consent a{text-decoration-color:#DEDEDE}
