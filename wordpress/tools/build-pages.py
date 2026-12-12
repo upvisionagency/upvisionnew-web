@@ -245,6 +245,159 @@ for _s in CONTENT["solutionPages"]:
     _x=next(x for x in CONTENT["solutions"] if x["slug"]==_s)
     page(f"riesenia-{_s}",_x["short"])((lambda s: lambda: solution_page(s))(_s))
 
+# ---------- PPC / Google Ads / Video ----------
+def dark_cards(items,cols="upv-dcards-2"):
+    return T(f'<div class="upv-dcards {cols}">'+"".join(items)+'</div>',extra={"_title":"Karty"})
+def tips_teaser(title):
+    return section([sheader(title,"Tipy",action=B("Všetky tipy","/tipy",style="outline",tone="light")),SC("[upv_tips_teaser]","Tipy (najnovší článok)")],"surface",title="Tipy",cls="upv-page")
+def ppc_calc():
+    def rng(name,label,mn,mx,st,val):
+        return (f'<label><span class="upv-calc-l"><span>{label}</span><span class="upv-calc-v" data-o="{name}"></span></span>'
+                f'<input type="range" name="{name}" min="{mn}" max="{mx}" step="{st}" value="{val}" aria-label="{label}"></label>')
+    return ('<div class="upv-calc"><div class="upv-calc-in">'+rng("budget","Mesačný rozpočet na reklamu",300,20000,100,1500)+rng("roas","Cieľová návratnosť (ROAS)",1,20,0.5,6)+rng("aov","Priemerná hodnota objednávky",10,500,5,60)+
+            '</div><div class="upv-calc-out"><div><p class="upv-calc-k">Odhad mesačných tržieb z reklamy</p><p class="upv-calc-rev" data-o="rev" aria-live="polite">9 000 €</p>'
+            '<p class="upv-calc-k upv-calc-k2">Približne objednávok mesačne</p><p class="upv-calc-ord" data-o="orders">150</p></div>'
+            '<p class="upv-calc-n">Orientačný výpočet. Reálnu návratnosť určíme až po audite vašich účtov a webu.</p></div></div>')
+
+@page("sluzby-ppc-reklama","PPC reklama")
+def ppc():
+    a,_=find_area("ppc-reklama")
+    tags={"google-ads":"Vyhľadávanie · Shopping · Performance Max · YouTube","meta-ads":"Kampane na predaj · Získavanie dopytov · Remarketing · Reels","chatgpt-ads":"Nový reklamný kanál"}
+    descs={"google-ads":"Buďte na prvých miestach, keď vás zákazníci hľadajú.","meta-ads":"Oslovte správnych ľudí na Facebooku a Instagrame a získajte predaje aj nové dopyty.","chatgpt-ads":"Pripravujeme aj reklamu v ChatGPT, keď bude na Slovensku dostupná."}
+    a=dict(a,items=[dict(i,desc=descs.get(i["slug"],i.get("desc","")),tags=tags.get(i["slug"],"")) for i in a["items"]])
+    pains=[("Reklama míňa peniaze, ale nepredáva","Kampane nastavíme podľa marží a cieľovej návratnosti, nie podľa počtu kliknutí."),
+           ("Neviem, ktorý kanál mi zarába","Nastavíme presné meranie konverzií, takže uvidíte výsledok každého kanála."),
+           ("Agentúra mi posiela len impresie a kliky","Reportujeme objednávky, dopyty a tržby. Čísla, ktorým rozumie aj vedenie."),
+           ("Reklamu riešim sám po večeroch","Prevezmeme ju celú a vy dostanete jeden report mesačne.")]
+    refs=section([sheader("Výsledky PPC reklamy pre našich klientov","Referencie z PPC",action=B("Všetky PPC referencie","/referencie",style="outline",tone="light")),
+                  SC('[upv_ref_cards slugs="ppc-reklamy-pre-x-bionic,ppc-kampane-pre-eshop-s-prirodnou-kozmetikou,generovanie-leadov-pre-markizy-sk" cols="3"]',"Referencie z PPC")],"white",title="Referencie z PPC",cls="upv-page")
+    refs["settings"].update({"border_border":"solid","border_width":box(1,0,0,0),"border_color":BORDER_L})
+    ch=sheader("Koľko stojí PPC reklama a čo vám prinesie?","Kalkulačka"); ch["settings"]["margin"]=mb(40); ch["settings"]["margin_mobile"]=mb(40)
+    price=con([T('<p class="upv-eb-m">Cena</p>',size=15,weight="600"),H("Správa PPC kampaní",tag="p",size=24,m=24,weight="600",lh=1.333,extra={"_margin":mt(12)}),
+               T("<p>Cenu pripravíme na mieru po bezplatnom audite.</p>",extra={"_margin":mt(8)}),
+               con([checklist(["Úvodný audit účtov zdarma","Nastavenie presného merania konverzií","Pravidelný report s tržbami","Jeden špecialista pre váš účet","Účty a dáta zostávajú vaše"],tone="light",size=14)],extra={"margin":mt(32),"_flex_size":"grow"}),
+               B("Bezplatný marketingový audit","/kontakt",extra={"align":"justify","_margin":mt(32)})],
+              bg="rgba(245,245,245,0.5)",pad=box(32),pad_m=box(32),w=px(380,"px"),w_t=100,w_m=100,extra={"_flex_size":"none"})
+    calc=con([con([T(ppc_calc(),extra={"_title":"PPC kalkulačka"})],w=None,extra={"_flex_size":"grow"}),price],d="row",d_t="column",g=24,align="stretch")
+    return [
+        page_hero([("Služby","/sluzby/"),("PPC reklama",None)],["PPC reklama,"],"ktorá sa vám vráti",
+                  "PPC reklamu na Googli, Facebooku a Instagrame riadime podľa marže, ROAS a počtu dopytov. Každý mesiac uvidíte, koľko objednávok priniesla každá investovaná suma. Pripravujeme aj reklamu v ChatGPT, keď bude na Slovensku dostupná.",
+                  actions=[B("Bezplatný audit PPC kampaní","/kontakt",lg=True),T("<p>Ozveme sa do 24 hodín · Google Partner · 4,8 na Clutch</p>",color=MFG_D,size=14,extra={"_element_width":"auto"})],
+                  eyebrow_text="PPC reklama",aside=[trust_badges()],
+                  children=[stats_row([("1 166 %","priemerný mesačný ROAS (Annemarie Börlind)"),("+440 %","nákupov z PPC (X-BIONIC)"),("190+","dopytov mesačne (Markízy)")])]),
+        section([sheader("PPC reklama na Googli, sociálnych sieťach aj v AI","Čo pre vás spravujeme","Kanály plánujeme spolu, aby sa navzájom posilňovali a rozpočet išiel tam, kde prináša najviac."),service_tiles(a)],"light",title="Čo spravujeme",cls="upv-page"),
+        solutions_explorer("Riešenia","Čo chcete dosiahnuť?","PPC reklama je väčšinou jedna časť riešenia. Vyberte svoj cieľ a ukážeme vám, ako ho spojíme s ďalšími službami."),
+        section([sheader("Riešenia podľa odvetvia","Odvetvia"),industries_grid(compact=True)],"surface",title="Odvetvia",cls="upv-page"),
+        section([sheader("Platíte za reklamu, ale nevidíte výsledky","Poznáte to?","S týmito situáciami k nám klienti prichádzajú najčastejšie. Všetky sa dajú vyriešiť.",tone="dark"),
+                 dark_cards([f'<div class="upv-dcard"><p class="upv-dcard-q">„{q}“</p><p class="upv-dcard-a"><span></span>{x}</p></div>' for q,x in pains])],"dark",title="Poznáte to?",cls="upv-page"),
+        section([sheader("Ako prebieha správa PPC kampaní","Ako spolupracujeme"),process_steps([("Audit a ciele","Prejdeme vaše účty, web a konkurenciu. Pomenujeme ciele a KPI."),("Stratégia a meranie","Navrhneme kanály, rozpočty a nastavíme presné meranie konverzií."),
+                 ("Spustenie kampaní","Pripravíme reklamy, publiká a kreatívy a kampane spustíme."),("Optimalizácia a reporting","Kampane priebežne ladíme a pravidelne vám reportujeme výsledky.")])],"light",title="Ako spolupracujeme",cls="upv-page"),
+        refs,
+        section([ch,calc],"light",title="Kalkulačka",cls="upv-page"),
+        section([sheader("Reklama najlepšie funguje v tíme","Celý ekosystém"),services_ecosystem("ppc-reklama")],"white",title="Celý ekosystém",cls="upv-page"),
+        tips_teaser("Tipy a návody k PPC reklame"),
+        faq_section("Časté otázky o PPC reklame",CONTENT["faq"]["ppcFaq"]),
+        contact_section("Pozrieme sa na vaše kampane zadarmo","Pošlite adresu webu a do 24 hodín sa ozveme s termínom auditu.",variant="short"),
+    ]
+
+@page("sluzby-google-ads","Google Ads")
+def google_ads():
+    types=[("Vyhľadávanie","Textové reklamy pri výsledkoch Googlu presne vtedy, keď niekto hľadá vašu službu alebo produkt."),("Nákupy (Shopping)","Produkty s cenou a fotkou priamo vo výsledkoch. Nevyhnutnosť pre každý e-shop."),
+           ("Performance Max","Jedna kampaň naprieč Googlom, YouTube, Gmailom aj mapami, riadená podľa vašich cieľov."),("YouTube","Video reklamy, ktoré budujú povedomie a pripomínajú značku ľuďom, ktorí sa už zaujímali."),
+           ("Remarketing","Oslovíme ľudí, ktorí boli na webe, ale nenakúpili. Najlacnejšie predaje sú od tých, čo vás už poznajú."),("Lokálne kampane","Reklama v mapách a pri hľadaní „v okolí“ pre firmy, ktoré obsluhujú konkrétny región.")]
+    inc=[("Search","Audit účtu zdarma","Pred začatím vám ukážeme, kde dnes unikajú peniaze."),("Target","Presné meranie konverzií","Nastavíme, aby ste videli objednávky a dopyty, nielen kliknutia."),
+         ("BarChart3","Kampane podľa marží","Rozpočet ide tam, kde sa vracia najviac."),("Gauge","Priebežná optimalizácia","Kampane ladíme pravidelne, nie raz za štvrťrok."),
+         ("FileText","Zrozumiteľný report","Pravidelne vidíte tržby, dopyty a ďalšie kroky."),("UserRound","Jeden špecialista","Človek, ktorý pozná vašu firmu a odpovedá na otázky.")]
+    checks=["Štruktúra kampaní a kľúčové slová, na ktoré platíte zbytočne","Meranie konverzií v Google Ads a GA4","Nastavenie Performance Max a Shopping kampaní","Odhad, koľko rozpočtu dnes odchádza bez výsledku"]
+    tgrid='<div class="upv-types">'+"".join(f'<div><span class="upv-types-n">{i+1:02d}</span><h3>{t}</h3><p>{d}</p></div>' for i,(t,d) in enumerate(types))+'</div>'
+    audit=con([con([H("Čo skontrolujeme v bezplatnom audite Google Ads"),con([B("Bezplatný audit Google Ads a merania","/kontakt")],d="row",d_m="row",extra={"margin":mt(32)})],w=None,extra={"_flex_size":"grow","width":px(47.6,"%"),"width_tablet":px(100,"%"),"width_mobile":px(100,"%")}),
+               con([checklist(checks,tone="light",size=18)],bg=WHITE,pad=box(40),pad_m=box(24),w=None,extra={"_flex_size":"grow","width":px(52.4,"%"),"width_tablet":px(100,"%"),"width_mobile":px(100,"%")})],
+              d="row",d_t="column",g=64,g_t=40,g_m=40,align="center",extra={"flex_align_items_tablet":"stretch"})
+    practice=T('<div class="upv-gpr"><div><p class="upv-gpr-eb">Z praxe</p><p class="upv-gpr-v">1 166 %</p><p class="upv-gpr-l">priemerná mesačná návratnosť reklamy</p></div>'
+               '<p class="upv-gpr-t">E-shop Annemarie Börlind s prírodnou kozmetikou zvýšil ročné výnosy až o 42 % vďaka vyladeným PPC kampaniam.</p>'
+               '<a href="/referencia/ppc-kampane-pre-eshop-s-prirodnou-kozmetikou/">Celá referencia →</a></div>',extra={"_title":"Z praxe"})
+    return [
+        page_hero([("Služby","/sluzby/"),("PPC reklama","/sluzby/ppc-reklama/"),("Google Ads",None)],["Google Ads: buďte prví,"],"keď vás zákazníci hľadajú",
+                  "Ako certifikovaný Google Partner spravujeme Google Ads kampane vo vyhľadávaní, Shoppingu, Performance Max aj na YouTube. Rozpočet posielame tam, kde prináša objednávky, nie tam, kde prináša kliky.",
+                  actions=audit_actions("Bezplatný audit Google Ads a merania"),eyebrow_text="PPC reklama · Google Ads",aside=[trust_badges()],
+                  children=[stats_row([("+31 %","konverzií pre chirurgické centrum Proktovena"),("21 500+",'<a href="/referencia/ppc-kampane-pre-eshop-s-prirodnou-kozmetikou/">objednávok pre Annemarie Börlind</a>'),("30+","kontaktov mesačne pre OKMONT")])]),
+        section([sheader("Typy kampaní v Google Ads, ktoré spravujeme","Čo spravujeme","Nespúšťame všetko naraz. Vyberieme kombináciu, ktorá sa najrýchlejšie vráti práve vašej firme."),T(tgrid,extra={"_title":"Typy kampaní"})],"light",title="Typy kampaní",cls="upv-page"),
+        section([sheader("Čo zahŕňa správa Google Ads","Čo dostanete",tone="dark"),
+                 dark_cards([f'<div class="upv-dcard upv-dcard-i">{icon(i)}<h3>{t}</h3><p>{d}</p></div>' for i,t,d in inc],"upv-dcards-3")],"dark",title="Čo dostanete",cls="upv-page"),
+        section([audit],"light",title="Audit",cls="upv-page"),
+        section([practice],"white",title="Z praxe",cls="upv-page"),
+        faq_section("Časté otázky o Google reklame",CONTENT["faq"]["googleAdsFaq"]),
+        related_cards("Google Ads funguje najlepšie v kombinácii",[{"slug":"meta-ads","name":"Meta Ads","desc":"Oslovte ľudí, ktorí vás ešte nehľadajú."},{"slug":"seo","name":"SEO a AI vyhľadávanie","desc":"Pozície na Googli aj bez platenia za kliknutie."},{"slug":"weby-a-eshopy","name":"Weby a e-shopy","desc":"Web, ktorý z návštevy spraví objednávku."}]),
+        cta_band("Platíte za Google Ads a neviete, čo vám prinášajú?","Do 24 hodín sa ozveme a dohodneme audit.",cta="Chcem audit Google Ads"),
+    ]
+
+REELS="reklama-okmont-vyska,reklama-solo-spirits,reklama-proktovena-1,reklama-akupiercing,reklama-okmont-morava,reklama-henima"
+MORE="reklama-annemarie-borlind-makeup,reklama-ns-pro,reklama-ziza,reklama-annemarie-borlind-telove-maslo,reklama-markizy,reklama-proktovena-2"
+@page("sluzby-video-reklamy","Video reklamy")
+def video_reklamy():
+    reasons=[("Natáčame tam, kde sa deje váš biznis.","Pre Markízy sú to zábery priamo z montáže."),("Video vzniká pre reklamu, nie pre archív.","Formát, dĺžku a prvé sekundy prispôsobíme Reels a Stories."),("Meriame dosah aj dopyty.","Každé video má v reporte svoj výsledok.")]
+    return [
+        page_hero([("Služby","/sluzby/"),("Video reklamy",None)],["Video reklamy,"],"ktoré si ľudia naozaj pozrú",
+                  "Video reklamy a Reels robíme od začiatku do konca: nápad, scenár, natáčanie, strih a reklamná kampaň. Jeden tím, takže video vzniká rovno pre reklamu a meriame, čo prinieslo.",
+                  actions=audit_actions("Chcem návrh videa pre moju firmu"),eyebrow_text="Video reklamy a Reels",
+                  children=[stats_row([("1 136 834","celkový dosah 12 videí"),("214 624","ľudí jedno video pre OKMONT"),("409 873","impresií jedného Reels pre Akupiercing")])]),
+        section([sheader("Reels, ktoré zaujali","Reels",action=B("Všetky video reklamy","/reklamy",style="outline",tone="dark"),tone="dark"),SC(f'[upv_videos slugs="{REELS}"]',"Reels"),
+                 H("Ďalšie kampane",tag="h3",size=24,m=24,weight="600",lh=1.333,color=FG_D,extra={"_margin":{"unit":"px","top":"80","right":"0","bottom":"32","left":"0","isLinked":False}}),
+                 SC(f'[upv_videos slugs="{MORE}"]',"Ďalšie kampane")],"deep",title="Reels",cls="upv-page"),
+        section([sheader("Prečo video od nás funguje v reklame"),T('<div class="upv-reasons">'+"".join(f'<div><h3>{t}</h3><p>{d}</p></div>' for t,d in reasons)+'</div>',extra={"_title":"Prečo"})],"white",title="Prečo video",cls="upv-page"),
+        section([sheader("Ako vzniká video reklama","Ako to robíme"),process_steps([("Nápad","Vymyslíme koncept a scenár, ktorý zaujme v prvých sekundách."),("Natáčanie","Natočíme video u vás alebo v štúdiu, s vlastnou technikou."),
+                 ("Strih a titulky","Strihneme vo formáte pre Reels, TikTok aj reklamy, s titulkami."),("Reklama","Video spustíme ako reklamu a sledujeme dosah aj výsledky.")])],"light",title="Ako to robíme",cls="upv-page"),
+        faq_section("Časté otázky o video reklame",CONTENT["faq"]["videoFaq"]),
+        cta_band("Máte produkt, ktorý treba ukázať?","Navrhneme prvé video a plán kampane.",cta="Chcem návrh videa"),
+    ]
+
+@page("reklamy","Video reklamy a Reels")
+def reklamy():
+    return [
+        page_hero([("Video reklamy a Reels",None)],["Video reklamy a Reels,"],"ktoré si ľudia pozrú",
+                  "Celkový dosah 12 videí, ktoré sme natočili a spustili ako reklamu: 1 136 834. Pri každom vidíte skutočný dosah a počet impresií z reklamného účtu."),
+        section([SC(f'[upv_videos slugs="{REELS},{MORE}" layout="grid" dense="1"]',"Video kampane")],"deep",title="Video kampane",cls="upv-page"),
+        cta_band("Chcete video, ktoré predáva?","Napíšte nám, čo chcete predať. Do 24 hodín sa ozveme a navrhneme scenár, natáčanie aj kampaň.",
+                 aside='<a href="/sluzby/video-reklamy/" class="upv-cta-link">Video reklamy a Reels</a>'),
+    ]
+
+@page("riesenia-kompletny-marketing-na-kluc","Kompletný marketing na kľúč")
+def turnkey():
+    t=CONTENT["turnkey"]
+    aud='<ul class="upv-aud">'+"".join(f'<li>{x}</li>' for x in t["audience"]["items"])+'</ul>'
+    tk=""
+    for i,x in enumerate(t["takeover"]):
+        body=f'<span class="upv-tk-top"><span class="upv-tk-n" aria-hidden="true">{i+1:02d}</span>{icon("ArrowUpRight") if x.get("area") else ""}</span><h3>{x["t"]}</h3><p>{x["d"]}</p>'
+        tk+=f'<li><a class="upv-tk" href="/sluzby/{x["area"]}/">{body}</a></li>' if x.get("area") else f'<li><div class="upv-tk">{body}</div></li>'
+    rv=t["review"]
+    quote=(f'<figure class="upv-qcard"><blockquote>„{rv["quote"]}“</blockquote><figcaption><p class="upv-qn" translate="no">{rv["name"]}</p><p class="upv-qr">{rv["role"]}</p><p class="upv-qv">Overená recenzia na Clutch</p></figcaption></figure>')
+    return [
+        page_hero([("Riešenia","/riesenia/"),(t["title"],None)],[t["title"]],None,t["lead"],actions=audit_actions(note="Ozveme sa do 24 hodín. Bez záväzkov.")),
+        section([sheader(t["audience"]["title"],"Pre koho to je"),T(aud,extra={"_title":"Pre koho"})],"white",title="Pre koho to je",cls="upv-page"),
+        section([sheader("Čo prevezmeme"),T(f'<ul class="upv-tks">{tk}</ul>',extra={"_title":"Čo prevezmeme"})],"surface",title="Čo prevezmeme",cls="upv-page"),
+        section([sheader("Prvých 90 dní",tone="dark"),process_steps([(x["title"],x["text"]) for x in t["steps"]],tone="dark")],"dark",title="Prvých 90 dní",cls="upv-page"),
+        section([sheader("Čo dostanete každý mesiac"),checklist(t["monthly"],tone="light",size=18)],"white",title="Každý mesiac",cls="upv-page"),
+        section([sheader("Ako to vyzerá u klientov",tone="dark"),proof_cards(t["proofs"]),T(quote,extra={"_title":"Recenzia","_margin":mt(12)})],"soft",title="Ako to vyzerá u klientov",cls="upv-page"),
+        faq_section("Časté otázky o marketingu na kľúč",t["faq"]),
+        cta_band(t["closing"]["title"],t["closing"]["lead"]),
+    ]
+
+@page("tipy-caste-otazky","Časté otázky")
+def caste_otazky():
+    f=CONTENT["faq"]; tops=f["faqTopics"]; allq=f["faqAll"]
+    nav='<nav aria-label="Témy" class="upv-ftn"><p>Témy</p><ul>'+"".join(f'<li><a href="#{x["k"]}">{x["l"]}<span>{sum(1 for q in allq if q["topic"]==x["k"])}</span></a></li>' for x in tops)+'</ul></nav>'
+    secs="".join(f'<section id="{x["k"]}" class="upv-fts"><h2>{x["l"]}</h2>{faq_list([q for q in allq if q["topic"]==x["k"]],open_=-1)}</section>' for x in tops)
+    body=T(f'<div class="upv-ft">{nav}<div class="upv-ft-main">{secs}</div></div>',extra={"_title":"Otázky podľa tém"})
+    C=CONTACT
+    dark=con([con([H("Nenašli ste odpoveď?",color=FG_D),T("<p>Zavolajte nám alebo napíšte. Odpovieme vám do 24 hodín.</p>",color=MFG_D,extra={"_margin":mt(8)})],w=None),
+              con([T(f'<p><a href="{C["phoneHref"]}" class="upv-ft-ph">{C["phone"]}</a></p>',color=FG_D,size=20,weight="600",extra={"_element_width":"auto"}),B("Napíšte nám","/kontakt")],d="row",d_m="row",wrap=True,g=16,align="center",w=None)],
+             d="row",d_t="column",g=24,justify="space-between",align="center",extra={"flex_align_items_tablet":"flex-start","flex_align_items_mobile":"flex-start"})
+    return [
+        page_hero([("Tipy","/tipy/"),("Časté otázky",None)],["Časté otázky"],"o online marketingu","Prehľadne a zrozumiteľne o PPC reklame, Googli, sociálnych sieťach, remarketingu aj meraní výsledkov. Ak tu odpoveď nenájdete, radi vám ju povieme osobne."),
+        section([body],"light",title="Otázky",cls="upv-page"),
+        section([dark],"dark",title="Nenašli ste odpoveď?",cls="upv-page"),
+    ]
+
 if __name__=="__main__":
     out=sys.argv[1]; want=sys.argv[2:] or list(PAGES)
     os.makedirs(out,exist_ok=True)
