@@ -1,4 +1,5 @@
 import { bindShortWords, bindShortWordsInHtml } from "@/lib/typography";
+import { sanitizeInlineHtml } from "@/lib/safe-html";
 import type { ArticleBlock } from "@/content/articles";
 import { SectionHeading } from "@/components/site/ui";
 import { responsive } from "@/lib/image";
@@ -23,14 +24,14 @@ export function LongformBody({ blocks }: { blocks: ArticleBlock[] }) {
     <div className="text-lg leading-relaxed">
       {blocks.map((block, index) => {
         if (block.t === "p") return block.html
-          ? <p key={index} className={`mt-6 text-foreground/85 ${rich}`} dangerouslySetInnerHTML={{ __html: bindShortWordsInHtml(block.html) }} />
+          ? <p key={index} className={`mt-6 text-foreground/85 ${rich}`} dangerouslySetInnerHTML={{ __html: bindShortWordsInHtml(sanitizeInlineHtml(block.html)) }} />
           : <p key={index} className="mt-6 text-foreground/85"><InlineText text={block.text} /></p>;
         if (block.t === "h2") return <SectionHeading key={index} className="mt-14">{block.text}</SectionHeading>;
         if (block.t === "h3") return <h3 key={index} className="mt-10 text-2xl font-semibold leading-snug">{block.text}</h3>;
         if (block.t === "ul" || block.t === "ol") {
           const List = block.t === "ul" ? "ul" : "ol";
           return <List key={index} className={`mt-6 space-y-3 pl-6 marker:text-primary ${block.t === "ul" ? "list-disc" : "list-decimal"}`}>{block.items.map((item, i) => block.html?.[i]
-            ? <li key={i} className={rich} dangerouslySetInnerHTML={{ __html: bindShortWordsInHtml(block.html[i]!) }} />
+            ? <li key={i} className={rich} dangerouslySetInnerHTML={{ __html: bindShortWordsInHtml(sanitizeInlineHtml(block.html[i]!)) }} />
             : <li key={i}><InlineText text={item} /></li>)}</List>;
         }
         if (block.t === "quote") return <blockquote key={index} className="my-12 border-l-4 border-primary pl-8 text-2xl font-semibold leading-snug">{block.text}</blockquote>;
