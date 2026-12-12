@@ -92,10 +92,8 @@ $$('.upv-faqs').forEach(function(root){
  var items=$$('.upv-fq',root);
  items.forEach(function(it){var b=it.querySelector('.upv-fq-b');b.addEventListener('click',function(){var open=it.hasAttribute('data-open');items.forEach(function(o){o.removeAttribute('data-open');o.querySelector('.upv-fq-b').setAttribute('aria-expanded','false');});if(!open){it.setAttribute('data-open','');b.setAttribute('aria-expanded','true');}});});
 });
-/* map: until the cookie bar exists, load the map automatically when it scrolls near */
-(function(){var boxes=$$('.upv-map-load');if(!boxes.length)return;var go=function(b){if(!b.isConnected)return;b.click();};
- if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);go(e.target);}});},{rootMargin:'600px'});boxes.forEach(function(b){io.observe(b);});}
- else boxes.forEach(go);})();
+/* map: until the cookie bar exists, load the map right away (the iframe itself is lazy) */
+$$('.upv-map-load').forEach(function(b){b.click();});
 /* video ad cards: create the <video> only on play, one at a time */
 var upvPlaying=null;
 $$('.upv-vc').forEach(function(f){var b=f.querySelector('.upv-vc-btn');if(!b)return;b.addEventListener('click',function(){var v=document.createElement('video');v.src=f.getAttribute('data-src');v.poster=f.getAttribute('data-poster')||'';v.controls=true;v.autoplay=true;v.playsInline=true;v.setAttribute('preload','none');
