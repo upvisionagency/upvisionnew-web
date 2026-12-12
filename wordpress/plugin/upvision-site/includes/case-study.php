@@ -154,7 +154,7 @@ function upv_article_body(string $html): string {
             }
         }
     }
-    $fig = '<figure\b[^>]*>(?:(?!</figure>).)*</figure>';
+    $fig = '<figure\b(?![^>]*wp-block-table)[^>]*>(?:(?!</figure>|<table).)*</figure>';
     $html = preg_replace('~(' . $fig . ')\s*(' . $fig . ')~isu', '<div class="upvt-pair">$1$2</div>', $html);
     return '<div class="upvt-prose">' . $html . '</div>' . $sources;
 }
