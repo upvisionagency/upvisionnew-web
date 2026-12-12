@@ -160,14 +160,14 @@ hero_text=con([
          T('<p><a href="/referencie">Pozrieť výsledky klientov</a></p>',color=MFG_D,size=16,cls="upv-quiet")],
         d="row",d_m="row",g=24,g_m=16,align="center",wrap=True,extra={"margin":mt(40)}),
     T("<p>Ozveme sa do 24 hodín. Bez záväzkov.</p>",color=MFG_D,size=14,extra={"_margin":mt(16)}),
-],w=53,w_t=100,w_m=100,cls="upv-rise upv-rise-1")
+],w=50,w_t=100,w_m=100,cls="upv-rise upv-rise-1")
 clutch=glow_panel([
     IMG(asset("wf/21a8b6e8364658e249407cd83bd0d521.png"),"Clutch",extra={"width":px(128),"height":px(36),"object-fit":"contain","align":"left"}),
     con([H('<span class="upv-count-n">4,8</span><span style="font-size:14px;font-weight:400;color:#A4A4A4;margin-left:4px">/ 5</span> <span style="color:#EC1B35;font-size:13px;letter-spacing:1px;margin-left:6px">★★★★★</span>',
            tag="p",size=20,m=20,weight="600",lh=1,color=FG_D,cls="upv-count"),
          T("<p>8 recenzií</p>",color=MFG_D,size=14,extra={"_margin":mt(8)})])
 ],pad=box(24),pad_m=box(20),extra={"justify_content":"space-between","flex_justify_content":"space-between","min_height":px(144)})
-google=glow_panel([IMG(asset("partners/google-partner-dark.png"),"Google Partner",extra={"align":"center","width":px(100,"%"),"height":px(128),"object-fit":"contain"})],
+google=glow_panel([IMG(asset("partners/google-partner-dark.png"),"Google Partner",cls="upv-gp",extra={"align":"center","width":px(100,"%"),"height":px(128),"object-fit":"contain"})],
                   pad=box(16),pad_m=box(12),extra={"flex_justify_content":"center","flex_align_items":"center","min_height":px(144)})
 trust=con([grid([clutch,google],2,2,1)],w=None,extra={"_flex_size":"grow","flex_justify_content":"flex-end","align_self":"flex-end"},cls="upv-rise upv-rise-2")
 stats=[("fas fa-chart-line","1 166 %","priemerný mesačný ROAS pre e-shop Annemarie Börlind"),("fas fa-inbox","190+","dopytov mesačne pre Markízy"),
@@ -187,7 +187,7 @@ gallery=el("widget",{"wp_gallery":[{"id":"","url":asset(f"clients/client-supplie
 logo_band=con([con([gallery],boxed=True,pad=box(0,32),pad_m=box(0,20))],bg="rgba(38,38,38,0.6)",cls="upv-glass",pad=box(24,0),pad_m=box(16,0))
 hero_inner=con([
     h1,
-    con([hero_text,trust],d="row",d_t="column",g=80,g_t=40,g_m=40,justify="space-between",align="flex-end",
+    con([hero_text,trust],d="row",d_t="column",g=104,g_t=40,g_m=40,justify="space-between",align="flex-end",
         extra={"margin":mt(40),"flex_align_items_tablet":"stretch"}),
     grid(stat_cards,4,2,1,extra={"margin":mt(80)}),
     T("<p>Bratislava a Senica · od roku 2015 · Slovensko, Česko, Chorvátsko · Google Partner · marketing aj vývoj v jednom tíme</p>",color=MFG_D,size=14,extra={"_margin":mt(24)}),
@@ -332,7 +332,7 @@ content.append(section([
               con([B("Bezplatný marketingový audit","#audit")],extra={"margin":mt(32)}),
               T('<p>Vaše odvetvie tu nie je? <a href="/kontakt">Napíšte nám aj tak.</a></p>',size=14,cls="upv-quiet-l",extra={"_margin":mt(16)})],
              w=px(340,"px"),w_t=100,w_m=100,extra={"_flex_size":"none"} ),
-         con([grid(ind_cards,3,2,1)],w=None,extra={"_flex_size":"grow"})],d="row",d_t="column",g=48,align="flex-start",extra={"flex_align_items_tablet":"stretch"})
+         con([grid(ind_cards,3,2,1)],w=None,extra={"_flex_size":"grow"})],d="row",d_t="column",g=48,align="center",extra={"flex_align_items_tablet":"stretch"})
 ],"surface",title="Odvetvia",cls="upv-page"))
 
 # ---------- TESTIMONIALS ----------
