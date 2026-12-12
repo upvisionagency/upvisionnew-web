@@ -5,6 +5,11 @@ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
 function ready(f){if(document.readyState!=='loading')f();else document.addEventListener('DOMContentLoaded',f);}
 ready(function(){
+/* typesetting: a preposition or one-letter word never ends a line; e-shop and thousands stay together */
+(function(){var W="bez|cez|do|ku|kvôli|medzi|mimo|na|nad|namiesto|napriek|naprieč|okolo|okrem|oproti|od|po|pod|podľa|pomocou|popri|pozdĺž|počas|pred|pre|pri|prostredníctvom|proti|skrz|so|spod|spomedzi|spoza|vedľa|vo|vrátane|vďaka|za|zo|znad".split("|").sort(function(a,b){return b.length-a.length}).join("|");
+var re;try{re=new RegExp("(^|[^\\p{L}\\p{N}])("+W+"|\\p{L}) ","giu")}catch(e){return}
+function bind(t){var o=t.replace(/\be-(?=shop)/gi,function(p){return p.slice(0,-1)+"\u2011"});if(o.indexOf(" ")<0)return o;o=o.replace(/(\d) (?=\d{3}(?!\d))/g,"$1\u00a0");for(var p="";p!==o;){p=o;o=o.replace(re,"$1$2\u00a0")}return o}
+$$('[data-elementor-type]').forEach(function(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;return p&&/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(p.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),n,a=[];while(n=w.nextNode())a.push(n);a.forEach(function(n){var v=n.nodeValue;if(v&&v.trim()){var b=bind(v);if(b!==v)n.nodeValue=b}})});})();
 /* cursor glow */
 $$('.upv-glow').forEach(function(el){
  el.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var b=el.getBoundingClientRect();el.style.setProperty('--gx',(e.clientX-b.left)+'px');el.style.setProperty('--gy',(e.clientY-b.top)+'px');el.dataset.glow='on';});

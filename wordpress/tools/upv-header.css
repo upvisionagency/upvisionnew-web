@@ -40,7 +40,7 @@
 .upvh-lm a:hover{background:#F5F5F5}
 .upvh-lm b{font-weight:500}.upvh-lm span span{color:#5B5B5B}
 .upvh-lm svg{color:#EC1B35}
-.upvh-burger{display:none;margin-left:auto;padding:8px!important;color:var(--fg)!important;line-height:0}
+.upvh .upvh-burger{display:none;margin-left:auto;padding:8px!important;color:var(--fg)!important;line-height:0}
 .upvh-burger svg{width:24px;height:24px}
 /* mega panels */
 .upvh-mega{position:fixed;left:0;right:0;bottom:0;top:89px;overflow-y:auto;overscroll-behavior:contain;background:#fff;color:#161616;display:none;z-index:49}
@@ -92,7 +92,7 @@
 .upvh-lrow button[aria-pressed=true]{background:#161616!important;color:#F9F9F9!important}
 .upvh-phone{margin-top:24px;display:block;text-align:center;font-size:14px;color:#5B5B5B!important}
 .upvh[data-mob] .upvh-mob{display:block}
-@media(max-width:1023px){.upvh-nav,.upvh-right{display:none}.upvh-burger{display:block}.upvh-mega{display:none!important}}
+@media(max-width:1023px){.upvh-nav,.upvh-right{display:none}.upvh .upvh-burger{display:block}.upvh-mega{display:none!important}}
 @media(max-width:639px){.upvh-in{padding:0 20px}.upvh-logo svg{height:36px}}
 @media(prefers-reduced-motion:reduce){.upvh *{transition:none!important}}
 body.upvh-lock{overflow:hidden}

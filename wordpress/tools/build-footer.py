@@ -32,7 +32,8 @@ CSS='''
 .upvf-bot button{font:inherit;color:inherit;background:none!important;border:0;padding:0;cursor:pointer;transition:color .2s}
 .upvf-badges{opacity:1}.upvf-badges img{height:24px!important;width:auto!important;opacity:.8;filter:brightness(0) invert(1)}
 .upvf-badges .upvf-sep{width:1px;height:20px;background:rgba(255,255,255,.11)}
-@media(min-width:640px){.upvf-cols{grid-template-columns:repeat(4,minmax(0,1fr))}.upvf-bot{flex-direction:row;align-items:center;justify-content:space-between}}
+.upvf-top-btn{position:fixed;right:20px;bottom:20px;z-index:40;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:#EC1B35!important;color:#fff!important;border:0;border-radius:0;padding:0;cursor:pointer;transition:background-color .2s}.upvf-top-btn[hidden]{display:none}.upvf-top-btn:hover{background:#D6182F!important}
+@media(min-width:640px){.upvf-top-btn{right:32px;bottom:32px}.upvf-cols{grid-template-columns:repeat(4,minmax(0,1fr))}.upvf-bot{flex-direction:row;align-items:center;justify-content:space-between}}
 @media(min-width:1024px){.upvf-top{flex-direction:row;gap:64px}.upvf-brand{width:300px;flex-shrink:0}}
 '''
 areas=[a for g in D["groups"] for a in g["areas"]]
@@ -49,6 +50,8 @@ TOP=(f'<style>{CSS}</style><div class="upvf"><div class="upvf-top"><div class="u
      f'<div class="upvf-soc">{soc}</div></div><div class="upvf-cols">{cols}</div></div></div>')
 BOT=('<div class="upvf"><div class="upvf-bot"><p>© <span class="upvf-year">2026</span> UPVISION s.r.o. · Certifikovaný Google Partner · 4,8 na Clutch</p>'
      '<div><a href="/informacna-povinnost-gdpr">GDPR</a><a href="/cookies">Cookies</a><button type="button" class="upvf-cookie">Nastavenia cookies</button></div></div></div>'
+     '<button type="button" class="upvf-top-btn" aria-label="Späť na začiatok" title="Späť na začiatok" hidden><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>'
+     '<script>(function(){var b=document.querySelector(".upvf-top-btn");if(!b)return;document.body.appendChild(b);function u(){b.hidden=!(scrollY>400)}u();addEventListener("scroll",u,{passive:true});b.addEventListener("click",function(){scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})})})();</script>'
      '<script>document.querySelectorAll(".upvf-year").forEach(function(e){e.textContent=new Date().getFullYear()})</script>')
 def px(v,u="px"): return {"unit":u,"size":v,"sizes":[]}
 def box(t,r,b,l): return {"unit":"px","top":str(t),"right":str(r),"bottom":str(b),"left":str(l),"isLinked":False}

@@ -31,7 +31,7 @@ sol=('<div class="upvh-sol"><div><p class="upvh-cat">Podľa cieľa</p><ul class=
      +'</ul></div><div><p class="upvh-cat">Podľa odvetvia</p><ul class="upvh-grid">'
      +"".join(card("/kontakt?odvetvie="+e(i["name"]).replace(" ","+"),"ind:"+i["name"],e(i["long"])) for i in D["industries"])
      +'</ul></div></div>')
-CH=ic("ChevronDown")
+CH=ic("ChevronDown").replace('stroke-width="1.5"','stroke-width="2"')
 LANGS=[("SK","Slovenčina"),("CZ","Čeština"),("EN","English"),("UA","Українська")]
 lang=('<div class="upvh-lang"><button type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Jazyk: SK">SK'+CH+'</button><div class="upvh-lm" role="menu">'
       +"".join(f'<a role="menuitem" href="#" data-lang="{c}"><span><b translate="no">{c}</b> <span>{n}</span></span>{ic("Check") if c=="SK" else ""}</a>' for c,n in LANGS)+'</div></div>')
@@ -46,7 +46,7 @@ mob=(f'<div class="upvh-mob"><div class="upvh-mob-in">'
      f'<a class="upvh-btn" href="/kontakt">Bezplatný audit</a>'
      '<div class="upvh-lrow" role="group" aria-label="Jazyk">'+"".join(f'<button type="button" aria-pressed="{"true" if l=="SK" else "false"}" data-lang="{l}">{l}</button>' for l,_ in LANGS)+'</div>'
      f'<a class="upvh-phone" href="{c["phoneHref"]}">{e(c["phone"])}</a></div></div>')
-burger_open=ic("Menu"); burger_close=ic("X")
+burger_open=ic("Menu").replace('stroke-width="1.5"','stroke-width="2"'); burger_close=ic("X").replace('stroke-width="1.5"','stroke-width="2"')
 HTML=(f'<style>{CSS}</style><div class="upvh" data-tone="dark"><div class="upvh-strip" aria-hidden="true"></div><div class="upvh-bar"><div class="upvh-in">'
       f'<a class="upvh-logo" href="/" aria-label="UPVISION – domov">{LOGO}</a>'
       f'<nav class="upvh-nav" aria-label="Hlavné menu">'
