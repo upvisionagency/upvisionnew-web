@@ -22,6 +22,7 @@ function upv_icon(string $name, int $size = 20, string $cls = ''): string {
         'arrow-up-right' => '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
         'arrow-right' => '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
         'chevron-right' => '<path d="m9 18 6-6-6-6"/>',
+        'chevron-left' => '<path d="m15 18-6-6 6-6"/>',
         'user' => '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
     ][$name] ?? '';
     return '<svg class="' . esc_attr($cls) . '" xmlns="http://www.w3.org/2000/svg" width="' . $size . '" height="' . $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' . ($name === 'user' ? '1.5' : '2') . '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $p . '</svg>';

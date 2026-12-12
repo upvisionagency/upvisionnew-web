@@ -340,3 +340,36 @@ def cta_band(title,lead=None,cta="Bezplatný marketingový audit",url="/kontakt"
               d="row",d_t="column",g=32,justify="space-between",align="center",extra={"flex_align_items_tablet":"flex-start","flex_align_items_mobile":"flex-start"})
     e=con([inner],bg=RED,boxed=True,pad=box(80,32),pad_m=box(64,20),cls="upv-page upv-tone-red",extra={"html_tag":"section","_title":"Výzva (CTA)"})
     e["isInner"]=False; return e
+CLUTCH_Q={"leads":("PPC kampaň bola veľmi úspešná. Počet dopytov stúpol o 400 %. Kvalita dopytov je tiež veľmi dobrá.","Barbora Kalčoková","Head of Marketing, Gepard Finance"),
+ "demand":("Dopyt nám stúpol o 50 %. Spolupráca bola rýchla a transparentná.","Matej Kratochvíl","CEO, Fashion Sound"),
+ "promises":("Vždy splnili, čo sľúbili, a vďaka tomu sme si vybudovali úprimný pracovný vzťah.","Peter Drinka","riaditeľ, Maslen"),
+ "design":("Zákazníkom sa dizajn veľmi páči a dostali sme veľa pozitívnych reakcií.","Lenka Macova","majiteľka, Pralinkovo s.r.o."),
+ "tasks":("Všetky úlohy zvládli výborne, vždy pomôžu a problémy riešia rýchlo.",None,"Marketing & Communications Specialist, Adecco Croatia"),
+ "communication":("V porovnaní s inými dodávateľmi, s ktorými sme pracovali, UPVISION vynikal v komunikácii.",None,"Konateľ, predajca strešných krytín")}
+def quote_block(keys,summary=True):
+    cards=[]
+    for k in keys:
+        q,n,r=CLUTCH_Q[k]
+        cap=([H(n,tag="p",size=16,m=16,weight="600",lh=1.375,color=FG_D),T(f"<p>{r}</p>",color=MFG_D,size=14,extra={"_margin":mt(4)})] if n
+             else [T(f"<p>{r}</p>",color=FG_D,size=14,weight="600")])
+        cards.append(con([T(f"<p>„{q}“</p>",color=FG_D,size=18,weight="500",lh=1.625),
+                          con(cap+[T("<p>Overená recenzia na Clutch</p>",color=MFG_D,size=12,extra={"_margin":mt(8)})],extra={"margin":mt(24)})],
+                         bg=GLASS,pad=box(32),pad_m=box(24),extra={"flex_justify_content":"space-between"}))
+    kids=[grid(cards,3,2,1)]
+    if summary:
+        kids.append(con([T("<p>Clutch 4,8 / 5 z 8 overených recenzií</p>",color=MFG_D,size=14),
+             T(f'<p><a href="{CLUTCH}" target="_blank" rel="noopener">Všetky recenzie na Clutch <span style="color:#EC1B35">↗</span></a></p>',color=FG_D,size=14,cls="upv-ulink")],
+            d="row",d_m="row",g=16,g_m=8,align="center",wrap=True,extra={"margin":mt(32)}))
+    return section(kids,"soft",title="Recenzie",cls="upv-page")
+def SC(code,title=None):
+    return el("widget",{"shortcode":code,"_title":title or code},w="shortcode")
+def newsletter_banner():
+    form=('<form class="upv-form upv-nl" method="post" novalidate><input type="hidden" name="formType" value="newsletter"><input type="text" name="fax" class="upv-hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
+          '<div class="upv-nl-row"><input required type="email" name="email" autocomplete="email" aria-label="E-mail" placeholder="E-mail"><button type="submit">Odoberať tipy</button></div>'
+          '<label class="upv-consent"><input type="checkbox" required name="newsletterConsent"><span><a href="/informacna-povinnost-gdpr" target="_blank">Súhlasím so spracovaním e-mailu na zasielanie newslettera.</a></span></label>'
+          '<p class="upv-msg" role="status" style="margin:0"></p></form>')
+    card=con([H("Newsletter",tag="p",size=15,m=15,weight="600",lh=1.5,color=RED),H("Marketingové tipy, ktoré sa dajú hneď použiť",color=FG_D,cls="upv-mw-672",extra={"_margin":mt(12)}),
+              T("<p>Raz za čas vám pošleme praktické tipy z Google Ads, Meta Ads, SEO a webov, ktoré overujeme na projektoch našich klientov. Žiadny spam, odhlásiť sa môžete jedným klikom.</p>",color=MFG_D,cls="upv-mw-672",extra={"_margin":mt(12)}),
+              el("widget",{"html":form,"_title":"Newsletter formulár (odosielanie doplníme)","_margin":mt(28)},w="html")],bg=SOFT,pad=box(48),pad_m=box(32))
+    e=con([card],bg=DARK,boxed=True,pad=box(80,32),pad_m=box(80,20),cls="upv-page upv-tone-dark",extra={"html_tag":"section","_title":"Newsletter"})
+    e["isInner"]=False; return e

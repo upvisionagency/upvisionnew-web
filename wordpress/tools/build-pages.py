@@ -109,6 +109,30 @@ def o_nas():
         cta_band("Spoznajme sa osobne","Kancelária Hurbanova 40, Senica, alebo online. Prvé stretnutie je bezplatný audit vášho marketingu."),
     ]
 
+@page("tipy","Tipy")
+def tipy():
+    faq=T(f'<a class="upv-faqlink" href="/tipy/caste-otazky"><span><b>Časté otázky</b><span>PPC reklama, Google, sociálne siete, remarketing a meranie výsledkov</span></span>{icon("ArrowUpRight")}</a>')
+    faqsec=con([faq],bg=LIGHT,boxed=True,pad=box(80,32),pad_m=box(64,20),cls="upv-page upv-tone-light",extra={"html_tag":"section","_title":"Časté otázky"}); faqsec["isInner"]=False
+    return [
+        page_hero([("Tipy",None)],["Tipy na online marketing"],"z našej praxe","Praktické rady a novinky z online marketingu: PPC reklama, SEO, sociálne siete aj weby. Pomôžu vám rozhodovať sa rýchlejšie a investovať rozumnejšie."),
+        section([SC("[upv_tips]","Články (automaticky z Články)")],"light",title="Články",cls="upv-page"),
+        newsletter_banner(),
+        faqsec,
+    ]
+
+@page("referencie","Referencie")
+def referencie():
+    facts=["1 166 % ROAS (Annemarie Börlind)","1 340+ dopytov pre SLNCO","+440 % nákupov pre X-BIONIC","Clutch 4,8 / 5"]
+    fl="".join(f'<li>{"<span aria-hidden=\"true\">·</span>" if i else ""}<span>{f}</span></li>' for i,f in enumerate(facts))
+    return [
+        page_hero([("Referencie",None)],["Príbehy klientov."],"Každý s výsledkom.","Referencie marketingovej agentúry by mali ukázať výsledok, nie len logo. Preto pri každom projekte uvádzame, čo presne sme robili a čo to klientovi prinieslo.",
+                  children=[T(f'<ul class="upv-facts">{fl}</ul>')]),
+        logo_marquee(),
+        section([SC("[upv_references]","Referencie (automaticky z Referencie)")],"light",title="Referencie",cls="upv-page"),
+        quote_block(["leads","demand","promises","design","tasks","communication"]),
+        cta_band("Chcete byť ďalší príbeh s číslami?","Na bezplatnom audite vám ukážeme, aký výsledok je reálny pre vašu firmu a rozpočet. Ozveme sa do 24 hodín."),
+    ]
+
 if __name__=="__main__":
     out=sys.argv[1]; want=sys.argv[2:] or list(PAGES)
     os.makedirs(out,exist_ok=True)

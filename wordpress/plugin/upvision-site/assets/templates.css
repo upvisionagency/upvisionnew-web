@@ -84,3 +84,47 @@
 @media(min-width:1024px){.upvt-btn-light{align-self:auto}}
 .upvt-btn-light:hover{background:#F5F5F5}
 .upvt-display{text-wrap:balance}
+/* listings */
+.upvt-feat{display:grid;overflow:hidden;background:#fff;color:#161616;text-decoration:none}
+@media(min-width:1024px){.upvt-feat{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.upvt-feat-media{overflow:hidden}.upvt-feat-img{display:block;width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .7s}
+.upvt-feat:hover .upvt-feat-img{transform:scale(1.05)}
+.upvt-feat-body{display:flex;flex-direction:column;justify-content:center;padding:32px;transition:background-color .3s}
+@media(min-width:640px){.upvt-feat-body{padding:48px}}
+.upvt-feat:hover .upvt-feat-body{background:#F5F5F5}
+.upvt-feat-t{margin-top:12px!important;color:#161616}
+.upvt-feat-x{margin:16px 0 0;font-size:16px;line-height:1.5;color:#5B5B5B}
+.upvt-feat-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;border-top:1px solid #DEDEDE;padding-top:16px}
+.upvt-feat-foot .upvt-byline{border:0;padding:0}
+.upvt-arrow{flex:none;color:#EC1B35;opacity:0;transition:opacity .2s}.upvt-feat:hover .upvt-arrow,.upvt-card:hover .upvt-arrow{opacity:1}
+.upvt-list-gap{margin-top:112px}@media(max-width:639px){.upvt-list-gap{margin-top:80px}}
+#clanky,#projekty{scroll-margin-top:128px}
+.upvt-filter{align-items:center;margin-bottom:48px}
+.upvt-filter-l{margin-right:8px;font-size:14px;color:#5B5B5B}
+.upvt-count{margin:0 0 0 auto!important;font-size:14px;color:#5B5B5B}
+.upvt-grid-tips{gap:56px 32px}@media(min-width:768px){.upvt-grid-tips{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1024px){.upvt-grid-tips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.upvt-pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;margin-top:56px}
+.upvt-pager a,.upvt-pager .upvt-gap{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:#161616;text-decoration:none;transition:background-color .2s}
+.upvt-pager .upvt-gap{color:#5B5B5B}.upvt-pager a:hover{background:#F5F5F5}
+.upvt-pager a[aria-current]{background:#EC1B35;color:#fff}
+.upvt-rfilter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:48px}
+.upvt-rfilter a{display:inline-flex;align-items:center;padding:12px 16px;font-size:14px;font-weight:500;line-height:20px;color:#161616;text-decoration:none;transition:background-color .2s}
+.upvt-rfilter a:hover,.upvt-rfilter a[aria-current]{background:#F5F5F5}
+.upvt-refs{display:grid;gap:24px}@media(min-width:768px){.upvt-refs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.upvt-ref{display:flex;min-width:0;flex-direction:column;background:#171717;color:#FAFAFA}
+.upvt-ref>a{display:flex;flex:1;flex-direction:column;color:inherit;text-decoration:none}
+.upvt-ref-media{aspect-ratio:16/9;overflow:hidden;background:#101010}
+.upvt-ref-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(0,0,.2,1)}
+.upvt-ref a:hover .upvt-ref-media img{transform:scale(1.04)}
+.upvt-ref-body{display:flex;flex:1;flex-direction:column;gap:24px;padding:24px}@media(min-width:640px){.upvt-ref-body{padding:32px}}
+.upvt-ref-copy{display:flex;min-width:0;flex:1;flex-direction:column;align-items:flex-start}
+.upvt-ref-cat{margin:0;font-size:12px;line-height:16px;color:#A4A4A4}
+.upvt-ref h3{margin:8px 0 0;font-size:24px;font-weight:600;line-height:1.33;color:#FAFAFA}@media(min-width:640px){.upvt-ref h3{font-size:30px;line-height:1.2}}
+.upvt-ref-x{margin:16px 0 0;max-width:576px;font-size:14px;line-height:1.625;color:#A4A4A4}
+.upvt-ref-btn{display:inline-flex;align-items:center;gap:8px;margin-top:auto;border:1px solid rgba(255,255,255,.11);padding:12px 20px;font-size:14px;font-weight:600;line-height:20px;transition:background-color .2s}
+.upvt-ref-copy .upvt-ref-btn{margin-top:20px}
+.upvt-ref a:hover .upvt-ref-btn{background:#2B2B2B}
+.upvt-ref-stat{min-width:0;background:#262626;padding:20px}
+.upvt-ref-v{margin:0;white-space:nowrap;font-size:30px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.upvt-ref-l{margin:12px 0 0;font-size:14px;color:#A4A4A4}
+.upv-latest{display:flex;flex-direction:column;background:#fff;color:#161616;text-decoration:none}

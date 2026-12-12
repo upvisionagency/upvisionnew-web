@@ -16,6 +16,7 @@ define('UPV_URL', plugin_dir_url(__FILE__));
 require UPV_DIR . 'includes/content-types.php';
 require UPV_DIR . 'includes/render.php';
 require UPV_DIR . 'includes/import.php';
+require UPV_DIR . 'includes/listings.php';
 
 register_activation_hook(__FILE__, function () {
     upv_register_content_types();
