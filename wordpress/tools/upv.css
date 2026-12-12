@@ -197,3 +197,9 @@ body{font-family:Poppins,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothi
 @media(max-width:767px){.upv-tip-body.upv-arrow-card::after{top:28px;right:28px}}
 .upv-pt>.elementor-widget-text-editor{flex:1 1 0%!important;min-width:0;width:auto!important}.upv-pt p{margin:0}
 .upv-gp img{width:100%!important;height:128px!important;object-fit:contain}
+.upv-chips{border:0;margin:0;padding:0;min-width:0}.upv-chips legend{padding:0}.upv-chips>div{display:flex;flex-wrap:wrap;gap:8px}
+.upv-chip{position:relative;cursor:pointer}.upv-chip input{position:absolute;opacity:0;width:0;height:0}
+.upv-chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid rgba(255,255,255,.16);background:#202020;color:#FAFAFA;font-size:14px;font-weight:500;line-height:20px;transition:background-color .2s,border-color .2s,color .2s}
+.upv-chip:hover span{border-color:rgba(255,255,255,.4)}
+.upv-chip input:checked+span{background:#EC1B35;border-color:#EC1B35;color:#fff}
+.upv-chip input:focus-visible+span{outline:2px solid #EC1B35;outline-offset:2px}
