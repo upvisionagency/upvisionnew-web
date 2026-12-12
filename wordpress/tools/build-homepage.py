@@ -156,7 +156,7 @@ faq=con([T(f'<span class="upv-faq-ic">{Q_ICON}</span><p class="upv-faq-k">Čast�
         bg=WHITE,pad=box(28),pad_m=box(24),w=None,cls="upv-hover upv-hover-l upv-arrow-card upv-arrow-red",
         extra={"html_tag":"a","link":{"url":"/tipy/caste-otazky","is_external":"","nofollow":""},"_title":"Časté otázky"})
 content.append(section([header("Tipy","Tipy na online marketing z našej praxe",action=B("Všetky tipy","/tipy",style="outline",tone="light"),tone="light"),
-    con([art,con([faq],w=None,extra={"_flex_size":"grow"})],d="row",d_t="column",g=12)],"surface",title="Tipy",cls="upv-page"))
+    SC("[upv_tips_teaser]","Tipy (najnovší článok, automaticky)")],"surface",title="Tipy",cls="upv-page"))
 
 # ---------- AUDIT ----------
 pts=[("Stratégia:","komu predávate, s akým odkazom a ako sa odlišujete"),("Kanály a rozpočet:","Google Ads, Meta, SEO, video. Ktoré zarábajú a ktoré len míňajú"),
