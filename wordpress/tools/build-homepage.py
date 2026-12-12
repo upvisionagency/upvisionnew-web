@@ -86,7 +86,7 @@ def text(html, color=None, size=16, lh=1.65, extra=None, size_m=None, weight="40
 
 def eyebrow(label):
     s = {"title": label, "header_size": "p", "title_color": WHITE,
-         "_element_width": "auto", "_background_background": "classic", "_background_color": RED,
+         "_element_width": "auto", "_flex_align_self": "flex-start", "_background_background": "classic", "_background_color": RED,
          "_padding": box(6, 12), "_margin": {"unit": "px", "top": "0", "right": "0", "bottom": "24", "left": "0", "isLinked": False}}
     s.update(typo("", 14, "600", 1.35))
     return el("widget", s, widget="heading")
@@ -139,7 +139,7 @@ def section_header(eb, title, lead=None, action=None, tone="light", lead_size=18
     left = [eyebrow(eb), heading(title, color=fg)]
     if lead: left.append(text(f"<p>{lead}</p>", color=mfg, size=lead_size, extra={"_margin": {"unit":"px","top":"20","right":"0","bottom":"0","left":"0","isLinked":False}}))
     kids = [container(left, extra={"width": px(70, "%"), "width_mobile": px(100, "%")})]
-    if action: kids.append(container([action], justify="flex-end", extra={"flex_grow": 0}))
+    if action: kids.append(container([action], align="flex-end", extra={"width": px(26, "%"), "width_mobile": px(100, "%")}))
     return container(kids, direction="row", justify="space-between", align="flex-end", gap=24,
                      extra={"margin": {"unit":"px","top":"0","right":"0","bottom":"64","left":"0","isLinked":False},
                             "margin_mobile": {"unit":"px","top":"0","right":"0","bottom":"48","left":"0","isLinked":False}})
@@ -156,7 +156,7 @@ logos = [("Deutsche Telekom","05"),("Finanzpartner reality","08"),("SLNCO","25")
 content = []
 
 # 1 HERO -------------------------------------------------------------
-hero_title = heading('Online marketingová agentúra,<br><span style="display:inline-block;background:rgba(38,38,38,.75);padding:.08em .18em;margin-left:-.18em;margin-top:.18em;">ktorá predáva.</span>',
+hero_title = heading('Online marketingová agentúra,<br><span class="upv-hl">ktorá predáva.</span>',
                      tag="h1", size=72, size_t=60, size_m=40, weight="600", lh=1.1, color=FG_D)
 hero_left = container([
     text('<p>UPVISION je online marketingová a IT agentúra z Bratislavy a Senice, ktorá funguje od roku 2015. Firmám na Slovensku, v Česku a Chorvátsku spravujeme Google Ads a Meta Ads, sociálne siete, tvoríme weby a e-shopy, robíme SEO a nasadzujeme AI riešenia. <span style="color:#FAFAFA">Marketing aj vývoj robí jeden tím</span>, takže reklama, web a dáta fungujú ako jeden systém.</p>',
@@ -177,7 +177,7 @@ google_panel = container([image(asset("partners/google-partner-dark.png"), "Goog
 hero_right = container([grid([clutch_panel, google_panel], 2, 2, 2)], width=40, width_m=100, justify="flex-end")
 stats = [("fas fa-chart-line","1 166 %","priemerný mesačný ROAS pre e-shop Annemarie Börlind"),
          ("fas fa-inbox","190+","dopytov mesačne pre Markízy"),
-         ("fas fa-cart-shopping","440 %","nárast nákupov z PPC pre X-BIONIC"),
+         ("fas fa-shopping-cart","440 %","nárast nákupov z PPC pre X-BIONIC"),
          ("fas fa-users","1 136 834","celkový dosah 12 videí")]
 stat_cards = [container([icon_box(i, v, l, "dark", title_size=40, title_weight="700", stacked=True, icon_size=20)],
                         bg="rgba(38,38,38,0.75)", pad=box(32), pad_m=box(24)) for i, v, l in stats]
@@ -188,9 +188,18 @@ logo_carousel = el("widget", {
     "autoplay": "yes", "pause_on_hover": "no", "pause_on_interaction": "no", "autoplay_speed": 0, "speed": 4000, "infinite": "yes",
     "image_spacing": "custom", "image_spacing_custom": px(48),
     "_background_background": "classic", "_background_color": "rgba(38,38,38,0.6)", "_padding": box(28, 32),
-    "_margin": {"unit":"px","top":"64","right":"0","bottom":"0","left":"0","isLinked":False},
+    "_margin": {"unit":"px","top":"64","right":"0","bottom":"0","left":"0","isLinked":False}, "_css_classes": "upv-logos",
 }, widget="image-carousel")
+CSS = """<style>
+.upv-hl{display:inline-block;background:rgba(38,38,38,.75);padding:.08em .18em;margin-left:-.18em;margin-top:.18em}
+.upv-nowrap{white-space:nowrap}
+.upv-logos .swiper-slide{display:flex;align-items:center;justify-content:center;height:72px}
+.upv-logos .swiper-slide-image{height:52px!important;width:auto!important;max-width:100%;object-fit:contain}
+.upv-logos .swiper-wrapper{transition-timing-function:linear!important}
+</style>"""
+css_widget = el("widget", {"html": CSS, "_title": "UPVISION štýly (nemazať)"}, widget="html")
 hero = container([
+    css_widget,
     hero_title,
     container([hero_left, hero_right], direction="row", gap=80, justify="space-between", align="flex-end",
               extra={"margin": {"unit":"px","top":"40","right":"0","bottom":"0","left":"0","isLinked":False}}),
@@ -239,8 +248,8 @@ content.append(section([
 ], "dark", title="Referencie"))
 
 # 3 WHY --------------------------------------------------------------
-reasons = [("fas fa-arrow-trend-up","Výsledky v objednávkach, nie v klikoch","Kampane riadime podľa ROAS, PNO a počtu dopytov. V reporte vidíte, čo vám priniesla každá investovaná suma."),
- ("fas fa-clapperboard","Video, ktoré si ľudia pozrú","Reels a video reklamy natáčame a strihame sami. Celkový dosah 12 videí: 1 136 834."),
+reasons = [("fas fa-chart-line","Výsledky v objednávkach, nie v klikoch","Kampane riadime podľa ROAS, PNO a počtu dopytov. V reporte vidíte, čo vám priniesla každá investovaná suma."),
+ ("fas fa-film","Video, ktoré si ľudia pozrú","Reels a video reklamy natáčame a strihame sami. Celkový dosah 12 videí: 1 136 834."),
  ("fas fa-handshake","Korporátna skúsenosť, priamy kontakt","Robili sme pre Deutsche Telekom aj Syngentu, no s vaším projektom hovoríte priamo so zakladateľom Jánom Májekom."),
  ("fas fa-layer-group","Marketing aj vývoj v jednom tíme","Reklamu, web aj meranie robí ten istý tím, takže reklama, web a dáta fungujú ako jeden systém.")]
 who_owner = container([
@@ -269,19 +278,19 @@ content.append(section([
 
 # 4 SERVICES ---------------------------------------------------------
 groups = [("Získajte zákazníkov", [("fas fa-bullseye","PPC reklama","Google Ads · Meta Ads · ChatGPT Ads","ppc-reklama"),
-                                   ("fas fa-magnifying-glass","SEO a AI vyhľadávanie","SEO audit · Technické a obsahové SEO · Linkbuilding · GEO","seo"),
+                                   ("fas fa-search","SEO a AI vyhľadávanie","SEO audit · Technické a obsahové SEO · Linkbuilding · GEO","seo"),
                                    ("fas fa-bullhorn","Sociálne siete a video","Správa sietí · Video reklamy a Reels · Foto a video · Copywriting","socialne-siete")]),
           ("Vybudujte základ", [("fas fa-globe","Weby a e-shopy","Tvorba webov · E-shopy · UX/UI · Vstupné stránky · Integrácie a API","weby-a-eshopy"),
                                 ("fas fa-palette","Branding a kreatíva","Stratégia značky · Logo a identita · Grafický dizajn · Kampane","branding")]),
           ("Rastite efektívnejšie", [("fas fa-robot","AI a automatizácia","Analýza procesov · AI asistenti · Automatizácia · AI školenia","ai-riesenia"),
-                                     ("fas fa-chart-column","Analytika a meranie","GA4 a konverzie · Server-side tracking · Reporting","analytika")])]
+                                     ("fas fa-chart-bar","Analytika a meranie","GA4 a konverzie · Server-side tracking · Reporting","analytika")])]
 svc_rows = []
 for gname, areas in groups:
     cards = [container([icon_box(i, n, s, "light", link=f"/sluzby/{slug}/", icon_size=28, extra={"icon_space": px(28)})],
                        bg="#FAFAFA", pad=box(28), extra={"min_height": px(230)}) for i, n, s, slug in areas]
     svc_rows.append(container([
-        container([heading(gname, tag="h3", size=20, size_m=20, weight="500", lh=1.35)], extra={"width": px(220, "px"), "width_mobile": px(100, "%"), "flex_shrink": 0, "padding": box(28, 0, 0, 0)}),
-        container([grid(cards, len(areas), len(areas), 1)], extra={"flex_grow": 1}),
+        container([heading(gname, tag="h3", size=20, size_m=20, weight="500", lh=1.35)], extra={"width": px(220, "px"), "width_mobile": px(100, "%"), "_flex_size": "none", "_flex_size_mobile": "none", "padding": box(28, 0, 0, 0)}),
+        container([grid(cards, len(areas), len(areas), 1)], extra={"_flex_size": "grow"}),
     ], direction="row", gap=32, gap_m=20, extra={"margin": {"unit":"px","top":"0","right":"0","bottom":"48","left":"0","isLinked":False}}))
 content.append(section([
     section_header("Služby", "Čo pre vás urobí naša online marketingová agentúra",
@@ -332,7 +341,7 @@ for slug, short, lead, chain, stat, statl, photo in sols:
     ], justify="space-between", extra=pane_extra))
 tabs = el("widget", {
     "tabs": tab_items, "tabs_direction": "inline-start", "tabs_direction_mobile": "block-start", "tabs_justify_vertical": "start",
-    "tabs_title_space_between": px(0), "tabs_title_spacing": px(0),
+    "tabs_width": px(40, "%"), "title_alignment": "start", "tabs_title_space_between": px(0), "tabs_title_spacing": px(0),
     "title_typography_typography": "custom", "title_typography_font_family": FONT, "title_typography_font_size": px(18), "title_typography_font_weight": "500",
     "tabs_title_background_color_background": "classic", "tabs_title_background_color_color": LIGHT,
     "tabs_title_background_color_hover_background": "classic", "tabs_title_background_color_hover_color": MUTED_L,
@@ -354,8 +363,8 @@ content.append(section([
 # 6 INDUSTRIES -------------------------------------------------------
 inds = [("fotovoltika","fas fa-sun","Fotovoltika","Kampane cielené na ľudí, ktorí naozaj plánujú inštaláciu, a meranie, ktoré ukáže, čo prináša zákazky."),
  ("pergoly","fas fa-tree","Zimné záhrady a pergoly","Kampane pripravíme vopred a rozpočet presúvame podľa sezóny, aby ste boli vidieť práve vtedy, keď ľudia vyberajú."),
- ("eshopy","fas fa-cart-shopping","E-shopy","Produktové kampane riadime podľa marží a návratnosti a e-shop upravíme tak, aby lepšie predával."),
- ("salony","fas fa-wand-magic-sparkles","Salóny a kliniky","Lokálne kampane na Googli a Instagrame a profil, vďaka ktorému si vás ľudia z okolia vyberú."),
+ ("eshopy","fas fa-shopping-cart","E-shopy","Produktové kampane riadime podľa marží a návratnosti a e-shop upravíme tak, aby lepšie predával."),
+ ("salony","fas fa-magic","Salóny a kliniky","Lokálne kampane na Googli a Instagrame a profil, vďaka ktorému si vás ľudia z okolia vyberú."),
  ("b2b","fas fa-industry","Výrobné a B2B firmy","Oslovíme ľudí, ktorí o nákupe rozhodujú, a postupne v nich budujeme dôveru až po dopyt."),
  ("nabor","fas fa-user-plus","Nábor zamestnancov","Kariérny web a náborové kampane na sociálnych sieťach, ktoré oslovia aj ľudí, čo prácu aktívne nehľadajú.")]
 from urllib.parse import quote
@@ -378,8 +387,8 @@ content.append(section([
                    text("<p>V týchto oblastiach máme najviac skúseností a výsledkov. Kliknite na svoje odvetvie a pripravíme vám návrh na mieru.</p>", size=18),
                    button("Bezplatný marketingový audit", "#audit"),
                    text('<p>Vaše odvetvie tu nie je? <a href="/kontakt" style="color:#161616;text-decoration:underline">Napíšte nám aj tak.</a></p>', size=14)],
-                  gap=20, extra={"width": px(340, "px"), "width_mobile": px(100, "%"), "flex_shrink": 0}),
-        container([grid(ind_cards, 3, 2, 1)], extra={"flex_grow": 1}),
+                  gap=20, extra={"width": px(340, "px"), "width_mobile": px(100, "%"), "_flex_size": "none", "_flex_size_mobile": "none"}),
+        container([grid(ind_cards, 3, 2, 1)], extra={"_flex_size": "grow"}),
     ], direction="row", gap=48),
 ], "surface", title="Odvetvia"))
 
@@ -434,7 +443,7 @@ vcards = [container([
               gap=8, bg=MUTED_D, pad=box(20)),
 ]) for c, r, im, cover, v in vids]
 content.append(section([
-    section_header("Video reklamy a Reels", 'Videá, ktoré si ľudia naozaj pozrú. Celkový dosah 12 videí: <span style="color:#EC1B35;font-weight:700">1 136 834</span>',
+    section_header("Video reklamy a Reels", 'Videá, ktoré si ľudia naozaj pozrú. Celkový dosah 12 videí: <span class="upv-nowrap" style="color:#EC1B35;font-weight:700">1 136 834</span>',
                    action=button("Všetky video reklamy", "/reklamy", style="link", tone="dark"), tone="dark"),
     grid(vcards, 5, 3, 2),
 ], "deep", title="Video reklamy"))
@@ -445,14 +454,14 @@ posts = el("widget", {"_skin": "classic", "classic_columns": "1", "classic_posts
                       "classic_meta_data": ["date"], "classic_read_more_text": "Čítať článok", "posts_post_type": "post",
                       "classic_title_color": FG_L, "_background_background": "classic", "_background_color": WHITE, "_padding": box(0)}, widget="posts")
 faq_card = container([
-    icon_box("fas fa-circle-question", "Koľko stojí PPC reklama a za ako dlho prinesie výsledky?",
+    icon_box("fas fa-question-circle", "Koľko stojí PPC reklama a za ako dlho prinesie výsledky?",
              "Odpovede na časté otázky o PPC reklame, Googli, sociálnych sieťach, remarketingu a meraní výsledkov.", "light",
              title_size=18, stacked=True, icon_size=20, link="/tipy/caste-otazky"),
 ], bg=WHITE, pad=box(28))
 content.append(section([
     section_header("Tipy", "Tipy na online marketing z našej praxe", action=button("Všetky tipy", "/tipy", style="link", tone="light"), tone="light"),
     container([container([posts], extra={"width": px(58, "%"), "width_mobile": px(100, "%")}),
-               container([faq_card], extra={"flex_grow": 1})], direction="row", gap=12),
+               container([faq_card], extra={"_flex_size": "grow"})], direction="row", gap=12),
 ], "surface", title="Tipy"))
 
 # 11 AUDIT + FORM ----------------------------------------------------
@@ -507,7 +516,7 @@ content.append(section([
 
 # 12 MAP placeholder -------------------------------------------------
 content.append(container([
-    icon_box("fas fa-location-dot", "Hurbanova 40/2941, 905 01 Senica", "Kancelária UPVISION v Senici", "light", title_size=18, icon_size=30,
+    icon_box("fas fa-map-marker-alt", "Hurbanova 40/2941, 905 01 Senica", "Kancelária UPVISION v Senici", "light", title_size=18, icon_size=30,
              link="https://maps.google.com/?q=Hurbanova+40,+905+01+Senica", extra={"text_align": "center", "position": "top"}),
     button("Otvoriť v Google Mapách", "https://maps.google.com/?q=Hurbanova+40,+905+01+Senica", style="outline", tone="light",
            extra={"link": {"url": "https://maps.google.com/?q=Hurbanova+40,+905+01+Senica", "is_external": "on", "nofollow": ""}, "align": "center"}),
