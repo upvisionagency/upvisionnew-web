@@ -1,3 +1,4 @@
+import { faqSchema, jsonLd } from "@/lib/seo";
 import type { LucideIcon } from "lucide-react";
 import { clutchProfile, type Testimonial } from "@/content/testimonials";
 import { Link, type LinkProps } from "@tanstack/react-router";
@@ -16,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { ClientLogoStrip } from "./ClientLogoStrip";
 import { useDragScroll } from "@/lib/drag-scroll";
 import { cursorGlowHandlers } from "@/lib/cursor-glow";
+import { responsive } from "@/lib/image";
 
 export { TrustBadges } from "./TrustBadges";
 
@@ -96,7 +98,7 @@ function SolutionPhoto({ slug }: { slug: string }) {
   const photo = solutionPhoto(slug);
   if (!photo) return null;
   return <>
-    <img src={photo.src} alt="" loading="lazy" width={photo.width} height={photo.height} className="pointer-events-none absolute inset-0 -z-20 size-full object-cover object-center opacity-60" />
+    <img {...responsive(photo.src, "(min-width: 1024px) 50vw, 100vw", photo.width)} alt="" decoding="async" loading="lazy" width={photo.width} height={photo.height} className="pointer-events-none absolute inset-0 -z-20 size-full object-cover object-center opacity-60" />
     <span aria-hidden="true" className="solution-photo-shade pointer-events-none absolute inset-0 -z-10" />
   </>;
 }
@@ -106,7 +108,7 @@ export function IndustriesGrid({ compact }: { compact?: boolean }) {
     <div className={cn("grid gap-3 sm:grid-cols-2", compact ? "lg:grid-cols-3" : "lg:grid-cols-3")}>
       {industries.map(({ n, name, long, desc, icon: Icon }) => (
         <Link key={n} to="/kontakt" search={{ odvetvie: name }} className="dark group relative isolate flex min-h-80 flex-col overflow-hidden bg-background p-7 text-foreground">
-          <img src={industryPhoto(n)} alt="" loading="lazy" width={1200} height={900} className="absolute inset-0 -z-20 size-full scale-[1.02] object-cover brightness-125 transition-transform duration-700 ease-out group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:scale-[1.02] motion-reduce:transition-none" />
+          <img {...responsive(industryPhoto(n), "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw", 1280)} alt="" decoding="async" loading="lazy" width={1200} height={900} className="absolute inset-0 -z-20 size-full scale-[1.02] object-cover brightness-125 transition-transform duration-700 ease-out group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:scale-[1.02] motion-reduce:transition-none" />
           <span aria-hidden="true" className="industry-card-shade absolute inset-0 -z-10 transition-opacity duration-300 group-hover:opacity-70 group-focus-visible:opacity-70" />
           <span className="inline-flex size-11 items-center justify-center bg-primary text-primary-foreground">
             <Icon className="size-5" strokeWidth={2} />
@@ -197,7 +199,7 @@ export function ReferenceCard({ r, large, to }: { r: ReferenceCardData; large?: 
   return (
     <Link {...link} className={cn(cardInteraction, "flex h-full min-w-0 flex-col bg-surface")}>
       <div className={cn("overflow-hidden bg-ink", large ? "aspect-[16/9]" : "aspect-[16/10]")}>
-        <img src={r.image} alt={`Referencia ${r.client}`} loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transform-none" />
+        <img {...responsive(r.image, "(min-width: 1024px) 50vw, 100vw")} alt={`Referencia ${r.client}`} decoding="async" loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transform-none" />
       </div>
       <div className="flex flex-1 flex-col gap-5 p-6 sm:p-7">
         <div className="flex items-start justify-between gap-5">
@@ -244,7 +246,7 @@ export function VideoCard({ v, dense = false }: { v: Video; dense?: boolean }) {
   }, [active]);
   return (
     <figure className="reel-card group relative overflow-hidden bg-ink">
-      <img src={v.cover} alt={`Video reklama ${v.client}`} loading="lazy" draggable={false} className="aspect-[9/16] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+      <img {...responsive(v.cover, "(min-width: 1024px) 25vw, (min-width: 640px) 40vw, 75vw", 828)} alt={`Video reklama ${v.client}`} decoding="async" loading="lazy" draggable={false} className="aspect-[9/16] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
       <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/10 to-transparent transition-opacity duration-300 group-hover:opacity-0" />
       <div className="absolute inset-0 bg-ink/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
       <figcaption className={cn("dark absolute inset-x-0 bottom-0 translate-y-0 border-t border-border bg-[color-mix(in_oklab,var(--muted)_50%,var(--background))] text-foreground transition-[translate,opacity] duration-400 ease-out group-hover:pointer-events-none group-hover:translate-y-full group-hover:opacity-0 motion-reduce:translate-y-0", dense ? "p-3 sm:p-5" : "p-5 sm:p-6")}>
@@ -303,7 +305,7 @@ export function TipsTeaser({ title, article }: { title: ReactNode; article: Arti
         {article ? (
           <Link to="/$slug" params={{ slug: article.slug }} className="group grid grid-rows-[auto_auto] bg-card transition-colors duration-300 hover:bg-muted lg:grid-rows-[minmax(0,1fr)_auto]">
             <div className="relative aspect-[16/9] overflow-hidden lg:aspect-auto">
-              {article.image ? <img src={article.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" /> : null}
+              {article.image ? <img {...responsive(article.image, "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw")} alt="" decoding="async" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" /> : null}
             </div>
             <div className="flex items-start justify-between gap-6 p-7 sm:p-8">
               <div className="min-w-0">
@@ -378,6 +380,7 @@ export function FaqSection({ title, items, eyebrow = "Časté otázky" }: { titl
         </div>
         <FaqList items={items} />
       </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema(items)).children }} />
     </Section>
   );
 }

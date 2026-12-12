@@ -5,6 +5,7 @@ import { team } from "@/content/site";
 import { ButtonLink, Eyebrow, Section, SectionHeader, SectionHeading } from "@/components/site/ui";
 import { PageHero } from "@/components/site/PageHero";
 import { CtaBand, StatsRow, TrustBadges } from "@/components/site/blocks";
+import { responsive } from "@/lib/image";
 
 export const Route = createFileRoute("/o-nas")({
   head: () => seo("Marketingová agentúra Senica a Bratislava", "Marketingová agentúra zo Senice a Bratislavy, na trhu od roku 2015. Google Partner, klienti ako Deutsche Telekom a Syngenta. Priamy kontakt so zakladateľom."),
@@ -41,7 +42,7 @@ function About() {
         <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4">
           {team.map((t) => (
             <figure key={t.name} className="group">
-              <div className="overflow-hidden bg-card"><img src={media(t.file)} alt={t.name} loading="lazy" className="aspect-[4/5] w-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0" /></div>
+              <div className="overflow-hidden bg-card"><img {...responsive(media(t.file), "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw", 828)} alt={t.name} decoding="async" loading="lazy" className="aspect-[4/5] w-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0" /></div>
               <figcaption className="mt-4"><p className="font-semibold">{t.name}</p><p className="text-sm text-muted-foreground">{t.role}</p></figcaption>
             </figure>
           ))}

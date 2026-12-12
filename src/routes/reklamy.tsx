@@ -7,13 +7,12 @@ import { CtaBand, VideoCard } from "@/components/site/blocks";
 
 const title = "Video reklamy a Reels pre sociálne siete – portfólio";
 const description = "Portfólio video reklám a Instagram Reels od UPVISION: celkový dosah 12 videí: 1 136 834. Scenár, natáčanie, strih aj reklama v jednom tíme.";
-const url = "https://upvisionnew.lovable.app/reklamy";
 const videos = [...reels, ...moreVideos];
 
 export const Route = createFileRoute("/reklamy")({
   head: () => {
     const head = seo(title, description);
-    return { meta: [...head.meta, { property: "og:url", content: url }], links: [{ rel: "canonical", href: url }] };
+    return head;
   },
   component: AdPortfolio,
 });

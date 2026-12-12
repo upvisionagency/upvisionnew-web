@@ -4,11 +4,12 @@ import type { ArticleSummary } from "@/content/articles";
 import { ArticleByline } from "./ArticleByline";
 import { cn } from "@/lib/utils";
 import { cardArrow, cardTitle } from "./ui";
+import { responsive } from "@/lib/image";
 
 export function ArticleCard({ a }: { a: ArticleSummary }) {
   return (
     <Link to="/$slug" params={{ slug: a.slug }} className="group flex flex-col bg-card">
-      <div className="overflow-hidden bg-muted">{a.image ? <img src={a.image} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover transition-transform duration-700 group-hover:scale-105" /> : <div className="aspect-[16/9] w-full" />}</div>
+      <div className="overflow-hidden bg-muted">{a.image ? <img {...responsive(a.image, "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw")} alt="" decoding="async" loading="lazy" className="aspect-[16/9] w-full object-cover transition-transform duration-700 group-hover:scale-105" /> : <div className="aspect-[16/9] w-full" />}</div>
       <div className="flex flex-1 flex-col bg-card p-6 transition-colors duration-300 group-hover:bg-muted">
       <p className="text-sm font-medium text-primary">{a.topics.join(" · ")}</p>
       <h3 className={cn(cardTitle, "mt-2 text-xl font-semibold tracking-normal transition-colors group-hover:text-primary")}>{a.title}</h3>

@@ -7,6 +7,7 @@ import { openCookieSettings } from "./CookieConsent";
 import { UpvisionWordmark } from "./UpvisionWordmark";
 import { AnimatedNumber, Container } from "./ui";
 import { img } from "@/lib/media";
+import { responsive } from "@/lib/image";
 
 export function Footer() {
   const col = "space-y-2.5 text-sm text-muted-foreground";
@@ -65,10 +66,10 @@ export function Footer() {
           </div>
             </div>
             <div className="mt-auto mb-3.5 flex flex-wrap items-center justify-end gap-4 pt-12">
-              <img src={img.clutch} alt="Clutch" loading="lazy" className="h-6 w-auto opacity-80 brightness-0 invert" />
+              <img {...responsive(img.clutch, "96px", 256)} alt="Clutch" width={1260} height={350} loading="lazy" className="h-6 w-auto opacity-80 brightness-0 invert" />
               <span className="text-xs text-muted-foreground"><AnimatedNumber value="4,8" /> / 5</span>
               <span className="h-5 w-px bg-border" />
-              <img src={img.google} alt="Google Partner" loading="lazy" className="h-6 w-auto opacity-80 brightness-0 invert" />
+              <img {...responsive(img.google, "96px", 256)} alt="Google Partner" loading="lazy" className="h-6 w-auto opacity-80 brightness-0 invert" />
             </div>
           </div>
         </div>

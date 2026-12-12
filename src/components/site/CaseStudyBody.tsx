@@ -4,6 +4,7 @@ import type { ArticleBlock } from "@/content/articles";
 import { cn } from "@/lib/utils";
 import { LongformBody } from "./LongformBody";
 import { Section } from "./ui";
+import { responsive } from "@/lib/image";
 
 type Part = { title?: string; blocks: ArticleBlock[] };
 type Chapter = Part & { parts: Part[] };
@@ -102,7 +103,7 @@ export function CaseStudyBody({ blocks, openingTitle }: { blocks: ArticleBlock[]
               <ChapterBlock chapter={chapter} n={index + 1} />
               {shots.length ? (
                 <div className="grid gap-3 sm:grid-cols-2">
-                  {shots.map((block, i) => block.t === "image" ? <img key={i} src={block.src} alt={block.alt} loading="lazy" className={cn("h-auto w-full", shots.length % 2 === 1 && i === shots.length - 1 && "sm:col-span-2")} /> : null)}
+                  {shots.map((block, i) => block.t === "image" ? <img key={i} {...responsive(block.src, "(min-width: 1280px) 1280px, 100vw")} alt={block.alt} decoding="async" loading="lazy" className={cn("h-auto w-full", shots.length % 2 === 1 && i === shots.length - 1 && "sm:col-span-2")} /> : null)}
                 </div>
               ) : null}
             </Fragment>

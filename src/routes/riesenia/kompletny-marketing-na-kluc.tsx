@@ -7,12 +7,11 @@ import { ButtonLink, Section, SectionHeader, cardArrow, cardInteraction } from "
 import { PageHero } from "@/components/site/PageHero";
 import { CheckList, CtaBand, FaqSection, ProcessSteps, ProofCards, QuoteCard } from "@/components/site/blocks";
 
-const url = `https://upvisionnew.lovable.app/riesenia/${turnkey.slug}`;
 
 export const Route = createFileRoute("/riesenia/kompletny-marketing-na-kluc")({
   head: () => {
     const head = seo(turnkey.seoTitle, turnkey.description);
-    return { meta: [...head.meta, { property: "og:url", content: url }], links: [{ rel: "canonical", href: url }] };
+    return head;
   },
   component: TurnkeyMarketing,
 });

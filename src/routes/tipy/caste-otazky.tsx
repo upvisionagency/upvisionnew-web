@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { seo } from "@/lib/seo";
+import { faqSchema, seo } from "@/lib/seo";
 import { contact } from "@/content/site";
 import { faqAll, faqTopics } from "@/content/faq";
 import { ButtonLink, Section, SectionHeading } from "@/components/site/ui";
@@ -7,7 +7,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { FaqList } from "@/components/site/blocks";
 
 export const Route = createFileRoute("/tipy/caste-otazky")({
-  head: () => seo("Časté otázky o online marketingu", "Prehľadne a zrozumiteľne o PPC reklame, Googli, sociálnych sieťach, remarketingu aj meraní výsledkov."),
+  head: () => seo("Časté otázky o online marketingu", "Prehľadne a zrozumiteľne o PPC reklame, Googli, sociálnych sieťach, remarketingu aj meraní výsledkov.", { schema: [faqSchema(faqAll)] }),
   component: FaqPage,
 });
 

@@ -8,12 +8,11 @@ import { ContactSection } from "@/components/site/ContactSection";
 
 const title = "Outsourcing marketingu pre marketingové tímy";
 const description = "Outsourcing marketingu pre marketingových riaditeľov: PPC, video a weby podľa vašej stratégie a reporty pre vedenie. Robili sme pre Deutsche Telekom aj Syngentu.";
-const url = "https://upvisionnew.lovable.app/pre-marketingovych-riaditelov";
 
 export const Route = createFileRoute("/pre-marketingovych-riaditelov")({
   head: () => {
     const head = seo(title, description);
-    return { meta: [...head.meta, { property: "og:url", content: url }], links: [{ rel: "canonical", href: url }] };
+    return head;
   },
   component: MarketingDirectors,
 });

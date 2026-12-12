@@ -1,6 +1,12 @@
 import { useEffect, useRef, type CSSProperties, type PointerEvent } from "react";
 import { logos } from "@/lib/media";
 import { Container } from "./ui";
+import { responsive } from "@/lib/image";
+
+function logoSize(width: number, ratio: string) {
+  const [w = 1, h = 1] = ratio.split("/").map(Number);
+  return { width: Math.round(width), height: Math.round((width * h) / w) };
+}
 
 /** Drag changes the loop's playhead, so resuming never jumps back to its old position. */
 /** `glass` lets a video behind the strip show through, blurred, like the homepage hero statistics; otherwise the band is solid. */
@@ -104,7 +110,7 @@ export function ClientLogoStrip({ glass }: { glass?: boolean } = {}) {
                 <ul key={copy} aria-hidden={copy === 1 ? true : undefined} className="client-logo-set">
                   {logos.map((logo) => (
                     <li key={logo.name} className="client-logo-item">
-                      <img src={logo.src} alt={copy === 0 ? logo.name : ""} loading="eager" draggable={false} style={{ '--logo-width': `${logo.opticalWidth}px`, aspectRatio: logo.opticalRatio } as CSSProperties} className="client-logo-mark object-contain" />
+                      <img {...responsive(logo.src, `${Math.ceil(logo.opticalWidth)}px`, 384)} {...logoSize(logo.opticalWidth, logo.opticalRatio)} alt={copy === 0 ? logo.name : ""} loading="lazy" decoding="async" draggable={false} style={{ '--logo-width': `${logo.opticalWidth}px`, aspectRatio: logo.opticalRatio } as CSSProperties} className="client-logo-mark object-contain" />
                     </li>
                   ))}
                 </ul>
