@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import video from "@/assets/hero/home-hero-seamless.mp4.asset.json";
 import poster from "@/assets/hero/home-hero-poster.jpg.asset.json";
+import { imageUrl, responsive } from "@/lib/image";
 
 export function HomeHeroVideo() {
   const [play, setPlay] = useState(false);
@@ -15,8 +16,8 @@ export function HomeHeroVideo() {
 
   return (
     <div aria-hidden="true" className="home-hero-media pointer-events-none absolute inset-0">
-      <img src={poster.url} alt="" className="absolute inset-0 size-full object-cover object-right" />
-      {play && <video src={video.url} poster={poster.url} autoPlay muted loop playsInline className="absolute inset-0 size-full object-cover object-right" />}
+      <img {...responsive(poster.url, "100vw")} alt="" fetchPriority="high" loading="eager" decoding="async" className="absolute inset-0 size-full object-cover object-right" />
+      {play && <video src={video.url} poster={imageUrl(poster.url, 1920)} autoPlay muted loop playsInline className="absolute inset-0 size-full object-cover object-right" />}
       <div className="home-hero-shade absolute inset-0" />
     </div>
   );

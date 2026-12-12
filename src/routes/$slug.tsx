@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { seo } from "@/lib/seo";
+import { articleSchema, breadcrumbSchema, seo } from "@/lib/seo";
 import { getArticle } from "@/lib/articles.functions";
 import { ArrowUpRight } from "lucide-react";
 import { Container, DisplayTitle, Section, SectionHeading } from "@/components/site/ui";
@@ -8,6 +8,7 @@ import { Breadcrumbs } from "@/components/site/PageHero";
 import { ArticleCard } from "@/components/site/ArticleCard";
 import { CtaBand } from "@/components/site/blocks";
 import { LongformBody } from "@/components/site/LongformBody";
+import { responsive } from "@/lib/image";
 
 export const Route = createFileRoute("/$slug")({
   loader: async ({ params }) => {
@@ -17,7 +18,16 @@ export const Route = createFileRoute("/$slug")({
     if (!found) throw notFound();
     return found;
   },
-  head: ({ loaderData }) => loaderData ? seo(loaderData.article.title, loaderData.article.excerpt) : { meta: [{ title: "Článok | UPVISION" }, { name: "robots", content: "noindex" }] },
+  head: ({ loaderData }) => loaderData ? seo(loaderData.article.title, loaderData.article.excerpt, {
+    type: "article",
+    image: loaderData.article.image,
+    publishedTime: loaderData.article.date,
+    author: loaderData.article.author,
+    schema: [
+      articleSchema(loaderData.article, `/${loaderData.article.slug}`),
+      breadcrumbSchema([{ name: "Úvod", path: "/" }, { name: "Tipy", path: "/tipy" }, { name: loaderData.article.title, path: `/${loaderData.article.slug}` }]),
+    ],
+  }) : { meta: [{ title: "Článok | UPVISION" }, { name: "robots", content: "noindex" }] },
   component: ArticlePage,
   notFoundComponent: () => <CtaBand title="Článok sme nenašli" />,
   errorComponent: () => <CtaBand title="Stránka sa nenačítala" />,
@@ -40,7 +50,7 @@ function ArticlePage() {
               <div><p className="font-semibold">{article.author}</p><p className="text-muted-foreground">Publikované {article.date} · {article.minutes} min čítania</p></div>
             </div>
           </Container>
-          <Container className="mt-10 max-w-5xl">{article.image ? <img src={article.image} alt="" className="aspect-[16/8] w-full object-cover" /> : null}</Container>
+          <Container className="mt-10 max-w-5xl">{article.image ? <img {...responsive(article.image, "(min-width: 1024px) 1024px, 100vw")} alt="" fetchPriority="high" className="aspect-[16/8] w-full object-cover" /> : null}</Container>
         </header>
         <Section className="pt-14 sm:pt-16">
           <div className="mx-auto max-w-3xl">

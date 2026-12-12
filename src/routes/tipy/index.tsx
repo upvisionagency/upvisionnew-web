@@ -11,6 +11,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { ArticleCard } from "@/components/site/ArticleCard";
 import { ArticleByline } from "@/components/site/ArticleByline";
 import { NewsletterBanner } from "@/components/site/NewsletterBanner";
+import { responsive } from "@/lib/image";
 
 const listId = "clanky";
 
@@ -39,7 +40,7 @@ function Tips() {
       {showFeatured ? (
       <Section className="pb-0 sm:pb-0">
         <Link to="/$slug" params={{ slug: featured.slug }} className={cn(cardInteraction, "grid overflow-hidden bg-card lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]")}>
-          <div className="overflow-hidden"><img src={featured.image} alt="" className="aspect-[16/10] size-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
+          <div className="overflow-hidden"><img {...responsive(featured.image, "(min-width: 1024px) 50vw, 100vw")} alt="" className="aspect-[16/10] size-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
           <div className="flex flex-col justify-center p-8 sm:p-12">
             <p className="text-sm font-medium text-primary">Najnovší článok · {featured.topics[0] ?? "Tipy"} · {featured.minutes} min</p>
             <SectionHeading className="mt-3">{featured.title}</SectionHeading>

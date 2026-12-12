@@ -96,6 +96,11 @@ export const formerReferenceSlugs: Record<string, string> = {
 // Stories load one at a time, so the catalog stays light on pages that only list references.
 const storyFiles = import.meta.glob<ReferenceStory>("./reference-stories/*.json", { import: "default" });
 
+/** True when the case study has its own page at /referencia/<slug>. */
+export function hasReferenceStory(slug: string): boolean {
+  return `./reference-stories/${slug}.json` in storyFiles;
+}
+
 export async function loadReferenceStory(slug: string): Promise<ReferenceStory | undefined> {
   const story = await storyFiles[`./reference-stories/${slug}.json`]?.();
   if (!story) return undefined;

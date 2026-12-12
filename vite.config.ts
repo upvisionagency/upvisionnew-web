@@ -15,6 +15,8 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 process.env.VITE_SUPABASE_URL ||= "https://walpqrsgejwecfldrhfa.supabase.co";
 process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||= "sb_publishable_XbTtuXe7laiLQT9wCTpTdQ_QKvFhvhF";
 process.env.VITE_FORMS_ENDPOINT ||= "https://upvisionnew.lovable.app/api/public/forms";
+// On Vercel, images go through Vercel Image Optimization (see src/lib/image.ts).
+process.env.VITE_IMAGE_CDN ||= process.env.VERCEL ? "vercel" : "";
 
 // App code builds its elements through src/lib/jsx, which keeps prepositions off line ends
 // identically on the server and in the browser (see src/lib/typography.ts). The pragma is the one
@@ -38,6 +40,17 @@ export default defineConfig({
   nitro: {
     routeRules: {
       "/__l5e/**": { proxy: "https://upvisionnew.lovable.app/__l5e/**" },
+    },
+    // Vercel Image Optimization; sizes must match IMAGE_WIDTHS in src/lib/image.ts.
+    vercel: {
+      config: {
+        images: {
+          sizes: [96, 128, 192, 256, 384, 512, 640, 828, 1080, 1280, 1600, 1920],
+          formats: ["image/avif", "image/webp"],
+          minimumCacheTTL: 2678400,
+          domains: ["upvisionnew.lovable.app"],
+        },
+      },
     },
   },
   tanstackStart: {

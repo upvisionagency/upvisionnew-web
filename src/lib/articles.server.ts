@@ -33,6 +33,13 @@ const toSummary = (row: SummaryRow): ArticleSummary => ({
   image: row.image,
 });
 
+/** Every article for the sitemap and llms.txt, newest first. */
+export async function fetchArticleIndex(): Promise<{ slug: string; title: string; excerpt: string; publishedAt: string }[]> {
+  const { data, error } = await db().from("articles").select("slug,title,excerpt,published_at").order("published_at", { ascending: false }).limit(2000);
+  if (error) { console.error("article index", error.message); return []; }
+  return (data ?? []).map((row) => ({ slug: row.slug, title: row.title, excerpt: row.excerpt, publishedAt: row.published_at }));
+}
+
 export async function fetchLatestArticle(): Promise<ArticleSummary | null> {
   const { data, error } = await db().from("articles").select(summaryColumns).order("published_at", { ascending: false }).limit(1).maybeSingle();
   if (error) { console.error("latest article", error.message); return null; }

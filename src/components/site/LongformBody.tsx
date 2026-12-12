@@ -1,6 +1,7 @@
 import { bindShortWords, bindShortWordsInHtml } from "@/lib/typography";
 import type { ArticleBlock } from "@/content/articles";
 import { SectionHeading } from "@/components/site/ui";
+import { responsive } from "@/lib/image";
 
 function InlineText({ text }: { text: string }) {
   return text.split(/(https?:\/\/[^\s]+)/g).map((part, index) =>
@@ -13,7 +14,7 @@ function InlineText({ text }: { text: string }) {
 const rich = "[&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4 [&_a]:break-words [&_strong]:font-semibold [&_strong]:text-foreground [&_code]:bg-muted [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-[0.9em]";
 
 function ContentImage({ block, paired = false }: { block: Extract<ArticleBlock, { t: "image" }>; paired?: boolean }) {
-  return <img src={block.src} alt={block.alt} loading="lazy" className={paired ? "h-auto w-full" : "my-10 h-auto w-full"} />;
+  return <img {...responsive(block.src, "(min-width: 1024px) 896px, 100vw")} alt={block.alt} decoding="async" loading="lazy" className={paired ? "h-auto w-full" : "my-10 h-auto w-full"} />;
 }
 
 /** Shared typography for imported articles and reference case studies. */

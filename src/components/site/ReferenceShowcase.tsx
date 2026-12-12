@@ -5,6 +5,7 @@ import { cursorGlowHandlers } from "@/lib/cursor-glow";
 import { cn } from "@/lib/utils";
 import { AnimatedNumber, ButtonLink, btn } from "./ui";
 import { ExpandingShowcase } from "./ExpandingShowcase";
+import { responsive } from "@/lib/image";
 
 /** Shared project presentation for open strips and static catalog previews. */
 function ReferenceDetails({ r, compact = false }: { r: Reference; compact?: boolean }) {
@@ -36,7 +37,7 @@ export function StaticReferenceCard({ r }: { r: Reference }) {
     <article className="dark flex h-full min-w-0 flex-col bg-background text-foreground">
       <Link to="/referencia/$slug" params={{ slug: r.slug }} aria-label={`Pozrieť referenciu: ${r.client}`} className="group flex h-full min-w-0 flex-1 flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
       <div className="aspect-[16/9] overflow-hidden bg-ink">
-        <img src={r.image} alt={`Referencia ${r.client}`} loading="lazy" className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] group-focus-visible:scale-[1.04] motion-reduce:transform-none motion-reduce:transition-none" />
+        <img {...responsive(r.image, "(min-width: 1024px) 50vw, 100vw")} alt={`Referencia ${r.client}`} decoding="async" loading="lazy" className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] group-focus-visible:scale-[1.04] motion-reduce:transform-none motion-reduce:transition-none" />
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-8"><ReferenceDetails r={r} compact /></div>
       </Link>

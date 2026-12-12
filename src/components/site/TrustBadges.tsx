@@ -1,5 +1,6 @@
 import { Star } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { responsive } from "@/lib/image";
 import { img } from "@/lib/media";
 import googlePartnerLogo from "@/assets/partners/google-partner-dark.png.asset.json";
 import { AnimatedNumber } from "./ui";
@@ -13,7 +14,7 @@ export function TrustBadges({ className, cursorGlow = false }: { className?: str
   return (
     <div className={cn("grid grid-cols-1 gap-3 min-[420px]:grid-cols-2", className)}>
       <div className={panel} {...glowProps}>
-        <img src={img.clutch} alt="Clutch" width={1260} height={350} className="h-9 w-32 max-w-full object-contain object-left" />
+        <img {...responsive(img.clutch, "128px", 384)} alt="Clutch" width={1260} height={350} className="h-9 w-32 max-w-full object-contain object-left" />
         <div>
           <div className="flex items-center gap-2.5">
             <span className="text-xl font-semibold leading-none"><AnimatedNumber value="4,8" /><span className="ml-1 text-sm font-normal text-muted-foreground">/ 5</span></span>
@@ -23,7 +24,7 @@ export function TrustBadges({ className, cursorGlow = false }: { className?: str
         </div>
       </div>
       <div className={cn("flex items-center justify-center p-3 sm:p-4", surface)} translate="no" {...glowProps}>
-        <img src={googlePartnerLogo.url} alt="Google Partner" width={900} height={900} className="h-32 w-full object-contain" />
+        <img {...responsive(googlePartnerLogo.url, "128px", 384)} alt="Google Partner" width={900} height={900} className="h-32 w-full object-contain" />
       </div>
     </div>
   );

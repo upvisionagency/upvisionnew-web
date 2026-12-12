@@ -3,6 +3,7 @@ import { ArrowUpRight, ZoomIn, ZoomOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { cursorGlowHandlers } from "@/lib/cursor-glow";
+import { responsive } from "@/lib/image";
 
 type ShowcaseItem = { id: string; name: string; image: string; detail: ReactNode };
 
@@ -63,7 +64,7 @@ export function ExpandingShowcase({ items, portrait = false, cursorGlow = false 
             if (event.currentTarget.ownerDocument.defaultView?.matchMedia("(hover: hover)").matches) setChosen(item.id);
           }}>
             <div className="reference-strip-image">
-              <img src={item.image} alt={item.name} loading="lazy" className="reference-strip-photo" data-zoomed={zoomed === item.id}
+              <img {...responsive(item.image, "(min-width: 1280px) 1280px, 100vw")} alt={item.name} decoding="async" loading="lazy" className="reference-strip-photo" data-zoomed={zoomed === item.id}
                 ref={open ? photo : undefined} />
             </div>
             {zoomed === item.id && (

@@ -11,6 +11,7 @@ import { OfficeMap } from "@/components/site/OfficeMap";
 import { PageHero } from "@/components/site/PageHero";
 import { ProcessSteps } from "@/components/site/blocks";
 import { LeadForm } from "@/components/site/forms";
+import { responsive } from "@/lib/image";
 
 export const Route = createFileRoute("/kontakt")({
   validateSearch: (search: Record<string, unknown>): { odvetvie?: string } =>
@@ -29,7 +30,7 @@ function Kontakt() {
           <aside className="flex min-w-0 flex-col gap-10">
             <div className="flex items-center gap-5">
               <div className="size-20 shrink-0 overflow-hidden rounded-full bg-muted sm:size-24">
-                <img src={img.jan} alt="Ján Májek" className="size-full scale-[1.15] object-cover [transform-origin:50%_30%]" />
+                <img {...responsive(img.jan, "(min-width: 1024px) 40vw, 100vw", 1080)} alt="Ján Májek" className="size-full scale-[1.15] object-cover [transform-origin:50%_30%]" />
               </div>
               <div className="min-w-0">
                 <h2 className="text-xl font-semibold sm:text-2xl">Ján Májek</h2>

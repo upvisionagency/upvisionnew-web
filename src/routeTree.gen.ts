@@ -15,9 +15,12 @@ import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as InformacnaPovinnostGdprRouteImport } from './routes/informacna-povinnost-gdpr'
 import { Route as KontaktRouteImport } from './routes/kontakt'
+import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as ONasRouteImport } from './routes/o-nas'
 import { Route as PreMarketingovychRiaditelovRouteImport } from './routes/pre-marketingovych-riaditelov'
 import { Route as ReklamyRouteImport } from './routes/reklamy'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ReferenciaSlugRouteImport } from './routes/referencia/$slug'
 import { Route as ReferencieIndexRouteImport } from './routes/referencie/index'
 import { Route as ReferencieSlugRouteImport } from './routes/referencie/$slug'
@@ -66,6 +69,16 @@ const KontaktRoute = KontaktRouteImport.update({
   path: '/kontakt',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
+  id: '/llms-full.txt',
+  path: '/llms-full.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ONasRoute = ONasRouteImport.update({
   id: '/o-nas',
   path: '/o-nas',
@@ -80,6 +93,11 @@ const PreMarketingovychRiaditelovRoute =
 const ReklamyRoute = ReklamyRouteImport.update({
   id: '/reklamy',
   path: '/reklamy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReferenciaSlugRoute = ReferenciaSlugRouteImport.update({
@@ -177,9 +195,12 @@ export interface FileRoutesByFullPath {
   '/cookies': typeof CookiesRoute
   '/informacna-povinnost-gdpr': typeof InformacnaPovinnostGdprRoute
   '/kontakt': typeof KontaktRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/o-nas': typeof ONasRoute
   '/pre-marketingovych-riaditelov': typeof PreMarketingovychRiaditelovRoute
   '/reklamy': typeof ReklamyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/referencia/$slug': typeof ReferenciaSlugRoute
   '/referencie/$slug': typeof ReferencieSlugRoute
   '/riesenia/$slug': typeof RieseniaSlugRoute
@@ -205,9 +226,12 @@ export interface FileRoutesByTo {
   '/cookies': typeof CookiesRoute
   '/informacna-povinnost-gdpr': typeof InformacnaPovinnostGdprRoute
   '/kontakt': typeof KontaktRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/o-nas': typeof ONasRoute
   '/pre-marketingovych-riaditelov': typeof PreMarketingovychRiaditelovRoute
   '/reklamy': typeof ReklamyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/referencia/$slug': typeof ReferenciaSlugRoute
   '/referencie/$slug': typeof ReferencieSlugRoute
   '/riesenia/$slug': typeof RieseniaSlugRoute
@@ -234,9 +258,12 @@ export interface FileRoutesById {
   '/cookies': typeof CookiesRoute
   '/informacna-povinnost-gdpr': typeof InformacnaPovinnostGdprRoute
   '/kontakt': typeof KontaktRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/o-nas': typeof ONasRoute
   '/pre-marketingovych-riaditelov': typeof PreMarketingovychRiaditelovRoute
   '/reklamy': typeof ReklamyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/referencia/$slug': typeof ReferenciaSlugRoute
   '/referencie/$slug': typeof ReferencieSlugRoute
   '/riesenia/$slug': typeof RieseniaSlugRoute
@@ -264,9 +291,12 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/informacna-povinnost-gdpr'
     | '/kontakt'
+    | '/llms-full.txt'
+    | '/llms.txt'
     | '/o-nas'
     | '/pre-marketingovych-riaditelov'
     | '/reklamy'
+    | '/sitemap.xml'
     | '/referencia/$slug'
     | '/referencie/$slug'
     | '/riesenia/$slug'
@@ -292,9 +322,12 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/informacna-povinnost-gdpr'
     | '/kontakt'
+    | '/llms-full.txt'
+    | '/llms.txt'
     | '/o-nas'
     | '/pre-marketingovych-riaditelov'
     | '/reklamy'
+    | '/sitemap.xml'
     | '/referencia/$slug'
     | '/referencie/$slug'
     | '/riesenia/$slug'
@@ -320,9 +353,12 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/informacna-povinnost-gdpr'
     | '/kontakt'
+    | '/llms-full.txt'
+    | '/llms.txt'
     | '/o-nas'
     | '/pre-marketingovych-riaditelov'
     | '/reklamy'
+    | '/sitemap.xml'
     | '/referencia/$slug'
     | '/referencie/$slug'
     | '/riesenia/$slug'
@@ -349,9 +385,12 @@ export interface RootRouteChildren {
   CookiesRoute: typeof CookiesRoute
   InformacnaPovinnostGdprRoute: typeof InformacnaPovinnostGdprRoute
   KontaktRoute: typeof KontaktRoute
+  LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   ONasRoute: typeof ONasRoute
   PreMarketingovychRiaditelovRoute: typeof PreMarketingovychRiaditelovRoute
   ReklamyRoute: typeof ReklamyRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ReferenciaSlugRoute: typeof ReferenciaSlugRoute
   ReferencieSlugRoute: typeof ReferencieSlugRoute
   RieseniaSlugRoute: typeof RieseniaSlugRoute
@@ -415,6 +454,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KontaktRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/llms-full.txt': {
+      id: '/llms-full.txt'
+      path: '/llms-full.txt'
+      fullPath: '/llms-full.txt'
+      preLoaderRoute: typeof LlmsFullDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/o-nas': {
       id: '/o-nas'
       path: '/o-nas'
@@ -434,6 +487,13 @@ declare module '@tanstack/react-router' {
       path: '/reklamy'
       fullPath: '/reklamy'
       preLoaderRoute: typeof ReklamyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/referencia/$slug': {
@@ -565,9 +625,12 @@ const rootRouteChildren: RootRouteChildren = {
   CookiesRoute: CookiesRoute,
   InformacnaPovinnostGdprRoute: InformacnaPovinnostGdprRoute,
   KontaktRoute: KontaktRoute,
+  LlmsFullDottxtRoute: LlmsFullDottxtRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   ONasRoute: ONasRoute,
   PreMarketingovychRiaditelovRoute: PreMarketingovychRiaditelovRoute,
   ReklamyRoute: ReklamyRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ReferenciaSlugRoute: ReferenciaSlugRoute,
   ReferencieSlugRoute: ReferencieSlugRoute,
   RieseniaSlugRoute: RieseniaSlugRoute,
