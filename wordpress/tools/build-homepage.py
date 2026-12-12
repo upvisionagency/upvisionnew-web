@@ -76,7 +76,8 @@ def section(kids,tone,anchor=None,title=None,cls=""):
     ex={"html_tag":"section"}
     if anchor: ex["_element_id"]=anchor
     if title: ex["_title"]=title
-    e=con(kids,bg=bg,pad=box(112,32),pad_m=box(80,20),boxed=True,cls=cls,extra=ex); e["isInner"]=False; return e
+    tc={"deep":"dark","surface":"light"}.get(tone,tone)
+    e=con(kids,bg=bg,pad=box(112,32),pad_m=box(80,20),boxed=True,cls=(cls+" upv-tone-"+tc).strip(),extra=ex); e["isInner"]=False; return e
 def H(text,tag="h2",size=44,m=32,t=None,weight="500",lh=1.22,color=FG_L,cls="",extra=None,lh_unit="em"):
     s={"title":text,"header_size":tag,"title_color":color}; s.update(typo("",size,weight,lh,m,t,lh_unit))
     if cls: s["_css_classes"]=cls
@@ -187,7 +188,7 @@ hero_inner=con([
     grid(stat_cards,4,2,1,extra={"margin":mt(80)}),
     T("<p>Bratislava a Senica · od roku 2015 · Slovensko, Česko, Chorvátsko · Google Partner · marketing aj vývoj v jednom tíme</p>",color=MFG_D,size=14,extra={"_margin":mt(24)}),
 ],boxed=True,pad=box(48,32,64,32),pad_t=box(64,32,64,32),pad_m=box(48,20,64,20))
-hero=con([assets_widget,hero_inner,logo_band],bg=DARK,cls="upv-hero upv-page",extra={
+hero=con([assets_widget,hero_inner,logo_band],bg=DARK,cls="upv-hero upv-page upv-tone-dark",extra={
     "html_tag":"section","_title":"Hero",
     "background_background":"video","background_video_link":asset("hero/home-hero-seamless.mp4"),
     "background_video_fallback":{"url":asset("hero/home-hero-poster.jpg"),"id":"","source":"library"},"background_play_on_mobile":"yes",
@@ -257,7 +258,7 @@ groups=[("Získajte zákazníkov",[("fas fa-bullseye","PPC reklama","Google Ads 
         ("Rastite efektívnejšie",[("fas fa-robot","AI a automatizácia","Analýza procesov · AI asistenti · Automatizácia · AI školenia","ai-riesenia"),("fas fa-chart-bar","Analytika a meranie","GA4 a konverzie · Server-side tracking · Reporting","analytika")])]
 rows=[]
 for gname,areas in groups:
-    cards=[con([IB(i,n,s,"light",link=f"/sluzby/{slug}/",isz=28,ts=20,extra={"icon_space":px(28),"title_bottom_space":px(16),"title_typography_line_height":px(1.375,"em")})],
+    cards=[con([IB(i,n,s,"light",isz=28,ts=20,extra={"icon_space":px(28),"title_bottom_space":px(16),"title_typography_line_height":px(1.375,"em")})],
                bg=PANEL_L,pad=box(28),pad_m=box(24),cls="upv-hover upv-hover-l upv-arrow-card",
                extra={"min_height":px(230),"html_tag":"a","link":{"url":f"/sluzby/{slug}/","is_external":"","nofollow":""}}) for i,n,s,slug in areas]
     rows.append(con([con([H(gname,tag="h3",size=20,m=20,weight="500",lh=1.375)],w=px(220,"px"),w_t=100,w_m=100,pad=box(28,0,0,0),pad_t=box(0),pad_m=box(0),extra={"_flex_size":"none"}),
@@ -291,8 +292,8 @@ for slug,short,lead,chain,stat,statl,photo in sols:
         "background_overlay_color_b":"rgba(23,23,23,0.53)","background_overlay_gradient_angle":px(90,"deg"),"background_overlay_opacity":px(1)})
     else: ex.update({"background_background":"classic","background_color":DARK})
     panes.append(con([
-        con([H(short,tag="h3",size=36,m=30,weight="600",lh=1.2,color=FG_D,extra={"_max_width":px(448)}),
-             T(f"<p>{lead}</p>",color=MFG_D,size=16,extra={"_margin":mt(20),"_max_width":px(576)}),chain_w],pad=box(48),pad_t=box(40),pad_m=box(24)),
+        con([H(short,tag="h3",size=36,m=30,weight="600",lh=1.2,color=FG_D,cls="upv-sol-pane-title",extra={"_max_width":px(448)}),
+             T(f"<p>{lead}</p>",color=MFG_D,size=16,cls="upv-sol-pane-lead",extra={"_margin":mt(20),"_max_width":px(576)}),chain_w],pad=box(48),pad_t=box(40),pad_m=box(24)),
         glow_panel([H(stat,tag="p",size=60,m=44,weight="600",lh=1,color=FG_D,cls="upv-count upv-num"),label,
                     con([B("Celé riešenie",f"/riesenia/{slug}/",style="outline",tone="dark")],extra={"margin":mt(24)})],
                    pad=box(32,48),pad_m=box(24),extra={"margin":mt(0)})],cls="upv-sol-pane",extra=ex))
@@ -378,7 +379,7 @@ art=con([con([IMG(BASE+"/__l5e/assets-v1/0a539118-44be-47ef-ab44-f5b1ac0d3e41/bl
           extra={"_margin":mt(20),"_padding":box(16,0,0,0),"_border_border":"solid","_border_width":{"unit":"px","top":"1","right":"0","bottom":"0","left":"0","isLinked":False},"_border_color":BORDER_L})],
        pad=box(32),pad_m=box(28))],bg=WHITE,w=58,w_t=100,w_m=100,cls="upv-tip upv-hover upv-hover-l upv-arrow-card upv-arrow-red",extra={"_title":"Najnovší článok (upraviť ručne)"})
 faq=con([IB("fas fa-question-circle","Koľko stojí PPC reklama a za ako dlho prinesie výsledky?","Odpovede na časté otázky o PPC reklame, Googli, sociálnych sieťach, remarketingu a meraní výsledkov.","light",
-            ts=18,stacked=True,isz=20,link="/tipy/caste-otazky",extra={"title_bottom_space":px(12)})],
+            ts=18,stacked=True,isz=20,extra={"title_bottom_space":px(12)})],
         bg=WHITE,pad=box(28),pad_m=box(24),w=None,cls="upv-hover upv-hover-l upv-arrow-card upv-arrow-red",
         extra={"html_tag":"a","link":{"url":"/tipy/caste-otazky","is_external":"","nofollow":""}})
 content.append(section([header("Tipy","Tipy na online marketing z našej praxe",action=B("Všetky tipy","/tipy",style="outline",tone="light"),tone="light"),
@@ -417,7 +418,7 @@ mapbox=con([el("widget",{"html":'<div style="display:flex;height:100%;flex-direc
     '<p style="margin:0;max-width:32rem;font-size:14px;line-height:1.6;color:#5B5B5B">Google mapa sa načíta až po kliknutí. Pri načítaní Google dostane vašu IP adresu a môže uložiť cookies.</p>'
     '<a href="#" class="upv-map-load" data-q="Hurbanova 40, 905 01 Senica" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border:1px solid #DEDEDE;color:#161616;font-size:14px;font-weight:500;text-decoration:none">Zobraziť mapu</a></div>',
     "_title":"Mapa (načíta sa po kliknutí)"},w="html")],
-    cls="upv-map",bg="rgba(245,245,245,0.5)",extra={"min_height":px(420),"min_height_mobile":px(320),"height":px(420),"_title":"Mapa"})
+    cls="upv-map upv-tone-light",bg="rgba(245,245,245,0.5)",extra={"min_height":px(420),"min_height_mobile":px(320),"height":px(420),"_title":"Mapa"})
 mapbox["isInner"]=False; mapbox["settings"]["min_height_tablet"]=px(420)
 content.append(mapbox)
 
