@@ -361,3 +361,4 @@ a.upv-dproof:hover{text-decoration-color:#EC1B35}a.upv-dproof svg{flex:none;widt
 .upv-proof-top{line-height:20px}
 .upv-form .upv-form-h{margin:0 0 4px;font-size:24px;font-weight:600;line-height:1.375;color:#161616;text-wrap:pretty}@media(min-width:640px){.upv-form .upv-form-h{font-size:30px;line-height:1.25}}
 .upv-page figcaption,.upv-page figure blockquote{font-style:normal}
+.upv-tile h3{min-height:2lh;line-height:1.375}
