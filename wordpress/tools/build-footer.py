@@ -43,7 +43,9 @@ cols=(col("Služby",[(f'/sluzby/{a["slug"]}',a["name"]) for a in areas])
      +col("Riešenia",[(f'/riesenia/{s["slug"]}',s["short"]) for s in D["solutions"]])
      +col("Odvetvia",[("/kontakt?odvetvie="+e(i["name"]).replace(" ","+"),i["name"]) for i in D["industries"]])
      +col("Agentúra",[("/o-nas","O nás"),("/pre-marketingovych-riaditelov","Pre marketingových riaditeľov"),("/o-nas#tim","Tím"),("/referencie","Referencie"),("/reklamy","Portfólio video reklám"),("/o-nas#kariera","Kariéra"),("/tipy","Tipy"),("/tipy/caste-otazky","Časté otázky"),("/kontakt","Kontakt")]))
-soc="".join(f'<a href="{s["href"]}" target="_blank" rel="noreferrer" aria-label="{s["name"]}" title="{s["name"]}">{I[s["name"]]}</a>' for s in c["socials"] if s["name"] in ("Instagram","Facebook"))
+SOC=[(s["name"],s["href"]) for s in c["socials"] if s["name"] in ("Instagram","Facebook")]+[("LinkedIn","https://www.linkedin.com/in/majekjan/")]
+ICON_KEY={"LinkedIn":"Linkedin"}
+soc="".join(f'<a href="{h}" target="_blank" rel="noopener noreferrer" aria-label="{n}" title="{n}">{I[ICON_KEY.get(n,n)]}</a>' for n,h in SOC)
 TOP=(f'<style>{CSS}</style><div class="upvf"><div class="upvf-top"><div class="upvf-brand">'
      f'<a class="upvf-logo" href="/" aria-label="UPVISION – úvodná stránka"><svg viewBox="27 13 131 31" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="{WORDMARK}"/></svg></a>'
      f'<div class="upvf-info"><p><b>{e(c["billing"][0])}</b><br>{e(c["billing"][1])}<br>{e(c["billing"][2])}</p><p>IČO: {c["ico"]}<br>DIČ: {c["dic"]}<br>IČ DPH: {c["icdph"]}</p><p><b>Kancelária</b><br>{e(", ".join(c["office"][1:]))}</p></div>'
