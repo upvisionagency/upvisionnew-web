@@ -128,3 +128,33 @@ function upv_ref_showcase(int $current): string {
     }
     return $h . '</div>';
 }
+
+/** Article text as on Lovable: two images in a row sit side by side and a trailing "Zdroje" list becomes its own block. */
+function upv_article_body(string $html): string {
+    $sources = '';
+    if (preg_match('~<p[^>]*>\s*Zdroje:?\s*</p>(.*)$~isu', $html, $m, PREG_OFFSET_CAPTURE)) {
+        $tail = trim($m[1][0]);
+        if ($tail !== '' && preg_match_all('~<p[^>]*>(.*?)</p>~isu', $tail, $ps) && trim(preg_replace('~<p[^>]*>.*?</p>~isu', '', $tail)) === '') {
+            $items = []; $ok = true;
+            foreach ($ps[1] as $p) {
+                $text = html_entity_decode(wp_strip_all_tags($p), ENT_QUOTES, 'UTF-8');
+                if (!preg_match('~https?://\S+~u', $text, $u)) { $ok = false; break; }
+                $url = preg_replace('~[.,;)]+$~', '', $u[0]);
+                $items[] = ['url' => $url, 'site' => preg_replace('~^www\.~', '', (string) (wp_parse_url($url, PHP_URL_HOST) ?: $url)), 'note' => trim(preg_replace('~https?://\S+~u', '', $text))];
+            }
+            if ($ok && $items) {
+                $html = substr($html, 0, $m[0][1]);
+                $sources = '<aside aria-labelledby="zdroje" class="upvt-src"><div class="upvt-src-h"><h2 id="zdroje">Zdroje</h2><p>' . count($items) . '</p></div><ol>';
+                foreach ($items as $i => $s) {
+                    $sources .= '<li><a href="' . esc_url($s['url']) . '" target="_blank" rel="noopener noreferrer nofollow"><span class="upvt-src-n" aria-hidden="true">' . sprintf('%02d', $i + 1) . '</span>'
+                        . '<span class="upvt-src-t"><span class="upvt-src-s" translate="no">' . esc_html($s['site']) . '</span>' . ($s['note'] !== '' ? '<span class="upvt-src-x">' . esc_html($s['note']) . '</span>' : '') . '</span>'
+                        . upv_icon('arrow-up-right', 16, 'upvt-src-a') . '</a></li>';
+                }
+                $sources .= '</ol></aside>';
+            }
+        }
+    }
+    $fig = '<figure\b[^>]*>(?:(?!</figure>).)*</figure>';
+    $html = preg_replace('~(' . $fig . ')\s*(' . $fig . ')~isu', '<div class="upvt-pair">$1$2</div>', $html);
+    return '<div class="upvt-prose">' . $html . '</div>' . $sources;
+}

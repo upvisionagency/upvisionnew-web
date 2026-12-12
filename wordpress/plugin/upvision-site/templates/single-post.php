@@ -21,7 +21,7 @@ while (have_posts()) : the_post();
       <?php if (has_post_thumbnail()) : ?><div class="upvt-wrap upvt-wide"><?php the_post_thumbnail('full', ['class' => 'upvt-hero-img', 'alt' => '', 'fetchpriority' => 'high']); ?></div><?php endif; ?>
     </header>
     <section class="upvt-sec upvt-art-body upv-tone-light">
-      <div class="upvt-wrap"><div class="upvt-prose"><?php echo $content; ?></div></div>
+      <div class="upvt-wrap"><div class="upvt-art-col"><?php echo upv_article_body($content); ?></div></div>
     </section>
   </article>
   <?php $related = get_posts(['numberposts' => 3, 'post__not_in' => [$id], 'category__in' => wp_get_post_categories($id), 'fields' => 'ids']);
