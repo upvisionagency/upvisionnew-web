@@ -116,3 +116,16 @@ add_action('parse_request', function ($wp) {
     echo implode("\n", $out) . "\n";
     exit;
 });
+
+/* Pages without a featured image share the default social image instead of the first image found in the layout (a partner logo). */
+add_filter('wpseo_frontend_presentation', function ($p) {
+    if (!is_page() || has_post_thumbnail()) return $p;
+    $s = (array) get_option('wpseo_social', []);
+    $id = (int) ($s['og_default_image_id'] ?? 0);
+    if (!$id) return $p;
+    $src = wp_get_attachment_image_src($id, 'full');
+    if (!$src) return $p;
+    $p->open_graph_images = [['url' => $src[0], 'width' => $src[1], 'height' => $src[2], 'type' => get_post_mime_type($id), 'id' => $id, 'alt' => 'UPVISION – online marketingová agentúra']];
+    $p->twitter_image = $src[0];
+    return $p;
+});
