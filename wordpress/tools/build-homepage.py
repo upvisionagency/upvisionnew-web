@@ -86,82 +86,22 @@ content.append(section([
 ],"light",title="Prečo UPVISION",cls="upv-page"))
 
 # ---------- SERVICES ----------
-groups=[("Získajte zákazníkov",[("fas fa-bullseye","PPC reklama","Google Ads · Meta Ads · ChatGPT Ads","ppc-reklama"),("fas fa-search","SEO a AI vyhľadávanie","SEO audit · Technické a obsahové SEO · Linkbuilding · GEO","seo"),("fas fa-bullhorn","Sociálne siete a video","Správa sietí · Video reklamy a Reels · Foto a video · Copywriting","socialne-siete")]),
-        ("Vybudujte základ",[("fas fa-globe","Weby a e-shopy","Tvorba webov · E-shopy · UX/UI · Vstupné stránky · Integrácie a API","weby-a-eshopy"),("fas fa-palette","Branding a kreatíva","Stratégia značky · Logo a identita · Grafický dizajn · Kampane","branding")]),
-        ("Rastite efektívnejšie",[("fas fa-robot","AI a automatizácia","Analýza procesov · AI asistenti · Automatizácia · AI školenia","ai-riesenia"),("fas fa-chart-bar","Analytika a meranie","GA4 a konverzie · Server-side tracking · Reporting","analytika")])]
-rows=[]
-for gname,areas in groups:
-    cards=[con([IB(i,n,s,"light",isz=28,ts=20,extra={"icon_space":px(28),"title_bottom_space":px(16),"title_typography_line_height":px(1.375,"em")})],
-               bg=PANEL_L,pad=box(28),pad_m=box(24),cls="upv-hover upv-hover-l upv-arrow-card",
-               extra={"min_height":px(230),"html_tag":"a","link":{"url":f"/sluzby/{slug}/","is_external":"","nofollow":""}}) for i,n,s,slug in areas]
-    rows.append(con([con([H(gname,tag="h3",size=20,m=20,weight="500",lh=1.375)],w=px(220,"px"),w_t=100,w_m=100,pad=box(28,0,0,0),pad_t=box(0),pad_m=box(0),extra={"_flex_size":"none"}),
-                     con([grid(cards,len(areas),len(areas),1)],w=None,extra={"_flex_size":"grow"})],
-                    d="row",d_t="column",g=32,g_t=20,g_m=20))
 content.append(section([
     header("Služby","Čo pre vás urobí naša online marketingová agentúra","Začíname tým, čo potrebujete dosiahnuť. Služby potom skladáme tak, aby sa navzájom posilňovali.",
            B("Všetky služby","/sluzby",style="outline",tone="light"),tone="light"),
-    con(rows,g=48,g_m=40)],"white",title="Služby",cls="upv-page"))
+    services_ecosystem()],"white",title="Služby",cls="upv-page"))
 
 # ---------- SOLUTIONS (custom tabs) ----------
-sols=[("viac-predajov-z-eshopu","Viac predajov z e-shopu","Produktové kampane riadime podľa marží a návratnosti a napojíme ich na rýchly e-shop, ktorý návštevu premení na nákup.",["Google Shopping","Meta Ads","Rýchly e-shop","Objednávka"],"1 166 %","priemerný mesačný ROAS pre Annemarie Börlind","eshop"),
- ("viac-dopytov","Viac dopytov od zákazníkov","Kampane na Googli a sociálnych sieťach privedú ľudí na vstupnú stránku, ktorá z návštevy spraví dopyt. Každý dopyt zmeriame.",["Google Ads","Meta Ads","Vstupná stránka","Dopyt"],"190+","dopytov mesačne pre Markízy","dopyty"),
- ("prva-strana-na-googli","Prvá strana na Googli","Spojíme SEO, obsah a Google Ads, aby vás zákazníci našli platene aj organicky, a pripravíme web aj na odporúčania AI asistentov.",["SEO audit","Obsah","Linkbuilding","Top pozície"],"SEO","a správa korporátneho webu pre Syngentu","google"),
- ("silna-znacka","Silná a známa značka","Stratégia značky, identita a video kampane, vďaka ktorým si vás ľudia zapamätajú ešte predtým, než budú nakupovať.",["Stratégia","Identita","Video a Reels","Povedomie"],"1 136 834","celkový dosah 12 videí","znacka"),
- ("novy-web-alebo-eshop","Nový web alebo e-shop","Navrhneme a postavíme rýchly web alebo e-shop napojený na vaše systémy, pripravený na reklamu, SEO aj meranie od prvého dňa.",["UX/UI","Vývoj","Integrácie","Spustenie"],"53 295","reakcií kandidátov cez job portál LUGERA","web"),
- ("firma-s-ai","Firma s AI","Zmapujeme procesy, nasadíme AI asistentov a automatizácie a naučíme váš tím s nimi pracovať.",["Analýza procesov","AI asistenti","Automatizácia","Úspora času"],"AI","na bezplatnom audite ukážeme, kde AI ušetrí čas","ai"),
- ("kompletny-marketing-na-kluc","Kompletný marketing na kľúč","Prevezmeme stratégiu, výber kanálov, procesy medzi marketingom a obchodom, produkciu aj reklamy. Vy dostanete jeden report mesačne.",["Stratégia","Kanály","Procesy","Produkcia a reklama"],"1 dodávateľ",None,None)]
-tabs=[]; panes=[]
-icons=["fas fa-bullseye","fas fa-layer-group","fas fa-bolt","fas fa-check"]
-for slug,short,lead,chain,stat,statl,photo in sols:
-    tabs.append(con([H(short,tag="p",size=18,m=16,weight="500",lh=1.4,color=FG_L)],cls="upv-sol-tab",pad=box(20),
-                    extra={"min_height":px(76),"min_height_mobile":px(80),"flex_justify_content":"center"}))
-    chain_w=el("widget",{"icon_list":[{"text":c,"selected_icon":{"value":icons[0] if i==0 else icons[1] if i==1 else icons[3] if i==len(chain)-1 else icons[2],"library":"fa-solid"},"_id":uid()} for i,c in enumerate(chain)],
-                         "view":"traditional","text_color":FG_D,"icon_size":px(18),"text_indent":px(0),**typo("icon_",14,"500",1.4),"_css_classes":"upv-chain","_margin":mt(36)},w="icon-list")
-    if statl: label=T(f"<p>{statl}</p>",color=MFG_D,size=14,extra={"_margin":mt(12),"_max_width":px(384)})
-    else: label=T('<figure style="margin:0"><blockquote style="margin:0;padding:0;border:0;font-style:normal">„Zaujali nás ich skúsenosti z mnohých oblastí a široký rozsah služieb.“</blockquote><figcaption style="margin-top:8px">Barbora Kalčoková, Head of Marketing, Gepard Finance<br><span style="font-size:12px">Overená recenzia na Clutch</span></figcaption></figure>',color=MFG_D,size=14,extra={"_margin":mt(12),"_max_width":px(384)})
-    ex={"min_height":px(520),"_title":short,"flex_justify_content":"space-between"}
-    if photo: ex.update({"background_background":"classic","background_color":DARK,"background_image":{"url":asset(f"solutions/solution-photo-{photo}.webp"),"id":"","source":"library"},
-        "background_position":"center center","background_size":"cover","background_overlay_background":"gradient","background_overlay_color":"rgba(23,23,23,0.89)",
-        "background_overlay_color_b":"rgba(23,23,23,0.53)","background_overlay_gradient_angle":px(90,"deg"),"background_overlay_opacity":px(1)})
-    else: ex.update({"background_background":"classic","background_color":DARK})
-    panes.append(con([
-        con([H(short,tag="h3",size=36,m=30,weight="600",lh=1.2,color=FG_D,cls="upv-sol-pane-title",extra={"_max_width":px(448)}),
-             T(f"<p>{lead}</p>",color=MFG_D,size=16,cls="upv-sol-pane-lead",extra={"_margin":mt(20),"_max_width":px(576)}),chain_w],pad=box(48),pad_t=box(40),pad_m=box(24)),
-        glow_panel([H(stat,tag="p",size=60,m=44,weight="600",lh=1,color=FG_D,cls="upv-count upv-num"),label,
-                    con([B("Celé riešenie",f"/riesenia/{slug}/",style="outline",tone="dark")],extra={"margin":mt(24)})],
-                   pad=box(32,48),pad_m=box(24),extra={"margin":mt(0)})],cls="upv-sol-pane",extra=ex))
-sol_left=con([con(tabs,cls="upv-sol-tabs"),
-              B("Všetky riešenia","/riesenia",style="outline",tone="light",cls="upv-sol-all",
-                extra={"_element_width":"","border_border":"none","text_padding":box(26,20),"align":"justify",**typo("",18,"500",1.4,16),"button_hover_border_color":"rgba(0,0,0,0)"})],
-             bg=LIGHT,pad=box(32),pad_t=box(24),pad_m=box(16),w=45,w_t=100,w_m=100,cls="upv-sol-list",extra={"flex_justify_content":"space-between"})
-content.append(section([
-    con([eyebrow("Riešenia"),H('S čím vám pomôžeme? Vy poviete cieľ, <strong style="font-weight:700">my postavíme cestu.</strong>'),
-         T("<p>Žiadne univerzálne balíčky. Každé riešenie skladáme podľa toho, čo má vašej firme priniesť.</p>",size=16,extra={"_margin":mt(20),"_max_width":px(672)})],
-        extra={"max_width":px(896),"margin":mb(48),"margin_mobile":mb(40)}),
-    con([sol_left,con(panes,w=None,cls="upv-sol-panes",extra={"_flex_size":"grow"})],d="row",d_t="column",cls="upv-sol",g=0)
-],"white",title="Riešenia",cls="upv-page"))
+content.append(solutions_explorer())
 
 # ---------- INDUSTRIES ----------
-inds=[("fotovoltika","fas fa-sun","Fotovoltika","Kampane cielené na ľudí, ktorí naozaj plánujú inštaláciu, a meranie, ktoré ukáže, čo prináša zákazky."),
- ("pergoly","fas fa-tree","Zimné záhrady a pergoly","Kampane pripravíme vopred a rozpočet presúvame podľa sezóny, aby ste boli vidieť práve vtedy, keď ľudia vyberajú."),
- ("eshopy","fas fa-shopping-cart","E-shopy","Produktové kampane riadime podľa marží a návratnosti a e-shop upravíme tak, aby lepšie predával."),
- ("salony","fas fa-magic","Salóny a kliniky","Lokálne kampane na Googli a Instagrame a profil, vďaka ktorému si vás ľudia z okolia vyberú."),
- ("b2b","fas fa-industry","Výrobné a B2B firmy","Oslovíme ľudí, ktorí o nákupe rozhodujú, a postupne v nich budujeme dôveru až po dopyt."),
- ("nabor","fas fa-user-plus","Nábor zamestnancov","Kariérny web a náborové kampane na sociálnych sieťach, ktoré oslovia aj ľudí, čo prácu aktívne nehľadajú.")]
-ind_cards=[con([IB(ic,name,desc,"dark",stacked=True,isz=20,ds=14,dcol="rgba(250,250,250,0.85)",extra={"icon_space":px(24)}),
-                T('<p><span>Chcem návrh pre toto odvetvie</span> <span style="color:#EC1B35">↗</span></p>',color=FG_D,size=14,weight="600",cls="upv-ind-cta",extra={"_margin":mt(28)})],
-               pad=box(28),cls="upv-ind",extra={"html_tag":"a","link":{"url":f"/kontakt?odvetvie={quote(name)}","is_external":"","nofollow":""},
-               "min_height":px(320),"flex_justify_content":"space-between","background_background":"classic","background_color":DARK,
-               "background_image":{"url":asset(f"industries/industry-{f}.webp"),"id":"","source":"library"},"background_position":"center center","background_size":"cover",
-               "background_overlay_background":"gradient","background_overlay_color":"rgba(23,23,23,0.78)","background_overlay_color_b":"rgba(23,23,23,0.12)",
-               "background_overlay_gradient_angle":px(0,"deg"),"background_overlay_opacity":px(1)}) for f,ic,name,desc in inds]
 content.append(section([
     con([con([eyebrow("Odvetvia"),H("Vaše odvetvie poznáme zvnútra"),
               T("<p>V týchto oblastiach máme najviac skúseností a výsledkov. Kliknite na svoje odvetvie a pripravíme vám návrh na mieru.</p>",size=18,extra={"_margin":mt(20)}),
               con([B("Bezplatný marketingový audit","#audit")],extra={"margin":mt(32)}),
               T('<p>Vaše odvetvie tu nie je? <a href="/kontakt">Napíšte nám aj tak.</a></p>',size=14,cls="upv-quiet-l",extra={"_margin":mt(16)})],
              w=px(340,"px"),w_t=100,w_m=100,extra={"_flex_size":"none"} ),
-         con([grid(ind_cards,3,2,1)],w=None,extra={"_flex_size":"grow"})],d="row",d_t="column",g=48,align="center",extra={"flex_align_items_tablet":"stretch"})
+         con([industries_grid()],w=None,extra={"_flex_size":"grow"})],d="row",d_t="column",g=48,align="center",extra={"flex_align_items_tablet":"stretch"})
 ],"surface",title="Odvetvia",cls="upv-page"))
 
 # ---------- TESTIMONIALS ----------

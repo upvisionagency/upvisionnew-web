@@ -122,3 +122,31 @@ add_shortcode('upv_references', function () {
     foreach (array_slice($ids, ($page - 1) * 8, 8) as $id) $h .= upv_reference_card($id);
     return $h . '</div>' . upv_pagination($page, $pages, fn($n) => upv_list_url($base, ['kategoria' => $f, 'strana' => $n > 1 ? $n : ''], 'projekty'), false);
 });
+
+/** Compact reference card (Lovable ReferenceCard): photo, client, category, tag and the headline figure. */
+function upv_ref_card_html(string $url, string $img, string $client, string $cat, string $tag, string $stat, string $label): string {
+    $h = '<a class="upv-rc" href="' . esc_url($url) . '"><div class="upv-rc-media">' . $img . '</div><div class="upv-rc-body">'
+        . '<div class="upv-rc-top"><h3>' . esc_html($client) . '</h3>' . upv_icon('arrow-up-right', 24, 'upv-rc-arrow') . '</div>'
+        . '<div class="upv-rc-foot"><div><p class="upv-rc-cat">' . esc_html($cat) . '</p><p class="upv-rc-tag">' . esc_html($tag) . '</p></div>';
+    if ($stat !== '') $h .= '<div class="upv-rc-stat"><p class="upv-rc-v">' . esc_html($stat) . '</p><p class="upv-rc-l">' . esc_html($label) . '</p></div>';
+    return $h . '</div></div></a>';
+}
+
+/** [upv_ref_cards slugs="a,b" extra_url="" extra_img="" extra_client="" extra_cat="" extra_tag="" extra_stat="" extra_label=""]: chosen references in two columns. */
+add_shortcode('upv_ref_cards', function ($atts) {
+    $a = shortcode_atts(['slugs' => '', 'extra_url' => '', 'extra_img' => '', 'extra_client' => '', 'extra_cat' => '', 'extra_tag' => '', 'extra_stat' => '', 'extra_label' => ''], $atts);
+    $out = '';
+    foreach (array_filter(array_map('trim', explode(',', $a['slugs']))) as $slug) {
+        $p = get_page_by_path($slug, OBJECT, 'upv_referencia');
+        if (!$p) continue;
+        $client = (string) get_post_meta($p->ID, 'upv_client', true);
+        $img = get_the_post_thumbnail($p->ID, 'large', ['alt' => 'Referencia ' . $client, 'loading' => 'lazy']);
+        $out .= upv_ref_card_html(get_permalink($p), $img, $client, (string) get_post_meta($p->ID, 'upv_service', true),
+            (string) get_post_meta($p->ID, 'upv_tag', true), (string) get_post_meta($p->ID, 'upv_stat', true), (string) get_post_meta($p->ID, 'upv_stat_label', true));
+    }
+    if ($a['extra_url'] !== '') {
+        $img = '<img src="' . esc_url($a['extra_img']) . '" alt="' . esc_attr('Referencia ' . $a['extra_client']) . '" loading="lazy">';
+        $out .= upv_ref_card_html($a['extra_url'], $img, $a['extra_client'], $a['extra_cat'], $a['extra_tag'], $a['extra_stat'], $a['extra_label']);
+    }
+    return $out ? '<div class="upv-rcs">' . $out . '</div>' : '';
+});

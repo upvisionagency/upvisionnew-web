@@ -300,9 +300,10 @@ def legal_page(label,lines,blocks,lead=None,after=None):
     body["isInner"]=False
     return [page_hero([(label,None)],lines,lead=lead),body]
 
-def process_steps(steps,cols=None):
+def process_steps(steps,cols=None,tone="light"):
+    fg=FG_D if isdark(tone) else FG_L
     sc=[con([H(f"{i+1:02d}",tag="span",size=15,m=15,weight="500",lh=1,color=MFG_L,cls="upv-step-num"),
-             H(t,tag="h3",size=18,m=18,weight="600",lh=1.4,extra={"_margin":mt(20)})]+([T(f"<p>{d}</p>",size=14,extra={"_margin":mt(12)})] if d else []),cls="upv-step") for i,(t,d) in enumerate(steps)]
+             H(t,tag="h3",size=18,m=18,weight="600",lh=1.4,color=fg,extra={"_margin":mt(20)})]+([T(f"<p>{d}</p>",size=14,extra={"_margin":mt(12)})] if d else []),cls="upv-step") for i,(t,d) in enumerate(steps)]
     n=cols or len(steps)
     return grid(sc,n,n,1,g=0,cls="upv-steps")
 MAP_HTML=('<div style="display:flex;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 24px;text-align:center;font-family:Poppins,sans-serif">'
@@ -373,3 +374,156 @@ def newsletter_banner():
               el("widget",{"html":form,"_title":"Newsletter formulár (odosielanie doplníme)","_margin":mt(28)},w="html")],bg=SOFT,pad=box(48),pad_m=box(32))
     e=con([card],bg=DARK,boxed=True,pad=box(80,32),pad_m=box(80,20),cls="upv-page upv-tone-dark",extra={"html_tag":"section","_title":"Newsletter"})
     e["isInner"]=False; return e
+
+# ---------- shared sections ported from the homepage ----------
+CONTENT=json.load(open(os.path.join(HERE,"..","data","content.json")))
+SVC_FA={"ppc-reklama":"fas fa-bullseye","seo":"fas fa-search","socialne-siete":"fas fa-bullhorn","weby-a-eshopy":"fas fa-globe",
+        "branding":"fas fa-palette","ai-riesenia":"fas fa-robot","analytika":"fas fa-chart-bar"}
+def services_ecosystem(current=None,detailed=False):
+    """ServicesEcosystem (tone light): groups with a 220px label column; `current` gets the red ring and "Ste tu"."""
+    rows=[]
+    for g in CONTENT["serviceGroups"]:
+        cards=[]
+        for a in g["areas"]:
+            sel=a["slug"]==current
+            ext={"icon_space":px(28),"title_bottom_space":px(16),"title_typography_line_height":px(1.375,"em")}
+            kids=[IB(SVC_FA[a["slug"]],a["name"],"" if detailed else a["summary"],"light",isz=28,ts=20,extra=ext)]
+            if detailed:
+                kids+=[T(f"<p>{a['short']}</p>",color=FG_L,size=14),
+                       T(f"<p>{a['proof']}</p>",color=RED,size=14,weight="500",extra={"_margin":mt(12)}),
+                       T(f"<p>{a['summary']}</p>",size=14,cls="upv-mt-auto",extra={"_padding":box(24,0,0,0)})]
+            if sel: kids.append(T("<p>Ste tu</p>",size=12,cls="upv-here"))
+            ex={"min_height":px(230),"html_tag":"a","link":{"url":f"/sluzby/{a['slug']}/","is_external":"","nofollow":""}}
+            cards.append(con(kids,bg=PANEL_L,pad=box(28),pad_m=box(24),cls="upv-hover upv-hover-l "+("upv-ring" if sel else "upv-arrow-card"),extra=ex))
+        n=len(g["areas"])
+        rows.append(con([con([H(g["name"],tag="h3",size=20,m=20,weight="500",lh=1.375)],w=px(220,"px"),w_t=100,w_m=100,pad=box(28,0,0,0),pad_t=box(0),pad_m=box(0),extra={"_flex_size":"none"}),
+                         con([grid(cards,n,n,1)],w=None,extra={"_flex_size":"grow"})],
+                        d="row",d_t="column",g=32,g_t=20,g_m=20))
+    return con(rows,g=48,g_m=40)
+
+SOLS=[("viac-predajov-z-eshopu","Viac predajov z e-shopu","Produktové kampane riadime podľa marží a návratnosti a napojíme ich na rýchly e-shop, ktorý návštevu premení na nákup.",["Google Shopping","Meta Ads","Rýchly e-shop","Objednávka"],"1 166 %","priemerný mesačný ROAS pre Annemarie Börlind","eshop"),
+ ("viac-dopytov","Viac dopytov od zákazníkov","Kampane na Googli a sociálnych sieťach privedú ľudí na vstupnú stránku, ktorá z návštevy spraví dopyt. Každý dopyt zmeriame.",["Google Ads","Meta Ads","Vstupná stránka","Dopyt"],"190+","dopytov mesačne pre Markízy","dopyty"),
+ ("prva-strana-na-googli","Prvá strana na Googli","Spojíme SEO, obsah a Google Ads, aby vás zákazníci našli platene aj organicky, a pripravíme web aj na odporúčania AI asistentov.",["SEO audit","Obsah","Linkbuilding","Top pozície"],"SEO","a správa korporátneho webu pre Syngentu","google"),
+ ("silna-znacka","Silná a známa značka","Stratégia značky, identita a video kampane, vďaka ktorým si vás ľudia zapamätajú ešte predtým, než budú nakupovať.",["Stratégia","Identita","Video a Reels","Povedomie"],"1 136 834","celkový dosah 12 videí","znacka"),
+ ("novy-web-alebo-eshop","Nový web alebo e-shop","Navrhneme a postavíme rýchly web alebo e-shop napojený na vaše systémy, pripravený na reklamu, SEO aj meranie od prvého dňa.",["UX/UI","Vývoj","Integrácie","Spustenie"],"53 295","reakcií kandidátov cez job portál LUGERA","web"),
+ ("firma-s-ai","Firma s AI","Zmapujeme procesy, nasadíme AI asistentov a automatizácie a naučíme váš tím s nimi pracovať.",["Analýza procesov","AI asistenti","Automatizácia","Úspora času"],"AI","na bezplatnom audite ukážeme, kde AI ušetrí čas","ai"),
+ ("kompletny-marketing-na-kluc","Kompletný marketing na kľúč","Prevezmeme stratégiu, výber kanálov, procesy medzi marketingom a obchodom, produkciu aj reklamy. Vy dostanete jeden report mesačne.",["Stratégia","Kanály","Procesy","Produkcia a reklama"],"1 dodávateľ",None,None)]
+def solutions_explorer(eb="Riešenia",title='S čím vám pomôžeme? Vy poviete cieľ, <strong style="font-weight:700">my postavíme cestu.</strong>',
+                       lead="Žiadne univerzálne balíčky. Každé riešenie skladáme podľa toho, čo má vašej firme priniesť.",show_all=True):
+    tabs=[]; panes=[]
+    icons=["fas fa-bullseye","fas fa-layer-group","fas fa-bolt","fas fa-check"]
+    for slug,short,lead_,chain,stat,statl,photo in SOLS:
+        tabs.append(con([H(short,tag="p",size=18,m=16,weight="500",lh=1.4,color=FG_L)],cls="upv-sol-tab",pad=box(20),
+                        extra={"min_height":px(76),"min_height_mobile":px(80),"flex_justify_content":"center"}))
+        chain_w=el("widget",{"icon_list":[{"text":c,"selected_icon":{"value":icons[0] if i==0 else icons[1] if i==1 else icons[3] if i==len(chain)-1 else icons[2],"library":"fa-solid"},"_id":uid()} for i,c in enumerate(chain)],
+                             "view":"traditional","text_color":FG_D,"icon_size":px(18),"text_indent":px(0),**typo("icon_",14,"500",1.4),"_css_classes":"upv-chain","_margin":mt(36)},w="icon-list")
+        if statl: label=T(f"<p>{statl}</p>",color=MFG_D,size=14,extra={"_margin":mt(12),"_max_width":px(384)})
+        else: label=T('<figure style="margin:0"><blockquote style="margin:0;padding:0;border:0;font-style:normal">„Zaujali nás ich skúsenosti z mnohých oblastí a široký rozsah služieb.“</blockquote><figcaption style="margin-top:8px">Barbora Kalčoková, Head of Marketing, Gepard Finance<br><span style="font-size:12px">Overená recenzia na Clutch</span></figcaption></figure>',color=MFG_D,size=14,extra={"_margin":mt(12),"_max_width":px(384)})
+        ex={"min_height":px(520),"_title":short,"flex_justify_content":"space-between"}
+        if photo: ex.update({"background_background":"classic","background_color":DARK,"background_image":{"url":asset(f"solutions/solution-photo-{photo}.webp"),"id":"","source":"library"},
+            "background_position":"center center","background_size":"cover","background_overlay_background":"gradient","background_overlay_color":"rgba(23,23,23,0.89)",
+            "background_overlay_color_b":"rgba(23,23,23,0.53)","background_overlay_gradient_angle":px(90,"deg"),"background_overlay_opacity":px(1)})
+        else: ex.update({"background_background":"classic","background_color":DARK})
+        panes.append(con([
+            con([H(short,tag="h3",size=36,m=30,weight="600",lh=1.2,color=FG_D,cls="upv-sol-pane-title",extra={"_max_width":px(448)}),
+                 T(f"<p>{lead_}</p>",color=MFG_D,size=16,cls="upv-sol-pane-lead",extra={"_margin":mt(20),"_max_width":px(576)}),chain_w],pad=box(48),pad_t=box(40),pad_m=box(24)),
+            glow_panel([H(stat,tag="p",size=60,m=44,weight="600",lh=1,color=FG_D,cls="upv-count upv-num"),label,
+                        con([B("Celé riešenie",f"/riesenia/{slug}/",style="outline",tone="dark")],extra={"margin":mt(24)})],
+                       pad=box(32,48),pad_m=box(24),extra={"margin":mt(0)})],cls="upv-sol-pane",extra=ex))
+    left=[con(tabs,cls="upv-sol-tabs")]
+    if show_all:
+        left.append(B("Všetky riešenia","/riesenia",style="outline",tone="light",cls="upv-sol-all",
+                    extra={"_element_width":"","border_border":"none","text_padding":box(26,20),"align":"justify",**typo("",18,"500",1.4,16),"button_hover_border_color":"rgba(0,0,0,0)"}))
+    sol_left=con(left,bg=LIGHT,pad=box(32),pad_t=box(24),pad_m=box(16),w=45,w_t=100,w_m=100,cls="upv-sol-list",extra={"flex_justify_content":"space-between"})
+    return section([
+        con([eyebrow(eb),H(title),T(f"<p>{lead}</p>",size=16,extra={"_margin":mt(20),"_max_width":px(672)})],
+            extra={"max_width":px(896),"margin":mb(48),"margin_mobile":mb(40)}),
+        con([sol_left,con(panes,w=None,cls="upv-sol-panes",extra={"_flex_size":"grow"})],d="row",d_t="column",cls="upv-sol",g=0)
+    ],"white",title="Riešenia",cls="upv-page")
+
+INDS=[("fotovoltika","fas fa-sun","Fotovoltika","Kampane cielené na ľudí, ktorí naozaj plánujú inštaláciu, a meranie, ktoré ukáže, čo prináša zákazky."),
+ ("pergoly","fas fa-tree","Zimné záhrady a pergoly","Kampane pripravíme vopred a rozpočet presúvame podľa sezóny, aby ste boli vidieť práve vtedy, keď ľudia vyberajú."),
+ ("eshopy","fas fa-shopping-cart","E-shopy","Produktové kampane riadime podľa marží a návratnosti a e-shop upravíme tak, aby lepšie predával."),
+ ("salony","fas fa-magic","Salóny a kliniky","Lokálne kampane na Googli a Instagrame a profil, vďaka ktorému si vás ľudia z okolia vyberú."),
+ ("b2b","fas fa-industry","Výrobné a B2B firmy","Oslovíme ľudí, ktorí o nákupe rozhodujú, a postupne v nich budujeme dôveru až po dopyt."),
+ ("nabor","fas fa-user-plus","Nábor zamestnancov","Kariérny web a náborové kampane na sociálnych sieťach, ktoré oslovia aj ľudí, čo prácu aktívne nehľadajú.")]
+IND_LONG={i["name"]:i["long"] for i in CONTENT["industries"]}
+def industries_grid(compact=False):
+    cards=[con([IB(ic,IND_LONG[name] if compact else name,desc,"dark",stacked=True,isz=20,ds=14,dcol="rgba(250,250,250,0.85)",extra={"icon_space":px(24)}),
+                T('<p><span>Chcem návrh pre toto odvetvie</span> <span style="color:#EC1B35">↗</span></p>',color=FG_D,size=14,weight="600",cls="upv-ind-cta",extra={"_margin":mt(28)})],
+               pad=box(28),cls="upv-ind",extra={"html_tag":"a","link":{"url":f"/kontakt?odvetvie={quote(name)}","is_external":"","nofollow":""},
+               "min_height":px(320),"flex_justify_content":"space-between","background_background":"classic","background_color":DARK,
+               "background_image":{"url":asset(f"industries/industry-{f}.webp"),"id":"","source":"library"},"background_position":"center center","background_size":"cover",
+               "background_overlay_background":"gradient","background_overlay_color":"rgba(23,23,23,0.78)","background_overlay_color_b":"rgba(23,23,23,0.12)",
+               "background_overlay_gradient_angle":px(0,"deg"),"background_overlay_opacity":px(1)}) for f,ic,name,desc in INDS]
+    return grid(cards,3,2,1)
+
+# ---------- service / solution page blocks ----------
+def obtn(label,href,arrow=True):
+    return f'<a class="upv-obtn" href="{href}">{label}{icon("ArrowRight") if arrow else ""}</a>'
+def faq_list(items,open_=0):
+    pm=f'<span class="upv-fq-i" aria-hidden="true"><span class="upv-plus">{icon("Plus")}</span><span class="upv-minus">{icon("Minus")}</span></span>'
+    h='<div class="upv-faqs">'
+    for i,f in enumerate(items):
+        o=i==open_
+        h+=(f'<div class="upv-fq"{" data-open" if o else ""}><button type="button" class="upv-fq-b" aria-expanded="{"true" if o else "false"}"><span>{f["q"]}</span>{pm}</button>'
+            f'<div class="upv-fq-a"><div>'+"".join(f"<p>{p}</p>" for p in f["a"])+'</div></div></div>')
+    return h+'</div>'
+def faq_section(title,items,eb="Časté otázky"):
+    hd=sheader(title,eb); hd["settings"]["margin"]=mb(40); hd["settings"]["margin_mobile"]=mb(40)
+    left=con([hd,con([B("Všetky otázky","/tipy/caste-otazky",style="outline",tone="light")],d="row",d_m="row")],w=px(360,"px"),w_t=100,w_m=100,extra={"_flex_size":"none"})
+    right=con([T(faq_list(items),extra={"_title":"Otázky (accordion)"})],w=None,extra={"_flex_size":"grow"})
+    return section([con([left,right],d="row",d_t="column",g=48)],"light",title="Časté otázky",cls="upv-page")
+def hero_proof(p):
+    lab=p["l"]
+    if p.get("ref"): lab=f'<a href="/referencia/{p["ref"]}/">{lab}</a>'
+    elif p.get("href"): lab=f'<a href="{p["href"]}" target="_blank" rel="noopener">{lab}</a>'
+    kids=[]
+    if p.get("v"):
+        kids.append(H(p["v"],tag="p",size=48,t=48,m=36,weight="700",lh=1,color=FG_D,cls="upv-count upv-num"))
+        kids.append(T(f"<p>{lab}</p>",color=MFG_D,size=14,cls="upv-hproof",extra={"_margin":mt(8)}))
+    else:
+        kids.append(T(f"<p>{lab}</p>",color=MFG_D,size=20,weight="600",lh=1.375,cls="upv-hproof"))
+    return glow_panel(kids,pad=box(32),pad_m=box(24),extra={"max_width":px(576)})
+def area_items(area,sections):
+    n=len(area["items"])
+    lis=""
+    for i,it in enumerate(area["items"]):
+        sec=sections.get(it["slug"]) or {}
+        new=' <span class="upv-new">Nové</span>' if it.get("isNew") else ""
+        lis+=f'<li id="{it["slug"]}" class="upv-ai"><span class="upv-ai-n" aria-hidden="true">{i+1:02d}</span><h3><span>{it["name"]}</span>{new}</h3>'
+        if sec.get("text"): lis+=f'<p>{sec["text"]}</p>'
+        if sec.get("links"): lis+='<p class="upv-ai-links">'+"".join(obtn(l["label"],l["to"]) for l in sec["links"])+'</p>'
+        lis+='</li>'
+    return T(f'<ul class="upv-ais{" upv-ais-4" if n==4 else ""}">{lis}</ul>',extra={"_title":"Služby v oblasti"})
+def proof_cards(proofs,bg=None):
+    lis=""
+    for p in proofs:
+        body=f'<span class="upv-proof-top"><span class="upv-proof-c" translate="no">{p["client"]}</span>{icon("ArrowUpRight")}</span>'
+        if p.get("text"): body+=f'<h3>{p["text"]}</h3>'
+        if p.get("figures"): body+='<dl>'+"".join(f'<div><dt>{f["l"]}</dt><dd>{f["v"]}</dd></div>' for f in p["figures"])+'</dl>'
+        if p.get("note"): body+=f'<span class="upv-proof-note">{p["note"]}</span>'
+        st=f' style="background:{bg}"' if bg else ""
+        if p.get("ref"): lis+=f'<li><a class="upv-proof" href="/referencia/{p["ref"]}/"{st}>{body}</a></li>'
+        elif p.get("href"): lis+=f'<li><a class="upv-proof" href="{p["href"]}" target="_blank" rel="noopener"{st}>{body}</a></li>'
+        else: lis+=f'<li><div class="upv-proof"{st}>{body}</div></li>'
+    return T(f'<ul class="upv-proofs{" upv-proofs-4" if len(proofs)==4 else ""}">{lis}</ul>',extra={"_title":"Výsledky klientov"})
+def svc_href(slug):
+    """serviceLink: areas and dedicated pages have their own URL, other sub-services are anchors on their area page."""
+    for g in CONTENT["serviceGroups"]:
+        for a in g["areas"]:
+            if a["slug"]==slug: return f"/sluzby/{slug}/"
+            for it in a["items"]:
+                if it["slug"]==slug:
+                    return f"/sluzby/{slug}/" if slug in OWN_PAGES else f"/sluzby/{a['slug']}/#{slug}"
+    return f"/sluzby/{slug}/"
+OWN_PAGES={"google-ads","meta-ads","video-reklamy","ppc-reklama"}
+def related_cards(title,items):
+    cards="".join(f'<a href="{svc_href(i["slug"])}"><span class="upv-rel-t"><span>{i["name"]}</span>{icon("ArrowUpRight")}</span><span class="upv-rel-d">{i["desc"]}</span></a>' for i in items)
+    return section([sheader(title,"Prepojené služby"),T(f'<div class="upv-rel">{cards}</div>',extra={"_title":"Prepojené služby"})],"white",title="Prepojené služby",cls="upv-page")
+def ecosystem_section(current=None):
+    return section([sheader("Služby najlepšie fungujú v tíme","Celý ekosystém"),services_ecosystem(current)],"white",title="Celý ekosystém",cls="upv-page")
+def audit_actions(label="Bezplatný marketingový audit",note="Ozveme sa do 24 hodín.",url="/kontakt"):
+    a=[B(label,url,lg=True)]
+    if note: a.append(T(f"<p>{note}</p>",color=MFG_D,size=14,extra={"_element_width":"initial","_element_custom_width":px(100,"%")}))
+    return a

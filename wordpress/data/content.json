@@ -1,0 +1,2485 @@
+{
+ "serviceGroups": [
+  {
+   "n": "01",
+   "name": "Získajte zákazníkov",
+   "areas": [
+    {
+     "slug": "ppc-reklama",
+     "name": "PPC reklama",
+     "short": "Google Ads a Meta Ads riadené podľa marže a návratnosti, nie podľa klikov. Pripravujeme aj reklamu v ChatGPT, keď bude na Slovensku dostupná.",
+     "proof": "Priemerný mesačný ROAS 1 166 % pre Annemarie Börlind",
+     "summary": "Google Ads · Meta Ads · ChatGPT Ads",
+     "items": [
+      {
+       "slug": "google-ads",
+       "name": "Google Ads",
+       "desc": "Vyhľadávanie, Shopping, Performance Max, YouTube"
+      },
+      {
+       "slug": "meta-ads",
+       "name": "Meta Ads",
+       "desc": "Facebook a Instagram: predaj aj lead generation"
+      },
+      {
+       "slug": "chatgpt-ads",
+       "name": "ChatGPT Ads",
+       "desc": "Reklama v odpovediach AI asistentov",
+       "isNew": true
+      }
+     ]
+    },
+    {
+     "slug": "seo",
+     "name": "SEO a AI vyhľadávanie",
+     "short": "Pozície na Googli aj odporúčania v ChatGPT a Gemini.",
+     "proof": "SEO a správa korporátneho webu pre Syngentu",
+     "summary": "SEO audit · Technické a obsahové SEO · Linkbuilding · GEO",
+     "items": [
+      {
+       "slug": "seo-audit",
+       "name": "SEO audit a stratégia",
+       "desc": "Odhalíme, čo brzdí vaše pozície."
+      },
+      {
+       "slug": "technicke-seo",
+       "name": "Technické SEO",
+       "desc": "Rýchlosť, indexácia a zdravý web."
+      },
+      {
+       "slug": "obsahove-seo",
+       "name": "Obsahové SEO",
+       "desc": "Obsah podľa toho, čo zákazníci hľadajú."
+      },
+      {
+       "slug": "linkbuilding",
+       "name": "Linkbuilding",
+       "desc": "Relevantné odkazy pre silnejšie pozície."
+      },
+      {
+       "slug": "lokalne-seo",
+       "name": "Lokálne SEO",
+       "desc": "Buďte viditeľní vo svojom okolí."
+      },
+      {
+       "slug": "ai-vyhladavanie",
+       "name": "AI vyhľadávanie (GEO)",
+       "desc": "Pripravíme vás na odporúčania AI.",
+       "isNew": true
+      }
+     ]
+    },
+    {
+     "slug": "socialne-siete",
+     "name": "Sociálne siete a video",
+     "short": "Obsah, Reels a video reklamy, ktoré natočíme aj spustíme.",
+     "proof": "Celkový dosah 12 videí: 1 136 834",
+     "summary": "Správa sietí · Video reklamy a Reels · Foto a video · Copywriting",
+     "items": [
+      {
+       "slug": "sprava-socialnych-sieti",
+       "name": "Správa sociálnych sietí",
+       "desc": "Pravidelný obsah a aktívna komunita."
+      },
+      {
+       "slug": "video-reklamy",
+       "name": "Video reklamy a Reels",
+       "desc": "Videá a Reels, ktoré zaujmú."
+      },
+      {
+       "slug": "foto-a-video",
+       "name": "Foto a video produkcia",
+       "desc": "Profesionálne zábery pre vašu značku."
+      },
+      {
+       "slug": "copywriting",
+       "name": "Copywriting",
+       "desc": "Texty, ktoré vysvetlia a presvedčia."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": "02",
+   "name": "Vybudujte základ",
+   "areas": [
+    {
+     "slug": "weby-a-eshopy",
+     "name": "Weby a e-shopy",
+     "short": "Rýchle weby napojené na vaše systémy, pripravené na reklamu a meranie od prvého dňa.",
+     "proof": "53 295 reakcií kandidátov cez job portál LUGERA",
+     "summary": "Tvorba webov · E-shopy · UX/UI · Vstupné stránky · Integrácie a API",
+     "items": [
+      {
+       "slug": "tvorba-webovych-stranok",
+       "name": "Tvorba webových stránok",
+       "desc": "Rýchly web pripravený na rast."
+      },
+      {
+       "slug": "eshopy",
+       "name": "E-shopy",
+       "desc": "Jednoduchý nákup od produktu po platbu."
+      },
+      {
+       "slug": "ux-ui-dizajn",
+       "name": "UX/UI dizajn",
+       "desc": "Prehľadný dizajn pre vašich zákazníkov."
+      },
+      {
+       "slug": "vstupne-stranky",
+       "name": "Vstupné stránky",
+       "desc": "Stránky, ktoré z návštevy spravia dopyt."
+      },
+      {
+       "slug": "integracie-a-api",
+       "name": "Integrácie a API",
+       "desc": "Prepojíme web s vašimi systémami."
+      },
+      {
+       "slug": "sprava-webu",
+       "name": "Správa a údržba webu",
+       "desc": "Aktualizácie, bezpečnosť a podpora."
+      }
+     ]
+    },
+    {
+     "slug": "branding",
+     "name": "Branding a kreatíva",
+     "short": "Značka, ktorú si ľudia zapamätajú skôr, než budú nakupovať.",
+     "proof": "Kampaň TMA pre Schweppes",
+     "summary": "Stratégia značky · Logo a identita · Grafický dizajn · Kampane",
+     "items": [
+      {
+       "slug": "strategia-znacky",
+       "name": "Stratégia značky",
+       "desc": "Jasná pozícia a smer vašej značky."
+      },
+      {
+       "slug": "logo-a-identita",
+       "name": "Logo a vizuálna identita",
+       "desc": "Rozpoznateľná značka v každom detaile."
+      },
+      {
+       "slug": "graficky-dizajn",
+       "name": "Grafický dizajn",
+       "desc": "Vizuály pre web, reklamu aj tlač."
+      },
+      {
+       "slug": "reklamne-kampane",
+       "name": "Reklamné kampane",
+       "desc": "Kreatívny nápad pre správne publikum."
+      },
+      {
+       "slug": "pos-a-tlacoviny",
+       "name": "POS a tlačoviny",
+       "desc": "Vaša značka aj mimo obrazovky."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": "03",
+   "name": "Rastite efektívnejšie",
+   "areas": [
+    {
+     "slug": "ai-riesenia",
+     "name": "AI a automatizácia",
+     "short": "AI asistenti, automatizácie a školenia, ktoré ušetria čas tímu.",
+     "proof": "Na bezplatnom audite ukážeme, kde AI ušetrí čas",
+     "summary": "Analýza procesov · AI asistenti · Automatizácia · AI školenia",
+     "items": [
+      {
+       "slug": "analyza-procesov",
+       "name": "Analýza procesov",
+       "desc": "Nájdeme priestor na úsporu času."
+      },
+      {
+       "slug": "ai-asistenti",
+       "name": "AI asistenti a chatboty",
+       "desc": "AI podpora pre zákazníkov aj tím."
+      },
+      {
+       "slug": "automatizacia-marketingu",
+       "name": "Automatizácia marketingu",
+       "desc": "Menej ručnej práce, plynulejší marketing."
+      },
+      {
+       "slug": "ai-skolenia",
+       "name": "AI školenia pre tímy",
+       "desc": "Praktické AI zručnosti pre váš tím."
+      }
+     ]
+    },
+    {
+     "slug": "analytika",
+     "name": "Analytika a meranie",
+     "short": "GA4, server-side tracking a reporty, ktorým uverí aj vedenie.",
+     "proof": "1,5 mil.+ meraných udalostí ročne pre Komparz.tv",
+     "summary": "GA4 a konverzie · Server-side tracking · Reporting",
+     "items": [
+      {
+       "slug": "ga4",
+       "name": "GA4 a meranie konverzií",
+       "desc": "Meranie návštev, dopytov a nákupov."
+      },
+      {
+       "slug": "server-side-tracking",
+       "name": "Server-side tracking",
+       "desc": "Spoľahlivejšie dáta pre vaše kampane."
+      },
+      {
+       "slug": "reporting",
+       "name": "Reporting a prehľady",
+       "desc": "Výsledky na jednom prehľadnom mieste."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "solutions": [
+  {
+   "n": "01",
+   "slug": "viac-predajov-z-eshopu",
+   "want": "Chcem viac predajov z e-shopu",
+   "short": "Viac predajov z e-shopu",
+   "lead": "Produktové kampane riadime podľa marží a návratnosti a napojíme ich na rýchly e-shop, ktorý návštevu premení na nákup.",
+   "chain": [
+    "Google Shopping",
+    "Meta Ads",
+    "Rýchly e-shop",
+    "Objednávka"
+   ],
+   "stat": "1 166 %",
+   "statLabel": "priemerný mesačný ROAS pre Annemarie Börlind"
+  },
+  {
+   "n": "02",
+   "slug": "viac-dopytov",
+   "want": "Chcem viac dopytov od zákazníkov",
+   "short": "Viac dopytov od zákazníkov",
+   "lead": "Kampane na Googli a sociálnych sieťach privedú ľudí na vstupnú stránku, ktorá z návštevy spraví dopyt. Každý dopyt zmeriame.",
+   "chain": [
+    "Google Ads",
+    "Meta Ads",
+    "Vstupná stránka",
+    "Dopyt"
+   ],
+   "stat": "190+",
+   "statLabel": "dopytov mesačne pre Markízy"
+  },
+  {
+   "n": "03",
+   "slug": "prva-strana-na-googli",
+   "want": "Chcem byť na Googli na prvej strane",
+   "short": "Prvá strana na Googli",
+   "lead": "Spojíme SEO, obsah a Google Ads, aby vás zákazníci našli platene aj organicky, a pripravíme web aj na odporúčania AI asistentov.",
+   "chain": [
+    "SEO audit",
+    "Obsah",
+    "Linkbuilding",
+    "Top pozície"
+   ],
+   "stat": "SEO",
+   "statLabel": "a správa korporátneho webu pre Syngentu"
+  },
+  {
+   "n": "04",
+   "slug": "silna-znacka",
+   "want": "Chcem silnú a známu značku",
+   "short": "Silná a známa značka",
+   "lead": "Stratégia značky, identita a video kampane, vďaka ktorým si vás ľudia zapamätajú ešte predtým, než budú nakupovať.",
+   "chain": [
+    "Stratégia",
+    "Identita",
+    "Video a Reels",
+    "Povedomie"
+   ],
+   "stat": "1 136 834",
+   "statLabel": "celkový dosah 12 videí"
+  },
+  {
+   "n": "05",
+   "slug": "novy-web-alebo-eshop",
+   "want": "Chcem nový web alebo e-shop",
+   "short": "Nový web alebo e-shop",
+   "lead": "Navrhneme a postavíme rýchly web alebo e-shop napojený na vaše systémy, pripravený na reklamu, SEO aj meranie od prvého dňa.",
+   "chain": [
+    "UX/UI",
+    "Vývoj",
+    "Integrácie",
+    "Spustenie"
+   ],
+   "stat": "53 295",
+   "statLabel": "reakcií kandidátov cez job portál LUGERA"
+  },
+  {
+   "n": "06",
+   "slug": "firma-s-ai",
+   "want": "Chcem zefektívniť firmu s AI",
+   "short": "Firma s AI",
+   "lead": "Zmapujeme procesy, nasadíme AI asistentov a automatizácie a naučíme váš tím s nimi pracovať.",
+   "chain": [
+    "Analýza procesov",
+    "AI asistenti",
+    "Automatizácia",
+    "Úspora času"
+   ],
+   "stat": "AI",
+   "statLabel": "na bezplatnom audite ukážeme, kde AI ušetrí čas"
+  },
+  {
+   "n": "07",
+   "slug": "kompletny-marketing-na-kluc",
+   "want": "Chcem kompletný marketing na kľúč",
+   "short": "Kompletný marketing na kľúč",
+   "lead": "Prevezmeme stratégiu, výber kanálov, procesy medzi marketingom a obchodom, produkciu aj reklamy. Vy dostanete jeden report mesačne.",
+   "chain": [
+    "Stratégia",
+    "Kanály",
+    "Procesy",
+    "Produkcia a reklama"
+   ],
+   "stat": "1 dodávateľ",
+   "review": {
+    "quote": "Zaujali nás ich skúsenosti z mnohých oblastí a široký rozsah služieb.",
+    "name": "Barbora Kalčoková",
+    "role": "Head of Marketing, Gepard Finance"
+   }
+  }
+ ],
+ "industries": [
+  {
+   "n": "01",
+   "name": "Fotovoltika",
+   "long": "Fotovoltika a solárne riešenia",
+   "desc": "Kampane cielené na ľudí, ktorí naozaj plánujú inštaláciu, a meranie, ktoré ukáže, čo prináša zákazky.",
+   "icon": {
+    "displayName": "Sun"
+   }
+  },
+  {
+   "n": "02",
+   "name": "Zimné záhrady a pergoly",
+   "long": "Zimné záhrady, pergoly a tienenie",
+   "desc": "Kampane pripravíme vopred a rozpočet presúvame podľa sezóny, aby ste boli vidieť práve vtedy, keď ľudia vyberajú.",
+   "icon": {
+    "displayName": "Trees"
+   }
+  },
+  {
+   "n": "03",
+   "name": "E-shopy",
+   "long": "E-shopy a online predaj",
+   "desc": "Produktové kampane riadime podľa marží a návratnosti a e-shop upravíme tak, aby lepšie predával.",
+   "icon": {
+    "displayName": "ShoppingCart"
+   }
+  },
+  {
+   "n": "04",
+   "name": "Salóny a kliniky",
+   "long": "Salóny, kliniky a služby vo vašom meste",
+   "desc": "Lokálne kampane na Googli a Instagrame a profil, vďaka ktorému si vás ľudia z okolia vyberú.",
+   "icon": {
+    "displayName": "Sparkles"
+   }
+  },
+  {
+   "n": "05",
+   "name": "Výrobné a B2B firmy",
+   "long": "Výrobné a B2B firmy",
+   "desc": "Oslovíme ľudí, ktorí o nákupe rozhodujú, a postupne v nich budujeme dôveru až po dopyt.",
+   "icon": {
+    "displayName": "Factory"
+   }
+  },
+  {
+   "n": "06",
+   "name": "Nábor zamestnancov",
+   "long": "Veľké firmy a nábor zamestnancov",
+   "desc": "Kariérny web a náborové kampane na sociálnych sieťach, ktoré oslovia aj ľudí, čo prácu aktívne nehľadajú.",
+   "icon": {
+    "displayName": "UserPlus"
+   }
+  }
+ ],
+ "processSteps": [
+  {
+   "title": "Pomenujeme ciele",
+   "text": "Prejdeme spolu vaše predstavy a ukážeme vám, aké možnosti máte."
+  },
+  {
+   "title": "Navrhneme riešenie",
+   "text": "Nezáväznú cenovú ponuku pripravíme až vtedy, keď ste presvedčení o navrhnutom riešení."
+  },
+  {
+   "title": "Naplánujeme detaily",
+   "text": "Zostavíme tím špecialistov, termíny a rozpočet."
+  },
+  {
+   "title": "Spustíme projekt",
+   "text": "Spustíme kampane, web či iné riešenie a sledujeme prvé výsledky."
+  },
+  {
+   "title": "Podporujeme vás",
+   "text": "Odovzdaním naša práca nekončí. Za kvalitu ručíme aj po spustení."
+  }
+ ],
+ "subServicePages": [
+  "google-ads",
+  "meta-ads",
+  "video-reklamy"
+ ],
+ "areaPages": {
+  "seo": {
+   "seoTitle": "SEO a AI vyhľadávanie (GEO)",
+   "seoDescription": "SEO optimalizácia webu a príprava na odporúčania ChatGPT a Gemini. Technické a obsahové SEO, linkbuilding a lokálne SEO od online marketingovej agentúry UPVISION.",
+   "title": "SEO optimalizácia a AI vyhľadávanie",
+   "lead": "Zákazníci vás hľadajú na Googli aj v ChatGPT. Pripravíme web tak, aby ho vyhľadávače rozumeli, ľudia našli a AI asistenti odporúčali. Prvé miesto negarantujeme nikomu, ale ukážeme, čo vám brzdí pozície a čo s tým spravíme.",
+   "proof": {
+    "l": "Obsahová správa korporátneho webu pre Syngentu",
+    "ref": "obsahova-sprava-webu-pre-syngenta"
+   },
+   "sections": {
+    "seo-audit": {
+     "text": "Prejdeme technický stav webu, obsah, konkurenciu a kľúčové slová, ktoré vám môžu priniesť zákazníkov. Výsledkom je zoznam krokov zoradený podľa dopadu."
+    },
+    "technicke-seo": {
+     "text": "Rýchlosť, indexácia, štruktúra webu, presmerovania a štruktúrované dáta. Web, ktorému Google rozumie."
+    },
+    "obsahove-seo": {
+     "text": "Texty služieb, kategórií a článkov podľa toho, čo vaši zákazníci naozaj hľadajú, písané pre ľudí, nie pre roboty."
+    },
+    "linkbuilding": {
+     "text": "Odkazy z relevantných slovenských a českých webov, ktoré posilnia dôveryhodnosť vašej domény."
+    },
+    "lokalne-seo": {
+     "text": "Profil firmy na Googli, recenzie a lokálne stránky, aby si vás ľudia z okolia našli ako prvých."
+    },
+    "ai-vyhladavanie": {
+     "text": "Jasný popis firmy, štruktúrované dáta a obsah, z ktorého ChatGPT, Gemini a Perplexity vedia citovať. Rovnaký prístup používame aj na vlastnom webe."
+    }
+   },
+   "proofs": [
+    {
+     "client": "Syngenta",
+     "text": "Obsahová správa webu",
+     "ref": "obsahova-sprava-webu-pre-syngenta"
+    },
+    {
+     "client": "Komparz.tv",
+     "text": "Web pre platformu so 100 000+ registrovanými talentmi",
+     "ref": "webstranka-pre-najvacsiu-castingovu-firmu-na-trhu"
+    },
+    {
+     "client": "Proktovena",
+     "text": "Web pre chirurgické centrum",
+     "ref": "webova-stranka-pre-chirurgicke-centrum"
+    }
+   ],
+   "steps": [
+    "Audit",
+    "Plán kľúčových slov a obsahu",
+    "Technické opravy a obsah",
+    "Meranie pozícií a návštevnosti z vyhľadávania"
+   ],
+   "faqTitle": "Časté otázky o SEO",
+   "faq": [
+    {
+     "q": "Garantujete prvé miesto na Googli?",
+     "a": [
+      "Nie. Pozície závisia od konkurencie a Googlu. Garantujeme postup, ktorý vieme podložiť dátami, a pravidelný report."
+     ]
+    },
+    {
+     "q": "Za aký čas uvidím výsledky SEO?",
+     "a": [
+      "Prvé zmeny po technických opravách bývajú viditeľné do niekoľkých týždňov, obsah a odkazy pracujú dlhodobo. Odhad pre váš web povieme po audite."
+     ]
+    },
+    {
+     "q": "Čo je GEO?",
+     "a": [
+      "Optimalizácia pre generatívne AI vyhľadávače, teda aby vás ChatGPT či Gemini spomenuli pri otázkach z vášho odboru."
+     ]
+    }
+   ]
+  },
+  "socialne-siete": {
+   "seoTitle": "Správa sociálnych sietí a video reklamy",
+   "seoDescription": "Správa sociálnych sietí, Reels a video reklamy, ktoré natočíme aj spustíme. Obsah, ktorý prináša dopyty, od online marketingovej agentúry UPVISION.",
+   "title": "Sociálne siete a video, ktoré prinášajú dopyty",
+   "lead": "Obsah plánujeme, natáčame, strihame aj spúšťame ako reklamu sami. Výsledky meriame v dopytoch a objednávkach, nie v lajkoch.",
+   "proof": {
+    "v": "160+",
+    "l": "dopytov mesačne pre SLNCO z Meta Ads",
+    "ref": "generovanie-leadov-pre-slnco-sk"
+   },
+   "sections": {
+    "sprava-socialnych-sieti": {
+     "text": "Obsahový plán, príspevky, komunita a reklama na Facebooku, Instagrame a LinkedIne."
+    },
+    "video-reklamy": {
+     "text": "Scenár, natáčanie, strih aj kampaň. Celkový dosah 12 videí: 1 136 834.",
+     "links": [
+      {
+       "label": "Video reklamy a Reels",
+       "to": "/sluzby/video-reklamy"
+      },
+      {
+       "label": "Všetky video reklamy",
+       "to": "/reklamy"
+      }
+     ]
+    },
+    "foto-a-video": {
+     "text": "Produktové a firemné fotky, videá a Reels vlastným tímom."
+    },
+    "copywriting": {
+     "text": "Texty príspevkov, reklám a webu, ktoré vysvetlia a presvedčia."
+    }
+   },
+   "proofs": [
+    {
+     "client": "SLNCO",
+     "ref": "generovanie-leadov-pre-slnco-sk",
+     "figures": [
+      {
+       "v": "160+",
+       "l": "dopytov mesačne"
+      }
+     ]
+    },
+    {
+     "client": "ZIZA.sk",
+     "text": "Obsahový plán a lead formuláre v Meta Ads",
+     "ref": "lead-generation-kampane-pre-ziza-sk",
+     "figures": [
+      {
+       "v": "764",
+       "l": "dopytov za rok 2025"
+      }
+     ]
+    },
+    {
+     "client": "OKMONT",
+     "ref": "online-reklama-na-socialnych-sietach",
+     "figures": [
+      {
+       "v": "150+",
+       "l": "kvalifikovaných leadov mesačne"
+      }
+     ]
+    },
+    {
+     "client": "Syngenta",
+     "ref": "sprava-socials-pre-svetoveho-producenta-pripravkov-na-ochranu-rastlin",
+     "figures": [
+      {
+       "v": "6,5 mil.+",
+       "l": "impresií ročne"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    "Audit profilov a reklám",
+    "Obsahový plán a produkcia",
+    "Spustenie reklám",
+    "Report dopytov a predajov"
+   ],
+   "faqTitle": "Časté otázky o sociálnych sieťach a videu",
+   "faq": [
+    {
+     "q": "Natáčate aj priamo u nás vo firme?",
+     "a": [
+      "Áno, foto a video robí náš vlastný tím."
+     ]
+    },
+    {
+     "q": "Na ktorých sieťach pôsobíte?",
+     "a": [
+      "Facebook, Instagram a LinkedIn, video pripravujeme aj vo formáte Reels."
+     ]
+    },
+    {
+     "q": "Koľko príspevkov mesačne potrebujem?",
+     "a": [
+      "Záleží od cieľa a odvetvia. Frekvenciu navrhneme v obsahovom pláne po audite."
+     ]
+    }
+   ]
+  },
+  "branding": {
+   "seoTitle": "Branding, logo a reklamné kampane",
+   "seoDescription": "Stratégia značky, logo, vizuálna identita a kreatívne kampane. Branding, ktorý predáva, od online marketingovej agentúry UPVISION.",
+   "title": "Branding a kreatíva, ktorá predáva",
+   "lead": "Značka, ktorú si ľudia zapamätajú skôr, než budú nakupovať. Identitu a kampane navrhujeme tak, aby fungovali na webe, v reklame aj na obale.",
+   "proof": {
+    "l": "Súťažná kampaň na obale pre Schweppes",
+    "ref": "namiesali-sme-zazitok-pre-schweppes-behind-the-tma-campaign"
+   },
+   "sections": {
+    "strategia-znacky": {
+     "text": "Komu predávate, čím sa líšite a ako o sebe hovoríte."
+    },
+    "logo-a-identita": {
+     "text": "Logo, farby, písmo a pravidlá, ktoré držia značku pokope."
+    },
+    "graficky-dizajn": {
+     "text": "Vizuály pre web, sociálne siete, reklamu aj tlač."
+    },
+    "reklamne-kampane": {
+     "text": "Kreatívny nápad a kampaň vrátane spotrebiteľských súťaží na obale (TMA)."
+    },
+    "pos-a-tlacoviny": {
+     "text": "Materiály do predajne, letáky a firemné tlačoviny."
+    }
+   },
+   "proofs": [
+    {
+     "client": "Solo Spirits",
+     "text": "Redizajn loga, web, SEO, sociálne siete a kampane",
+     "ref": "ecommerce-strategia-pre-solo-spirits"
+    },
+    {
+     "client": "Schweppes",
+     "text": "Súťažná kampaň TMA",
+     "ref": "namiesali-sme-zazitok-pre-schweppes-behind-the-tma-campaign"
+    },
+    {
+     "client": "Poctivá limonáda",
+     "text": "Letná súťažná kampaň",
+     "ref": "tma-campaign-pre-poctivu-limonadu"
+    },
+    {
+     "client": "Kancelaria-BA.sk",
+     "text": "Nová vizuálna identita a video obsah",
+     "ref": "socialne-siete-facebook-a-instagram-pre-kancelaria-ba-sk"
+    }
+   ],
+   "steps": [
+    "Rozhovor a analýza",
+    "Návrh stratégie a identity",
+    "Dizajn a kampaň",
+    "Nasadenie na web, reklamu a tlač"
+   ],
+   "faqTitle": "Časté otázky o brandingu",
+   "faq": [
+    {
+     "q": "Čo je kampaň TMA?",
+     "a": [
+      "Spotrebiteľská súťaž naviazaná na nákup produktu, napríklad kód na obale."
+     ]
+    },
+    {
+     "q": "Robíte aj redizajn existujúceho loga?",
+     "a": [
+      "Áno, napríklad pre Solo Spirits sme logo prepracovali a nasadili do webu aj kampaní."
+     ]
+    }
+   ]
+  },
+  "ai-riesenia": {
+   "seoTitle": "AI riešenia a automatizácia pre firmy",
+   "seoDescription": "AI asistenti, automatizácia marketingu a AI školenia pre tímy. Zmapujeme procesy a nasadíme AI tam, kde ušetrí čas. Online marketingová a IT agentúra UPVISION.",
+   "title": "AI riešenia a automatizácia pre firmy",
+   "lead": "Marketing aj vývoj robí jeden tím, preto vieme AI nasadiť priamo do vašich procesov a systémov. Začíname analýzou, kde vám AI ušetrí najviac času.",
+   "proof": {
+    "l": "Vlastný nástroj na automatický preklad kampaní a grafík do maďarčiny pre agentúru Maslen",
+    "href": "https://clutch.co/profile/upvision"
+   },
+   "sections": {
+    "analyza-procesov": {
+     "text": "Zmapujeme, kde tím trávi čas opakovanou prácou a čo sa dá automatizovať."
+    },
+    "ai-asistenti": {
+     "text": "Asistenti pre zákazníkov aj interný tím, napojení na vaše dáta."
+    },
+    "automatizacia-marketingu": {
+     "text": "Prepojenie formulárov, CRM, e-mailov a reklám bez ručného prepisovania."
+    },
+    "ai-skolenia": {
+     "text": "Praktické školenia, po ktorých tím používa AI v bežnej práci."
+    }
+   },
+   "proofs": [
+    {
+     "client": "Maslen",
+     "text": "Prekladový nástroj",
+     "href": "https://clutch.co/profile/upvision",
+     "note": "Overená recenzia na Clutch"
+    },
+    {
+     "client": "Deutsche Telekom",
+     "text": "Prepojenie webu s HR systémom Datacruit cez API",
+     "ref": "webova-platforma-s-integraciou-hr-systemu-pre-dtse"
+    },
+    {
+     "client": "LUGERA",
+     "text": "Job portál napojený na HR systém",
+     "ref": "tvorba-webstranky-pre-lugera-chorvatsko-efektivny-job-portal"
+    }
+   ],
+   "steps": [
+    "Analýza",
+    "Návrh riešenia",
+    "Nasadenie a prepojenie",
+    "Školenie tímu"
+   ],
+   "faqTitle": "Časté otázky o AI a automatizácii",
+   "faq": [
+    {
+     "q": "Potrebujeme na AI vlastných programátorov?",
+     "a": [
+      "Nie. Návrh, vývoj aj prepojenie so systémami robí náš tím."
+     ]
+    },
+    {
+     "q": "Sú naše dáta v bezpečí?",
+     "a": [
+      "Riešenie navrhujeme tak, aby citlivé dáta neopustili vaše systémy bez vášho súhlasu."
+     ]
+    }
+   ]
+  },
+  "analytika": {
+   "seoTitle": "Analytika, GA4 a meranie konverzií",
+   "seoDescription": "Nastavenie GA4, server-side tracking a reporty v eurách, ktorým uverí aj vedenie. Meranie objednávok a dopytov od online marketingovej agentúry UPVISION.",
+   "title": "Analytika a meranie, ktorému uverí aj vedenie",
+   "lead": "Bez správneho merania sa reklama riadi odhadom. Nastavíme GA4 a reklamné účty tak, aby správne zapísali objednávky a dopyty, a pripravíme report v eurách.",
+   "proof": {
+    "v": "1,5 mil.+",
+    "l": "meraných udalostí ročne pre Komparz.tv",
+    "ref": "webstranka-pre-najvacsiu-castingovu-firmu-na-trhu"
+   },
+   "sections": {
+    "ga4": {
+     "text": "Nastavenie GA4, Google Tag Manager a konverzií v Google Ads a Meta, vrátane režimu súhlasu."
+    },
+    "server-side-tracking": {
+     "text": "Spoľahlivejšie dáta aj pri blokovaní cookies, presnejšia optimalizácia kampaní."
+    },
+    "reporting": {
+     "text": "Dashboard v Looker Studio s ROAS, PNO a tržbami na jednom mieste."
+    }
+   },
+   "proofs": [
+    {
+     "client": "X-BIONIC",
+     "text": "Dashboard a kampane riadené podľa ROAS a PNO",
+     "ref": "ppc-reklamy-pre-x-bionic",
+     "figures": [
+      {
+       "v": "+440 %",
+       "l": "nákupov"
+      }
+     ]
+    },
+    {
+     "client": "Annemarie Börlind",
+     "ref": "ppc-kampane-pre-eshop-s-prirodnou-kozmetikou",
+     "figures": [
+      {
+       "v": "1 166 %",
+       "l": "priemerný mesačný ROAS"
+      }
+     ]
+    },
+    {
+     "client": "Komparz.tv",
+     "ref": "webstranka-pre-najvacsiu-castingovu-firmu-na-trhu",
+     "figures": [
+      {
+       "v": "1,5 mil.+",
+       "l": "meraných udalostí ročne"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    "Audit merania",
+    "Oprava a nastavenie",
+    "Overenie dát",
+    "Pravidelný report"
+   ],
+   "faqTitle": "Časté otázky o analytike a meraní",
+   "faq": [
+    {
+     "q": "Prečo sa čísla v GA4 a v reklamnom účte líšia?",
+     "a": [
+      "Každý nástroj počíta inak. V audite ukážeme rozdiely a nastavíme jeden zdroj pravdy pre rozhodovanie."
+     ]
+    },
+    {
+     "q": "Čo je server-side tracking?",
+     "a": [
+      "Meranie, pri ktorom dáta posiela váš server, nie len prehliadač, takže menej udalostí sa stratí."
+     ]
+    }
+   ]
+  }
+ },
+ "servicePages": {
+  "meta-ads": {
+   "seoTitle": "Reklama na Facebooku a Instagrame",
+   "seoDescription": "Reklama na Facebooku a Instagrame, ktorá prináša dopyty a predaje. 160+ dopytov mesačne pre SLNCO. Bezplatný audit Meta Ads.",
+   "lines": [
+    "Reklama na Facebooku a Instagrame,"
+   ],
+   "highlight": "ktorá prináša dopyty",
+   "lead": "Reklamu na Facebooku a Instagrame staviame ako akvizičný systém: obsah, video, lead formuláre a remarketing pracujú spolu. Váš obchod dostane dopyty, s ktorými vie hneď pracovať.",
+   "cta": "Bezplatný audit Meta Ads",
+   "ctaNote": "Ozveme sa do 24 hodín.",
+   "stats": [
+    {
+     "v": "160+",
+     "l": "kvalifikovaných dopytov mesačne (SLNCO)"
+    },
+    {
+     "v": "150",
+     "l": "dopytov mesačne (OKMONT)"
+    },
+    {
+     "v": "764",
+     "l": "B2B dopytov za rok 2025 (ZIZA)"
+    }
+   ],
+   "practice": {
+    "title": "Ako to vyzerá v praxi",
+    "text": "SLNCO, fotovoltika: Meta Ads účet sme rozdelili na tri regióny s vlastným rozpočtom a odkazom. Na juhu Slovenska komunikujeme po maďarsky. Výsledok: 160+ kvalifikovaných dopytov mesačne a 1 340+ od začiatku spolupráce.",
+    "ref": "generovanie-leadov-pre-slnco-sk"
+   },
+   "closing": {
+    "title": "Chcete stabilný prísun dopytov zo sociálnych sietí?",
+    "cta": "Bezplatný marketingový audit"
+   }
+  },
+  "weby-a-eshopy": {
+   "seoTitle": "Tvorba webových stránok a e-shopov",
+   "seoDescription": "Tvorba webových stránok a e-shopov napojených na vaše systémy. Weby pre Deutsche Telekom, LUGERA a Komparz.tv. Pripravené na reklamu a meranie.",
+   "lines": [
+    "Weby a e-shopy,"
+   ],
+   "highlight": "ktoré z návštevy spravia objednávku",
+   "lead": "Tvorba webových stránok u nás nekončí spustením. Web navrhneme pre reklamu, SEO a meranie od prvého dňa a prepojíme ho s vaším CRM, HR alebo skladovým systémom.",
+   "cta": "Nezáväzný návrh webu",
+   "ctaNote": "Ozveme sa do 24 hodín.",
+   "stats": [
+    {
+     "v": "53 295",
+     "l": "reakcií kandidátov cez job portál (LUGERA)"
+    },
+    {
+     "v": "100 000+",
+     "l": "registrovaných používateľov (Komparz.tv)"
+    },
+    {
+     "v": "API",
+     "l": "prepojenie s HR systémom (Deutsche Telekom)"
+    }
+   ],
+   "quote": {
+    "quote": "Zákazníkom sa dizajn veľmi páči a dostali sme veľa pozitívnych reakcií.",
+    "name": "Lenka Macova",
+    "role": "majiteľka, Pralinkovo s.r.o."
+   },
+   "closing": {
+    "title": "Potrebujete web, ktorý predáva a nielen vyzerá?",
+    "cta": "Chcem návrh webu"
+   }
+  }
+ },
+ "solutionPages": {
+  "viac-predajov-z-eshopu": {
+   "eyebrow": "Chcem viac predajov z e-shopu",
+   "lines": [
+    "Viac objednávok",
+    "z e-shopu,"
+   ],
+   "highlight": "ktoré sa oplatia",
+   "lead": "Pomôžeme vášmu e-shopu získať viac objednávok a vyššie tržby. Reklamu na Googli a sociálnych sieťach nastavíme tak, aby každé euro pracovalo tam, kde predáva najviac.",
+   "cta": "Bezplatný marketingový audit",
+   "intro": {
+    "title": "Váš e-shop môže predávať viac.",
+    "accent": "Ukážeme vám ako.",
+    "lead": "Postaráme sa o celý výkonnostný marketing vášho e-shopu, od reklamy cez kreatívu až po meranie. Vy sa môžete venovať produktom a zákazníkom."
+   },
+   "benefits": [
+    {
+     "icon": {
+      "displayName": "ShoppingCart"
+     },
+     "t": "Viac zákazníkov, ktorí nakupujú",
+     "d": "Oslovíme ľudí, ktorí majú o vaše produkty skutočný záujem, a privedieme ich priamo k nákupu."
+    },
+    {
+     "icon": {
+      "displayName": "TrendingUp"
+     },
+     "t": "Reklama, ktorá sa vám vráti",
+     "d": "Kampane riadime podľa tržieb a návratnosti, nie podľa počtu kliknutí. Rozpočet presúvame tam, kde zarába."
+    },
+    {
+     "icon": {
+      "displayName": "BarChart3"
+     },
+     "t": "Jasný prehľad o výsledkoch",
+     "d": "Vo vlastnom online prehľade vidíte tržby, náklady a návratnosť každej kampane. Kedykoľvek a bez čakania na report."
+    }
+   ],
+   "how": {
+    "title": "Ako vám pomôžeme predávať viac?",
+    "lead": "Sprevádzame zákazníka od prvého kontaktu s vašou značkou až po dokončenú objednávku. Každý krok na seba nadväzuje a spolu tvoria fungujúci systém."
+   },
+   "steps": [
+    {
+     "t": "Oslovíme nových zákazníkov",
+     "d": "Vaše produkty ukážeme ľuďom, ktorí o ne majú záujem, na Facebooku a Instagrame.",
+     "tag": "Meta Ads · Video"
+    },
+    {
+     "t": "Budete na Googli prví",
+     "d": "Keď zákazník hľadá váš produkt, uvidí vašu ponuku s cenou a fotkou hneď navrchu.",
+     "tag": "Google Shopping · Performance Max"
+    },
+    {
+     "t": "Privedieme ich späť",
+     "d": "Návštevníkom, ktorí ešte nenakúpili, vašu ponuku pripomenieme v správnej chvíli.",
+     "tag": "Dynamický remarketing"
+    },
+    {
+     "t": "Zmeriame každé euro",
+     "d": "Presne viete, ktorá kampaň priniesla objednávku a akú má návratnosť.",
+     "tag": "GA4 · Looker Studio · Meranie konverzií"
+    }
+   ],
+   "refsTitle": "E-shopy, ktoré s nami predávajú viac",
+   "refs": [
+    "ppc-reklamy-pre-x-bionic",
+    "ppc-kampane-pre-eshop-s-prirodnou-kozmetikou"
+   ],
+   "servicesTitle": "Služby pre marketing e-shopu",
+   "services": [
+    {
+     "slug": "google-ads",
+     "name": "Google Ads",
+     "desc": "Shopping, Performance Max a vyhľadávanie pre ľudí, ktorí chcú kúpiť."
+    },
+    {
+     "slug": "meta-ads",
+     "name": "Meta Ads",
+     "desc": "Produktové a video kampane na Facebooku a Instagrame."
+    },
+    {
+     "slug": "analytika",
+     "name": "Analytika a meranie",
+     "desc": "GA4, meranie konverzií a prehľadný online report."
+    }
+   ],
+   "newsletter": true,
+   "faqTitle": "Časté otázky majiteľov e-shopov",
+   "faq": [
+    {
+     "q": "Pre aké e-shopy je riešenie vhodné?",
+     "a": [
+      "Pre e-shopy, ktoré už predávajú a chcú rásť rýchlejšie, aj pre tie, ktorým reklama zatiaľ nenesie dosť. Odporúčaný mesačný rozpočet na reklamu vám povieme po úvodnej konzultácii."
+     ]
+    },
+    {
+     "q": "Za ako dlho uvidím výsledky?",
+     "a": [
+      "Prvé zmeny vidíte v priebehu niekoľkých týždňov. Kampane potrebujú dáta, plne vyladené sú zvyčajne po dvoch až troch mesiacoch."
+     ]
+    },
+    {
+     "q": "Budem vidieť, čo moje peniaze prinášajú?",
+     "a": [
+      "Áno. Dostanete vlastný online prehľad s tržbami, návratnosťou reklamy a nákladmi pre každú kampaň."
+     ]
+    },
+    {
+     "q": "Musím mať e-shop na konkrétnej platforme?",
+     "a": [
+      "Nie. Pracujeme s Shoptetom, WooCommerce, Shopify aj e-shopmi na mieru."
+     ]
+    }
+   ],
+   "closing": {
+    "title": "Poďme zvýšiť predaje vášho e-shopu",
+    "lead": "Na nezáväznej konzultácii prejdeme vaše ciele a navrhneme konkrétny postup, ako ich dosiahnuť."
+   }
+  },
+  "viac-dopytov": {
+   "eyebrow": "Chcem viac dopytov od zákazníkov",
+   "lines": [
+    "Viac dopytov."
+   ],
+   "highlight": "Každý mesiac.",
+   "lead": "Pravidelné dopyty z Googlu, sociálnych sietí a webu. Reklama, web aj meranie v jednom tíme.",
+   "cta": "Bezplatný marketingový audit",
+   "intro": {
+    "title": "Dopyty nenecháme na náhodu.",
+    "lead": "Reklama, web a meranie v jednom systéme. Vy už len vybavujete zákazníkov."
+   },
+   "benefits": [
+    {
+     "icon": {
+      "displayName": "MessagesSquare"
+     },
+     "t": "Stabilný prísun dopytov",
+     "d": "Oslovíme ľudí, ktorí vašu službu práve hľadajú."
+    },
+    {
+     "icon": {
+      "displayName": "Coins"
+     },
+     "t": "Rozumná cena za dopyt",
+     "d": "Rozpočet presúvame tam, kde prináša kvalitných záujemcov."
+    },
+    {
+     "icon": {
+      "displayName": "MailCheck"
+     },
+     "t": "Žiadny dopyt sa nestratí",
+     "d": "Formuláre napojíme na e-mail aj CRM."
+    }
+   ],
+   "how": {
+    "title": "Ako získate viac dopytov?",
+    "lead": "Štyri kroky od prvého kliknutia po zákazku."
+   },
+   "steps": [
+    {
+     "t": "Zachytíme dopyt",
+     "d": "Keď vás niekto hľadá na Googli, uvidí vás medzi prvými.",
+     "tag": "Google Ads · Vyhľadávanie"
+    },
+    {
+     "t": "Oslovíme nových záujemcov",
+     "d": "Cielená reklama na Facebooku a Instagrame.",
+     "tag": "Meta Ads · Formuláre"
+    },
+    {
+     "t": "Premeníme návštevu na dopyt",
+     "d": "Vstupná stránka, ktorá presvedčí.",
+     "tag": "Vstupná stránka · Formulár"
+    },
+    {
+     "t": "Zmeriame výsledky",
+     "d": "Viete, odkiaľ dopyt prišiel a koľko stál.",
+     "tag": "GA4 · Meranie konverzií · CRM"
+    }
+   ],
+   "refsTitle": "Firmy, ktorým prinášame viac dopytov",
+   "refs": [
+    "lead-generation-kampane-pre-ziza-sk",
+    "webova-platforma-s-integraciou-hr-systemu-pre-dtse"
+   ],
+   "servicesTitle": "Služby pre viac dopytov",
+   "services": [
+    {
+     "slug": "google-ads",
+     "name": "Google Ads",
+     "desc": "Reklama pre ľudí, ktorí vás hľadajú."
+    },
+    {
+     "slug": "meta-ads",
+     "name": "Meta Ads",
+     "desc": "Kampane s formulármi."
+    },
+    {
+     "slug": "weby-a-eshopy",
+     "name": "Weby a e-shopy",
+     "desc": "Vstupné stránky, ktoré predávajú."
+    },
+    {
+     "slug": "ai-riesenia",
+     "name": "AI a automatizácia",
+     "desc": "Rýchla reakcia na každý dopyt."
+    },
+    {
+     "slug": "analytika",
+     "name": "Analytika a meranie",
+     "desc": "Prehľad o každom dopyte."
+    }
+   ],
+   "faqTitle": "Časté otázky o získavaní dopytov",
+   "faq": [
+    {
+     "q": "Pre koho je riešenie vhodné?",
+     "a": [
+      "Pre firmy so službami a B2B firmy, ktoré získavajú zákazníkov cez dopyty."
+     ]
+    },
+    {
+     "q": "Kedy prídu prvé dopyty?",
+     "a": [
+      "Zvyčajne do niekoľkých týždňov od spustenia."
+     ]
+    },
+    {
+     "q": "Koľko ma stojí jeden dopyt?",
+     "a": [
+      "Cenu každého dopytu vidíte v online prehľade."
+     ]
+    },
+    {
+     "q": "Potrebujem nový web?",
+     "a": [
+      "Nie vždy. Často stačí jedna dobrá vstupná stránka."
+     ]
+    }
+   ],
+   "closing": {
+    "title": "Poďme získať viac dopytov pre vašu firmu",
+    "lead": "Prejdeme vaše ciele a navrhneme, ako ich dosiahnuť."
+   }
+  },
+  "prva-strana-na-googli": {
+   "eyebrow": "SEO, GEO a viditeľnosť vo vyhľadávaní",
+   "lines": [
+    "Buďte viditeľní."
+   ],
+   "highlight": "Pred konkurenciou.",
+   "lead": "Dostaneme vás vyššie v Googli aj v AI vyhľadávaní. SEO, obsah a reklama v jednom tíme.",
+   "cta": "Bezplatný marketingový audit",
+   "intro": {
+    "title": "Nestačí byť online. Musíte byť viditeľní.",
+    "lead": "SEO, obsah, autorita webu a reklama v jednej stratégii."
+   },
+   "benefits": [
+    {
+     "icon": {
+      "displayName": "MousePointerClick"
+     },
+     "t": "Viac návštev bez platby za klik",
+     "d": "Lepšie pozície prinášajú zákazníkov z Googlu zadarmo."
+    },
+    {
+     "icon": {
+      "displayName": "Bot"
+     },
+     "t": "Viditeľnosť v AI",
+     "d": "Web pripravíme tak, aby vás citovali ChatGPT aj Gemini."
+    },
+    {
+     "icon": {
+      "displayName": "Timer"
+     },
+     "t": "Výsledky hneď aj dlhodobo",
+     "d": "Reklama prináša zákazníkov hneď, SEO natrvalo."
+    }
+   ],
+   "how": {
+    "title": "Od analýzy k prvej strane.",
+    "lead": "SEO je systematická práca, nie jednorazová úprava."
+   },
+   "steps": [
+    {
+     "t": "Analyzujeme potenciál",
+     "d": "Kľúčové slová a príležitosti, ktoré konkurencia nevyužíva.",
+     "tag": "Analýza kľúčových slov"
+    },
+    {
+     "t": "Opravíme technické základy",
+     "d": "Rýchly web, ktorému Google rozumie.",
+     "tag": "Technické SEO · Core Web Vitals"
+    },
+    {
+     "t": "Tvoríme obsah s potenciálom",
+     "d": "Texty pre ľudí, Google aj AI.",
+     "tag": "Obsahové SEO · GEO"
+    },
+    {
+     "t": "Budujeme autoritu",
+     "d": "Kvalitné odkazy a pravidelné vyhodnotenie.",
+     "tag": "Linkbuilding · Search Console"
+    }
+   ],
+   "refsTitle": "Výsledky, za ktorými stoja dáta.",
+   "refs": [
+    "ppc-reklamy-pre-x-bionic",
+    "ppc-kampane-pre-eshop-s-prirodnou-kozmetikou"
+   ],
+   "servicesTitle": "Služby pre viditeľnosť",
+   "services": [
+    {
+     "slug": "seo",
+     "name": "SEO a AI vyhľadávanie",
+     "desc": "Technické a obsahové SEO aj GEO."
+    },
+    {
+     "slug": "google-ads",
+     "name": "Google Ads",
+     "desc": "Reklama vo vyhľadávaní."
+    },
+    {
+     "slug": "weby-a-eshopy",
+     "name": "Weby a e-shopy",
+     "desc": "Web pripravený na SEO."
+    },
+    {
+     "slug": "copywriting",
+     "name": "Copywriting",
+     "desc": "Texty pre ľudí aj vyhľadávače."
+    },
+    {
+     "slug": "analytika",
+     "name": "Analytika a meranie",
+     "desc": "Pozície, návštevnosť a konverzie."
+    }
+   ],
+   "faqTitle": "Časté otázky o SEO, GEO a AI vyhľadávaní",
+   "faq": [
+    {
+     "q": "Kedy SEO prinesie výsledky?",
+     "a": [
+      "Prvé zlepšenia o pár týždňov, výrazný rast po niekoľkých mesiacoch."
+     ]
+    },
+    {
+     "q": "Garantujete prvé miesto?",
+     "a": [
+      "Nie, poradie určuje Google. Garantujeme poctivú prácu a pravidelné vyhodnotenie."
+     ]
+    },
+    {
+     "q": "Čo je GEO?",
+     "a": [
+      "Optimalizácia pre AI vyhľadávanie, aby vás citovali ChatGPT, Gemini či AI Overviews."
+     ]
+    },
+    {
+     "q": "SEO alebo Google Ads?",
+     "a": [
+      "Ideálne oboje. Reklama prináša zákazníkov hneď, SEO dlhodobo."
+     ]
+    }
+   ],
+   "closing": {
+    "title": "Získajte náskok vo vyhľadávaní.",
+    "lead": "Prejdeme vaše ciele a navrhneme, ako ich dosiahnuť."
+   }
+  },
+  "silna-znacka": {
+   "eyebrow": "Branding a budovanie povedomia o značke",
+   "lines": [
+    "Silná značka"
+   ],
+   "highlight": "predáva za vás.",
+   "lead": "Stratégia, branding a kreatíva pre značku, ktorá vynikne medzi konkurenciou.",
+   "cta": "Bezplatný marketingový audit",
+   "intro": {
+    "title": "Značky, ktoré majú na trhu svoje miesto.",
+    "lead": "Od stratégie po vizuál a komunikáciu. Značka, ktorej ľudia veria."
+   },
+   "benefits": [
+    {
+     "icon": {
+      "displayName": "Fingerprint"
+     },
+     "t": "Jasné odlíšenie",
+     "d": "Ukážeme, čím ste iní ako konkurencia."
+    },
+    {
+     "icon": {
+      "displayName": "Megaphone"
+     },
+     "t": "Väčšie povedomie",
+     "d": "Kampane a video, ktoré dostanú značku k ľuďom."
+    },
+    {
+     "icon": {
+      "displayName": "Palette"
+     },
+     "t": "Jednotný štýl",
+     "d": "Rovnaký vizuál a tón všade, kde vás stretnú."
+    }
+   ],
+   "how": {
+    "title": "Od stratégie k rozpoznateľnosti.",
+    "lead": "Každé kreatívne rozhodnutie má jasný dôvod."
+   },
+   "steps": [
+    {
+     "t": "Stratégia značky",
+     "d": "Pozicioning, hodnoty a tón komunikácie.",
+     "tag": "Brand stratégia · Pozicioning"
+    },
+    {
+     "t": "Vizuálna identita",
+     "d": "Logo, farby, písmo a brand manuál.",
+     "tag": "Logo · Brand manuál"
+    },
+    {
+     "t": "Kreatíva a video",
+     "d": "Obsah, ktorý ukáže, kým ste.",
+     "tag": "Video · Reels · Fotografie"
+    },
+    {
+     "t": "Povedomie a dosah",
+     "d": "Kampane, ktoré značku dostanú k správnym ľuďom.",
+     "tag": "Meta Ads · Sociálne siete"
+    }
+   ],
+   "refsTitle": "Značky, ktorým pomáhame byť viditeľnejšie.",
+   "refs": [
+    "namiesali-sme-zazitok-pre-schweppes-behind-the-tma-campaign"
+   ],
+   "extraRef": {
+    "to": "/sluzby/video-reklamy",
+    "card": {
+     "slug": "okmont-reels",
+     "client": "OKMONT",
+     "category": "Video reklamy a Reels",
+     "tag": "Reels pre výrobcu zimných záhrad",
+     "summary": "Reels pre výrobcu zimných záhrad s 333 293 zobrazeniami.",
+     "stat": "214 624",
+     "statLabel": "zasiahnutých ľudí",
+     "image": "/__l5e/assets-v1/585c339f-4089-4f0a-afb5-b1da999611a7/2197531189f6f451c9fff2c0542d15e3.jpg"
+    }
+   },
+   "servicesTitle": "Služby pre silnú značku",
+   "services": [
+    {
+     "slug": "branding",
+     "name": "Branding a kreatíva",
+     "desc": "Stratégia, logo a vizuálna identita."
+    },
+    {
+     "slug": "socialne-siete",
+     "name": "Sociálne siete a video",
+     "desc": "Obsah, video a Reels."
+    },
+    {
+     "slug": "meta-ads",
+     "name": "Meta Ads",
+     "desc": "Kampane na povedomie a dosah."
+    },
+    {
+     "slug": "weby-a-eshopy",
+     "name": "Weby a e-shopy",
+     "desc": "Web, ktorý reprezentuje značku."
+    },
+    {
+     "slug": "copywriting",
+     "name": "Copywriting",
+     "desc": "Slogany a texty s charakterom."
+    }
+   ],
+   "faqTitle": "Časté otázky o brandingu a budovaní značky",
+   "faq": [
+    {
+     "q": "Branding alebo rebranding?",
+     "a": [
+      "Branding značku vytvára, rebranding ju mení alebo modernizuje."
+     ]
+    },
+    {
+     "q": "Ako dlho trvá vytvorenie značky?",
+     "a": [
+      "Stratégia a vizuál zvyčajne niekoľko týždňov. Povedomie budujeme dlhodobo."
+     ]
+    },
+    {
+     "q": "Ako meriate povedomie o značke?",
+     "a": [
+      "Sledujeme dosah, vyhľadávanie názvu značky, rast publika a priamu návštevnosť."
+     ]
+    },
+    {
+     "q": "Robíte aj fotenie a video?",
+     "a": [
+      "Áno. Fotky aj videá pre web, sociálne siete a kampane."
+     ]
+    }
+   ],
+   "closing": {
+    "title": "Dajte svojej značke silnejšiu pozíciu na trhu.",
+    "lead": "Prejdeme vaše ciele a navrhneme, ako ich dosiahnuť."
+   }
+  },
+  "novy-web-alebo-eshop": {
+   "eyebrow": "Tvorba webových stránok a e-shopov",
+   "lines": [
+    "Nový web,"
+   ],
+   "highlight": "ktorý zarába.",
+   "lead": "Weby a e-shopy, ktoré spájajú moderný dizajn, rýchlosť a marketing. Od návrhu po spustenie.",
+   "cta": "Bezplatný marketingový audit",
+   "intro": {
+    "title": "Web má byť investíciou. Nie len vizitkou.",
+    "lead": "Dizajn, vývoj, texty, SEO aj analytika v jednom tíme."
+   },
+   "benefits": [
+    {
+     "icon": {
+      "displayName": "LayoutTemplate"
+     },
+     "t": "Dizajn, ktorý predáva",
+     "d": "Návštevníka prirodzene dovedie k nákupu alebo dopytu."
+    },
+    {
+     "icon": {
+      "displayName": "Gauge"
+     },
+     "t": "Rýchly a pripravený na SEO",
+     "d": "Viditeľný v Googli aj v AI vyhľadávaní."
+    },
+    {
+     "icon": {
+      "displayName": "Sprout"
+     },
+     "t": "Rastie s vami",
+     "d": "Jednoduchá správa a priestor na ďalšie funkcie."
+    }
+   ],
+   "how": {
+    "title": "Od stratégie k hotovému webu.",
+    "lead": "Každé rozhodnutie robíme podľa vašich cieľov a zákazníkov."
+   },
+   "steps": [
+    {
+     "t": "Stratégia a štruktúra",
+     "d": "Ciele, obsah a funkcie webu.",
+     "tag": "Analýza · Informačná architektúra"
+    },
+    {
+     "t": "UX/UI dizajn",
+     "d": "Prehľadný návrh na mieru vašej značke.",
+     "tag": "UX/UI · Responzívny dizajn"
+    },
+    {
+     "t": "Vývoj a napojenia",
+     "d": "WordPress, WooCommerce alebo vývoj na mieru.",
+     "tag": "WordPress · WooCommerce · API"
+    },
+    {
+     "t": "Spustenie a rast",
+     "d": "SEO, meranie a ďalší rozvoj návštevnosti.",
+     "tag": "SEO · GA4 · Online marketing"
+    }
+   ],
+   "refsTitle": "Digitálne riešenia pre ambiciózne značky.",
+   "refs": [
+    "webstranka-pre-najvacsiu-castingovu-firmu-na-trhu",
+    "webova-platforma-s-integraciou-hr-systemu-pre-dtse"
+   ],
+   "servicesTitle": "Služby pre nový web",
+   "services": [
+    {
+     "slug": "weby-a-eshopy",
+     "name": "Weby a e-shopy",
+     "desc": "Weby a e-shopy na mieru."
+    },
+    {
+     "slug": "branding",
+     "name": "Branding a kreatíva",
+     "desc": "Dizajn podľa vašej značky."
+    },
+    {
+     "slug": "copywriting",
+     "name": "Copywriting",
+     "desc": "Texty, ktoré predávajú."
+    },
+    {
+     "slug": "seo",
+     "name": "SEO a AI vyhľadávanie",
+     "desc": "Viditeľnosť v Googli aj v AI."
+    },
+    {
+     "slug": "analytika",
+     "name": "Analytika a meranie",
+     "desc": "Meranie prínosu webu."
+    }
+   ],
+   "faqTitle": "Časté otázky o tvorbe webových stránok a e-shopov",
+   "faq": [
+    {
+     "q": "Koľko stojí web alebo e-shop?",
+     "a": [
+      "Podľa rozsahu a funkcií. Po konzultácii dostanete presnú ponuku."
+     ]
+    },
+    {
+     "q": "Ako dlho trvá tvorba webu?",
+     "a": [
+      "Jednoduchý web niekoľko týždňov, e-shop alebo riešenie na mieru dlhšie."
+     ]
+    },
+    {
+     "q": "Budem si web upravovať sám?",
+     "a": [
+      "Áno. Ukážeme vám, ako na to."
+     ]
+    },
+    {
+     "q": "Robíte aj redizajn?",
+     "a": [
+      "Áno, so zachovaním pozícií v Googli a presmerovaním starých adries."
+     ]
+    }
+   ],
+   "closing": {
+    "title": "Posuňte svoje podnikanie na novú digitálnu úroveň.",
+    "lead": "Prejdeme vaše ciele a navrhneme, ako ich dosiahnuť."
+   }
+  },
+  "firma-s-ai": {
+   "eyebrow": "Umelá inteligencia a automatizácia firemných procesov",
+   "lines": [
+    "Menej rutiny."
+   ],
+   "highlight": "Viac rastu.",
+   "lead": "AI a automatizácia, ktoré šetria čas vášho tímu a znižujú manuálnu prácu.",
+   "cta": "Bezplatný marketingový audit",
+   "intro": {
+    "title": "Technológie, ktoré pracujú za vás.",
+    "lead": "Nájdeme procesy, ktoré sa oplatí automatizovať, a nasadíme riešenia s merateľným prínosom."
+   },
+   "benefits": [
+    {
+     "icon": {
+      "displayName": "Clock"
+     },
+     "t": "Viac času pre tím",
+     "d": "Rutinné úlohy prevezme automatizácia."
+    },
+    {
+     "icon": {
+      "displayName": "Zap"
+     },
+     "t": "Rýchlejšie odpovede",
+     "d": "AI asistenti a CRM zrýchlia spracovanie dopytov."
+    },
+    {
+     "icon": {
+      "displayName": "ShieldCheck"
+     },
+     "t": "Bezpečné nasadenie",
+     "d": "Ochrana dát a kontrola výstupov od prvého dňa."
+    }
+   ],
+   "how": {
+    "title": "Od analýzy k automatizácii.",
+    "lead": "Začíname tam, kde AI ušetrí najviac času."
+   },
+   "steps": [
+    {
+     "t": "Nájdeme potenciál",
+     "d": "Procesy, ktoré stoja najviac času.",
+     "tag": "Procesná analýza · AI audit"
+    },
+    {
+     "t": "Overíme prínos",
+     "d": "Pilot ukáže úsporu ešte pred veľkou investíciou.",
+     "tag": "Pilotný projekt"
+    },
+    {
+     "t": "Nasadíme a prepojíme",
+     "d": "AI napojíme na CRM, web a vaše nástroje.",
+     "tag": "AI asistenti · API integrácie"
+    },
+    {
+     "t": "Zaškolíme tím",
+     "d": "Aby AI používali každý deň.",
+     "tag": "AI školenia"
+    }
+   ],
+   "refs": [],
+   "servicesTitle": "Služby pre firmu s AI",
+   "services": [
+    {
+     "slug": "ai-riesenia",
+     "name": "AI a automatizácia",
+     "desc": "AI asistenti a automatizácia procesov."
+    },
+    {
+     "slug": "analytika",
+     "name": "Analytika a meranie",
+     "desc": "Automatické reporty a dáta."
+    },
+    {
+     "slug": "weby-a-eshopy",
+     "name": "Weby a e-shopy",
+     "desc": "AI na webe a napojenie na CRM."
+    },
+    {
+     "slug": "copywriting",
+     "name": "Copywriting",
+     "desc": "Obsah s AI a ľudskou kontrolou."
+    }
+   ],
+   "faqTitle": "Časté otázky o umelej inteligencii a automatizácii vo firme",
+   "faq": [
+    {
+     "q": "Pre aké firmy je AI vhodná?",
+     "a": [
+      "Pre každú firmu s opakujúcimi sa úlohami. Veľkosť nerozhoduje."
+     ]
+    },
+    {
+     "q": "Sú naše dáta v bezpečí?",
+     "a": [
+      "Pravidlá práce s dátami nastavíme ešte pred nasadením."
+     ]
+    },
+    {
+     "q": "Nahradí AI zamestnancov?",
+     "a": [
+      "Nie. Prevezme rutinu, aby sa ľudia venovali dôležitejšej práci."
+     ]
+    },
+    {
+     "q": "Kedy uvidím výsledky?",
+     "a": [
+      "Pri jednoduchých procesoch už o niekoľko týždňov."
+     ]
+    }
+   ],
+   "closing": {
+    "title": "Využite potenciál umelej inteligencie naplno.",
+    "lead": "Prejdeme vaše ciele a navrhneme, ako ich dosiahnuť."
+   }
+  }
+ },
+ "faq": {
+  "eshopFaq": [
+   {
+    "q": "Pre aké e-shopy je riešenie vhodné?",
+    "a": [
+     "Pre e-shopy, ktoré už predávajú a chcú rásť rýchlejšie, aj pre tie, ktorým reklama zatiaľ nenesie dosť. Odporúčaný mesačný rozpočet na reklamu vám povieme po úvodnej konzultácii."
+    ]
+   },
+   {
+    "q": "Za ako dlho uvidím výsledky?",
+    "a": [
+     "Prvé zmeny vidíte v priebehu niekoľkých týždňov. Kampane potrebujú dáta, plne vyladené sú zvyčajne po dvoch až troch mesiacoch."
+    ]
+   },
+   {
+    "q": "Budem vidieť, čo moje peniaze prinášajú?",
+    "a": [
+     "Áno. Dostanete vlastný online prehľad s tržbami, návratnosťou reklamy a nákladmi pre každú kampaň."
+    ]
+   },
+   {
+    "q": "Musím mať e-shop na konkrétnej platforme?",
+    "a": [
+     "Nie. Pracujeme s Shoptetom, WooCommerce, Shopify aj e-shopmi na mieru."
+    ]
+   }
+  ],
+  "faqAll": [
+   {
+    "topic": "ppc",
+    "q": "Koľko stojí správa PPC kampaní v agentúre?",
+    "a": [
+     "Správa PPC kampaní v agentúre stojí na Slovensku zvyčajne 200 až 800 € mesačne. Reklamný kredit pre Google Ads alebo Meta Ads platíte zvlášť, priamo platforme.",
+     "To, koľko stojí správa PPC kampaní práve vám, závisí najmä od počtu platforiem, veľkosti účtu a mesačného rozpočtu na reklamu. Agentúry si účtujú buď fixný paušál, alebo 10 až 20 % z preinvestovaného kreditu."
+    ]
+   },
+   {
+    "topic": "ppc",
+    "q": "Aký minimálny mesačný rozpočet na PPC reklamu dáva zmysel?",
+    "a": [
+     "Minimálny rozpočet na PPC reklamu, ktorý dáva zmysel, je približne 300 až 500 € mesačne na jednu platformu. Pri nižšej sume kampane nenazbierajú dosť dát na spoľahlivé vyhodnotenie a optimalizáciu.",
+     "V konkurenčných odboroch, ako sú financie, reality alebo B2B služby, rátajte skôr s 800 € a viac."
+    ]
+   },
+   {
+    "topic": "ppc",
+    "q": "Čo je lepšie – reklama na Google, alebo na Facebooku a Instagrame?",
+    "a": [
+     "Či je lepšie Google Ads alebo Facebook reklama, závisí od vášho cieľa. Google Ads oslovuje ľudí, ktorí váš produkt práve hľadajú, takže rýchlejšie prináša objednávky a dopyty. Reklama na Facebooku a Instagrame sa hodí na budovanie značky a produkty, ktoré treba najprv ukázať.",
+     "Najlepšie výsledky zvyčajne prináša kombinácia oboch."
+    ]
+   },
+   {
+    "topic": "ppc",
+    "q": "Oplatí sa PPC agentúra, alebo je lepší freelancer či vlastný zamestnanec?",
+    "a": [
+     "Či zvoliť variant PPC agentúra alebo freelancer, závisí od veľkosti rozpočtu a rozsahu kampaní. Freelancer je lacnejší a stačí pri menších účtoch, ste však závislí od jedného človeka. PPC agentúra stojí viac, no máte k dispozícii tím špecialistov, grafiku aj zastupiteľnosť.",
+     "Vlastný zamestnanec sa oplatí až pri veľkých rozpočtoch, kde je správa reklamy práca na plný úväzok."
+    ]
+   },
+   {
+    "topic": "ppc",
+    "q": "Za ako dlho prinesie PPC reklama prvé výsledky?",
+    "a": [
+     "PPC reklama prinesie prvé výsledky v podobe návštev a preklikov už v priebehu niekoľkých dní od spustenia. Na stabilné objednávky a dopyty si však počkajte zvyčajne 1 až 3 mesiace, pretože kampane potrebujú nazbierať dáta a prejsť optimalizáciou.",
+     "Za ako dlho PPC reklama prinesie výsledky vo vašom prípade, ovplyvňuje najmä výška rozpočtu, konkurencia v odbore a kvalita webu."
+    ]
+   },
+   {
+    "topic": "ppc",
+    "q": "Čo je PPC reklama a ako funguje platba za klik?",
+    "a": [
+     "PPC reklama (pay-per-click) je forma online reklamy, pri ktorej neplatíte za zobrazenie, ale až za kliknutie na inzerát. Zobrazuje sa vo vyhľadávačoch, na sociálnych sieťach a na partnerských weboch, najčastejšie cez Google Ads a Meta Ads.",
+     "Cena za klik sa určuje v aukcii a závisí od konkurencie, kvality reklamy a relevancie pre používateľa. Vy si nastavíte denný alebo mesačný rozpočet, ktorý systém neprekročí."
+    ]
+   },
+   {
+    "topic": "ppc",
+    "q": "Ako sa meria úspešnosť PPC kampaní (ROAS, PNO, cena za konverziu)?",
+    "a": [
+     "Úspešnosť PPC kampaní sa meria najmä tromi ukazovateľmi. ROAS, PNO a cenou za konverziu. ROAS (návratnosť výdavkov na reklamu) ukazuje, koľko eur tržieb priniesol každý euro investovaný do reklamy, napríklad ROAS 500 % znamená 5 € tržieb z 1 €. PNO (podiel nákladov na obrate) je opačný pohľad a hovorí, koľko percent z tržieb ste minuli na reklamu.",
+     "Cena za konverziu udáva, koľko vás priemerne stála jedna objednávka alebo dopyt."
+    ]
+   },
+   {
+    "topic": "ppc",
+    "q": "Ako prebieha spolupráca pri správe PPC kampaní?",
+    "a": [
+     "Správa PPC kampaní prebieha v niekoľkých krokoch. Začína sa úvodnou konzultáciou a auditom, kde si ujasníme vaše ciele, rozpočet a doterajšie výsledky. Nasleduje nastavenie merania, príprava kampaní a ich spustenie.",
+     "Potom kampane priebežne optimalizujeme a v pravidelnom reporte vám posielame zrozumiteľné výsledky spolu s ďalšími krokmi."
+    ]
+   },
+   {
+    "topic": "ppc",
+    "q": "Komu patria reklamné účty, ak ukončím spoluprácu s agentúrou?",
+    "a": [
+     "Reklamné účty by mali patriť vám, nie agentúre. Pri otázke, komu patrí Google Ads účet, je agentúra v korektnom nastavení iba správcom s prideleným prístupom, zatiaľ čo vlastníkom účtu ste vy. Po ukončení spolupráce jej prístup jednoducho odoberiete a kampane, dáta aj história vám zostávajú.",
+     "Vlastníctvo účtov si overte ešte pred podpisom zmluvy, pretože niektoré agentúry vedú kampane vo vlastných účtoch."
+    ]
+   },
+   {
+    "topic": "ppc",
+    "q": "Je PPC reklama vhodná aj pre malú firmu alebo lokálny biznis?",
+    "a": [
+     "Áno, PPC reklama pre malú firmu dáva zmysel, pretože rozpočet si určujete sami a platíte len za kliknutia. Reklamu viete zacieliť na konkrétne mesto alebo okolie prevádzky, takže oslovíte iba ľudí, ktorí sa k vám reálne dostanú.",
+     "Lokálnemu biznisu sa najviac osvedčuje reklama vo vyhľadávaní Google, kde vás nájdu ľudia hľadajúci službu vo svojom okolí."
+    ]
+   },
+   {
+    "topic": "strat",
+    "q": "Čo obsahuje PPC stratégia?",
+    "a": [
+     "PPC stratégia obsahuje ciele kampaní a merateľné KPI, analýzu cieľových skupín a konkurencie, výber reklamných platforiem a rozdelenie rozpočtu medzi ne. Jej súčasťou je aj štruktúra kampaní, návrh kľúčových slov a kreatív, nastavenie merania konverzií a plán testovania a vyhodnocovania.",
+     "Výsledkom je dokument, podľa ktorého sa kampane nastavujú a riadia."
+    ]
+   },
+   {
+    "topic": "strat",
+    "q": "Ako rozdeliť marketingový rozpočet medzi Google, Facebook a Instagram?",
+    "a": [
+     "To, ako rozdeliť rozpočet medzi Google a Facebook, závisí od toho, či ľudia váš produkt aktívne hľadajú. Ak áno, dajte približne 60 až 70 % do Google Ads a zvyšok do Mety, pri nových alebo vizuálnych produktoch pomer otočte.",
+     "Po prvých týždňoch ho upravte podľa toho, ktorá platforma prináša konverzie lacnejšie."
+    ]
+   },
+   {
+    "topic": "strat",
+    "q": "Čo je audit PPC kampaní a kedy ho potrebujem?",
+    "a": [
+     "Audit PPC kampaní je kontrola reklamných účtov, ktorá preverí štruktúru kampaní, cielenie, kľúčové slová, kreatívy, meranie konverzií a využitie rozpočtu. Ukáže, kde sa peniaze míňajú zbytočne a čo treba zmeniť.",
+     "Potrebujete ho, keď výsledky stagnujú alebo klesajú, rastie cena za konverziu, alebo pri zmene agentúry či správcu."
+    ]
+   },
+   {
+    "topic": "strat",
+    "q": "Aké sú najčastejšie chyby pri nastavovaní PPC kampaní?",
+    "a": [
+     "Najčastejšie chyby v Google Ads a PPC kampaniach sú chýbajúce alebo nesprávne meranie konverzií, príliš široké kľúčové slová bez vylučujúcich slov a rozpočet rozdrobený medzi priveľa kampaní. Časté sú aj reklamy smerujúce na domovskú stránku namiesto relevantnej podstránky a zásahy do kampaní skôr, než nazbierajú dosť dát."
+    ]
+   },
+   {
+    "topic": "strat",
+    "q": "Ako dlho trvá príprava PPC stratégie?",
+    "a": [
+     "Príprava PPC stratégie trvá zvyčajne 1 až 3 týždne. Závisí to od veľkosti firmy, počtu platforiem a od toho, či už máte funkčné meranie a históriu kampaní, z ktorej sa dá vychádzať."
+    ]
+   },
+   {
+    "topic": "strat",
+    "q": "Čo si mám pripraviť pred prvým stretnutím k PPC stratégii?",
+    "a": [
+     "Pre PPC agentúru si pripravte najmä svoje ciele, predstavu o mesačnom rozpočte a prístupy do reklamných účtov a Google Analytics, ak ich už máte. Pomôžu aj informácie o maržiach, priemernej hodnote objednávky, najpredávanejších produktoch či službách a o hlavných konkurentoch.",
+     "Ak s reklamou len začínate, stačia ciele a rozpočet, zvyšok sa nastaví spoločne."
+    ]
+   },
+   {
+    "topic": "strat",
+    "q": "Ako často sa PPC stratégia vyhodnocuje a upravuje?",
+    "a": [
+     "Vyhodnotenie PPC kampaní prebieha priebežne, bežná optimalizácia sa robí každý týždeň a podrobný report raz mesačne. Samotná PPC stratégia sa prehodnocuje zvyčajne raz za štvrťrok, prípadne pri väčšej zmene, napríklad pred sezónou, pri novom produkte alebo úprave rozpočtu."
+    ]
+   },
+   {
+    "topic": "strat",
+    "q": "Aký je rozdiel medzi brandovou a výkonnostnou kampaňou?",
+    "a": [
+     "Rozdiel brandová vs. výkonnostná kampaň je v cieli. Brandová kampaň buduje povedomie o značke a meria sa dosahom, zobrazeniami či zapamätateľnosťou, zatiaľ čo výkonnostná má priniesť objednávky alebo dopyty a hodnotí sa podľa ROAS, PNO a ceny za konverziu.",
+     "Najlepšie fungujú spolu, pretože ľudia častejšie nakupujú od značky, ktorú už poznajú."
+    ]
+   },
+   {
+    "topic": "google",
+    "q": "Koľko stojí reklama na Google a ako sa za ňu platí?",
+    "a": [
+     "Reklama na Google nemá pevnú cenu, rozpočet si určujete sami. To, koľko stojí reklama na Google, závisí od ceny za klik, ktorá sa na Slovensku pohybuje zvyčajne od niekoľkých centov do 1 až 2 €, v konkurenčných odboroch aj viac.",
+     "Platíte až za kliknutie na inzerát, nie za jeho zobrazenie. Suma sa strháva z platobnej karty priamo v účte Google Ads, kde si nastavíte denný rozpočet, ktorý systém v mesačnom priemere neprekročí."
+    ]
+   },
+   {
+    "topic": "google",
+    "q": "Aké typy Google reklamy existujú a ktorý je vhodný pre môj biznis?",
+    "a": [
+     "Medzi hlavné typy kampaní Google Ads patria reklamy vo vyhľadávaní, nákupné (Shopping) kampane, Performance Max, obsahová (bannerová) reklama a videoreklama na YouTube. Reklama vo vyhľadávaní sa hodí pre služby a firmy, ktoré chcú získavať dopyty od ľudí, čo práve niečo hľadajú. E-shopom najlepšie fungujú nákupné kampane a Performance Max, ktoré zobrazujú produkty s fotkou a cenou.",
+     "Bannery a YouTube sa využívajú najmä na budovanie značky a remarketing."
+    ]
+   },
+   {
+    "topic": "google",
+    "q": "Akú návratnosť investície môžem od Google reklamy očakávať?",
+    "a": [
+     "Návratnosť Google Ads sa líši podľa odboru, marže a kvality webu, preto ju nemožno vopred garantovať. E-shopy sa bežne pohybujú na úrovni ROAS 400 až 800 %, teda 4 až 8 € tržieb z každého eura vloženého do reklamy.",
+     "Dôležité je sledovať aj maržu, pretože vysoké tržby ešte neznamenajú zisk. Pri službách sa návratnosť hodnotí podľa ceny za dopyt a toho, koľko dopytov sa premení na zákazku."
+    ]
+   },
+   {
+    "topic": "google",
+    "q": "Čo je Performance Max a oplatí sa pre e-shop?",
+    "a": [
+     "Performance Max je automatizovaný typ kampane v Google Ads, ktorý z jedného miesta zobrazuje reklamy vo vyhľadávaní, v Nákupoch, na YouTube, v Gmaile aj na partnerských weboch. O cielení a rozdelení rozpočtu rozhoduje algoritmus podľa cieľa, ktorý mu nastavíte.",
+     "Pre e-shop sa Performance Max oplatí vo väčšine prípadov, najmä ak má kvalitný produktový feed a správne nastavené meranie konverzií. Slabšie funguje pri nízkom rozpočte alebo malom počte objednávok, keď algoritmus nemá dosť dát na učenie."
+    ]
+   },
+   {
+    "topic": "google",
+    "q": "Čo ovplyvňuje cenu za klik v Google Ads?",
+    "a": [
+     "Cenu za klik v Google Ads ovplyvňuje najmä konkurencia na dané kľúčové slovo, vaša ponuka v aukcii a skóre kvality. Skóre kvality hodnotí, nakoľko je reklama a cieľová stránka relevantná pre to, čo človek hľadá, a pri vyššom skóre platíte za klik menej.",
+     "Na cenu vplýva aj odbor, lokalita, zariadenie a sezóna. Pred Vianocami alebo počas Black Friday bývajú kliky drahšie, pretože inzeruje viac firiem naraz."
+    ]
+   },
+   {
+    "topic": "google",
+    "q": "Ako dlho trvá, kým sa Google Ads kampaň zabehne?",
+    "a": [
+     "Google Ads kampaň sa zabehne zvyčajne za 2 až 6 týždňov od spustenia. Počas tejto fázy učenia algoritmus zbiera dáta o tom, ktorí ľudia, kľúčové slová a reklamy prinášajú konverzie, takže výsledky môžu kolísať.",
+     "Ako dlho trvá, kým sa Google Ads kampaň zabehne, závisí najmä od rozpočtu a počtu konverzií, pretože čím viac dát kampaň získa, tým rýchlejšie sa stabilizuje. V tomto období sa neoplatí robiť veľké zásahy, pretože učenie sa nimi spúšťa odznova."
+    ]
+   },
+   {
+    "topic": "google",
+    "q": "Prečo sa moja reklama na Google nezobrazuje alebo má málo zobrazení?",
+    "a": [
+     "Ak sa pýtate, prečo sa nezobrazuje vaša Google reklama, najčastejšou príčinou je nízky denný rozpočet, príliš nízka ponuka za klik alebo slabé skóre kvality. Reklama sa tiež nezobrazí, ak ešte neprešla schválením, bola zamietnutá alebo má účet problém s platbou.",
+     "Málo zobrazení spôsobuje aj príliš úzke cielenie a kľúčové slová s nízkou hľadanosťou. Konkrétny dôvod zistíte v účte Google Ads v stĺpci Stav alebo cez nástroj Ukážka a diagnostika reklamy."
+    ]
+   },
+   {
+    "topic": "google",
+    "q": "Čo znamená certifikát Google Partner a prečo na ňom záleží pri výbere agentúry?",
+    "a": [
+     "Google Partner je agentúra, ktorá splnila podmienky stanovené priamo spoločnosťou Google. Musí mať certifikovaných špecialistov na Google Ads, spravovať dostatočný objem reklamných rozpočtov a dlhodobo udržiavať kvalitne optimalizované kampane.",
+     "Pri výbere agentúry je to overiteľný dôkaz, že má s Google reklamou reálne skúsenosti a pracuje podľa aktuálnych postupov. UPVISION je certifikovaný Google Partner."
+    ]
+   },
+   {
+    "topic": "google",
+    "q": "Dá sa reklamou na Google cieliť len na konkrétne mesto alebo región?",
+    "a": [
+     "Áno, Google reklama umožňuje cielenie na mesto, kraj, PSČ alebo okruh v kilometroch okolo vašej prevádzky. Reklamu tak uvidia len ľudia, ktorí sa vo vybranej oblasti nachádzajú alebo sa o ňu zaujímajú.",
+     "Lokality môžete aj vylúčiť a pre jednotlivé oblasti nastaviť rozdielne ponuky za klik. Pre lokálne firmy je to spôsob, ako neplatiť za kliknutia od ľudí, ktorí by sa k nim nikdy nedostali."
+    ]
+   },
+   {
+    "topic": "fb",
+    "q": "Koľko stojí reklama na Facebooku?",
+    "a": [
+     "Reklama na Facebooku nemá pevnú cenu, rozpočet si určujete sami a začať sa dá už od niekoľkých eur denne. To, koľko stojí reklama na Facebooku, závisí od cieľa kampane, cieľovej skupiny, konkurencie a kvality kreatívy.",
+     "Na Slovensku sa cena za klik pohybuje zvyčajne od 0,10 do 0,50 € a cena za tisíc zobrazení od 2 do 6 €. Aby mali kampane dosť dát na vyhodnotenie, rátajte s rozpočtom aspoň 300 € mesačne."
+    ]
+   },
+   {
+    "topic": "fb",
+    "q": "Aký je rozdiel medzi „boostnutím“ príspevku a reklamou v Ads Manageri?",
+    "a": [
+     "Boost príspevku je zjednodušená forma reklamy, ktorou cez tlačidlo Propagovať zvýšite dosah už zverejneného príspevku. Ponúka len základné cielenie a hodí sa najmä na získanie reakcií a zobrazení.",
+     "Reklama v Ads Manageri dáva plnú kontrolu nad cieľom kampane, cielením, umiestneniami, formátmi aj testovaním viacerých verzií. Ak rozhodujete, či zvoliť boost príspevku alebo reklamu cez Ads Manager, pri predaji a získavaní dopytov je správnou voľbou Ads Manager."
+    ]
+   },
+   {
+    "topic": "fb",
+    "q": "Spravujete reklamu na Facebooku aj na Instagrame naraz?",
+    "a": [
+     "Áno, reklamu na Facebooku a Instagrame spravujeme spolu. Obe siete patria pod spoločnosť Meta a kampane sa nastavujú v jednom nástroji, Meta Ads Manageri, takže majú spoločný rozpočet, cielenie aj vyhodnotenie.",
+     "Systém rozdeľuje rozpočet medzi Facebook a Instagram podľa toho, kde reklama dosahuje lepšie výsledky. Kreatívy pritom prispôsobujeme jednotlivým umiestneniam, pretože iný formát funguje vo feede a iný v Stories či Reels."
+    ]
+   },
+   {
+    "topic": "fb",
+    "q": "Na koho všetkého sa dá Facebook reklamou zacieliť?",
+    "a": [
+     "Cielenie Facebook reklamy umožňuje osloviť ľudí podľa lokality, veku, pohlavia, jazyka, záujmov a správania. Zacieliť viete aj na vlastné publiká, teda na návštevníkov vášho webu, zákazníkov z vašej databázy alebo ľudí, ktorí reagovali na vaše príspevky.",
+     "Z týchto publík sa dajú vytvoriť podobné publiká (lookalike), ktoré nájdu nových ľudí s podobnými vlastnosťami. Čoraz častejšie sa využíva aj široké cielenie, pri ktorom vhodných ľudí vyhľadá algoritmus sám."
+    ]
+   },
+   {
+    "topic": "fb",
+    "q": "Oplatí sa Facebook reklama aj pre B2B firmy?",
+    "a": [
+     "Áno, Facebook reklama pre B2B sa môže oplatiť, pretože aj majitelia firiem a manažéri trávia čas na sociálnych sieťach. Najlepšie funguje na budovanie povedomia, remarketing na návštevníkov webu a získavanie kontaktov cez formuláre alebo obsah na stiahnutie.",
+     "Rozhodovanie v B2B trvá dlhšie, preto nečakajte okamžité objednávky, ale skôr postupné zbieranie dopytov. Cielenie podľa pracovnej pozície je na Facebooku menej presné než na LinkedIne, cena za oslovenie je však výrazne nižšia."
+    ]
+   },
+   {
+    "topic": "fb",
+    "q": "Prečo Facebook zamietol moju reklamu alebo zablokoval reklamný účet?",
+    "a": [
+     "Ak Facebook zamietol reklamu, dôvodom je najčastejšie porušenie reklamných zásad spoločnosti Meta. Typicky ide o zavádzajúce tvrdenia, zakázané alebo obmedzené produkty, obsah narážajúci na osobné vlastnosti človeka či cieľovú stránku, ktorá nesedí s reklamou.",
+     "Reklamný účet býva zablokovaný pri opakovaných zamietnutiach, podozrivej aktivite alebo problémoch s platbou. Schvaľovanie je automatizované a robí aj chyby, preto môžete v sekcii Kvalita účtu požiadať o opätovné posúdenie."
+    ]
+   },
+   {
+    "topic": "fb",
+    "q": "Čo je Meta pixel a Conversions API a prečo ich potrebujem?",
+    "a": [
+     "Meta pixel je merací kód na vašom webe, ktorý zaznamenáva správanie návštevníkov, napríklad zobrazenie produktu, pridanie do košíka alebo nákup. Conversions API posiela tie isté údaje priamo z vášho servera, takže ich neovplyvní blokovanie cookies ani adblock.",
+     "Meta pixel a Conversions API sa používajú spolu, pretože samotný pixel dnes časť konverzií nezachytí. Potrebujete ich na presné vyhodnotenie kampaní, remarketing a na to, aby algoritmus vedel, akým ľuďom má reklamu zobrazovať."
+    ]
+   },
+   {
+    "topic": "ig",
+    "q": "Koľko stojí reklama na Instagrame a od akého rozpočtu dáva zmysel?",
+    "a": [
+     "Reklama na Instagrame nemá pevnú cenu, rozpočet si určujete sami. To, koľko stojí reklama na Instagrame, závisí od cieľa kampane, cieľovej skupiny, konkurencie a kvality kreatívy, pričom cena za klik sa na Slovensku pohybuje zvyčajne od 0,15 do 0,60 €.",
+     "Zmysel dáva rozpočet aspoň 300 € mesačne, pri nižšej sume kampane nenazbierajú dosť dát na vyhodnotenie. Keďže sa reklama nastavuje v Meta Ads Manageri spolu s Facebookom, rozpočet môže byť pre obe siete spoločný."
+    ]
+   },
+   {
+    "topic": "ig",
+    "q": "Aké formáty reklamy na Instagrame existujú – stories, reels, feed?",
+    "a": [
+     "Medzi hlavné formáty reklamy na Instagrame patrí reklama vo feede, v Stories a v Reels. Vo feede sa zobrazuje ako obrázok, video alebo karusel s viacerými snímkami, ktorý sa hodí na predstavenie viacerých produktov.",
+     "Stories a Reels sú zvislé formáty na celú obrazovku v pomere 9:16, pričom Reels stavia na krátkom videu a máva najvyšší dosah. Reklama sa môže zobrazovať aj na karte Preskúmať a e-shopy využívajú kolekcie s produktmi z katalógu."
+    ]
+   },
+   {
+    "topic": "ig",
+    "q": "Pomôže reklama získať viac sledovateľov na Instagrame?",
+    "a": [
+     "Áno, reklama pomáha získať viac sledovateľov, pretože váš profil ukáže ľuďom, ktorí vás ešte nepoznajú. Ak chcete získať followerov na Instagrame reklamou, nastavte kampaň s cieľom návštevy profilu a zacieľte ju na ľudí so záujmom o vašu tému.",
+     "Či návštevník klikne na Sledovať, rozhodne samotný profil, preto musí byť pravidelne aktívny a mať kvalitný obsah. Počet sledovateľov však neznamená automaticky viac objednávok, takže pri predaji sa oplatí cieliť kampane priamo na konverzie."
+    ]
+   },
+   {
+    "topic": "ig",
+    "q": "Kedy je lepšia reklama na Instagrame ako na Facebooku?",
+    "a": [
+     "Reklama na Instagrame je lepšia voľba, ak cielite na mladšie publikum približne do 35 rokov a predávate vizuálne atraktívne produkty, napríklad módu, kozmetiku, jedlo, dizajn alebo cestovanie. Facebook lepšie zasahuje staršie vekové skupiny a hodí sa na dlhšie texty či preklik na web.",
+     "Pri voľbe Instagram alebo Facebook reklama však nemusíte vyberať len jednu sieť. Obe sa spravujú v Meta Ads Manageri a systém vie rozpočet presúvať tam, kde reklama dosahuje lepšie výsledky."
+    ]
+   },
+   {
+    "topic": "ig",
+    "q": "Dá sa robiť reklama na Instagrame bez Facebook stránky?",
+    "a": [
+     "Áno, reklama na Instagrame bez Facebooku je možná, ak máte profesionálny účet a príspevok propagujete priamo v aplikácii cez tlačidlo Propagovať. Táto cesta však ponúka len základné cielenie a obmedzený výber cieľov.",
+     "Pre plnohodnotné kampane v Meta Ads Manageri sa odporúča prepojiť Instagram s Facebook stránkou. Získate tým všetky formáty, presnejšie cielenie, remarketing aj podrobné vyhodnotenie."
+    ]
+   },
+   {
+    "topic": "ig",
+    "q": "Je Instagram vhodný aj pre B2B alebo služby, nielen e-shopy?",
+    "a": [
+     "Áno, Instagram pre B2B firmy aj poskytovateľov služieb funguje, len plní inú úlohu než pri e-shopoch. Namiesto okamžitého predaja slúži na budovanie dôvery, ukážky referencií, zákulisia firmy a odbornosti tímu.",
+     "Dobre sa na ňom darí službám, ktorých výsledok je vidieť, napríklad stavebníctvu, dizajnu, gastru či kráse. V B2B pomáha aj pri nábore zamestnancov, na priame získavanie dopytov ho však kombinujte s Google reklamou alebo LinkedInom."
+    ]
+   },
+   {
+    "topic": "ig",
+    "q": "Potrebujem do reklamy na Instagrame profesionálne fotky alebo video?",
+    "a": [
+     "Nie, profesionálna produkcia nie je podmienkou. Video do reklamy na Instagrame môže byť natočené aj mobilom, ak je ostré, dobre nasvietené, zvislé v pomere 9:16 a zaujme v prvých troch sekundách.",
+     "Prirodzene pôsobiace videá často fungujú lepšie než naleštené spoty, pretože vo feede nevyzerajú ako reklama. Profesionálne fotky a video sa oplatia najmä pri prémiových značkách a pri produktoch, kde o nákupe rozhoduje detail a vzhľad."
+    ]
+   },
+   {
+    "topic": "ig",
+    "q": "Ako zistím, či mi reklama na Instagrame priniesla predaje?",
+    "a": [
+     "Meranie predajov z Instagram reklamy funguje cez Meta pixel a Conversions API, ktoré na vašom webe zaznamenávajú nákupy a priraďujú ich ku konkrétnym kampaniam. V Meta Ads Manageri potom vidíte počet objednávok, tržby, cenu za nákup aj ROAS.",
+     "Výsledky si overte aj v Google Analytics 4, kam sa návštevy z reklamy prenášajú cez UTM parametre v odkazoch. Čísla sa medzi nástrojmi budú líšiť, pretože každý priraďuje konverzie inak, preto sledujte najmä dlhodobý trend."
+    ]
+   },
+   {
+    "topic": "lead",
+    "q": "Čo je lead generation a ako funguje?",
+    "a": [
+     "Lead generation je získavanie kontaktov na ľudí, ktorí prejavili záujem o váš produkt alebo službu. Funguje tak, že človek uvidí reklamu, vyplní formulár s menom, e-mailom alebo telefónom a vy ho následne oslovíte s ponukou."
+    ]
+   },
+   {
+    "topic": "lead",
+    "q": "Koľko stojí získanie jedného leadu (dopytu)?",
+    "a": [
+     "To, koľko stojí jeden lead, závisí od odboru, konkurencie a hodnoty zákazky. Pri bežných službách pre koncových zákazníkov sa cena pohybuje zvyčajne od 5 do 30 €, v B2B, financiách alebo realitách od 30 do 100 € a viac.",
+     "Dôležitejšia než cena je kvalita leadu, teda koľko dopytov sa reálne premení na zákazku."
+    ]
+   },
+   {
+    "topic": "lead",
+    "q": "Pre aké firmy a odvetvia sú lead generation kampane vhodné?",
+    "a": [
+     "Lead generation kampane sú vhodné pre firmy, ktoré nepredávajú cez košík, ale cez dopyt, cenovú ponuku alebo konzultáciu. Lead generation pre služby funguje najmä v stavebníctve, realitách, financiách a poistení, vzdelávaní, zdravotnej starostlivosti, automotive a B2B.",
+     "Najviac sa oplatí tam, kde má zákazka vyššiu hodnotu a zákazník sa rozhoduje dlhšie."
+    ]
+   },
+   {
+    "topic": "lead",
+    "q": "Ako zabezpečiť, aby leady boli kvalitné, a nie len náhodné kontakty?",
+    "a": [
+     "Kvalitné leady z Facebooku získate presným cielením, konkrétnou ponukou v reklame a formulárom, ktorý človeka trochu preverí. Pomáha pridať kvalifikačné otázky, napríklad o rozpočte alebo termíne, a zvoliť typ formulára s vyšším zámerom, kde údaje pred odoslaním ešte potvrdí.",
+     "Rozhoduje aj rýchlosť reakcie, pretože záujem rýchlo opadá, preto sa ozvite ideálne ešte v ten deň. Informáciu o tom, ktoré leady sa zmenili na zákazku, posielajte späť do Mety, aby algoritmus hľadal podobných ľudí."
+    ]
+   },
+   {
+    "topic": "lead",
+    "q": "Je lepší formulár priamo v reklame, alebo landing page na webe?",
+    "a": [
+     "Pri voľbe lead ads alebo landing page záleží na tom, či potrebujete viac kontaktov, alebo kvalitnejšie. Formulár priamo v reklame prináša viac leadov za nižšiu cenu, pretože ho človek vyplní na pár klikov bez odchodu zo sociálnej siete.",
+     "Landing page prinesie kontaktov menej, no bývajú kvalitnejšie, keďže si ľudia najprv prečítajú ponuku. Hodí sa preto pri drahších a zložitejších službách."
+    ]
+   },
+   {
+    "topic": "lead",
+    "q": "Za ako dlho po spustení kampane prídu prvé dopyty?",
+    "a": [
+     "Prvé dopyty prichádzajú zvyčajne v priebehu niekoľkých dní od spustenia kampane. Pri lead generation sa však výsledky ustália za 2 až 4 týždne, keď algoritmus nazbiera dosť dát a cena za lead sa stabilizuje."
+    ]
+   },
+   {
+    "topic": "lead",
+    "q": "Dajú sa leady automaticky posielať do CRM alebo e-mailu?",
+    "a": [
+     "Áno, leady sa dajú posielať automaticky hneď po vyplnení formulára. Napojenie Facebook lead ads na CRM funguje buď cez priamu integráciu, ktorú Meta ponúka pre systémy ako HubSpot, Salesforce či Pipedrive, alebo cez nástroje typu Make a Zapier.",
+     "Rovnakým spôsobom si viete nastaviť aj upozornenie na e-mail alebo zápis do Google Sheets, takže na nový dopyt môžete reagovať okamžite."
+    ]
+   },
+   {
+    "topic": "lead",
+    "q": "Dá sa lead generation využiť aj na nábor zamestnancov?",
+    "a": [
+     "Áno, lead generation na nábor zamestnancov funguje dobre, najmä pri pozíciách, kde ľudia prácu aktívne nehľadajú na pracovných portáloch. Uchádzač vyplní krátky formulár priamo v reklame, bez životopisu, a vy sa mu následne ozvete.",
+     "Osvedčuje sa hlavne pri výrobe, logistike, obchode a službách. Pri náborových kampaniach platia v Mete obmedzenia cielenia, napríklad podľa veku a pohlavia."
+    ]
+   },
+   {
+    "topic": "rm",
+    "q": "Čo je remarketing a ako funguje?",
+    "a": [
+     "Remarketing je forma online reklamy, ktorá oslovuje ľudí, čo už navštívili váš web alebo reagovali na váš obsah, no nenakúpili. Funguje vďaka meraciemu kódu, ktorý návštevníkov zaradí do publika, a tým sa potom zobrazuje reklama na Googli, Facebooku, Instagrame či iných weboch."
+    ]
+   },
+   {
+    "topic": "rm",
+    "q": "Oplatí sa remarketing aj pri malej návštevnosti webu?",
+    "a": [
+     "Remarketing pri malej návštevnosti funguje len obmedzene, pretože reklamné systémy potrebujú dostatočne veľké publikum. Google vyžaduje aspoň 100 používateľov za posledných 30 dní pre obsahovú sieť a 1 000 pre vyhľadávanie.",
+     "Ak má váš web len niekoľko stoviek návštev mesačne, investujte najprv do kampaní, ktoré privedú nových ľudí. Na sociálnych sieťach môžete medzitým cieliť na ľudí, ktorí reagovali na váš profil alebo videli vaše video."
+    ]
+   },
+   {
+    "topic": "rm",
+    "q": "Je remarketing v súlade s GDPR a pravidlami pre cookies?",
+    "a": [
+     "Áno, remarketing a GDPR idú dohromady, ak máte od návštevníka súhlas s marketingovými cookies. Súhlas musí byť dobrovoľný a udelený vopred cez cookie lištu, takže meracie kódy sa môžu spustiť až po ňom.",
+     "Na webe potrebujete aj zrozumiteľné informácie o spracúvaní údajov a pre Google reklamu nastavený Consent Mode v2. Ľudia, ktorí súhlas neudelia, sa do remarketingových publík nedostanú."
+    ]
+   },
+   {
+    "topic": "rm",
+    "q": "Aký je rozdiel medzi remarketingom a retargetingom?",
+    "a": [
+     "Rozdiel medzi remarketingom a retargetingom je dnes skôr v názve než v praxi. Retargeting pôvodne označoval reklamu cielenú na návštevníkov webu podľa cookies, remarketing zase opätovné oslovenie zákazníkov e-mailom.",
+     "Dnes sa oba pojmy používajú ako synonymá. Google hovorí o remarketingu, Meta častejšie o retargetingu."
+    ]
+   },
+   {
+    "topic": "rm",
+    "q": "Čo je dynamický remarketing a pre koho je vhodný?",
+    "a": [
+     "Dynamický remarketing je reklama, ktorá návštevníkovi zobrazí presne tie produkty, ktoré si na vašom webe pozeral alebo vložil do košíka. Obsah reklamy sa vytvára automaticky z produktového feedu vrátane fotky, názvu a ceny.",
+     "Vhodný je najmä pre e-shopy s väčším sortimentom, využívajú ho však aj cestovné kancelárie, realitné portály či autobazáre."
+    ]
+   },
+   {
+    "topic": "rm",
+    "q": "Ako remarketing pomáha pri opustenom košíku v e-shope?",
+    "a": [
+     "Remarketing na opustený košík pripomenie zákazníkovi tovar, ktorý si vložil do košíka, no objednávku nedokončil. Reklama mu ho zobrazí na Googli, Facebooku či Instagrame a jedným klikom ho vráti späť do košíka.",
+     "Najlepšie funguje v prvých dňoch po návšteve, keď je záujem ešte čerstvý. K dokončeniu nákupu pomáha aj doprava zadarmo, zľava alebo kombinácia s e-mailovou pripomienkou."
+    ]
+   },
+   {
+    "topic": "rm",
+    "q": "Ako často sa môže reklama človeku zobrazovať, aby ho neotravovala?",
+    "a": [
+     "Pri remarketingu sa odporúča frekvencia zobrazenia približne 2 až 3-krát denne, respektíve 10 až 15-krát týždenne na jedného človeka. Pri vyšších číslach klesá miera prekliku a reklama začína pôsobiť rušivo.",
+     "V Google Ads viete frekvenciu obmedziť priamo v nastaveniach kampane. V Mete ju sledujte v prehľadoch a pri raste obmeňte kreatívy, skráťte obdobie publika a vylúčte ľudí, ktorí už nakúpili."
+    ]
+   },
+   {
+    "topic": "rm",
+    "q": "Ako dlho si remarketing „pamätá“ návštevníka webu?",
+    "a": [
+     "To, ako dlho trvá remarketingové publikum, si nastavujete sami. V Google Ads môže návštevník zostať v publiku najviac 540 dní, v Mete pri návštevníkoch webu najviac 180 dní.",
+     "V praxi sa používajú kratšie obdobia, najčastejšie 7 až 30 dní pri bežných nákupoch a 60 až 180 dní pri drahších produktoch a službách, kde rozhodovanie trvá dlhšie."
+    ]
+   },
+   {
+    "topic": "ga",
+    "q": "Ako správne nastaviť Google Analytics 4?",
+    "a": [
+     "Ak chcete nastaviť Google Analytics 4 správne, vytvorte si v účte vlastníctvo a dátový stream pre váš web a merací kód nasaďte ideálne cez Google Tag Manager. Potom nastavte kľúčové udalosti (konverzie), napríklad nákup alebo odoslanie formulára, a pri e-shope aj meranie elektronického obchodu.",
+     "Nezabudnite predĺžiť uchovávanie údajov z 2 na 14 mesiacov, vylúčiť internú návštevnosť, prepojiť GA4 s Google Ads a Search Console a meranie naviazať na súhlas s cookies."
+    ]
+   },
+   {
+    "topic": "ga",
+    "q": "Čo sú konverzie a ako ich merať na webe alebo v e-shope?",
+    "a": [
+     "Konverzia je akcia návštevníka, ktorá má pre vás hodnotu, napríklad objednávka, odoslaný formulár, telefonát alebo prihlásenie na newsletter. Meranie konverzií na webe sa nastavuje cez Google Tag Manager, ktorý tieto akcie posiela ako udalosti do Google Analytics 4 a reklamných systémov.",
+     "V e-shope sa meria najmä nákup spolu s hodnotou objednávky, aby ste vedeli, ktorý zdroj návštevnosti prináša tržby."
+    ]
+   },
+   {
+    "topic": "ga",
+    "q": "Ako cookie lišta a Consent Mode v2 ovplyvňujú dáta v analytike?",
+    "a": [
+     "Cookie lišta spôsobuje, že o návštevníkoch, ktorí odmietnu súhlas, v analytike neuvidíte kompletné údaje. Consent Mode v2 odovzdáva Googlu informáciu o tom, čo návštevník povolil, a dáta v analytike za odmietnutia čiastočne dopĺňa modelovaním, ak má web dostatočnú návštevnosť.",
+     "Bez Consent Mode v2 navyše v Európe nefunguje remarketing ani plnohodnotné meranie konverzií v Google Ads."
+    ]
+   },
+   {
+    "topic": "ga",
+    "q": "Prečo sa čísla v Google Analytics nezhodujú s Google Ads alebo Facebookom?",
+    "a": [
+     "Dáta v GA4 a Google Ads či na Facebooku nesedia, pretože každý nástroj priraďuje konverzie inak. Reklamné systémy si pripíšu konverziu po kliknutí na svoju reklamu, kým GA4 delí zásluhy medzi všetky zdroje návštevnosti.",
+     "Menšie odchýlky sú preto normálne."
+    ]
+   },
+   {
+    "topic": "ga",
+    "q": "Čo je Google Tag Manager a načo slúži?",
+    "a": [
+     "Google Tag Manager je bezplatný nástroj od Googlu, ktorý slúži na správu meracích kódov na webe z jedného miesta. Kódy pre Google Analytics, Google Ads či Meta pixel cez neho nasadíte a upravíte bez zásahu programátora do webu."
+    ]
+   },
+   {
+    "topic": "ga",
+    "q": "Aké reporty dostanem a ako často?",
+    "a": [
+     "Reporting marketingových kampaní dostávate raz mesačne. Report obsahuje prehľad výdavkov, konverzií, tržieb a hlavných ukazovateľov ako ROAS, PNO a cena za konverziu, spolu so zhrnutím vykonaných úprav a plánom na ďalšie obdobie.",
+     "Priebežné výsledky môžete sledovať aj v online dashboarde."
+    ]
+   },
+   {
+    "topic": "ga",
+    "q": "Dá sa analytika nastaviť aj na web, ktorý ste nerobili?",
+    "a": [
+     "Áno, nastavenie analytiky na existujúci web je možné bez ohľadu na to, kto ho vytvoril a na akej platforme beží. Potrebný je len prístup do administrácie webu alebo spolupráca s vaším programátorom, ktorý na stránku vloží kód Google Tag Managera.",
+     "Zvyšok merania sa potom nastavuje už mimo webu."
+    ]
+   },
+   {
+    "topic": "ga",
+    "q": "Čo je webová analytika a prečo ju potrebujem?",
+    "a": [
+     "Webová analytika je zber a vyhodnocovanie údajov o tom, odkiaľ návštevníci na váš web prichádzajú, čo na ňom robia a či nakúpia alebo odošlú dopyt. Potrebujete ju, aby ste vedeli, ktoré marketingové kanály prinášajú výsledky a kde na webe zákazníkov strácate."
+    ]
+   }
+  ],
+  "faqTopics": [
+   {
+    "k": "ppc",
+    "l": "PPC reklama"
+   },
+   {
+    "k": "strat",
+    "l": "PPC stratégie"
+   },
+   {
+    "k": "google",
+    "l": "Google reklama"
+   },
+   {
+    "k": "fb",
+    "l": "Facebook reklama"
+   },
+   {
+    "k": "ig",
+    "l": "Reklama na Instagrame"
+   },
+   {
+    "k": "lead",
+    "l": "Lead generation"
+   },
+   {
+    "k": "rm",
+    "l": "Remarketing"
+   },
+   {
+    "k": "ga",
+    "l": "Webová analytika"
+   }
+  ],
+  "googleAdsFaq": [
+   {
+    "q": "Aký rozpočet potrebujem na Google Ads?",
+    "a": [
+     "Závisí od konkurencie a toho, koľko stojí kliknutie vo vašom odbore. Po úvodnej analýze vám odporučíme rozpočet, pri ktorom má reklama šancu sa vrátiť."
+    ]
+   },
+   {
+    "q": "Za ako dlho uvidím výsledky?",
+    "a": [
+     "Prvé návštevy a dopyty prichádzajú hneď po spustení. Kampane sa ďalej zlepšujú s každým týždňom, ako pribúdajú dáta."
+    ]
+   },
+   {
+    "q": "Prevezmete aj existujúci účet?",
+    "a": [
+     "Áno. Najprv urobíme audit, zachováme to, čo funguje, a postupne opravíme to, čo míňa peniaze zbytočne."
+    ]
+   },
+   {
+    "q": "Komu patrí reklamný účet?",
+    "a": [
+     "Vám. Účet je vedený na vašu firmu a prístup k nemu máte kedykoľvek."
+    ]
+   }
+  ],
+  "ppcFaq": [
+   {
+    "q": "Koľko stojí správa PPC kampaní?",
+    "a": [
+     "Cena závisí od počtu kanálov a rozsahu kampaní. Presnú ponuku dostanete po úvodnej konzultácii. Rozpočet na reklamu platíte priamo Googlu či Mete, my si účtujeme len správu."
+    ]
+   },
+   {
+    "q": "Aký rozpočet na reklamu potrebujem?",
+    "a": [
+     "Odporúčaný rozpočet nastavíme podľa vašich cieľov, marží a konkurencie v obore. Začať sa dá aj s menším rozpočtom a postupne ho navyšovať tam, kde sa reklama vracia."
+    ]
+   },
+   {
+    "q": "Za ako dlho uvidím výsledky?",
+    "a": [
+     "Prvé dáta a konverzie vidíte už v prvých dňoch po spustení. Plne vyladené kampane sú zvyčajne po niekoľkých mesiacoch, keď majú systémy dosť dát."
+    ]
+   },
+   {
+    "q": "Čo je ChatGPT Ads a oplatí sa mi?",
+    "a": [
+     "Je to nový formát reklamy, ktorá sa zobrazuje ľuďom pri rozhovoroch s AI asistentom. Je vhodný najmä pre značky, ktoré chcú byť medzi prvými v novom kanáli, kde ešte nie je veľká konkurencia."
+    ]
+   },
+   {
+    "q": "Ako vyzerá reporting?",
+    "a": [
+     "Pravidelne dostanete zrozumiteľný report: čo sme urobili, aké to malo výsledky v objednávkach a dopytoch a čo plánujeme ďalej."
+    ]
+   }
+  ],
+  "videoFaq": [
+   {
+    "q": "Koľko stojí video reklama?",
+    "a": [
+     "Cena závisí od počtu videí, spôsobu natáčania, strihu a titulkov a od rozpočtu na samotnú reklamu. Po krátkom stretnutí vám pripravíme ponuku na mieru."
+    ]
+   },
+   {
+    "q": "Aký formát videa funguje na Reels najlepšie?",
+    "a": [
+     "Video na výšku v pomere 9 : 16, krátke a s titulkami, pretože veľa ľudí pozerá bez zvuku. Najdôležitejšie sú prvé sekundy, preto hlavnú myšlienku ukážeme hneď na začiatku."
+    ]
+   },
+   {
+    "q": "Kde video reklamy spúšťate?",
+    "a": [
+     "Na Instagrame a Facebooku cez Meta Ads. Formát a dĺžku videa prispôsobíme každej platforme."
+    ]
+   },
+   {
+    "q": "Ako meriate výsledky video reklamy?",
+    "a": [
+     "Sledujeme dosah, zobrazenia, dĺžku pozerania aj to, koľko ľudí po videu navštívi web alebo pošle dopyt. Najlepšie videá potom podporíme vyšším rozpočtom."
+    ]
+   }
+  ]
+ },
+ "turnkey": {
+  "slug": "kompletny-marketing-na-kluc",
+  "seoTitle": "Kompletný marketing na kľúč pre majiteľov firiem",
+  "description": "Online marketingová agentúra UPVISION prevezme celý marketing vašej firmy: stratégiu, kanály, procesy, produkciu aj reklamy. Bezplatný audit, ozveme sa do 24 hodín.",
+  "title": "Kompletný marketing na kľúč",
+  "lead": "Prevezmeme celý marketing vašej firmy: stratégiu, výber kanálov, procesy medzi marketingom a obchodom, produkciu aj reklamy. Vy sledujete jedno číslo: koľko objednávok a dopytov marketing priniesol.",
+  "audience": {
+   "title": "Pre majiteľov a konateľov, ktorí nechcú riadiť päť dodávateľov",
+   "items": [
+    "Nemáte marketingové oddelenie alebo marketing robí jeden človek popri inej práci.",
+    "Platíte viacerým dodávateľom a za výsledok nezodpovedá nikto.",
+    "Neviete, ktorá reklama zarába a ktorá len míňa.",
+    "Chcete marketing riadiť podľa objednávok a dopytov, nie podľa klikov."
+   ]
+  },
+  "takeover": [
+   {
+    "t": "Stratégia",
+    "d": "Komu predávate, s akým odkazom, aký rozpočet a aké ciele v objednávkach a dopytoch."
+   },
+   {
+    "t": "Kanály",
+    "d": "Google Ads, Meta Ads, SEO, sociálne siete aj video. Vyberieme tie, ktoré sa vám oplatia.",
+    "area": "ppc-reklama"
+   },
+   {
+    "t": "Procesy",
+    "d": "Kam padajú dopyty, ako rýchlo sa ozve obchod a ako sa výsledky dostanú do CRM."
+   },
+   {
+    "t": "Produkcia",
+    "d": "Foto, video, Reels, texty a grafiku robí náš vlastný tím.",
+    "area": "socialne-siete"
+   },
+   {
+    "t": "Reklamy a meranie",
+    "d": "Kampane, GA4 a report v eurách, ktorému rozumie aj vedenie.",
+    "area": "analytika"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Bezplatný audit",
+    "text": "Prejdeme vaše reklamné účty, web, meranie aj to, čo sa deje s dopytmi."
+   },
+   {
+    "title": "Stratégia a plán",
+    "text": "Ciele v objednávkach a dopytoch, rozpočet, kanály a harmonogram. Opravíme meranie, aby čísla sedeli."
+   },
+   {
+    "title": "Spustenie",
+    "text": "Kampane, obsah a produkcia, úpravy webu a vstupných stránok."
+   },
+   {
+    "title": "Optimalizácia",
+    "text": "Rozpočet presúvame tam, kde zarába, a nastavíme pravidelný report."
+   }
+  ],
+  "monthly": [
+   "Report v eurách: koľko objednávok a dopytov marketing priniesol a za akú cenu.",
+   "Plán na ďalší mesiac s konkrétnymi krokmi.",
+   "Jeden kontakt a priamu linku na zakladateľa Jána Májeka.",
+   "Účty a dáta sú vaše od prvého dňa."
+  ],
+  "proofs": [
+   {
+    "client": "Annemarie Börlind",
+    "text": "PPC, sociálne siete a newsletter v jednom pláne",
+    "ref": "ppc-kampane-pre-eshop-s-prirodnou-kozmetikou",
+    "figures": [
+     {
+      "v": "21 500+",
+      "l": "objednávok"
+     },
+     {
+      "v": "1 166 %",
+      "l": "priemerný mesačný ROAS"
+     },
+     {
+      "v": "+42 %",
+      "l": "ročné výnosy"
+     }
+    ]
+   },
+   {
+    "client": "Solo Spirits",
+    "text": "Logo, web, SEO, sociálne siete, kampane aj eventy od jedného tímu",
+    "ref": "ecommerce-strategia-pre-solo-spirits",
+    "figures": []
+   },
+   {
+    "client": "SLNCO",
+    "text": "Meta Ads v troch regiónoch, na juhu po maďarsky",
+    "ref": "generovanie-leadov-pre-slnco-sk",
+    "figures": [
+     {
+      "v": "160+",
+      "l": "dopytov mesačne"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "quote": "Zaujali nás ich skúsenosti z mnohých oblastí a široký rozsah služieb.",
+   "name": "Barbora Kalčoková",
+   "role": "Head of Marketing, Gepard Finance"
+  },
+  "faq": [
+   {
+    "q": "Koľko to stojí?",
+    "a": [
+     "Cenu navrhneme po audite podľa rozsahu práce a rozpočtu na reklamu. Ponuku pošleme až vtedy, keď je jasné, čo vám prinesie."
+    ]
+   },
+   {
+    "q": "Musím zrušiť súčasných dodávateľov?",
+    "a": [
+     "Nie nevyhnutne. Na audite spolu určíme, čo prevezmeme my a čo ostane vo firme."
+    ]
+   },
+   {
+    "q": "Kedy uvidím výsledky?",
+    "a": [
+     "Prvé čísla z kampaní uvidíte v reporte po prvom mesiaci. Ako rýchlo prídu objednávky a dopyty, závisí od odvetvia a rozpočtu. Otvorene to povieme už na audite."
+    ]
+   }
+  ],
+  "closing": {
+   "title": "Začnime bezplatným auditom",
+   "lead": "Prejdeme váš marketing od stratégie po poslednú reklamu a ukážeme, kde strácate peniaze a dopyty. Ozveme sa do 24 hodín."
+  }
+ },
+ "clutchReviews": {
+  "leads": {
+   "quote": "PPC kampaň bola veľmi úspešná. Počet dopytov stúpol o 400 %. Kvalita dopytov je tiež veľmi dobrá.",
+   "name": "Barbora Kalčoková",
+   "role": "Head of Marketing, Gepard Finance"
+  },
+  "demand": {
+   "quote": "Dopyt nám stúpol o 50 %. Spolupráca bola rýchla a transparentná.",
+   "name": "Matej Kratochvíl",
+   "role": "CEO, Fashion Sound"
+  },
+  "promises": {
+   "quote": "Vždy splnili, čo sľúbili, a vďaka tomu sme si vybudovali úprimný pracovný vzťah.",
+   "name": "Peter Drinka",
+   "role": "riaditeľ, Maslen"
+  },
+  "design": {
+   "quote": "Zákazníkom sa dizajn veľmi páči a dostali sme veľa pozitívnych reakcií.",
+   "name": "Lenka Macova",
+   "role": "majiteľka, Pralinkovo s.r.o."
+  },
+  "tasks": {
+   "quote": "Všetky úlohy zvládli výborne, vždy pomôžu a problémy riešia rýchlo.",
+   "role": "Marketing & Communications Specialist, Adecco Croatia"
+  },
+  "communication": {
+   "quote": "V porovnaní s inými dodávateľmi, s ktorými sme pracovali, UPVISION vynikal v komunikácii.",
+   "role": "Konateľ, predajca strešných krytín"
+  },
+  "range": {
+   "quote": "Zaujali nás ich skúsenosti z mnohých oblastí a široký rozsah služieb.",
+   "name": "Barbora Kalčoková",
+   "role": "Head of Marketing, Gepard Finance"
+  }
+ }
+}
