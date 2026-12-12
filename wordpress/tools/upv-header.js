@@ -15,8 +15,9 @@ h.querySelectorAll('[data-nopanel]').forEach(function(a){a.addEventListener('mou
 var nav=h.querySelector('.upvh-nav');nav&&nav.addEventListener('mouseleave',later);
 for(var k in megas){(function(m,k){if(!m)return;m.addEventListener('mouseenter',function(){if(timer)clearTimeout(timer)});m.addEventListener('mouseleave',later);
  m.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var over=e.target.closest&&e.target.closest('.upvh-mega-in>*');if(!over&&e.clientY>=innerHeight*2/3)setPanel(null);else if(timer){clearTimeout(timer);timer=null}});})(megas[k],k)}
-['wheel','touchmove'].forEach(function(ev){window.addEventListener(ev,function(){if(panel)setPanel(null)},{passive:true})});
-window.addEventListener('scroll',function(){if(panel)setPanel(null);tone()},{passive:true,capture:true});
+function inHdr(t){return t&&t.nodeType===1&&t.closest&&t.closest('.upvh')}
+['wheel','touchmove'].forEach(function(ev){window.addEventListener(ev,function(e){if(panel&&!inHdr(e.target))setPanel(null)},{passive:true})});
+window.addEventListener('scroll',function(e){if(panel&&!inHdr(e.target)&&e.target!==document)setPanel(null);tone()},{passive:true,capture:true});
 window.addEventListener('resize',function(){if(panel&&innerWidth<1024)setPanel(null);if(innerWidth>=1024)closeMob();tone()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){setPanel(null);closeMob()}});
 // services pane switching
