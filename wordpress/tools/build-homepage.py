@@ -47,7 +47,7 @@ hero_inner=con([
     grid(stat_cards,4,2,1,extra={"margin":mt(80)}),
     T("<p>Bratislava a Senica · od roku 2015 · Slovensko, Česko, Chorvátsko · Google Partner · marketing aj vývoj v jednom tíme</p>",color=MFG_D,size=14,extra={"_margin":mt(24)}),
 ],boxed=True,pad=box(48,32,64,32),pad_t=box(64,32,64,32),pad_m=box(48,20,64,20))
-hero=con([assets_widget,hero_inner,logo_band],bg=DARK,cls="upv-hero upv-page upv-tone-dark",extra={
+hero=con([hero_inner,logo_band],bg=DARK,cls="upv-hero upv-page upv-tone-dark",extra={
     "html_tag":"section","_title":"Hero",
     "background_background":"video","background_video_link":asset("hero/home-hero-seamless.mp4"),
     "background_video_fallback":{"url":asset("hero/home-hero-poster.jpg"),"id":"","source":"library"},"background_play_on_mobile":"yes",
