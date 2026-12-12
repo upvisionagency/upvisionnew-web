@@ -92,6 +92,24 @@ $$('.upv-faqs').forEach(function(root){
  var items=$$('.upv-fq',root);
  items.forEach(function(it){var b=it.querySelector('.upv-fq-b');b.addEventListener('click',function(){var open=it.hasAttribute('data-open');items.forEach(function(o){o.removeAttribute('data-open');o.querySelector('.upv-fq-b').setAttribute('aria-expanded','false');});if(!open){it.setAttribute('data-open','');b.setAttribute('aria-expanded','true');}});});
 });
+/* map: until the cookie bar exists, load the map automatically when it scrolls near */
+(function(){var boxes=$$('.upv-map-load');if(!boxes.length)return;var go=function(b){if(!b.isConnected)return;b.click();};
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);go(e.target);}});},{rootMargin:'600px'});boxes.forEach(function(b){io.observe(b);});}
+ else boxes.forEach(go);})();
+/* video ad cards: create the <video> only on play, one at a time */
+var upvPlaying=null;
+$$('.upv-vc').forEach(function(f){var b=f.querySelector('.upv-vc-btn');if(!b)return;b.addEventListener('click',function(){var v=document.createElement('video');v.src=f.getAttribute('data-src');v.poster=f.getAttribute('data-poster')||'';v.controls=true;v.autoplay=true;v.playsInline=true;v.setAttribute('preload','none');
+ v.addEventListener('play',function(){if(upvPlaying&&upvPlaying!==v)upvPlaying.pause();upvPlaying=v;});v.addEventListener('ended',function(){v.remove();b.style.display='';});f.appendChild(v);b.style.display='none';var pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(function(){});});});
+$$('.upv-vtrack').forEach(function(tr){var d=null,moved=false;tr.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;d={x:e.clientX,l:tr.scrollLeft};moved=false;});
+ tr.addEventListener('pointermove',function(e){if(!d)return;var dx=e.clientX-d.x;if(Math.abs(dx)>5){moved=true;tr.setAttribute('data-dragging','');}if(moved)tr.scrollLeft=d.l-dx;});
+ var up=function(){d=null;setTimeout(function(){tr.removeAttribute('data-dragging');},0);};tr.addEventListener('pointerup',up);tr.addEventListener('pointerleave',up);
+ tr.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);});
+/* PPC calculator */
+$$('.upv-calc').forEach(function(c){var f=function(n){return new Intl.NumberFormat('sk-SK',{maximumFractionDigits:0}).format(n);};
+ var u=function(){var b=+c.querySelector('[name=budget]').value,r=+c.querySelector('[name=roas]').value,a=+c.querySelector('[name=aov]').value,rev=b*r;
+  c.querySelector('[data-o=budget]').textContent=f(b)+' \u20ac';c.querySelector('[data-o=roas]').textContent=String(r).replace('.',',')+'\u00d7';c.querySelector('[data-o=aov]').textContent=f(a)+' \u20ac';
+  c.querySelector('[data-o=rev]').textContent=f(rev)+' \u20ac';c.querySelector('[data-o=orders]').textContent=f(a>0?Math.round(rev/a):0);};
+ $$('input[type=range]',c).forEach(function(i){i.addEventListener('input',u);});u();});
 /* form placeholder until sending is wired */
 $$('.upv-form').forEach(function(f){f.addEventListener('submit',function(e){if(f.getAttribute('action'))return;e.preventDefault();var m=f.querySelector('.upv-msg');if(m)m.textContent='Odosielanie formulára sa ešte nastavuje.';});});
 });

@@ -134,7 +134,7 @@ function upv_ref_card_html(string $url, string $img, string $client, string $cat
 
 /** [upv_ref_cards slugs="a,b" extra_url="" extra_img="" extra_client="" extra_cat="" extra_tag="" extra_stat="" extra_label=""]: chosen references in two columns. */
 add_shortcode('upv_ref_cards', function ($atts) {
-    $a = shortcode_atts(['slugs' => '', 'extra_url' => '', 'extra_img' => '', 'extra_client' => '', 'extra_cat' => '', 'extra_tag' => '', 'extra_stat' => '', 'extra_label' => ''], $atts);
+    $a = shortcode_atts(['slugs' => '', 'cols' => '2', 'extra_url' => '', 'extra_img' => '', 'extra_client' => '', 'extra_cat' => '', 'extra_tag' => '', 'extra_stat' => '', 'extra_label' => ''], $atts);
     $out = '';
     foreach (array_filter(array_map('trim', explode(',', $a['slugs']))) as $slug) {
         $p = get_page_by_path($slug, OBJECT, 'upv_referencia');
@@ -148,5 +148,43 @@ add_shortcode('upv_ref_cards', function ($atts) {
         $img = '<img src="' . esc_url($a['extra_img']) . '" alt="' . esc_attr('Referencia ' . $a['extra_client']) . '" loading="lazy">';
         $out .= upv_ref_card_html($a['extra_url'], $img, $a['extra_client'], $a['extra_cat'], $a['extra_tag'], $a['extra_stat'], $a['extra_label']);
     }
-    return $out ? '<div class="upv-rcs">' . $out . '</div>' : '';
+    return $out ? '<div class="upv-rcs' . ($a['cols'] === '3' ? ' upv-rcs-3' : '') . '">' . $out . '</div>' : '';
+});
+
+/** [upv_videos slugs="a,b" layout="track|grid" dense="0|1"]: video ad cards (poster first, the MP4 loads only after play). */
+add_shortcode('upv_videos', function ($atts) {
+    $a = shortcode_atts(['slugs' => '', 'layout' => 'track', 'dense' => '0'], $atts);
+    $items = '';
+    foreach (array_filter(array_map('trim', explode(',', $a['slugs']))) as $slug) {
+        $p = get_page_by_path($slug, OBJECT, 'upv_video');
+        if (!$p) continue;
+        $client = (string) get_post_meta($p->ID, 'upv_client', true) ?: get_the_title($p);
+        $src = (string) get_post_meta($p->ID, 'upv_video_url', true);
+        $cover = (string) get_the_post_thumbnail_url($p->ID, 'large');
+        $items .= '<li class="upv-vi"><figure class="upv-vc' . ($a['dense'] === '1' ? ' upv-vc-dense' : '') . '" data-src="' . esc_url($src) . '" data-poster="' . esc_url($cover) . '">'
+            . '<img src="' . esc_url($cover) . '" alt="' . esc_attr('Video reklama ' . $client) . '" loading="lazy" draggable="false">'
+            . '<span class="upv-vc-shade" aria-hidden="true"></span><span class="upv-vc-dim" aria-hidden="true"></span>'
+            . '<figcaption><h3>' . esc_html($client) . '</h3><dl><div><dt>Dosah</dt><dd>' . esc_html((string) get_post_meta($p->ID, 'upv_reach', true)) . '</dd></div>'
+            . '<div><dt>Impresie</dt><dd>' . esc_html((string) get_post_meta($p->ID, 'upv_impressions', true)) . '</dd></div></dl></figcaption>'
+            . '<span class="upv-vc-play" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l14 9-14 9V3z"/></svg></span></span>'
+            . ($src ? '<button type="button" class="upv-vc-btn" aria-label="' . esc_attr('Prehrať reklamu ' . $client) . '"></button>' : '')
+            . '</figure></li>';
+    }
+    if (!$items) return '';
+    return $a['layout'] === 'grid' ? '<ul class="upv-vgrid" aria-label="Video kampane">' . $items . '</ul>'
+        : '<ul class="upv-vtrack" aria-label="Video kampane" tabindex="0">' . $items . '</ul>';
+});
+
+/** [upv_tips_teaser]: newest article beside the FAQ link (Lovable TipsTeaser). */
+add_shortcode('upv_tips_teaser', function () {
+    $id = upv_latest_id();
+    $faq = '<a class="upv-tt-row" href="/tipy/caste-otazky/"><span class="upv-tt-top"><span class="upv-tt-ic"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>' . upv_icon('arrow-up-right', 20, 'upv-tt-arrow') . '</span>'
+        . '<span class="upv-tt-k">Časté otázky</span><span class="upv-tt-t">Koľko stojí PPC reklama a za ako dlho prinesie výsledky?</span>'
+        . '<span class="upv-tt-x">Odpovede na časté otázky o PPC reklame, Googli, sociálnych sieťach, remarketingu a meraní výsledkov.</span></a>';
+    if (!$id) return '<div class="upv-tt">' . $faq . '</div>';
+    $img = get_the_post_thumbnail($id, 'large', ['alt' => '', 'loading' => 'lazy']);
+    $art = '<a class="upv-tt-art" href="' . esc_url(get_permalink($id)) . '"><div class="upv-tt-img">' . $img . '</div><div class="upv-tt-body"><div>'
+        . '<p class="upv-tt-k">Článok · ' . upv_minutes($id) . ' min čítania</p><h3>' . esc_html(get_the_title($id)) . '</h3><p class="upv-tt-x">' . esc_html(get_the_excerpt($id)) . '</p>'
+        . '<div class="upv-tt-by">' . upv_byline($id, false) . '</div></div>' . upv_icon('arrow-up-right', 24, 'upv-tt-arrow') . '</div></a>';
+    return '<div class="upv-tt upv-tt-2">' . $art . '<div class="upv-tt-side">' . $faq . '</div></div>';
 });
