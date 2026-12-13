@@ -56,8 +56,12 @@ function upv_path(string $path): string {
     $p = '/' . trim($m[1], '/');
     $urls = $d['urls'] ?? [];
     if (isset($urls[$p])) return rtrim($urls[$p], '/') . '/' . $m[2];
-    if (preg_match('~^/referencia/([^/]+)$~', $p, $r) && isset($d['refs'][$r[1]])) return '/reference/' . $d['refs'][$r[1]] . '/' . $m[2];
+    if (preg_match('~^/referencia/([^/]+)$~', $p, $r) && isset($d['refs'][$r[1]])) return '/' . upv_ref_base() . '/' . $d['refs'][$r[1]] . '/' . $m[2];
     return $path;
+}
+/** URL base of a case study in the current language (WPML slug translation). */
+function upv_ref_base(string $lang = ''): string {
+    return ['en' => 'reference', 'cs' => 'reference', 'uk' => 'keis', 'de' => 'referenz'][$lang ?: upv_lang()] ?? 'referencia';
 }
 function upv_url(string $path): string { return home_url(upv_path($path)); }
 
@@ -98,7 +102,7 @@ add_action('template_redirect', function () {
     if ($pre === '' || $pre === '/') return;
     $d = upv_dict();
     $first = [];
-    foreach (array_merge(array_values($d['urls'] ?? []), ['/reference/']) as $u) { $s = explode('/', trim($u, '/'))[0]; if ($s !== '') $first[$s] = 1; }
+    foreach (array_merge(array_values($d['urls'] ?? []), ['/' . upv_ref_base() . '/']) as $u) { $s = explode('/', trim($u, '/'))[0]; if ($s !== '') $first[$s] = 1; }
     if (!$first) return;
     $re = '~(\shref=["\'])/(' . implode('|', array_map(fn($s) => preg_quote($s, '~'), array_keys($first))) . ')(?=[/"\'?#])~';
     ob_start(fn($html) => preg_replace($re, '$1' . $pre . '/$2', $html));
