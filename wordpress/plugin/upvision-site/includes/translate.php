@@ -60,16 +60,21 @@ add_action('rest_api_init', function () {
         // Translated URL bases: /en/reference/<slug>/, /en/job/<slug>/
         $st = (array) $sitepress->get_setting('posts_slug_translation', []);
         $st['on'] = 1;
-        $slugs = ['upv_referencia' => ['referencia', 'reference'], 'upv_kariera' => ['pracovna-pozicia', 'job']];
+        $slugs = ['upv_referencia' => ['referencia', ['en' => 'reference', 'cs' => 'reference', 'uk' => 'keis', 'de' => 'referenz']],
+                  'upv_kariera' => ['pracovna-pozicia', ['en' => 'job', 'cs' => 'pracovni-pozice', 'uk' => 'vakansiia', 'de' => 'stellenangebot']]];
         foreach ($slugs as $t => $_) $st['types'][$t] = 1;
         $sitepress->set_setting('posts_slug_translation', $st);
         $sitepress->save_settings();
         $slugRes = [];
         if (function_exists('icl_register_string') && function_exists('icl_add_string_translation')) {
-            $en = upv_wpml_code('en');
-            foreach ($slugs as $t => [$skSlug, $enSlug]) {
+            $active = array_keys((array) apply_filters('wpml_active_languages', [], 'skip_missing=0'));
+            foreach ($slugs as $t => [$skSlug, $tr]) {
                 $sid = icl_register_string('WordPress', 'URL slug: ' . $t, $skSlug, false, $def);
-                if ($sid) $slugRes[$t] = icl_add_string_translation($sid, $en, $enSlug, 10);
+                if (!$sid) continue;
+                foreach ($tr as $l => $slug) {
+                    $code = upv_wpml_code($l);
+                    if (in_array($code, $active, true)) $slugRes[$t][$l] = icl_add_string_translation($sid, $code, $slug, 10);
+                }
             }
         }
         flush_rewrite_rules(false);
@@ -89,6 +94,28 @@ add_action('rest_api_init', function () {
             $marked['tax_' . $tax] = count($ids);
         }
         return ['slugs' => $slugRes, 'default' => $def, 'languages' => array_keys((array) apply_filters('wpml_active_languages', [], 'skip_missing=0')), 'marked' => $marked];
+    }]);
+
+    /* {add: ['cs','uk','de']} activates WPML languages (directories /cs/ …); {live: ['sk','en']} sets what visitors can switch to. */
+    register_rest_route('upv/v1', '/languages', ['methods' => 'POST', 'permission_callback' => $perm, 'callback' => function (WP_REST_Request $r) {
+        global $sitepress;
+        if (!$sitepress) return new WP_Error('no_wpml', 'WPML is not active', ['status' => 400]);
+        $out = [];
+        $add = array_map('sanitize_key', (array) $r->get_param('add'));
+        if ($add) {
+            $cur = array_keys((array) $sitepress->get_active_languages());
+            $codes = array_values(array_unique(array_merge($cur, $add)));
+            $out['activated'] = $sitepress->set_active_languages($codes);
+            $order = (array) $sitepress->get_setting('languages_order', []);
+            foreach ($codes as $c) if (!in_array($c, $order, true)) $order[] = $c;
+            $sitepress->set_setting('languages_order', $order);
+            $sitepress->save_settings();
+            if (function_exists('icl_cache_clear')) icl_cache_clear();
+        }
+        if ($r->get_param('live') !== null) update_option('upv_live_langs', array_values(array_map('sanitize_key', (array) $r->get_param('live'))));
+        $out['active'] = array_keys((array) $sitepress->get_active_languages(true));
+        $out['live'] = upv_live_langs();
+        return $out;
     }]);
 
     register_rest_route('upv/v1', '/translate', ['methods' => 'GET', 'permission_callback' => $perm, 'callback' => function (WP_REST_Request $r) {
@@ -215,7 +242,8 @@ function upv_translate_item(WP_REST_Request $r) {
 function upv_lang_urls(): array {
     $out = [];
     foreach ((array) apply_filters('wpml_active_languages', null, 'skip_missing=1') as $code => $l) {
-        if (!empty($l['url'])) $out[strtok((string) $code, '-_')] = $l['url'];
+        $c = strtok((string) $code, '-_');
+        if (!empty($l['url']) && (in_array($c, upv_live_langs(), true) || $c === upv_lang())) $out[$c] = $l['url'];
     }
     return $out;
 }
@@ -224,7 +252,7 @@ add_action('wp_head', function () {
     if (is_admin() || is_404() || is_search()) return;
     $urls = upv_lang_urls();
     if (count($urls) < 2) return;
-    foreach ($urls as $code => $u) echo '<link rel="alternate" hreflang="' . esc_attr($code) . '" href="' . esc_url($u) . '">' . "\n";
+    foreach ($urls as $code => $u) echo '<link rel="alternate" hreflang="' . esc_attr(upv_hreflang($code)) . '" href="' . esc_url($u) . '">' . "\n";
     $def = strtok((string) apply_filters('wpml_default_language', 'sk'), '-_');
     if (isset($urls[$def])) echo '<link rel="alternate" hreflang="x-default" href="' . esc_url($urls[$def]) . '">' . "\n";
 }, 2);
@@ -233,14 +261,17 @@ add_action('wp_footer', function () {
     $all = (array) apply_filters('wpml_active_languages', null, 'skip_missing=0');
     if (!$all) return;
     $urls = [];
-    foreach ($all as $code => $l) $urls[strtoupper(strtok((string) $code, '-_'))] = $l['url'] ?? '';
-    $cur = strtoupper(upv_lang());
+    foreach ($all as $code => $l) {
+        $c = strtok((string) $code, '-_');
+        if (in_array($c, upv_live_langs(), true) || $c === upv_lang()) $urls[upv_lang_label($c)] = $l['url'] ?? '';
+    }
+    $cur = upv_lang_label(upv_lang());
     ?><script>(function(){var u=<?php echo wp_json_encode($urls, JSON_UNESCAPED_SLASHES); ?>,c=<?php echo wp_json_encode($cur); ?>;
 document.querySelectorAll('.upvh [data-lang]').forEach(function(el){var l=el.getAttribute('data-lang');if(!u[l]){(el.tagName==='A'?el:el).style.display='none';return}
  if(el.tagName==='A'){el.setAttribute('href',u[l]);el.setAttribute('hreflang',l.toLowerCase());var ck=el.querySelector('.lucide-check');if(l===c&&!ck){var s=document.querySelector('.upvh-lm .lucide-check');if(s)el.appendChild(s.cloneNode(true))}else if(l!==c&&ck)ck.remove()}
  else{el.setAttribute('aria-pressed',l===c?'true':'false');el.addEventListener('click',function(){if(l!==c)location.href=u[l]})}});
 var r=document.querySelector('.upvh-lrow');if(r)r.style.gridTemplateColumns='repeat('+Object.keys(u).length+',1fr)';
-document.querySelectorAll('.upvh-lang>button').forEach(function(b){b.firstChild.nodeValue=c;b.setAttribute('aria-label',(c==='SK'?'Jazyk: ':'Language: ')+c)});})();</script><?php
+document.querySelectorAll('.upvh-lang>button').forEach(function(b){b.firstChild.nodeValue=c;b.setAttribute('aria-label',({SK:'Jazyk: ',CZ:'Jazyk: ',DE:'Sprache: ',UA:'Мова: '}[c]||'Language: ')+c)});})();</script><?php
 }, 99);
 
 /* Our translated layouts are kept in _upv_el_data. WPML regenerates _elementor_data of translations from the Slovak

@@ -32,7 +32,7 @@ sol=('<div class="upvh-sol"><div><p class="upvh-cat">Podľa cieľa</p><ul class=
      +"".join(card("/kontakt?odvetvie="+e(i["name"]).replace(" ","+"),"ind:"+i["name"],e(i["long"])) for i in D["industries"])
      +'</ul></div></div>')
 CH=ic("ChevronDown").replace('stroke-width="1.5"','stroke-width="2"')
-LANGS=[("SK","Slovenčina"),("CZ","Čeština"),("EN","English"),("UA","Українська")]
+LANGS=[("SK","Slovenčina"),("CZ","Čeština"),("EN","English"),("DE","Deutsch"),("UA","Українська")]
 lang=('<div class="upvh-lang"><button type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Jazyk: SK">SK'+CH+'</button><div class="upvh-lm" role="menu">'
       +"".join(f'<a role="menuitem" href="#" data-lang="{c}"><span><b translate="no">{c}</b> <span>{n}</span></span>{ic("Check") if c=="SK" else ""}</a>' for c,n in LANGS)+'</div></div>')
 c=D["contact"]

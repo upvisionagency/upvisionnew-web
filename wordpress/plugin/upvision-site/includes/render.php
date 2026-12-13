@@ -6,7 +6,12 @@ const UPV_AUTHOR = 'Alena Šimeková';
 
 function upv_date(int $post_id): string {
     $t = get_post_timestamp($post_id);
-    if (upv_lang() === 'en') return wp_date('j F Y', $t);
+    $l = upv_lang();
+    if ($l === 'en') return wp_date('j F Y', $t);
+    $mm = ['cs' => ['ledna','února','března','dubna','května','června','července','srpna','září','října','listopadu','prosince'],
+           'uk' => ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'],
+           'de' => ['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember']];
+    if (isset($mm[$l])) return wp_date('j', $t) . ($l === 'uk' ? ' ' : '. ') . $mm[$l][(int) wp_date('n', $t) - 1] . ' ' . wp_date('Y', $t);
     return wp_date('j', $t) . '. ' . UPV_MONTHS[(int) wp_date('n', $t) - 1] . ' ' . wp_date('Y', $t);
 }
 function upv_minutes(int $post_id): int {

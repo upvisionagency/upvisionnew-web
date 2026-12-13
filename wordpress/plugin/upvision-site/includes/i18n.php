@@ -5,6 +5,20 @@
  */
 if (!defined('ABSPATH')) exit;
 
+/** Languages visitors can switch to (wp-admin option upv_live_langs). Others exist in WPML while their translation is in progress. */
+function upv_live_langs(): array {
+    $l = get_option('upv_live_langs');
+    return is_array($l) && $l ? $l : ['sk', 'en'];
+}
+/** Header labels use country-style codes: Czech CZ, Ukrainian UA. */
+function upv_lang_label(string $code): string {
+    return ['cs' => 'CZ', 'uk' => 'UA'][$code] ?? strtoupper($code);
+}
+/** hreflang / html lang for a language (German targets Austria). */
+function upv_hreflang(string $code): string {
+    return ['de' => 'de-AT', 'cs' => 'cs-CZ'][$code] ?? $code;
+}
+
 /** Current language code: WPML's choice, else the URL (/en/… or the EN domain), else Slovak. */
 function upv_lang(): string {
     if (!empty($GLOBALS['upv_lang_override'])) return $GLOBALS['upv_lang_override'];
@@ -12,7 +26,8 @@ function upv_lang(): string {
     if (is_string($w) && $w !== '' && $w !== 'all') return strtok($w, '-_');  // WPML may store English as en-us
     $uri = (string) ($_SERVER['REQUEST_URI'] ?? '');
     $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
-    return (preg_match('#^/en(/|$|\?)#', $uri) || str_contains($host, 'upvision.digital')) ? 'en' : 'sk';
+    if (preg_match('#^/(en|cs|uk|de)(/|$|\?)#', $uri, $m)) return $m[1];
+    return str_contains($host, 'upvision.digital') ? 'en' : 'sk';
 }
 
 function upv_dict(string $lang = ''): array {
@@ -88,3 +103,10 @@ add_action('template_redirect', function () {
     $re = '~(\shref=["\'])/(' . implode('|', array_map(fn($s) => preg_quote($s, '~'), array_keys($first))) . ')(?=[/"\'?#])~';
     ob_start(fn($html) => preg_replace($re, '$1' . $pre . '/$2', $html));
 }, 0);
+
+/* <html lang> follows the target market: de-AT, cs-CZ. */
+add_filter('language_attributes', function ($out) {
+    $l = upv_lang();
+    if ($l === 'sk' || $l === 'en') return $out;
+    return preg_replace('/lang="[^"]*"/', 'lang="' . esc_attr(upv_hreflang($l)) . '"', $out);
+});

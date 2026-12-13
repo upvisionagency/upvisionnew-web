@@ -214,7 +214,11 @@ add_filter('wpseo_robots', fn($r) => is_singular(['elementor-hf', 'elementor_lib
 add_filter('wpseo_metadesc', function ($d) {
     if ($d || !is_category()) return $d;
     $c = single_cat_title('', false);
-    if (upv_lang() === 'en') return 'Articles on ' . $c . ': tips, guides and hands-on experience in online marketing from the UPVISION agency.';
+    $byLang = ['en' => 'Articles on %s: tips, guides and hands-on experience in online marketing from the UPVISION agency.',
+        'cs' => 'Články na téma %s: tipy, návody a zkušenosti z online marketingu od agentury UPVISION.',
+        'uk' => 'Статті на тему %s: поради, інструкції та практичний досвід в онлайн-маркетингу від агенції UPVISION.',
+        'de' => 'Artikel zum Thema %s: Tipps, Anleitungen und Praxiswissen aus dem Online-Marketing von der Agentur UPVISION.'];
+    if (isset($byLang[upv_lang()])) return sprintf($byLang[upv_lang()], $c);
     return 'Články o téme ' . $c . ': tipy, návody a skúsenosti z online marketingu od agentúry UPVISION.';
 });
 

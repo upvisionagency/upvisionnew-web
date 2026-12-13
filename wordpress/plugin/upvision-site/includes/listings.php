@@ -6,7 +6,13 @@ const UPV_TOPICS = ['Marketing', 'Výkonnostná reklama', 'Sociálne siete', 'We
 const UPV_REF_FILTERS = ['PPC reklama', 'E-shopy', 'Získavanie dopytov', 'Weby', 'Sociálne siete', 'Kampane'];
 
 function upv_count_label(int $n): string {
-    if (upv_lang() === 'en') return $n . ($n === 1 ? ' article' : ' articles');
+    switch (upv_lang()) {
+        case 'en': return $n . ($n === 1 ? ' article' : ' articles');
+        case 'de': return $n . ($n === 1 ? ' Artikel' : ' Artikel');
+        case 'cs': return $n . ' ' . ($n === 1 ? 'článek' : ($n >= 2 && $n <= 4 ? 'články' : 'článků'));
+        case 'uk': $m10 = $n % 10; $m100 = $n % 100;
+            return $n . ' ' . ($m10 === 1 && $m100 !== 11 ? 'стаття' : ($m10 >= 2 && $m10 <= 4 && ($m100 < 12 || $m100 > 14) ? 'статті' : 'статей'));
+    }
     return $n . ' ' . ($n === 1 ? 'článok' : ($n >= 2 && $n <= 4 ? 'články' : 'článkov'));
 }
 

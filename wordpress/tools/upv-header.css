@@ -86,7 +86,7 @@
 .upvh-acc-r{list-style:none;margin:0;padding:12px 0}
 .upvh-acc-r a{display:block;padding:8px 0;color:rgba(22,22,22,.8)!important;font-size:16px;line-height:24px}
 .upvh-mob .upvh-btn{margin-top:32px;width:100%}
-.upvh-lrow{margin-top:24px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #DEDEDE}
+.upvh-lrow{margin-top:24px;display:grid;grid-template-columns:repeat(5,1fr);border:1px solid #DEDEDE}
 .upvh-lrow button{height:44px;font-size:14px!important;font-weight:500!important;color:#5B5B5B!important}
 .upvh-lrow button:hover{color:#161616!important}
 .upvh-lrow button[aria-pressed=true]{background:#161616!important;color:#F9F9F9!important}

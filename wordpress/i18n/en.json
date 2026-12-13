@@ -253,7 +253,7 @@
  "</a><a class=\"upvh-ni\" href=\"/o-nas\" data-nopanel>O nás</a><a class=\"upvh-ni\" href=\"/tipy\" data-nopanel>Tipy</a>": "</a><a class=\"upvh-ni\" href=\"/about-us/\" data-nopanel>About us</a><a class=\"upvh-ni\" href=\"/tips/\" data-nopanel>Tips</a>",
  "<a class=\"upvh-btn\" href=\"/kontakt\" data-nopanel>Bezplatný audit</a>": "<a class=\"upvh-btn\" href=\"/contact/\" data-nopanel>Free audit</a>",
  "Jazyk: SK": "Language: EN",
- "SK": "EN",
+ "SK": "SK",
  "<a role=\"menuitem\" href=\"#\" data-lang=\"SK\"><span><b translate=\"no\">SK</b> <span>Slovenčina</span></span>": "<a role=\"menuitem\" href=\"#\" data-lang=\"SK\"><span><b translate=\"no\">SK</b> <span>Slovenčina</span></span>",
  "</a><a role=\"menuitem\" href=\"#\" data-lang=\"CZ\"><span><b translate=\"no\">CZ</b> <span>Čeština</span></span></a><a role=\"menuitem\" href=\"#\" data-lang=\"EN\"><span><b translate=\"no\">EN</b> <span>English</span></span></a><a role=\"menuitem\" href=\"#\" data-lang=\"UA\"><span><b translate=\"no\">UA</b> <span>Українська</span></span></a>": "</a><a role=\"menuitem\" href=\"#\" data-lang=\"CZ\"><span><b translate=\"no\">CZ</b> <span>Čeština</span></span></a><a role=\"menuitem\" href=\"#\" data-lang=\"EN\"><span><b translate=\"no\">EN</b> <span>English</span></span></a><a role=\"menuitem\" href=\"#\" data-lang=\"UA\"><span><b translate=\"no\">UA</b> <span>Українська</span></span></a>",
  "Otvoriť menu": "Open menu",
@@ -1781,5 +1781,7 @@
  "Facebook": "Facebook",
  "LinkedIn": "LinkedIn",
  "Reels pre výrobcu zimných záhrad": "Reels for a conservatory manufacturer",
- "zasiahnutých ľudí": "people reached"
+ "zasiahnutých ľudí": "people reached",
+ "</a><a role=\"menuitem\" href=\"#\" data-lang=\"CZ\"><span><b translate=\"no\">CZ</b> <span>Čeština</span></span></a><a role=\"menuitem\" href=\"#\" data-lang=\"EN\"><span><b translate=\"no\">EN</b> <span>English</span></span></a><a role=\"menuitem\" href=\"#\" data-lang=\"DE\"><span><b translate=\"no\">DE</b> <span>Deutsch</span></span></a><a role=\"menuitem\" href=\"#\" data-lang=\"UA\"><span><b translate=\"no\">UA</b> <span>Українська</span></span></a>": "</a><a role=\"menuitem\" href=\"#\" data-lang=\"CZ\"><span><b translate=\"no\">CZ</b> <span>Čeština</span></span></a><a role=\"menuitem\" href=\"#\" data-lang=\"EN\"><span><b translate=\"no\">EN</b> <span>English</span></span></a><a role=\"menuitem\" href=\"#\" data-lang=\"DE\"><span><b translate=\"no\">DE</b> <span>Deutsch</span></span></a><a role=\"menuitem\" href=\"#\" data-lang=\"UA\"><span><b translate=\"no\">UA</b> <span>Українська</span></span></a>",
+ "DE": "DE"
 }
