@@ -13,10 +13,10 @@ function upv_meta_json(int $id, string $key): array {
 /** Icon chosen from what a result measures (same rules as the Lovable reference page). */
 function upv_stat_icon(string $label): string {
     $map = [
-        '/nárast|ROAS/iu' => '<path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/>',
-        '/nákup|objednáv/iu' => '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
-        '/reklám|kampan/iu' => '<path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/>',
-        '/registrovan|užívateľ|leadov/iu' => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',
+        '/nárast|ROAS|increase|growth/iu' => '<path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/>',
+        '/nákup|objednáv|purchase|order/iu' => '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+        '/reklám|kampan|\bads?\b|campaign/iu' => '<path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/>',
+        '/registrovan|užívateľ|leadov|registered|users|leads/iu' => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',
         '/zobrazen|impresi/iu' => '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
         '/udalost/iu' => '<path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/>',
         '/dosah/iu' => '<path d="M16.247 7.761a6 6 0 0 1 0 8.478"/><path d="M19.075 4.933a10 10 0 0 1 0 14.134"/><path d="M4.925 19.067a10 10 0 0 1 0-14.134"/><path d="M7.753 16.239a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/>',
@@ -122,7 +122,7 @@ function upv_ref_showcase(int $current): string {
         $h .= '<div class="upv-strip"><div class="upv-strip-img">' . get_the_post_thumbnail($i, 'large', ['alt' => 'Referencia ' . $client, 'loading' => 'lazy']) . '</div>'
             . '<div class="upv-strip-name"><p class="elementor-heading-title">' . esc_html($client) . '</p></div>'
             . '<div class="upv-strip-detail"><div class="upv-strip-body"><div class="upv-strip-copy"><p class="upv-strip-cat">' . esc_html((string) get_post_meta($i, 'upv_service', true)) . '</p><h3>' . esc_html($client) . '</h3>'
-            . '<p class="upv-strip-sum">' . esc_html(get_the_excerpt($i)) . '</p><a class="upv-obtn upv-obtn-dark" href="' . esc_url($url) . '">Pozrieť referenciu' . upv_icon('arrow-up-right', 16) . '</a></div>'
+            . '<p class="upv-strip-sum">' . esc_html(get_the_excerpt($i)) . '</p><a class="upv-obtn upv-obtn-dark" href="' . esc_url($url) . '">' . upv_t('Pozrieť referenciu') . upv_icon('arrow-up-right', 16) . '</a></div>'
             . ($stat ? '<div class="upv-strip-stat upv-glow"><p class="upv-count upv-num">' . esc_html($stat) . '</p><p>' . esc_html((string) get_post_meta($i, 'upv_stat_label', true)) . '</p></div>' : '')
             . '</div></div></div>';
     }

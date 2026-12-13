@@ -6,6 +6,7 @@ const UPV_AUTHOR = 'Alena Šimeková';
 
 function upv_date(int $post_id): string {
     $t = get_post_timestamp($post_id);
+    if (upv_lang() === 'en') return wp_date('j F Y', $t);
     return wp_date('j', $t) . '. ' . UPV_MONTHS[(int) wp_date('n', $t) - 1] . ' ' . wp_date('Y', $t);
 }
 function upv_minutes(int $post_id): int {
@@ -29,7 +30,7 @@ function upv_icon(string $name, int $size = 20, string $cls = ''): string {
 }
 
 function upv_breadcrumbs(array $items): string {
-    $h = '<nav aria-label="Omrvinky" class="upvt-crumbs"><a href="' . esc_url(home_url('/')) . '">Domov</a>';
+    $h = '<nav aria-label="' . upv_t('Omrvinky') . '" class="upvt-crumbs"><a href="' . esc_url(home_url('/')) . '">' . upv_t('Domov') . '</a>';
     foreach ($items as $label => $url) {
         $h .= upv_icon('chevron-right', 12);
         $h .= $url ? '<a href="' . esc_url($url) . '">' . esc_html($label) . '</a>' : '<span>' . esc_html($label) . '</span>';
@@ -45,13 +46,14 @@ function upv_byline(int $post_id, bool $minutes = true): string {
 function upv_article_card(int $id): string {
     $img = get_the_post_thumbnail($id, 'medium_large', ['class' => 'upvt-card-img', 'loading' => 'lazy', 'alt' => '']);
     return '<a class="upvt-card" href="' . esc_url(get_permalink($id)) . '"><div class="upvt-card-media">' . ($img ?: '<div class="upvt-card-img"></div>') . '</div>'
-        . '<div class="upvt-card-body"><p class="upvt-kicker">' . esc_html(implode(' · ', upv_topics($id))) . '</p>'
+        . '<div class="upvt-card-body"><p class="upvt-kicker">' . esc_html(implode(' · ', array_map('upv_t', upv_topics($id)))) . '</p>'
         . '<h3 class="upvt-card-t">' . esc_html(get_the_title($id)) . '</h3>'
         . '<p class="upvt-card-x">' . esc_html(get_the_excerpt($id)) . '</p>'
         . '<div class="upvt-card-foot"><div class="upvt-foot-row">' . upv_byline($id) . upv_icon('arrow-up-right', 20, 'upvt-arrow') . '</div></div></div></a>';
 }
 
 function upv_cta_band(string $title, string $lead = '', string $cta = 'Bezplatný marketingový audit', string $url = '/kontakt'): string {
+    $title = upv_t($title); $lead = upv_t($lead); $cta = upv_t($cta); $url = upv_path($url);
     return '<section class="upvt-cta upv-tone-red"><div class="upvt-wrap upvt-cta-in"><div class="upvt-cta-text"><h2 class="upvt-h2">' . esc_html($title) . '</h2>'
         . ($lead ? '<p>' . esc_html($lead) . '</p>' : '') . '</div><a class="upvt-btn-light" href="' . esc_url(home_url($url)) . '">' . esc_html($cta) . upv_icon('arrow-up-right', 20) . '</a></div></section>';
 }
@@ -66,16 +68,16 @@ add_shortcode('upv_articles', function ($atts) {
     if ($topic) $args['category_name'] = sanitize_title($topic);
     $q = new WP_Query($args);
     $cats = get_categories(['hide_empty' => true]);
-    $h = '<div class="upvt-filter" role="group" aria-label="Témy"><a href="' . esc_url(remove_query_arg(['tema', 'strana'])) . '"' . (!$topic ? ' aria-current="true"' : '') . '>Všetko</a>';
+    $h = '<div class="upvt-filter" role="group" aria-label="' . upv_t('Témy') . '"><a href="' . esc_url(remove_query_arg(['tema', 'strana'])) . '"' . (!$topic ? ' aria-current="true"' : '') . '>' . upv_t('Všetko') . '</a>';
     foreach ($cats as $c) {
         if (in_array($c->name, ['Uncategorized', 'Nezaradené'], true)) continue;
-        $h .= '<a href="' . esc_url(add_query_arg(['tema' => $c->slug], remove_query_arg('strana'))) . '"' . ($topic === $c->slug ? ' aria-current="true"' : '') . '>' . esc_html($c->name) . '</a>';
+        $h .= '<a href="' . esc_url(add_query_arg(['tema' => $c->slug], remove_query_arg('strana'))) . '"' . ($topic === $c->slug ? ' aria-current="true"' : '') . '>' . esc_html(upv_t($c->name)) . '</a>';
     }
     $h .= '</div><div class="upvt-grid">';
     foreach ($q->posts as $p) $h .= upv_article_card($p->ID);
     $h .= '</div>';
     if ($q->max_num_pages > 1) {
-        $h .= '<nav class="upvt-pages" aria-label="Stránkovanie">';
+        $h .= '<nav class="upvt-pages" aria-label="' . upv_t('Stránkovanie') . '">';
         for ($i = 1; $i <= $q->max_num_pages; $i++) {
             $h .= $i === $paged ? '<span aria-current="page">' . $i . '</span>' : '<a href="' . esc_url(add_query_arg('strana', $i)) . '">' . $i . '</a>';
         }

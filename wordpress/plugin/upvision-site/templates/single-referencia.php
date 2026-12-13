@@ -11,7 +11,7 @@ while (have_posts()) : the_post();
     $stats = upv_meta_json($id, 'upv_stats');
     $quote = upv_meta_json($id, 'upv_quote') ?: null;
     $full = $slug === 'ppc-reklamy-pre-x-bionic';
-    $lead = $full ? 'Ako sme pre prémiovú športovú značku postavili výkonnostný systém na Meta Ads a Google Ads, riadený podľa reálnej návratnosti investície.' : get_the_excerpt();
+    $lead = $full ? upv_t('Ako sme pre prémiovú športovú značku postavili výkonnostný systém na Meta Ads a Google Ads, riadený podľa reálnej návratnosti investície.') : get_the_excerpt();
     $content = apply_filters('the_content', get_the_content());
     ?>
 <main id="content" class="upvt upv-page upv-ref">
@@ -19,7 +19,7 @@ while (have_posts()) : the_post();
     <div class="upv-ref-wrap">
       <?php echo str_replace('upvt-crumbs', 'upv-crumbs', upv_breadcrumbs(['Referencie' => home_url('/referencie/'), $client => ''])); ?>
       <p class="upv-ref-eb">Referencia · <?php echo esc_html($category); ?></p>
-      <h1 class="upv-ref-h1 upv-dt"><span class="upv-line"><?php echo esc_html($full ? 'X-BIONIC:' : $client); ?></span><?php if ($full) : ?><span class="upv-line upv-hl-line"><span class="upv-hl">Výkon bez kompromisov</span></span><?php endif; ?></h1>
+      <h1 class="upv-ref-h1 upv-dt"><span class="upv-line"><?php echo esc_html($full ? 'X-BIONIC:' : $client); ?></span><?php if ($full) : ?><span class="upv-line upv-hl-line"><span class="upv-hl"><?php echo upv_t('Výkon bez kompromisov'); ?></span></span><?php endif; ?></h1>
       <?php if ($lead) : ?><p class="upv-ref-lead"><?php echo esc_html($lead); ?></p><?php endif; ?>
       <div class="upv-ref-kids">
         <div class="upv-ref-meta"><span><?php echo esc_html($category); ?></span><span><?php echo esc_html($tag); ?></span></div>
@@ -38,7 +38,7 @@ while (have_posts()) : the_post();
   </figure></div></section>
   <?php endif; ?>
   <section class="upv-ref-more upv-tone-dark"><div class="upv-ref-wrap">
-    <div class="upv-ref-more-h"><h2>Ďalšie referencie</h2><a class="upv-obtn upv-obtn-dark" href="<?php echo esc_url(home_url('/referencie/')); ?>">Všetky referencie<?php echo upv_icon('arrow-up-right', 16); ?></a></div>
+    <div class="upv-ref-more-h"><h2><?php echo upv_t('Ďalšie referencie'); ?></h2><a class="upv-obtn upv-obtn-dark" href="<?php echo esc_url(upv_url('/referencie/')); ?>"><?php echo upv_t('Všetky referencie'); ?><?php echo upv_icon('arrow-up-right', 16); ?></a></div>
     <?php echo upv_ref_showcase($id); ?>
   </div></section>
   <?php echo upv_cta_band('Chcete podobné výsledky?'); ?>

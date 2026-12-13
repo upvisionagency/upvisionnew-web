@@ -73,7 +73,7 @@ add_action('rest_api_init', function () {
 add_filter('wpseo_schema_organization', function ($data) {
     $data['name'] = 'UPVISION';
     $data['legalName'] = 'upvision.s.r.o.';
-    $data['description'] = UPV_ORG_DESC;
+    $data['description'] = upv_t(UPV_ORG_DESC);
     $data['foundingDate'] = '2015';
     $data['telephone'] = '+421918995516';
     $data['email'] = 'jan.majek@upvision.sk';
@@ -81,8 +81,8 @@ add_filter('wpseo_schema_organization', function ($data) {
     $data['vatID'] = 'SK2120042111';
     $data['founder'] = ['@type' => 'Person', 'name' => 'Ján Májek', 'sameAs' => ['https://www.linkedin.com/in/majekjan/']];
     $data['address'] = ['@type' => 'PostalAddress', 'streetAddress' => 'Hurbanova 40/2941', 'postalCode' => '905 01', 'addressLocality' => 'Senica', 'addressCountry' => 'SK'];
-    $data['areaServed'] = [['@type' => 'Country', 'name' => 'Slovensko'], ['@type' => 'Country', 'name' => 'Česko'], ['@type' => 'Country', 'name' => 'Chorvátsko']];
-    $data['knowsAbout'] = ['Google Ads', 'Meta Ads', 'PPC reklama', 'SEO', 'sociálne siete', 'tvorba webov a e‑shopov', 'video reklamy', 'AI riešenia', 'webová analytika'];
+    $data['areaServed'] = array_map(fn($n) => ['@type' => 'Country', 'name' => upv_t($n)], ['Slovensko', 'Česko', 'Chorvátsko']);
+    $data['knowsAbout'] = array_map('upv_t', ['Google Ads', 'Meta Ads', 'PPC reklama', 'SEO', 'sociálne siete', 'tvorba webov a e‑shopov', 'video reklamy', 'AI riešenia', 'webová analytika']);
     $data['sameAs'] = array_values(array_unique(array_merge((array) ($data['sameAs'] ?? []), UPV_SAME_AS)));
     return $data;
 });
@@ -106,24 +106,24 @@ add_action('parse_request', function ($wp) {
         $d = trim((string) get_post_meta($id, '_yoast_wpseo_metadesc', true)) ?: trim(wp_strip_all_tags(get_the_excerpt($id)));
         return '- [' . wp_strip_all_tags(get_the_title($id)) . '](' . get_permalink($id) . ')' . ($d ? ': ' . preg_replace('/\s+/u', ' ', $d) : '');
     };
-    $out = ["# UPVISION", '', '> ' . UPV_ORG_DESC, '',
-        'Obchodné meno: upvision.s.r.o. Kancelária: Hurbanova 40/2941, 905 01 Senica. Telefón: +421 918 995 516. E-mail: jan.majek@upvision.sk. Zakladateľ: Ján Májek. Google Partner, hodnotenie 4,8 z 5 na Clutch.', ''];
+    $out = ["# UPVISION", '', '> ' . upv_t(UPV_ORG_DESC), '',
+        upv_t('Obchodné meno: upvision.s.r.o. Kancelária: Hurbanova 40/2941, 905 01 Senica. Telefón: +421 918 995 516. E-mail: jan.majek@upvision.sk. Zakladateľ: Ján Májek. Google Partner, hodnotenie 4,8 z 5 na Clutch.'), ''];
     $groups = ['Služby' => 'sluzby', 'Riešenia' => 'riesenia'];
     foreach ($groups as $label => $slug) {
-        $parent = get_page_by_path($slug);
+        $parent = upv_page($slug);
         if (!$parent) continue;
-        $out[] = "## $label"; $out[] = ''; $out[] = $line($parent->ID);
+        $out[] = '## ' . upv_t($label); $out[] = ''; $out[] = $line($parent->ID);
         foreach (get_pages(['parent' => $parent->ID, 'sort_column' => 'menu_order,post_title']) as $p) $out[] = $line($p->ID);
         $out[] = '';
     }
-    $out[] = '## Agentúra'; $out[] = '';
-    foreach (['o-nas', 'referencie', 'kontakt', 'tipy', 'tipy/caste-otazky', 'reklamy', 'pre-marketingovych-riaditelov'] as $slug) { $p = get_page_by_path($slug); if ($p) $out[] = $line($p->ID); }
-    $out[] = ''; $out[] = '## Referencie'; $out[] = '';
+    $out[] = '## ' . upv_t('Agentúra'); $out[] = '';
+    foreach (['o-nas', 'referencie', 'kontakt', 'tipy', 'tipy/caste-otazky', 'reklamy', 'pre-marketingovych-riaditelov'] as $slug) { $p = upv_page($slug); if ($p) $out[] = $line($p->ID); }
+    $out[] = ''; $out[] = '## ' . upv_t('Referencie'); $out[] = '';
     foreach (get_posts(['post_type' => 'upv_referencia', 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC', 'fields' => 'ids']) as $id) $out[] = $line($id);
-    $out[] = ''; $out[] = '## Najnovšie články'; $out[] = '';
+    $out[] = ''; $out[] = '## ' . upv_t('Najnovšie články'); $out[] = '';
     foreach (get_posts(['numberposts' => 30, 'fields' => 'ids']) as $id) $out[] = $line($id);
-    $out[] = ''; $out[] = '## Voliteľné'; $out[] = '';
-    foreach (['informacna-povinnost-gdpr', 'cookies'] as $slug) { $p = get_page_by_path($slug); if ($p) $out[] = $line($p->ID); }
+    $out[] = ''; $out[] = '## ' . upv_t('Voliteľné'); $out[] = '';
+    foreach (['informacna-povinnost-gdpr', 'cookies'] as $slug) { $p = upv_page($slug); if ($p) $out[] = $line($p->ID); }
     status_header(200);
     header('Content-Type: text/plain; charset=utf-8');
     header('Cache-Control: public, max-age=3600');
@@ -214,6 +214,7 @@ add_filter('wpseo_robots', fn($r) => is_singular(['elementor-hf', 'elementor_lib
 add_filter('wpseo_metadesc', function ($d) {
     if ($d || !is_category()) return $d;
     $c = single_cat_title('', false);
+    if (upv_lang() === 'en') return 'Articles on ' . $c . ': tips, guides and hands-on experience in online marketing from the UPVISION agency.';
     return 'Články o téme ' . $c . ': tipy, návody a skúsenosti z online marketingu od agentúry UPVISION.';
 });
 

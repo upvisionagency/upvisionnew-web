@@ -10,12 +10,12 @@ while (have_posts()) : the_post();
   <article>
     <header class="upvt-art-head upv-tone-light">
       <div class="upvt-wrap upvt-narrow">
-        <?php echo upv_breadcrumbs(['Tipy' => home_url('/tipy'), ($topics[0] ?? 'Článok') => '']); ?>
+        <?php echo upv_breadcrumbs([upv_t('Tipy') => upv_url('/tipy/'), upv_t($topics[0] ?? 'Článok') => '']); ?>
         <p class="upvt-kicker"><?php echo esc_html(implode(' · ', $topics)); ?></p>
         <h1 class="upvt-display"><?php the_title(); ?></h1>
         <div class="upvt-art-meta">
           <span class="upvt-initials" aria-hidden="true">AŠ</span>
-          <div><p class="upvt-art-author"><?php echo esc_html(UPV_AUTHOR); ?></p><p>Publikované <?php echo esc_html(upv_date($id)); ?> · <?php echo upv_minutes($id); ?> min čítania</p></div>
+          <div><p class="upvt-art-author"><?php echo esc_html(UPV_AUTHOR); ?></p><p><?php echo upv_t('Publikované'); ?> <?php echo esc_html(upv_date($id)); ?> · <?php echo upv_minutes($id); ?> <?php echo upv_t('min čítania'); ?></p></div>
         </div>
       </div>
       <?php if (has_post_thumbnail()) : ?><div class="upvt-wrap upvt-wide"><?php the_post_thumbnail('full', ['class' => 'upvt-hero-img', 'alt' => '', 'fetchpriority' => 'high']); ?></div><?php endif; ?>
@@ -28,7 +28,7 @@ while (have_posts()) : the_post();
   if (count($related) < 3) $related = array_merge($related, get_posts(['numberposts' => 3 - count($related), 'post__not_in' => array_merge([$id], $related), 'fields' => 'ids']));
   if ($related) : ?>
   <section class="upvt-sec upvt-white upv-tone-white">
-    <div class="upvt-wrap"><h2 class="upvt-h2 upvt-mb">Mohlo by vás zaujímať</h2>
+    <div class="upvt-wrap"><h2 class="upvt-h2 upvt-mb"><?php echo upv_t('Mohlo by vás zaujímať'); ?></h2>
       <div class="upvt-grid"><?php foreach ($related as $r) echo upv_article_card($r); ?></div></div>
   </section>
   <?php endif; ?>

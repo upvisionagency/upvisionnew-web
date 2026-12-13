@@ -49,22 +49,22 @@ add_action('rest_api_init', function () {
         $s = fn(string $k, int $max = 200) => mb_substr(trim(sanitize_text_field((string) ($p[$k] ?? ''))), 0, $max);
         $type = $s('formType', 20);
         $types = upv_form_types();
-        if (!isset($types[$type])) return new WP_Error('upv_type', 'Neznámy formulár.', ['status' => 400]);
+        if (!isset($types[$type])) return new WP_Error('upv_type', upv_t('Neznámy formulár.'), ['status' => 400]);
         // Bots get a success answer and nothing is stored or sent.
         if ($s('fax') !== '' || !upv_form_ts_ok((string) ($p['ts'] ?? ''))) return ['ok' => true];
 
         $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
         $key = 'upv_form_' . md5($ip);
         $n = (int) get_transient($key);
-        if ($n >= 5) return new WP_Error('upv_rate', 'Priveľa pokusov. Skúste to prosím o chvíľu.', ['status' => 429]);
+        if ($n >= 5) return new WP_Error('upv_rate', upv_t('Priveľa pokusov. Skúste to prosím o chvíľu.'), ['status' => 429]);
 
         $email = sanitize_email((string) ($p['email'] ?? ''));
         $errors = [];
-        if (!is_email($email)) $errors['email'] = 'Zadajte platný e-mail.';
+        if (!is_email($email)) $errors['email'] = upv_t('Zadajte platný e-mail.');
         if ($type !== 'newsletter' && $s('name') === '') $errors['name'] = 'Zadajte meno.';
-        if (empty($p['consent'])) $errors['consent'] = 'Bez súhlasu správu nemôžeme prijať.';
+        if (empty($p['consent'])) $errors['consent'] = upv_t('Bez súhlasu správu nemôžeme prijať.');
         if ($errors) return new WP_REST_Response(['ok' => false, 'errors' => $errors], 422);
-        if (!upv_recaptcha_ok((string) ($p['recaptcha'] ?? ''))) return new WP_Error('upv_spam', 'Overenie proti spamu zlyhalo. Skúste to znova.', ['status' => 403]);
+        if (!upv_recaptcha_ok((string) ($p['recaptcha'] ?? ''))) return new WP_Error('upv_spam', upv_t('Overenie proti spamu zlyhalo. Skúste to znova.'), ['status' => 403]);
         set_transient($key, $n + 1, 10 * MINUTE_IN_SECONDS);
 
         $message = mb_substr(trim(sanitize_textarea_field((string) ($p['message'] ?? ''))), 0, 5000);
@@ -78,7 +78,7 @@ add_action('rest_api_init', function () {
 
         $who = $s('name') !== '' ? $s('name') : $email;
         $id = wp_insert_post(['post_type' => 'upv_dopyt', 'post_status' => 'private', 'post_title' => $types[$type] . ': ' . $who, 'post_content' => wp_slash($body)], true);
-        if (is_wp_error($id)) return new WP_Error('upv_store', 'Správu sa nepodarilo uložiť.', ['status' => 500]);
+        if (is_wp_error($id)) return new WP_Error('upv_store', upv_t('Správu sa nepodarilo uložiť.'), ['status' => 500]);
         update_post_meta($id, '_upv_form_type', $type);
         update_post_meta($id, '_upv_email', $email);
 

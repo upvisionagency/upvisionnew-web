@@ -1,12 +1,13 @@
 /* UPVISION – správanie prenesené z Lovable verzie. Nemazať. */
 (function(){
 if(window.__upv)return;window.__upv=1;
+function T(s){return(window.upvT&&window.upvT[s])||s;}function U(p){return(window.upvU&&window.upvU[p])||p;}
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
 function ready(f){if(document.readyState!=='loading')f();else document.addEventListener('DOMContentLoaded',f);}
 ready(function(){
 /* typesetting: a preposition or one-letter word never ends a line; e-shop and thousands stay together */
-(function(){var W="bez|cez|do|ku|kvôli|medzi|mimo|na|nad|namiesto|napriek|naprieč|okolo|okrem|oproti|od|po|pod|podľa|pomocou|popri|pozdĺž|počas|pred|pre|pri|prostredníctvom|proti|skrz|so|spod|spomedzi|spoza|vedľa|vo|vrátane|vďaka|za|zo|znad".split("|").sort(function(a,b){return b.length-a.length}).join("|");
+(function(){if(window.upvLang&&window.upvLang!=="sk")return;var W="bez|cez|do|ku|kvôli|medzi|mimo|na|nad|namiesto|napriek|naprieč|okolo|okrem|oproti|od|po|pod|podľa|pomocou|popri|pozdĺž|počas|pred|pre|pri|prostredníctvom|proti|skrz|so|spod|spomedzi|spoza|vedľa|vo|vrátane|vďaka|za|zo|znad".split("|").sort(function(a,b){return b.length-a.length}).join("|");
 var re;try{re=new RegExp("(^|[^\\p{L}\\p{N}])("+W+"|\\p{L}) ","giu")}catch(e){return}
 function bind(t){var o=t.replace(/\be-(?=shop)/gi,function(p){return p.slice(0,-1)+"\u2011"});if(o.indexOf(" ")<0)return o;o=o.replace(/(\d) (?=\d{3}(?!\d))/g,"$1\u00a0");for(var p="";p!==o;){p=o;o=o.replace(re,"$1$2\u00a0")}return o}
 $$('[data-elementor-type]').forEach(function(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;return p&&/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(p.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),n,a=[];while(n=w.nextNode())a.push(n);a.forEach(function(n){var v=n.nodeValue;if(v&&v.trim()){var b=bind(v);if(b!==v)n.nodeValue=b}})});})();
@@ -85,7 +86,7 @@ $$('.upv-reels').forEach(function(tr){
 });
 document.addEventListener('play',function(e){var v=e.target;if(v.tagName!=='VIDEO')return;$$('.upv-reel video').forEach(function(o){if(o!==v)o.pause();});var r=v.closest('.upv-reel');if(r)r.setAttribute('data-playing','');},true);
 /* map: load only after click */
-$$('.upv-map-load').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var box=b.closest('.upv-map');if(!box)return;var q=b.getAttribute('data-q')||'Hurbanova 40, 905 01 Senica';box.innerHTML='<iframe title="Mapa kancelárie UPVISION v Senici" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=16&hl=sk&output=embed" allowfullscreen></iframe>';});});
+$$('.upv-map-load').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var box=b.closest('.upv-map');if(!box)return;var q=b.getAttribute('data-q')||'Hurbanova 40, 905 01 Senica';box.innerHTML='<iframe title="'+T('Mapa kancelárie UPVISION v Senici')+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=16&hl='+(window.upvLang||'sk')+'&output=embed" allowfullscreen></iframe>';});});
 /* form select: own dropdown in the site's style; the native <select> stays hidden and carries the value */
 $$('.upv-form select').forEach(function(s,si){
  var w=document.createElement('div');w.className='upv-dd';var id='upv-dd-'+si;
@@ -135,13 +136,13 @@ $$('.upv-calc').forEach(function(c){var f=function(n){return new Intl.NumberForm
 /* forms: validate, send to the site's own endpoint, show the result next to the button */
 var upvTok=null,upvTokAt=0;
 function upvToken(){if(upvTok&&Date.now()-upvTokAt<6e5)return upvTok;upvTokAt=Date.now();upvTok=fetch('/wp-json/upv/v1/form-token',{cache:'no-store'}).then(function(r){return r.json();}).catch(function(){upvTok=null;return null;});return upvTok;}
-var FAIL='Správu sa nepodarilo odoslať. Skúste to znova alebo nám napíšte na jan.majek@upvision.sk.';
+var FAIL=T('Správu sa nepodarilo odoslať. Skúste to znova alebo nám napíšte na jan.majek@upvision.sk.');
 $$('.upv-form').forEach(function(f){
  var m=f.querySelector('.upv-msg'),btn=f.querySelector('button[type=submit]'),busy=false;
  var type=(f.elements.formType||{}).value||'contact',nl=type==='newsletter';
- var OK=nl?'Ďakujeme, ste prihlásený na odber tipov.':'Ďakujeme! Ozveme sa vám do 24 hodín.';
+ var OK=nl?T('Ďakujeme, ste prihlásený na odber tipov.'):T('Ďakujeme! Ozveme sa vám do 24 hodín.');
  function thanks(){var old=f.querySelector('.upv-thanks');if(old)old.remove();var d=document.createElement('div');d.className='upv-thanks upv-span'+(nl?' upv-thanks-s':'');d.setAttribute('role','status');d.tabIndex=-1;
-  d.innerHTML='<span class="upv-thanks-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><p class="upv-thanks-t">'+(nl?'Ďakujeme, ste prihlásený na odber tipov.':'Ďakujeme, správa je odoslaná')+'</p>'+(nl?'':'<p class="upv-thanks-d">Ozveme sa vám do 24 hodín v pracovný deň. Ak to ponáhľa, zavolajte na <a href="tel:+421918995516">+421 918 995 516</a>.</p><button type="button" class="upv-thanks-b">Poslať ďalšiu správu</button>')+'</div>';
+  d.innerHTML='<span class="upv-thanks-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><p class="upv-thanks-t">'+(nl?T('Ďakujeme, ste prihlásený na odber tipov.'):''+T('Ďakujeme, správa je odoslaná')+'')+'</p>'+(nl?'':'<p class="upv-thanks-d">'+T('Ozveme sa vám do 24 hodín v pracovný deň. Ak to ponáhľa, zavolajte na')+' <a href="tel:+421918995516">+421 918 995 516</a>.</p><button type="button" class="upv-thanks-b">'+T('Poslať ďalšiu správu')+'</button>')+'</div>';
   f.classList.add('upv-sent');f.appendChild(d);d.focus({preventScroll:true});var r=d.getBoundingClientRect();if(r.top<110||r.bottom>innerHeight)window.scrollTo({top:r.top+scrollY-140,behavior:'smooth'});
   var bb=d.querySelector('.upv-thanks-b');if(bb)bb.addEventListener('click',function(){d.remove();f.classList.remove('upv-sent');var i=f.querySelector('input[name=name]');if(i)i.focus();});
   if(nl)setTimeout(function(){d.remove();f.classList.remove('upv-sent');},8000);}
@@ -157,16 +158,16 @@ $$('.upv-form').forEach(function(f){
   [].forEach.call(f.querySelectorAll('.upv-bad'),clear);
   function need(el,t){bad(el,t);first=first||el;}
   if(E.name&&E.name.type==='text'&&!v('name'))need(E.name,'Zadajte meno.');
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')))need(E.email,'Zadajte platný e-mail.');
-  var c=f.querySelector('.upv-consent input');if(c&&!c.checked)need(c,'Bez súhlasu správu nemôžeme prijať.');
-  if(first){say('Skontrolujte prosím označené polia.',true);first.focus();return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')))need(E.email,T('Zadajte platný e-mail.'));
+  var c=f.querySelector('.upv-consent input');if(c&&!c.checked)need(c,T('Bez súhlasu správu nemôžeme prijať.'));
+  if(first){say(T('Skontrolujte prosím označené polia.'),true);first.focus();return;}
   busy=true;btn.disabled=true;btn.setAttribute('aria-busy','true');say('Odosielam…');
   var data={formType:type,fax:v('fax'),name:v('name'),email:v('email'),phone:v('phone'),web:v('web'),industry:v('industry'),goal:v('goal'),position:v('position'),message:v('message'),consent:true,page:location.pathname,lang:document.documentElement.lang.slice(0,2)||'sk'};
   upvToken().then(function(t){data.ts=t?t.ts:'';return rc(t);}).then(function(k){data.recaptcha=k;
    return fetch('/wp-json/upv/v1/form',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});})
   .then(function(r){return r.json().then(function(j){return{s:r.status,j:j};});})
   .then(function(x){if(x.s===200&&x.j&&x.j.ok){f.reset();say('');thanks();upvTok=null;(window.dataLayer=window.dataLayer||[]).push({event:'form_submit_success',form_type:type,page_path:location.pathname});}
-   else if(x.s===422&&x.j.errors){var er=x.j.errors;if(er.name)bad(E.name,er.name);if(er.email)bad(E.email,er.email);if(er.consent)bad(c,er.consent);say('Skontrolujte prosím označené polia.',true);}
+   else if(x.s===422&&x.j.errors){var er=x.j.errors;if(er.name)bad(E.name,er.name);if(er.email)bad(E.email,er.email);if(er.consent)bad(c,er.consent);say(T('Skontrolujte prosím označené polia.'),true);}
    else say((x.j&&x.j.message&&x.s!==500)?x.j.message:FAIL,true);})
   .catch(function(){say(FAIL,true);})
   .then(function(){busy=false;btn.disabled=false;btn.removeAttribute('aria-busy');});
@@ -174,4 +175,4 @@ $$('.upv-form').forEach(function(f){
 });
 });
 })();
-document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.upv-hp').forEach(function(i){i.setAttribute('aria-label','Toto pole nevypĺňajte');});});
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.upv-hp').forEach(function(i){i.setAttribute('aria-label',(window.upvT&&window.upvT['Toto pole nevypĺňajte'])||'Toto pole nevypĺňajte');});});
