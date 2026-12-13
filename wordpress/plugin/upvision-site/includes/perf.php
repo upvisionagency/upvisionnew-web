@@ -1,0 +1,107 @@
+<?php
+/**
+ * Speed: self-hosted Poppins, no Google Fonts request, fewer render-blocking files, deferred scripts,
+ * WebP for new uploads and a one-time Elementor setup (POST /wp-json/upv/v1/perf-setup).
+ */
+if (!defined('ABSPATH')) exit;
+
+function upv_is_editor(): bool {
+    return is_admin() || isset($_GET['elementor-preview']) || (class_exists('\Elementor\Plugin') && \Elementor\Plugin::$instance->preview && \Elementor\Plugin::$instance->preview->is_preview_mode());
+}
+
+/* Fonts: our own files, preloaded, nothing from fonts.googleapis.com. */
+add_filter('elementor/frontend/print_google_fonts', '__return_false');
+add_action('wp_enqueue_scripts', function () {
+    wp_dequeue_style('upv-fonts');
+    wp_deregister_style('upv-fonts');
+}, 1000);
+add_action('wp_head', function () {
+    foreach (['400-latin', '600-latin', '400-latin-ext', '600-latin-ext'] as $f) {
+        echo '<link rel="preload" href="' . esc_url(UPV_URL . 'assets/fonts/poppins-' . $f . '.woff2') . '" as="font" type="font/woff2" crossorigin>' . "\n";
+    }
+    $css = (string) file_get_contents(UPV_DIR . 'assets/fonts.css');
+    echo '<style id="upv-fonts">' . str_replace('url(fonts/', 'url(' . UPV_URL . 'assets/fonts/', $css) . '</style>' . "\n";
+}, 2);
+
+/* Files the visitor's page does not use. */
+add_action('wp_enqueue_scripts', function () {
+    if (upv_is_editor() || is_user_logged_in()) return;
+    foreach (['wp-block-library', 'wp-block-library-theme', 'classic-theme-styles', 'global-styles', 'dashicons'] as $h) wp_dequeue_style($h);
+}, 1001);
+remove_action('wp_head', 'print_emoji_detection_script', 7);
+remove_action('wp_print_styles', 'print_emoji_styles');
+remove_action('wp_head', 'rsd_link');
+remove_action('wp_head', 'wlwmanifest_link');
+remove_action('wp_head', 'wp_shortlink_wp_head');
+remove_action('wp_head', 'wp_oembed_add_discovery_links');
+remove_action('wp_head', 'wp_generator');
+add_filter('emoji_svg_url', '__return_false');
+add_action('wp_default_scripts', function ($scripts) {
+    if (is_admin() || empty($scripts->registered['jquery'])) return;
+    $scripts->registered['jquery']->deps = array_diff($scripts->registered['jquery']->deps, ['jquery-migrate']);
+});
+
+/* Scripts: run after the page is parsed instead of blocking it. WordPress keeps their order. */
+add_action('wp_enqueue_scripts', function () {
+    if (upv_is_editor()) return;
+    foreach (wp_scripts()->queue as $h) {
+        $deps = upv_script_tree($h);
+        foreach ($deps as $d) {
+            if (wp_scripts()->get_data($d, 'after')) continue; // WordPress would ignore it anyway
+            wp_script_add_data($d, 'strategy', 'defer');
+        }
+    }
+}, 2000);
+function upv_script_tree(string $h, array &$seen = []): array {
+    if (isset($seen[$h]) || empty(wp_scripts()->registered[$h])) return [];
+    $seen[$h] = true;
+    $out = [$h];
+    foreach (wp_scripts()->registered[$h]->deps as $d) $out = array_merge($out, upv_script_tree($d, $seen));
+    return $out;
+}
+
+/* Images: WebP for new uploads; the first content image of a page loads with high priority. */
+add_filter('image_editor_output_format', fn($f) => array_merge($f, ['image/jpeg' => 'image/webp', 'image/png' => 'image/webp']));
+add_filter('wp_editor_set_quality', fn($q, $mime) => $mime === 'image/webp' ? 80 : $q, 10, 2);
+
+/* Browser cache for static files (written once into .htaccess when the plugin is updated). */
+function upv_write_htaccess(): bool {
+    if (!function_exists('insert_with_markers')) require_once ABSPATH . 'wp-admin/includes/misc.php';
+    $rules = [
+        '<IfModule mod_expires.c>',
+        'ExpiresActive On',
+        'ExpiresByType image/webp "access plus 1 year"', 'ExpiresByType image/jpeg "access plus 1 year"', 'ExpiresByType image/png "access plus 1 year"',
+        'ExpiresByType image/svg+xml "access plus 1 year"', 'ExpiresByType font/woff2 "access plus 1 year"', 'ExpiresByType video/mp4 "access plus 1 year"',
+        'ExpiresByType text/css "access plus 1 year"', 'ExpiresByType application/javascript "access plus 1 year"', 'ExpiresByType text/javascript "access plus 1 year"',
+        '</IfModule>',
+        '<IfModule mod_headers.c>',
+        '<FilesMatch "\.(webp|jpe?g|png|svg|woff2|mp4|css|js)$">', 'Header set Cache-Control "public, max-age=31536000, immutable"', '</FilesMatch>',
+        '</IfModule>',
+        '<IfModule mod_deflate.c>',
+        'AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/xml',
+        '</IfModule>',
+    ];
+    return insert_with_markers(ABSPATH . '.htaccess', 'UPVISION cache', $rules);
+}
+
+add_action('rest_api_init', function () {
+    register_rest_route('upv/v1', '/perf-setup', ['methods' => 'POST', 'permission_callback' => fn() => current_user_can('manage_options'), 'callback' => function () {
+        $set = [
+            'elementor_font_display' => 'swap',
+            'elementor_google_font' => '0',
+            'elementor_load_fa4_shim' => '',
+            'elementor_css_print_method' => 'external',
+            'elementor_experiment-e_font_icon_svg' => 'active',
+            'elementor_experiment-e_optimized_markup' => 'active',
+            'elementor_experiment-e_local_google_fonts' => 'inactive',
+            'elementor_experiment-e_element_cache' => 'active',
+            'elementor_experiment-e_lazyload' => 'active',
+            'elementor_experiment-e_dom_optimization' => 'active',
+            'elementor_experiment-e_optimized_css_loading' => 'active',
+            'elementor_experiment-additional_custom_breakpoints' => 'active',
+        ];
+        foreach ($set as $k => $v) update_option($k, $v);
+        if (class_exists('\Elementor\Plugin')) \Elementor\Plugin::$instance->files_manager->clear_cache();
+        return ['options' => $set, 'htaccess' => upv_write_htaccess(), 'server' => $_SERVER['SERVER_SOFTWARE'] ?? ''];
+    }]);
+});

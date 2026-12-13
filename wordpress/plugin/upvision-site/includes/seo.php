@@ -10,6 +10,18 @@ const UPV_SAME_AS = [
     'https://clutch.co/profile/upvision',
 ];
 
+/** Finds a page, article, reference or job ad by its address on the site. */
+function upv_post_by_path(string $path): ?WP_Post {
+    $path = trim($path, '/');
+    if ($path === '') return get_post((int) get_option('page_on_front')) ?: null;
+    foreach (['referencia/' => 'upv_referencia', 'pracovna-pozicia/' => 'upv_kariera'] as $prefix => $type) {
+        if (str_starts_with($path, $prefix)) return get_page_by_path(substr($path, strlen($prefix)), OBJECT, $type) ?: null;
+    }
+    $page = get_page_by_path($path);
+    if ($page) return $page;
+    if (!str_contains($path, '/')) return get_page_by_path($path, OBJECT, 'post') ?: null;
+    return null;
+}
 add_action('rest_api_init', function () {
     $admin = fn() => current_user_can('manage_options');
     /* POST /upv/v1/seo {items:[{path,title,desc}], overwrite?}: fills the Yoast fields of pages, which stay editable in wp-admin. */
@@ -17,13 +29,15 @@ add_action('rest_api_init', function () {
         $done = [];
         foreach ((array) $r->get_param('items') as $it) {
             $path = trim((string) ($it['path'] ?? ''), '/');
-            $post = $path === '' ? get_post((int) get_option('page_on_front')) : get_page_by_path($path);
+            $post = upv_post_by_path($path);
             if (!$post) { $done[] = ['path' => $path, 'error' => 'not found']; continue; }
-            foreach (['_yoast_wpseo_title' => 'title', '_yoast_wpseo_metadesc' => 'desc'] as $key => $field) {
+            foreach (['_yoast_wpseo_title' => 'title', '_yoast_wpseo_metadesc' => 'desc', '_yoast_wpseo_focuskw' => 'kw'] as $key => $field) {
                 if (empty($it[$field])) continue;
                 if (!$r->get_param('overwrite') && get_post_meta($post->ID, $key, true) !== '') continue;
                 update_post_meta($post->ID, $key, wp_slash(sanitize_text_field($it[$field])));
             }
+            clean_post_cache($post->ID);
+            do_action('wp_insert_post', $post->ID, get_post($post->ID), true); // Yoast rebuilds its stored copy (indexable) on this hook
             $done[] = ['path' => $path, 'id' => $post->ID];
         }
         return $done;
