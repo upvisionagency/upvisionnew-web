@@ -206,6 +206,30 @@ add_action('rest_api_init', function () {
         foreach ($m as $x) $keys[] = $x[1] . ':' . $x[2];
         return ['bytes' => strlen($src), 'keys' => array_values(array_unique($keys)), 'masked' => substr($masked, 0, 6000)];
     }]);
+    /* Gate session length (Jan 13 Dec: 24 h). Changes only the timeout constant in the gate file (backup kept next to it)
+       and reports, masked, where the login page sets its cookie lifetime. */
+    register_rest_route('upv/v1', '/gate-ttl', ['methods' => 'POST', 'permission_callback' => fn() => current_user_can('manage_options'), 'callback' => function (WP_REST_Request $r) {
+        $h = max(1, min(72, (int) $r->get_param('hours')));
+        $f = (string) ini_get('auto_prepend_file');
+        $out = ['hours' => $h];
+        if ($r->get_param('apply') && is_file($f)) {
+            $src = (string) file_get_contents($f);
+            $new = preg_replace('/(define\(\s*\'UV_TIMEOUT\'\s*,\s*)[^)]*\)/', '${1}' . $h . ' * 3600)', $src, 1, $n);
+            if ($n && $new !== $src) {
+                @copy($f, $f . '.bak-' . gmdate('YmdHis'));
+                $out['written'] = file_put_contents($f, $new) !== false;
+                if (function_exists('opcache_invalidate')) @opcache_invalidate($f, true);
+            } else $out['written'] = false;
+        }
+        $mask = fn($x) => preg_replace(["/'(?:[^'\\\\]|\\\\.)*'/", '/"(?:[^"\\\\]|\\\\.)*"/'], ["'…'", '"…"'], $x);
+        foreach (array_unique([dirname($f), dirname($f, 2)]) as $dir) foreach ((array) glob($dir . '/*.php') as $p) {
+            $c = (string) @file_get_contents($p);
+            if (stripos($c, 'setcookie') === false && stripos($c, 'UV_TIMEOUT') === false) continue;
+            preg_match_all('/^.*(setcookie|UV_TIMEOUT|expires|time\(\)\s*\+).*$/mi', $c, $m);
+            $out['files'][basename($p)] = array_map($mask, array_slice($m[0], 0, 12));
+        }
+        return $out;
+    }]);
 });
 
 /* Visitors' HTML: one combined stylesheet instead of ~20, and theme/Elementor/jQuery scripts start on the first interaction
