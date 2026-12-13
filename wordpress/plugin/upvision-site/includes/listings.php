@@ -43,8 +43,10 @@ add_shortcode('upv_tips', function () {
     $latest = upv_latest_id();
     $args = ['post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 12, 'paged' => $page, 'post__not_in' => [$latest]];
     if ($topic) {
+        do_action('wpml_switch_language', apply_filters('wpml_default_language', null));  // topics are keyed by their Slovak names
         $term = get_term_by('name', $topic, 'category');
-        $args['cat'] = $term ? $term->term_id : -1;
+        do_action('wpml_switch_language', null);
+        $args['cat'] = $term ? (int) apply_filters('wpml_object_id', $term->term_id, 'category', true) : -1;
     }
     $q = new WP_Query($args);
     $pages = max(1, (int) $q->max_num_pages);
