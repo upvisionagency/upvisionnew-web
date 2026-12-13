@@ -113,3 +113,32 @@ add_action('rest_api_init', function () {
         return ['options' => $set, 'htaccess' => upv_write_htaccess(), 'server' => $_SERVER['SERVER_SOFTWARE'] ?? ''];
     }]);
 });
+
+/* Images: the first two content images load at once, the rest lazily; very large images get a realistic "sizes". */
+add_filter('wp_get_attachment_image_attributes', function ($attr, $att, $size) {
+    static $n = 0;
+    if (is_admin() || upv_is_editor()) return $attr;
+    $n++;
+    if ($n <= 2) {
+        unset($attr['loading']);
+    } else {
+        $attr['loading'] = 'lazy';
+        unset($attr['fetchpriority']);
+    }
+    $attr['decoding'] = 'async';
+    if (!empty($attr['sizes']) && preg_match('/^\(max-width: (\d+)px\) 100vw, \d+px$/', $attr['sizes'], $m) && (int) $m[1] >= 1600) {
+        $attr['sizes'] = '(max-width: 1023px) 100vw, 50vw';
+    }
+    return $attr;
+}, 20, 3);
+
+/* The first section's background (hero poster) is the largest thing on screen: fetch it first. */
+add_action('wp_head', function () {
+    if (!is_singular() || upv_is_editor()) return;
+    $raw = get_post_meta(get_queried_object_id(), '_elementor_data', true);
+    if (!$raw) return;
+    $data = is_array($raw) ? $raw : json_decode((string) $raw, true);
+    $s = $data[0]['settings'] ?? [];
+    $url = $s['background_video_fallback']['url'] ?? ($s['background_image']['url'] ?? '');
+    if ($url) echo '<link rel="preload" as="image" href="' . esc_url($url) . '" fetchpriority="high">' . "\n";
+}, 1);

@@ -205,3 +205,14 @@ add_action('rest_api_init', function () {
         return ['images' => count($ids), 'alt_set' => $set, 'cleared' => $cleared];
     }]);
 });
+
+/* Header/footer templates are not pages: keep them out of the sitemap and out of Google. */
+add_filter('wpseo_sitemap_exclude_post_type', fn($ex, $type) => in_array($type, ['elementor-hf', 'elementor_library'], true) ? true : $ex, 10, 2);
+add_filter('wpseo_robots', fn($r) => is_singular(['elementor-hf', 'elementor_library']) ? 'noindex, nofollow' : $r);
+
+/* Category archives: a real description instead of none. */
+add_filter('wpseo_metadesc', function ($d) {
+    if ($d || !is_category()) return $d;
+    $c = single_cat_title('', false);
+    return 'Články o téme ' . $c . ': tipy, návody a skúsenosti z online marketingu od agentúry UPVISION.';
+});
