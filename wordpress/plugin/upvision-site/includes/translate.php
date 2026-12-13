@@ -56,7 +56,22 @@ add_action('rest_api_init', function () {
         $tx = (array) $sitepress->get_setting('taxonomies_sync_option', []);
         foreach (UPV_TR_TAX as $t) $tx[$t] = 1;
         $sitepress->set_setting('taxonomies_sync_option', $tx);
+        // Translated URL bases: /en/reference/<slug>/, /en/job/<slug>/
+        $st = (array) $sitepress->get_setting('posts_slug_translation', []);
+        $st['on'] = 1;
+        $slugs = ['upv_referencia' => ['referencia', 'reference'], 'upv_kariera' => ['pracovna-pozicia', 'job']];
+        foreach ($slugs as $t => $_) $st['types'][$t] = 1;
+        $sitepress->set_setting('posts_slug_translation', $st);
         $sitepress->save_settings();
+        $slugRes = [];
+        if (function_exists('icl_register_string') && function_exists('icl_add_string_translation')) {
+            $en = upv_wpml_code('en');
+            foreach ($slugs as $t => [$skSlug, $enSlug]) {
+                $sid = icl_register_string('WordPress', 'URL slug: ' . $t, $skSlug, false, $def);
+                if ($sid) $slugRes[$t] = icl_add_string_translation($sid, $en, $enSlug, 10);
+            }
+        }
+        flush_rewrite_rules(false);
         $marked = [];
         foreach (UPV_TR_TYPES as $t) {
             $ids = $wpdb->get_col($wpdb->prepare(
@@ -72,7 +87,7 @@ add_action('rest_api_init', function () {
             foreach ($ids as $id) do_action('wpml_set_element_language_details', ['element_id' => (int) $id, 'element_type' => 'tax_' . $tax, 'trid' => false, 'language_code' => $def]);
             $marked['tax_' . $tax] = count($ids);
         }
-        return ['default' => $def, 'languages' => array_keys((array) apply_filters('wpml_active_languages', [], 'skip_missing=0')), 'marked' => $marked];
+        return ['slugs' => $slugRes, 'default' => $def, 'languages' => array_keys((array) apply_filters('wpml_active_languages', [], 'skip_missing=0')), 'marked' => $marked];
     }]);
 
     register_rest_route('upv/v1', '/translate', ['methods' => 'GET', 'permission_callback' => $perm, 'callback' => function (WP_REST_Request $r) {
@@ -179,6 +194,11 @@ function upv_translate_item(WP_REST_Request $r) {
     if (isset($seo['title'])) update_post_meta($id, '_yoast_wpseo_title', wp_slash($seo['title']));
     if (isset($seo['desc'])) update_post_meta($id, '_yoast_wpseo_metadesc', wp_slash($seo['desc']));
     if (isset($seo['focuskw'])) update_post_meta($id, '_yoast_wpseo_focuskw', wp_slash($seo['focuskw']));
+    foreach (get_object_taxonomies($type) as $tax) {  // shared (untranslated) taxonomies such as the reference filters keep the source terms
+        if (apply_filters('wpml_is_translated_taxonomy', false, $tax)) continue;
+        $t = wp_get_object_terms($src, $tax, ['fields' => 'ids']);
+        if (!is_wp_error($t)) wp_set_object_terms($id, $t, $tax);
+    }
     foreach ((array) $r->get_param('terms') as $tax => $srcTerms) {
         $ids = array_values(array_filter(array_map(fn($t) => (int) apply_filters('wpml_object_id', (int) $t, $tax, false, $lang), (array) $srcTerms)));
         if ($ids) wp_set_object_terms($id, $ids, $tax);
