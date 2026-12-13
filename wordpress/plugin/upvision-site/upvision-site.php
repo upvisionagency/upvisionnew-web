@@ -2,20 +2,21 @@
 /**
  * Plugin Name: UPVISION web
  * Description: Obsahové sekcie (Články, Referencie, Videá, Kariéra), šablóny článkov a referencií, štýly a skripty webu, import obsahu z pôvodného webu.
- * Version: 0.3.6
+ * Version: 0.3.7
  * Author: upvision.s.r.o.
  * Text Domain: upvision
  * Requires PHP: 8.0
  */
 if (!defined('ABSPATH')) exit;
 
-define('UPV_VER', '0.3.6');
+define('UPV_VER', '0.3.7');
 define('UPV_DIR', plugin_dir_path(__FILE__));
 define('UPV_URL', plugin_dir_url(__FILE__));
 
 require UPV_DIR . 'includes/content-types.php';
 require UPV_DIR . 'includes/render.php';
 require UPV_DIR . 'includes/import.php';
+require UPV_DIR . 'includes/media-migrate.php';
 require UPV_DIR . 'includes/listings.php';
 require UPV_DIR . 'includes/case-study.php';
 require UPV_DIR . 'includes/seo.php';
