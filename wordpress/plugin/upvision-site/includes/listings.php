@@ -126,7 +126,7 @@ add_shortcode('upv_references', function () {
 /** Compact reference card (Lovable ReferenceCard): photo, client, category, tag and the headline figure. */
 function upv_ref_card_html(string $url, string $img, string $client, string $cat, string $tag, string $stat, string $label): string {
     $h = '<a class="upv-rc" href="' . esc_url($url) . '"><div class="upv-rc-media">' . $img . '</div><div class="upv-rc-body">'
-        . '<div class="upv-rc-top"><h3>' . esc_html($client) . '</h3>' . upv_icon('arrow-up-right', 24, 'upv-rc-arrow') . '</div>'
+        . '<div class="upv-rc-top"><h2>' . esc_html($client) . '</h2>' . upv_icon('arrow-up-right', 24, 'upv-rc-arrow') . '</div>'
         . '<div class="upv-rc-foot"><div><p class="upv-rc-cat">' . esc_html($cat) . '</p><p class="upv-rc-tag">' . esc_html($tag) . '</p></div>';
     if ($stat !== '') $h .= '<div class="upv-rc-stat"><p class="upv-rc-v">' . esc_html($stat) . '</p><p class="upv-rc-l">' . esc_html($label) . '</p></div>';
     return $h . '</div></div></a>';
@@ -164,7 +164,7 @@ add_shortcode('upv_videos', function ($atts) {
         $items .= '<li class="upv-vi"><figure class="upv-vc' . ($a['dense'] === '1' ? ' upv-vc-dense' : '') . '" data-src="' . esc_url($src) . '" data-poster="' . esc_url($cover) . '">'
             . '<img src="' . esc_url($cover) . '" alt="' . esc_attr('Video reklama ' . $client) . '" loading="lazy" draggable="false">'
             . '<span class="upv-vc-shade" aria-hidden="true"></span><span class="upv-vc-dim" aria-hidden="true"></span>'
-            . '<figcaption><h3>' . esc_html($client) . '</h3><dl><div><dt>Dosah</dt><dd>' . esc_html((string) get_post_meta($p->ID, 'upv_reach', true)) . '</dd></div>'
+            . '<figcaption><h2>' . esc_html($client) . '</h2><dl><div><dt>Dosah</dt><dd>' . esc_html((string) get_post_meta($p->ID, 'upv_reach', true)) . '</dd></div>'
             . '<div><dt>Impresie</dt><dd>' . esc_html((string) get_post_meta($p->ID, 'upv_impressions', true)) . '</dd></div></dl></figcaption>'
             . '<span class="upv-vc-play" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l14 9-14 9V3z"/></svg></span></span>'
             . ($src ? '<button type="button" class="upv-vc-btn" aria-label="' . esc_attr('Prehrať reklamu ' . $client) . '"></button>' : '')
