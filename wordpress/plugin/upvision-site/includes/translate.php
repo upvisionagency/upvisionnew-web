@@ -184,6 +184,7 @@ function upv_translate_item(WP_REST_Request $r) {
     if (is_array($el)) {
         $json = upv_tr_local_media(wp_json_encode($el, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
         update_post_meta($id, '_elementor_data', wp_slash($json));
+        update_post_meta($id, '_upv_el_data', wp_slash($json));  // WPML's page builder sync may rewrite _elementor_data from the source; ours wins (see below)
         update_post_meta($id, '_elementor_edit_mode', 'builder');
         if (is_array($r->get_param('page_settings'))) update_post_meta($id, '_elementor_page_settings', $r->get_param('page_settings'));
         delete_post_meta($id, '_elementor_css');
@@ -240,3 +241,19 @@ document.querySelectorAll('.upvh [data-lang]').forEach(function(el){var l=el.get
 var r=document.querySelector('.upvh-lrow');if(r)r.style.gridTemplateColumns='repeat('+Object.keys(u).length+',1fr)';
 document.querySelectorAll('.upvh-lang>button').forEach(function(b){b.firstChild.nodeValue=c;b.setAttribute('aria-label',(c==='SK'?'Jazyk: ':'Language: ')+c)});})();</script><?php
 }, 99);
+
+/* Our translated layouts are kept in _upv_el_data. WPML regenerates _elementor_data of translations from the Slovak
+   original whenever it syncs, so Elementor reads ours instead; saving in the Elementor editor updates ours too. */
+add_filter('get_post_metadata', function ($v, $id, $key, $single) {
+    if ($key !== '_elementor_data' || !$id) return $v;
+    $own = get_post_meta($id, '_upv_el_data', true);
+    if ($own === '' || $own === null) return $v;
+    return $single ? [$own] : [$own];
+}, 5, 4);
+add_action('elementor/document/after_save', function ($doc) {
+    global $wpdb;
+    $id = (int) $doc->get_main_id();
+    if (!$id || get_post_meta($id, '_upv_el_data', true) === '') return;
+    $raw = $wpdb->get_var($wpdb->prepare("SELECT meta_value FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key = '_elementor_data' ORDER BY meta_id DESC LIMIT 1", $id));
+    if ($raw) update_post_meta($id, '_upv_el_data', wp_slash($raw));
+});
