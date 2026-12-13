@@ -149,7 +149,7 @@ function upv_alt_for(int $post_id): string {
     if (!$post_id) return '';
     $p = get_post($post_id);
     if (!$p) return '';
-    if ($p->post_type === 'upv_referencia') return 'Referencia ' . ((string) get_post_meta($post_id, 'upv_client', true) ?: get_the_title($post_id)) . ' – UPVISION';
+    if ($p->post_type === 'upv_referencia') return upv_t('Referencia') . ' ' . ((string) get_post_meta($post_id, 'upv_client', true) ?: get_the_title($post_id)) . ' – UPVISION';
     if ($p->post_type === 'post') return wp_strip_all_tags(get_the_title($post_id));
     return ''; // a page title ("Domov") says nothing about the picture
 }

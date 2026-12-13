@@ -3,7 +3,9 @@ if (!defined('ABSPATH')) exit;
 
 /** JSON post meta; repairs values saved before the importer kept backslashes (\\u00fd stored as u00fd). */
 function upv_meta_json(int $id, string $key): array {
-    $raw = (string) get_post_meta($id, $key, true);
+    $raw = get_post_meta($id, $key, true);
+    if (is_array($raw)) return $raw;  // translations save these fields as arrays
+    $raw = (string) $raw;
     if ($raw === '') return [];
     $v = json_decode(preg_replace('/(?<!\\\\)u(00[0-9a-f]{2}|01[0-9a-f]{2}|20[0-9a-f]{2})/', '\\\\u$1', $raw), true);
     if (!is_array($v)) $v = json_decode($raw, true);
@@ -119,7 +121,7 @@ function upv_ref_showcase(int $current): string {
         $client = (string) get_post_meta($i, 'upv_client', true) ?: get_the_title($i);
         $stat = (string) get_post_meta($i, 'upv_stat', true);
         $url = get_permalink($i);
-        $h .= '<div class="upv-strip"><div class="upv-strip-img">' . get_the_post_thumbnail($i, 'large', ['alt' => 'Referencia ' . $client, 'loading' => 'lazy']) . '</div>'
+        $h .= '<div class="upv-strip"><div class="upv-strip-img">' . get_the_post_thumbnail($i, 'large', ['alt' => upv_t('Referencia') . ' ' . $client, 'loading' => 'lazy']) . '</div>'
             . '<div class="upv-strip-name"><p class="elementor-heading-title">' . esc_html($client) . '</p></div>'
             . '<div class="upv-strip-detail"><div class="upv-strip-body"><div class="upv-strip-copy"><p class="upv-strip-cat">' . esc_html((string) get_post_meta($i, 'upv_service', true)) . '</p><h3>' . esc_html($client) . '</h3>'
             . '<p class="upv-strip-sum">' . esc_html(get_the_excerpt($i)) . '</p><a class="upv-obtn upv-obtn-dark" href="' . esc_url($url) . '">' . upv_t('Pozrieť referenciu') . upv_icon('arrow-up-right', 16) . '</a></div>'

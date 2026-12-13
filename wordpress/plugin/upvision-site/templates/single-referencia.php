@@ -17,8 +17,8 @@ while (have_posts()) : the_post();
 <main id="content" class="upvt upv-page upv-ref">
   <section class="upv-ref-hero upv-page-hero upv-tone-dark">
     <div class="upv-ref-wrap">
-      <?php echo str_replace('upvt-crumbs', 'upv-crumbs', upv_breadcrumbs(['Referencie' => home_url('/referencie/'), $client => ''])); ?>
-      <p class="upv-ref-eb">Referencia · <?php echo esc_html($category); ?></p>
+      <?php echo str_replace('upvt-crumbs', 'upv-crumbs', upv_breadcrumbs([upv_t('Referencie') => upv_url('/referencie/'), $client => ''])); ?>
+      <p class="upv-ref-eb"><?php echo esc_html(upv_t('Referencia')); ?> · <?php echo esc_html($category); ?></p>
       <h1 class="upv-ref-h1 upv-dt"><span class="upv-line"><?php echo esc_html($full ? 'X-BIONIC:' : $client); ?></span><?php if ($full) : ?><span class="upv-line upv-hl-line"><span class="upv-hl"><?php echo upv_t('Výkon bez kompromisov'); ?></span></span><?php endif; ?></h1>
       <?php if ($lead) : ?><p class="upv-ref-lead"><?php echo esc_html($lead); ?></p><?php endif; ?>
       <div class="upv-ref-kids">
