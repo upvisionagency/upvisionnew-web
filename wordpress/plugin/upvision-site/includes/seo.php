@@ -216,3 +216,24 @@ add_filter('wpseo_metadesc', function ($d) {
     $c = single_cat_title('', false);
     return 'Články o téme ' . $c . ': tipy, návody a skúsenosti z online marketingu od agentúry UPVISION.';
 });
+
+/* Posts without their own meta description: a clean summary of at most 155 characters that ends on a sentence or a word, not a cut "...". */
+function upv_auto_desc(int $id): string {
+    $t = (string) get_post_field('post_excerpt', $id);
+    if (trim($t) === '') $t = (string) get_post_field('post_content', $id);
+    $t = trim(preg_replace('/\s+/u', ' ', html_entity_decode(wp_strip_all_tags(strip_shortcodes($t)), ENT_QUOTES, 'UTF-8')));
+    if (mb_strlen($t) <= 155) return $t;
+    $cut = mb_substr($t, 0, 155);
+    if (preg_match('/^(.{70,155}[.!?])(\s|$)/us', $cut . ' ', $m)) return trim($m[1]);
+    $cut = mb_substr($cut, 0, (int) mb_strrpos($cut, ' '));
+    return rtrim($cut, " ,;:–-") . '…';
+}
+$upv_desc_filter = function ($d) {
+    if (!is_singular() || is_front_page()) return $d;
+    $id = get_queried_object_id();
+    if (trim((string) get_post_meta($id, '_yoast_wpseo_metadesc', true)) !== '') return $d;
+    return upv_auto_desc($id) ?: $d;
+};
+add_filter('wpseo_metadesc', $upv_desc_filter, 20);
+add_filter('wpseo_opengraph_desc', $upv_desc_filter, 20);
+add_filter('wpseo_twitter_description', $upv_desc_filter, 20);
