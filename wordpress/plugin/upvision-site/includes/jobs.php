@@ -14,10 +14,10 @@ add_filter('upv_admin_fields', function ($boxes) {
 
 function upv_job_facts(int $id): array {
     return array_filter([
-        'Nástup' => (string) get_post_meta($id, 'upv_start', true),
-        'Lokalita' => (string) get_post_meta($id, 'upv_location', true),
-        'Úväzok' => (string) get_post_meta($id, 'upv_type', true),
-        'Plat' => (string) get_post_meta($id, 'upv_salary', true),
+        upv_t('Nástup') => (string) get_post_meta($id, 'upv_start', true),
+        upv_t('Lokalita') => (string) get_post_meta($id, 'upv_location', true),
+        upv_t('Úväzok') => (string) get_post_meta($id, 'upv_type', true),
+        upv_t('Plat') => (string) get_post_meta($id, 'upv_salary', true),
     ]);
 }
 

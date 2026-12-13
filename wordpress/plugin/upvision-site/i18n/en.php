@@ -104,6 +104,10 @@ return [
         'Ďalšie referencie' => 'More case studies',
         'Životopis môžete poslať aj e-mailom na' => 'You can also send your CV by e-mail to',
         'UPVISION je online marketingová a IT agentúra z Bratislavy a Senice, ktorá funguje od roku 2015. Firmám na Slovensku, v Česku a Chorvátsku spravujeme Google Ads a Meta Ads, sociálne siete, tvoríme weby a e‑shopy, robíme SEO a nasadzujeme AI riešenia. Marketing aj vývoj robí jeden tím, takže reklama, web a dáta fungujú ako jeden systém.' => 'UPVISION is an online marketing and IT agency from Bratislava and Senica, Slovakia, operating since 2015. For companies in Slovakia, the Czech Republic and Croatia we run Google Ads and Meta Ads, manage social media, build websites and e-shops, do SEO and deploy AI solutions. Marketing and development sit in one team, so your ads, website and data work as one system.',
+        'Nástup' => 'Start',
+        'Lokalita' => 'Location',
+        'Úväzok' => 'Employment',
+        'Plat' => 'Salary',
     ],
     'js' => [
         'Analytika, poskytuje Google' => 'Analytics, provided by Google',
