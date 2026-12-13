@@ -237,3 +237,16 @@ $upv_desc_filter = function ($d) {
 add_filter('wpseo_metadesc', $upv_desc_filter, 20);
 add_filter('wpseo_opengraph_desc', $upv_desc_filter, 20);
 add_filter('wpseo_twitter_description', $upv_desc_filter, 20);
+
+/* Article text from the old site jumps heading levels (H1 > H3, H1 inside the text). Shown in order, starting at H2, with no level skipped. */
+add_filter('the_content', function ($html) {
+    if (!is_singular(['post', 'upv_referencia', 'upv_kariera']) || is_admin() || stripos($html, '<h') === false) return $html;
+    $prev = 1;
+    return preg_replace_callback('#<(/?)h([1-6])(\b[^>]*)>#i', function ($m) use (&$prev) {
+        static $open = [];
+        if ($m[1] === '/') { $lvl = array_pop($open) ?: (int) $m[2]; return '</h' . $lvl . '>'; }
+        $lvl = max(2, min((int) $m[2], $prev + 1));
+        $prev = $lvl; $open[] = $lvl;
+        return '<h' . $lvl . $m[3] . '>';
+    }, $html);
+}, 30);
