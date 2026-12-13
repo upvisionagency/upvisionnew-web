@@ -214,6 +214,8 @@ function upv_optimize_html(string $html): string {
     if (strlen($html) < 2000 || stripos($html, '</head>') === false) return $html;
     $html = upv_combine_css($html);
     $html = upv_delay_js($html);
+    // Videos with a cover image download nothing until someone presses play.
+    $html = preg_replace('#(<video class="elementor-video"[^>]*?)preload="metadata"#', '$1preload="none"', $html);
     return $html;
 }
 function upv_url_to_path(string $url): string {
