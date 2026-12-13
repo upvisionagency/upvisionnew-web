@@ -189,7 +189,7 @@ add_shortcode('upv_videos', function ($atts) {
 /** [upv_tips_teaser]: newest article beside the FAQ link (Lovable TipsTeaser). */
 add_shortcode('upv_tips_teaser', function () {
     $id = upv_latest_id();
-    $faq = '<a class="upv-tt-row" href="' . esc_attr(upv_path('/tipy/caste-otazky')) . '"><span class="upv-tt-top"><span class="upv-tt-ic"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>' . upv_icon('arrow-up-right', 20, 'upv-tt-arrow') . '</span>'
+    $faq = '<a class="upv-tt-row" href="' . esc_attr(upv_path('/tipy/caste-otazky/')) . '"><span class="upv-tt-top"><span class="upv-tt-ic"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>' . upv_icon('arrow-up-right', 20, 'upv-tt-arrow') . '</span>'
         . '<span class="upv-tt-k">' . upv_t('Časté otázky') . '</span><span class="upv-tt-t">' . upv_t('Koľko stojí PPC reklama a za ako dlho prinesie výsledky?') . '</span>'
         . '<span class="upv-tt-x">' . upv_t('Odpovede na časté otázky o PPC reklame, Googli, sociálnych sieťach, remarketingu a meraní výsledkov.') . '</span></a>';
     if (!$id) return '<div class="upv-tt">' . $faq . '</div>';
