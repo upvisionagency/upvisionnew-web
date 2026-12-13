@@ -475,3 +475,5 @@ a.upv-dproof:hover{text-decoration-color:#EC1B35}a.upv-dproof svg{flex:none;widt
 .upv-form-light .upv-form .upv-thanks .upv-thanks-b:hover,.upv-form-light .upv-form .upv-thanks .upv-thanks-b:focus{background:#F5F5F5;border-color:#BDBDBD;color:#161616}
 .upv-thanks.upv-thanks-s{flex-direction:row;align-items:center;gap:16px;padding:0}.upv-thanks-s .upv-thanks-ic{width:44px;height:44px}.upv-thanks-s .upv-thanks-ic svg{width:22px;height:22px}
 .upv-form .upv-thanks.upv-thanks-s .upv-thanks-t{font-size:18px;line-height:1.4}
+
+.upvf-bot div a,.upvf-bot .upvf-cookie{display:inline-flex;align-items:center;min-height:24px}

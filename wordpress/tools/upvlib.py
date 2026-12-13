@@ -237,7 +237,7 @@ def contact_row(ic,label,value,href,wrap=False):
     return f'<a class="upv-crow" href="{href}"{ext}><span class="upv-crow-ic">{icon(ic)}</span><span class="upv-crow-t"><span class="upv-crow-l">{label}</span><span class="upv-crow-v{" upv-wrap" if wrap else ""}">{value}</span></span></a>'
 GOALS=["Viac predajov z e-shopu","Viac dopytov","Silnejšia značka","Nový web","Kompletný marketing na kľúč","Iné"]
 def lead_form(variant="full",submit="Odoslať správu",form_type="contact",note=None):
-    f=[f'<form class="upv-form" method="post" novalidate><input type="hidden" name="formType" value="{form_type}"><input type="text" name="fax" class="upv-hp" tabindex="-1" autocomplete="off" aria-hidden="true">',
+    f=[f'<form class="upv-form" method="post" novalidate><input type="hidden" name="formType" value="{form_type}"><input type="text" name="fax" class="upv-hp" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Toto pole nevypĺňajte">',
        ('<h2 class="upv-span upv-form-h">Čo vás na marketingu dnes najviac trápi?</h2>' if variant=="contact" else ""),
        '<label><span class="upv-lbl">Meno</span><input required name="name" autocomplete="name" type="text"></label>',
        '<label><span class="upv-lbl">E-mail</span><input required type="email" name="email" autocomplete="email"></label>',
@@ -375,7 +375,7 @@ def quote_block(keys,summary=True):
 def SC(code,title=None):
     return el("widget",{"shortcode":code,"_title":title or code},w="shortcode")
 def newsletter_banner():
-    form=('<form class="upv-form upv-nl" method="post" novalidate><input type="hidden" name="formType" value="newsletter"><input type="text" name="fax" class="upv-hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
+    form=('<form class="upv-form upv-nl" method="post" novalidate><input type="hidden" name="formType" value="newsletter"><input type="text" name="fax" class="upv-hp" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Toto pole nevypĺňajte">'
           '<div class="upv-nl-row"><input required type="email" name="email" autocomplete="email" aria-label="E-mail" placeholder="E-mail"><button type="submit">Odoberať tipy</button></div>'
           '<label class="upv-consent"><input type="checkbox" required name="newsletterConsent"><span><a href="/informacna-povinnost-gdpr" target="_blank">Súhlasím so spracovaním e-mailu na zasielanie newslettera.</a></span></label>'
           '<p class="upv-msg" role="status" style="margin:0"></p></form>')

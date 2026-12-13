@@ -25,7 +25,7 @@ function upv_job_facts(int $id): array {
 function upv_job_form(string $position = ''): string {
     return '<div class="upv-form-light upv-job-form"><form class="upv-form" method="post" novalidate>'
         . '<input type="hidden" name="formType" value="career"><input type="hidden" name="position" value="' . esc_attr($position) . '">'
-        . '<input type="text" name="fax" class="upv-hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
+        . '<input type="text" name="fax" class="upv-hp" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Toto pole nevypĺňajte">'
         . '<label><span class="upv-lbl">Meno</span><input required name="name" autocomplete="name" type="text"></label>'
         . '<label><span class="upv-lbl">E-mail</span><input required type="email" name="email" autocomplete="email"></label>'
         . '<label><span class="upv-lbl">Telefón</span><input type="tel" name="phone" autocomplete="tel"></label>'

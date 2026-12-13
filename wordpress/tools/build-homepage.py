@@ -28,7 +28,7 @@ trust=con([grid([clutch,google],2,2,1)],w=None,extra={"_flex_size":"grow","flex_
 stats=[("fas fa-chart-line","1 166 %","priemerný mesačný ROAS pre e-shop Annemarie Börlind"),("fas fa-inbox","190+","dopytov mesačne pre Markízy"),
        ("fas fa-shopping-cart","440 %","nárast nákupov z PPC pre X-BIONIC"),("fas fa-users","1 136 834","celkový dosah 12 videí")]
 stat_cards=[glow_panel([IB(i,v,l,"dark",ts=36,tw="700",stacked=True,isz=20,cls="upv-count upv-stat",tm=36,
-                            extra={"icon_space":px(24),"title_bottom_space":px(8),"title_typography_font_size_tablet":px(48),"title_typography_line_height":px(1.1,"em")})],
+                            extra={"title_size":"div","icon_space":px(24),"title_bottom_space":px(8),"title_typography_font_size_tablet":px(48),"title_typography_line_height":px(1.1,"em")})],
                        pad=box(32),pad_m=box(24)) for i,v,l in stats]
 logos=[("Deutsche Telekom","05"),("Finanzpartner reality","08"),("SLNCO","25"),("Syngenta","29"),("Schweppes","19"),
  ("Annemarie Börlind","01"),("Bauer","02"),("Henima","03"),("Komparz.tv","06"),("Digfin","07"),("Gepard","09"),("Grand Castle","10"),
@@ -165,7 +165,7 @@ pc=[con([H(f"{i+1:02d}",tag="span",size=14,m=14,weight="600",lh=1.7,color=RED,ex
          T(f'<p><strong style="color:#FAFAFA;font-weight:600">{l}</strong> {t}</p>',color=MFG_D,size=16,extra={"_flex_size":"grow"})],d="row",d_m="row",g=16,bg="rgba(38,38,38,0.5)",pad=box(16),cls="upv-pt",
          extra={"flex_wrap":"nowrap","flex_wrap_tablet":"nowrap","flex_wrap_mobile":"nowrap"}) for i,(l,t) in enumerate(pts)]
 FORM='''<form class="upv-form" method="post" novalidate>
-<input type="hidden" name="formType" value="audit"><input type="text" name="fax" class="upv-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="formType" value="audit"><input type="text" name="fax" class="upv-hp" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Toto pole nevypĺňajte">
 <label><span class="upv-lbl">Meno</span><input required name="name" autocomplete="name" type="text"></label>
 <label><span class="upv-lbl">E-mail</span><input required type="email" name="email" autocomplete="email"></label>
 <label><span class="upv-lbl">Telefón</span><input type="tel" name="phone" autocomplete="tel"></label>

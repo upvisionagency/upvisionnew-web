@@ -174,3 +174,4 @@ $$('.upv-form').forEach(function(f){
 });
 });
 })();
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.upv-hp').forEach(function(i){i.setAttribute('aria-label','Toto pole nevypĺňajte');});});
