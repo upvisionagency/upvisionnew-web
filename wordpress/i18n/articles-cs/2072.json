@@ -10,7 +10,7 @@
 "seg": [
 "Pokud vás zajímá výkonnostní marketing, pravděpodobně jste si všimli, že Google Analytics 4 brzy úplně nahradí Universal Analytics. GA4 přináší mnoho změn, včetně nového způsobu sběru dat a analýz. Vysvětlíme, jak se Analytics vyvinul, aby vyhověl potřebám online světa, ze kterého cookies pomalu mizí.",
 "Google Analytics 4 využívá strojové učení",
-"V <a href=\"/en/services/ppc-advertising/\">online marketingu</a> se do popředí dostává ochrana soukromí a identifikace potenciálních zákazníků je čím dál těžší. Google plánuje ve svých prohlížečích <strong>postupně ukončit cookies třetích stran</strong>.",
+"V <a href=\"/cs/sluzby/ppc-reklama/\">online marketingu</a> se do popředí dostává ochrana soukromí a identifikace potenciálních zákazníků je čím dál těžší. Google plánuje ve svých prohlížečích <strong>postupně ukončit cookies třetích stran</strong>.",
 "GA4 se zaměřuje na ochranu soukromí, a proto méně spoléhá na data z cookies a <strong>víc na strojové učení</strong>.",
 "Jak GA4 nahrazuje ztracená data z cookies?",
 "Mezery v datech, které může způsobit odstranění cookies, by měly vyplnit měřitelné hodnoty <strong>vygenerované algoritmy</strong>. GA4 nepřiřazuje data konkrétnímu uživateli.",
@@ -19,7 +19,7 @@
 "Měření v GA4",
 "Google Analytics 4 používá pro měření úplně novou strukturu dat. Ve srovnání se svým předchůdcem, Universal Analytics, zaznamenává data podle jiných parametrů. Tato metoda je založená na strojovém učení a Google ji nazývá <strong>modelování konverzí</strong>.",
 "Nové metriky v GA4",
-"Universal Analytics nabízí mnoho metrik pro <a href=\"/en/services/analytics/\">vyhodnocování kampaní</a> a měření návštěvnosti, například zobrazení stránek, čas na stránce a další. V novém GA4 byly některé metriky nahrazeny nebo vylepšeny a jiné úplně zmizely. Toto jsou některé z nových metrik v GA4:",
+"Universal Analytics nabízí mnoho metrik pro <a href=\"/cs/sluzby/analytika/\">vyhodnocování kampaní</a> a měření návštěvnosti, například zobrazení stránek, čas na stránce a další. V novém GA4 byly některé metriky nahrazeny nebo vylepšeny a jiné úplně zmizely. Toto jsou některé z nových metrik v GA4:",
 "<strong>aktivní uživatelé,</strong>",
 "<strong>zobrazení,</strong>",
 "<strong>konverzní události,</strong>",

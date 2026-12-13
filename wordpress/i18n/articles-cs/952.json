@@ -34,7 +34,7 @@
 "První část práce máme za sebou, smlouva je podepsaná a máme přehled o projektu. Víme, co klient chce a potřebuje – známe očekávání <strong>klienta</strong> i cíl <strong>projektu</strong>.",
 "<strong>Co obnáší tvorba designu?</strong> Někdy začínáme od nuly a tvoříme <strong>novou</strong> značku, jindy děláme rebranding nebo zachováme stávající identitu. Design webu navazuje na wireframe.",
 "Jakmile klient design schválí, začínáme programovat – nejdřív „frontend“, který tvoří vizuální část. Po něm následuje „backend“, který tvoří funkční část na pozadí, propojuje databáze…",
-"Weby tvoříme tak, aby byly přehledné, jednoduché, uživatelsky přívětivé a samozřejmě <a href=\"/en/how-to-build-a-website-that-generates-clients/\">postavené tak, aby podporovaly prodej.</a>",
+"Weby tvoříme tak, aby byly přehledné, jednoduché, uživatelsky přívětivé a samozřejmě <a href=\"/cs/jak-vybudovat-web-ktery-prinasi-klienty/\">postavené tak, aby podporovaly prodej.</a>",
 "Po vývoji testujeme, testujeme, testujeme… A pomáhají nám nejen „testeři“, ale i nástroje Googlu, například:",
 "<strong>Test</strong> rychlosti stránky -&gt; <a href=\"https://pagespeed.web.dev/\" target=\"_blank\" rel=\"noopener noreferrer\">PageSpeed Insights,</a> který hodnotí rychlost a načítání stránky,",
 "<strong>Test</strong> responzivity -&gt; test optimalizace pro mobily, který hodnotí, nakolik je stránka vhodná pro mobilní zařízení.",
@@ -51,7 +51,7 @@
 "„Kolik stojí auto?“ To je pro nás ekvivalent otázky: kolik stojí web? Cenu ovlivňuje i design, příprava na další rozvoj projektu, rozsah doplňkových služeb, jako je SEO…",
 "Stručně řečeno, i když kupujeme auto, máme stanovený rozpočet. Když kupujeme auto, víme, co od něj čekat. A právě tato očekávání s klientem definujeme při nastavení a plánování projektu a rozpočtu.",
 "Naše weby tvoří tým lidí, kteří jsou ve svých oborech špičkou. Web za 100 € postavit neumíme, ale umíme s klientem nastavit rozpočet tak, aby byly obě strany spokojené a společně dosáhly požadovaného výsledku – skvělého webu, který plní svůj účel.",
-"<a href=\"/en/services/websites-and-eshops/\">Mám zájem o web pro svou firmu – poptávka</a>",
+"<a href=\"/cs/sluzby/weby-a-eshopy/\">Mám zájem o web pro svou firmu – poptávka</a>",
 "@alt:Jak vzniká web – myšlenková mapa",
 "@alt:Jak vzniká web – analytika",
 "@alt:Jak vzniká web – SSL"

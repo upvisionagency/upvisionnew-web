@@ -8,10 +8,10 @@
 "seo_desc": "IT pojmy vysvětlené pro majitele webů: API, HTML, CMS, DMP, ERP, iframe, responzivita, opt-in, opt-out a open source.",
 "focuskw": "IT slovník",
 "seg": [
-"<em>Vítejte ve třetí části „Slovníku digitálních pojmů“ od UPVISION. Pokud je to první článek ze série, který jste otevřeli, doporučujeme přečíst si <a href=\"/en/digital-marketing-glossary-part-1/\">první</a> a <a href=\"/en/digital-glossary-design/\">druhou část</a></em>, abyste nepřišli o souvislosti. V nich jsme probrali digitální pojmy ze světa výkonnostního marketingu a designu.",
+"<em>Vítejte ve třetí části „Slovníku digitálních pojmů“ od UPVISION. Pokud je to první článek ze série, který jste otevřeli, doporučujeme přečíst si <a href=\"/cs/slovnik-digitalnich-pojmu/\">první</a> a <a href=\"/cs/slovnik-digitalnich-pojmu-design/\">druhou část</a></em>, abyste nepřišli o souvislosti. V nich jsme probrali digitální pojmy ze světa výkonnostního marketingu a designu.",
 "V dnešním článku se podíváme na důležité pojmy z IT, které vám pomohou domluvit se s vývojářem vašeho nového webu nebo aplikace. Věříme, že znalost těchto pojmů vám usnadní celý proces, jak získat web, jaký chcete.",
 "API",
-"API, zkratka z Application Programming Interface, je <strong>rozhraní pro</strong> <a href=\"/en/services/websites-and-eshops/\">programování aplikací</a>: kompletní sada funkcí, procedur, knihoven a protokolů, které vývojáři používají při tvorbě aplikací. Jednotlivá API rozšiřují funkčnost webu a automatizují určité procesy.",
+"API, zkratka z Application Programming Interface, je <strong>rozhraní pro</strong> <a href=\"/cs/sluzby/weby-a-eshopy/\">programování aplikací</a>: kompletní sada funkcí, procedur, knihoven a protokolů, které vývojáři používají při tvorbě aplikací. Jednotlivá API rozšiřují funkčnost webu a automatizují určité procesy.",
 "Účelem API je umožnit komunikaci a výměnu informací mezi dvěma aplikacemi, díky čemuž může vývojář použít už naprogramovaná řešení (určité vrstvy kódu) a začlenit je do vlastního webu nebo softwaru.",
 "<strong>Praktickými příklady jsou:</strong>",
 "Zobrazení polohy vaší firmy přes Google Mapy přímo na webu",
@@ -42,6 +42,6 @@
 "Open source",
 "V podstatě <strong>jakákoli informace dostupná široké veřejnosti, pod podmínkou</strong>, že zůstane zachována možnost ji volně šířit.",
 "Úzce souvisí pojem open-source software: volně šiřitelný software, jehož zdrojový kód je dostupný pod licencí, která umožňuje ho studovat, měnit a vylepšovat a dál šířit v původní nebo upravené podobě. Myšlenkou je, že kdokoli na světě se může podílet na jeho změnách nebo ho jen studovat, přidat vlastní nápad a posunout ho dál.",
-"<em>Doufáme, že svůj web dovedete do úspěšného konce, a pokud budete potřebovat pomoc, náš tým IT specialistů se vašeho projektu rád ujme. Velká část naší práce se zaměřuje na profesionální IT služby a vývoj; máme za sebou mnoho zajímavých projektů a rádi se <a href=\"/en/contact/\">staneme i vaším IT partnerem.</a></em>"
+"<em>Doufáme, že svůj web dovedete do úspěšného konce, a pokud budete potřebovat pomoc, náš tým IT specialistů se vašeho projektu rád ujme. Velká část naší práce se zaměřuje na profesionální IT služby a vývoj; máme za sebou mnoho zajímavých projektů a rádi se <a href=\"/cs/kontakt/\">staneme i vaším IT partnerem.</a></em>"
 ]
 }

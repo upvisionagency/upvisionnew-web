@@ -11,7 +11,7 @@
 "Ochrana webu je důležitá a v neposlední řadě zvyšuje jeho důvěryhodnost a funkčnost. Protože je WordPress nejoblíbenějším redakčním systémem, láká útočníky, kteří v platformě hledají zranitelnosti. Projdeme několik kroků, které vám pomohou chránit web před kybernetickými útoky a dalšími hrozbami.",
 "Jak ochrana webu zvyšuje bezpečnost nejen u webů na WordPressu",
 "Pravidelné aktualizace",
-"V administraci pravidelně kontrolujte, zda máte aktuální verzi WordPressu. Aktualizace, které WordPress pravidelně vydává, <strong>zvyšují bezpečnost</strong> a chrání váš web. Pravidelné <a href=\"/en/services/websites-and-eshops/\">aktualizace webu</a> jsou dnes nezbytností.",
+"V administraci pravidelně kontrolujte, zda máte aktuální verzi WordPressu. Aktualizace, které WordPress pravidelně vydává, <strong>zvyšují bezpečnost</strong> a chrání váš web. Pravidelné <a href=\"/cs/sluzby/weby-a-eshopy/\">aktualizace webu</a> jsou dnes nezbytností.",
 "Aktualizace také opravují „chyby“, které by mohly snížit bezpečnost nebo zanechat „díru v kódu“.",
 "Bezpečné uživatelské jméno",
 "Nejčastější chybou uživatelů webů (zejména na WordPressu) je používání uživatelských jmen jako <strong>„admin“, kontaktní e-mail uvedený na webu a podobně. </strong>Zvolte jméno, které nejde uhodnout, a zkombinujte ho se silným heslem.",
@@ -61,7 +61,7 @@
 "Oddělené administrátorské role",
 "Každý člen týmu by měl mít přístup jen k datům, která potřebuje ke své práci. Tím se zajistí lepší ochrana informací.",
 "Na ochraně webu záleží",
-"Na ochraně webu záleží. Uplatněte tyto účinné kroky a tipy: zlepší bezpečnost vašeho webu a sníží riziko, že bude vyřazen z provozu. Zaveďte je na svém webu co nejdřív, abyste předešli zneužití dat, spamu a virům. <a href=\"/en/services/websites-and-eshops/\">Správa webu</a> s důrazem na ochranu je nezbytností.",
+"Na ochraně webu záleží. Uplatněte tyto účinné kroky a tipy: zlepší bezpečnost vašeho webu a sníží riziko, že bude vyřazen z provozu. Zaveďte je na svém webu co nejdřív, abyste předešli zneužití dat, spamu a virům. <a href=\"/cs/sluzby/weby-a-eshopy/\">Správa webu</a> s důrazem na ochranu je nezbytností.",
 "@alt:Ochrana je důležitá, pokud obsah webu spravujete ve WordPressu."
 ]
 }

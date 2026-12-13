@@ -8,7 +8,7 @@
 "seo_desc": "Co je Google Consent Mode V2, jak fungují jeho čtyři parametry a signály souhlasu a čím se liší od V1. Nezbytný pro remarketing a publika.",
 "focuskw": "Google Consent Mode V2",
 "seg": [
-"Google Consent Mode V2 je pokročilý nástroj, který majitelům webů a aplikací umožňuje řídit fungování reklamních a analytických služeb Googlu podle souhlasu uživatelů, v souladu s aktuálními předpisy o ochraně údajů. Tato verze přináší nové signály souhlasu a přepracované schéma předávání stavů souhlasu. V roce 2024 se stává nezbytností pro každého, kdo sbírá data pro tvorbu publik nebo remarketing, a je tak důležitou součástí <a href=\"/en/services/ppc-advertising/\">moderní digitální strategie.</a>",
+"Google Consent Mode V2 je pokročilý nástroj, který majitelům webů a aplikací umožňuje řídit fungování reklamních a analytických služeb Googlu podle souhlasu uživatelů, v souladu s aktuálními předpisy o ochraně údajů. Tato verze přináší nové signály souhlasu a přepracované schéma předávání stavů souhlasu. V roce 2024 se stává nezbytností pro každého, kdo sbírá data pro tvorbu publik nebo remarketing, a je tak důležitou součástí <a href=\"/cs/sluzby/ppc-reklama/\">moderní digitální strategie.</a>",
 "V tomto článku se podrobně podíváme, jak Google Consent Mode V2 funguje, zdůrazníme jeho hlavní novinky a porovnáme ho s původní verzí.",
 "CO JE GOOGLE CONSENT MODE V2?",
 "Google Consent Mode V2 je propracovaný nástroj, který Google vyvinul pro řízení svých reklamních a analytických služeb v souladu s požadavky na souhlas uživatelů. Tento režim umožňuje sledovat základní interakce uživatelů bez ohrožení jejich soukromí, i když uživatelé nedají úplný souhlas. K zachování funkčnosti služeb využívá prediktivní modelování.",

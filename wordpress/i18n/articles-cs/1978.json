@@ -25,7 +25,7 @@
 "5. Chraňte notebook pravidelnými aktualizacemi",
 "Ochranou notebooků a počítačů se pravidelně zabývají i poskytovatelé operačních systémů. Pravidelné aktualizace mají zvýšit ochranu před novými viry a kybernetickými hrozbami. Pokud je pro váš operační systém k dispozici aktualizace, spusťte ji co nejdříve. Čas od času můžete <strong>aktualizace zkontrolovat v nastavení</strong> počítače nebo notebooku. Po dokončení všech aktualizací nezapomeňte zařízení restartovat.",
 "6. Používejte VPN",
-"Virtuální privátní síť (VPN) je skvělý způsob, jak <a href=\"/en/services/websites-and-eshops/\">zvýšit bezpečnost</a> při prohlížení internetu. S VPN je veškerý váš internetový provoz šifrovaný a směrovaný přes jiné místo. Tím se <strong>skryje vaše IP adresa</strong> a poskytovatel internetu už nemůže sledovat, co děláte online.",
+"Virtuální privátní síť (VPN) je skvělý způsob, jak <a href=\"/cs/sluzby/weby-a-eshopy/\">zvýšit bezpečnost</a> při prohlížení internetu. S VPN je veškerý váš internetový provoz šifrovaný a směrovaný přes jiné místo. Tím se <strong>skryje vaše IP adresa</strong> a poskytovatel internetu už nemůže sledovat, co děláte online.",
 "7. Zakryjte webkameru",
 "Hackeři zneužívají webkamery k přístupu k vašim osobním údajům a citlivým rozhovorům. Tato data a záznamy mohou dál zneužít nebo je útočník použije k vydírání. Nepříjemným útokům předejdete, když webkameru zakryjete speciální <strong>nálepkou, krytkou nebo clonkou</strong>.",
 "8. Chraňte počítač firewallem",
@@ -34,7 +34,7 @@
 "Aby bylo zařízení co nejbezpečnější, nestahujte aplikace z neoficiálních obchodů. Často obsahují pirátské aplikace, přes které útočníci šíří škodlivý kód. Aplikace proto kupujte a stahujte jen z <strong>oficiálních, ověřených obchodů</strong>.",
 "10. Oddělte administrátorské role",
 "Správně nastavená ochrana počítače zahrnuje i <strong>lepší ochranu informací</strong>. Pokud jeden počítač používá více lidí, doporučujeme nastavit oddělené administrátorské role. Každý uživatel nebo člen týmu bude mít přístup jen k datům, která opravdu potřebuje. Tím se chrání citlivé informace jednotlivých uživatelů.",
-"Líbily se vám tyto tipy? Přečtěte si i náš článek o <a href=\"/en/how-to-secure-a-website/\">zabezpečení webu</a>. V agentuře UPVISION se zaměřujeme na tvorbu a správu webů a na digitální marketing, včetně online marketingu v souladu s ochranou soukromí.",
+"Líbily se vám tyto tipy? Přečtěte si i náš článek o <a href=\"/cs/jak-zabezpecit-web/\">zabezpečení webu</a>. V agentuře UPVISION se zaměřujeme na tvorbu a správu webů a na digitální marketing, včetně online marketingu v souladu s ochranou soukromí.",
 "@alt:ochrana notebooku heslem",
 "@alt:ochrana notebooku pomocí VPN",
 "@alt:ochrana notebooku před kybernetickými útoky"
