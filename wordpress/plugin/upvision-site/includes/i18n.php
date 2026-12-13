@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) exit;
 function upv_lang(): string {
     if (!empty($GLOBALS['upv_lang_override'])) return $GLOBALS['upv_lang_override'];
     $w = apply_filters('wpml_current_language', null);
-    if (is_string($w) && $w !== '' && $w !== 'all') return $w;
+    if (is_string($w) && $w !== '' && $w !== 'all') return strtok($w, '-_');  // WPML may store English as en-us
     $uri = (string) ($_SERVER['REQUEST_URI'] ?? '');
     $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
     return (preg_match('#^/en(/|$|\?)#', $uri) || str_contains($host, 'upvision.digital')) ? 'en' : 'sk';

@@ -13,6 +13,14 @@ if (!defined('ABSPATH')) exit;
 const UPV_TR_TYPES = ['page', 'post', 'upv_referencia', 'upv_video', 'upv_kariera', 'elementor-hf'];
 const UPV_TR_TAX = ['category', 'post_tag'];
 
+/** WPML's stored code for a short code: 'en' may be kept as 'en-us'. */
+function upv_wpml_code(string $lang): string {
+    $all = (array) apply_filters('wpml_active_languages', null, 'skip_missing=0');
+    if (isset($all[$lang])) return $lang;
+    foreach (array_keys($all) as $c) if (str_starts_with($c, $lang . '-')) return $c;
+    return $lang;
+}
+
 function upv_tr_lookup(int $id, string $type, string $lang): int {
     return (int) apply_filters('wpml_object_id', $id, $type, false, $lang);
 }
@@ -69,7 +77,7 @@ add_action('rest_api_init', function () {
 
     register_rest_route('upv/v1', '/translate', ['methods' => 'GET', 'permission_callback' => $perm, 'callback' => function (WP_REST_Request $r) {
         $type = sanitize_key($r->get_param('type') ?: 'page');
-        $lang = sanitize_key($r->get_param('lang') ?: 'en');
+        $lang = upv_wpml_code(sanitize_key($r->get_param('lang') ?: 'en'));
         $def = apply_filters('wpml_default_language', 'sk');
         do_action('wpml_switch_language', $def);
         $ids = get_posts(['post_type' => $type, 'post_status' => ['publish', 'draft', 'private'], 'numberposts' => -1, 'fields' => 'ids', 'suppress_filters' => false]);
@@ -87,7 +95,7 @@ add_action('rest_api_init', function () {
     register_rest_route('upv/v1', '/translate-term', ['methods' => 'POST', 'permission_callback' => $perm, 'callback' => function (WP_REST_Request $r) {
         $src = (int) $r->get_param('source');
         $tax = sanitize_key($r->get_param('taxonomy') ?: 'category');
-        $lang = sanitize_key($r->get_param('lang') ?: 'en');
+        $lang = upv_wpml_code(sanitize_key($r->get_param('lang') ?: 'en'));
         $term = get_term($src, $tax);
         if (!$term || is_wp_error($term)) return new WP_Error('bad_source', 'Unknown term', ['status' => 400]);
         $args = ['slug' => sanitize_title($r->get_param('slug') ?: $r->get_param('name')), 'description' => (string) $r->get_param('description')];
@@ -110,7 +118,7 @@ add_action('rest_api_init', function () {
 function upv_translate_item(WP_REST_Request $r) {
     @set_time_limit(120);
     $src = (int) $r->get_param('source');
-    $lang = sanitize_key($r->get_param('lang') ?: 'en');
+    $lang = upv_wpml_code(sanitize_key($r->get_param('lang') ?: 'en'));
     $sp = get_post($src);
     if (!$sp) return new WP_Error('bad_source', 'Unknown source post', ['status' => 400]);
     $type = $sp->post_type;
