@@ -1,8 +1,9 @@
 // Run in a wp-admin tab of the test site (needs window.__arts from the posts REST export and the raw GitHub base).
-// __pushArt(id) applies wordpress/i18n/articles/<id>.json to the Slovak post and saves the English translation.
-window.__pushArt = async function (id, RAW) {
+// __pushArt(id, RAW, lang) applies wordpress/i18n/articles[-<lang>]/<id>.json to the Slovak post and saves the translation
+// (lang 'en' reads i18n/articles/, other languages i18n/articles-<lang>/).
+window.__pushArt = async function (id, RAW, lang = 'en') {
   const H = { 'X-WP-Nonce': wpApiSettings.nonce, 'Content-Type': 'application/json' };
-  const en = await fetch(RAW + 'i18n/articles/' + id + '.json').then(r => { if (!r.ok) throw new Error('no file ' + id); return r.json(); });
+  const en = await fetch(RAW + 'i18n/articles' + (lang === 'en' ? '' : '-' + lang) + '/' + id + '.json').then(r => { if (!r.ok) throw new Error('no file ' + id); return r.json(); });
   const sk = window.__arts.find(a => a.id === id);
   const d = new DOMParser().parseFromString('<body>' + sk.content + '</body>', 'text/html');
   const sel = 'p,h1,h2,h3,h4,h5,h6,li,td,th,figcaption,dt,dd';
@@ -14,7 +15,7 @@ window.__pushArt = async function (id, RAW) {
   let html = d.body.innerHTML;
   html = html.replace(/("alt":")([^"]*)(")/g, (m, a, b, c) => m); // block comment attrs stay valid JSON
   const cats = (await fetch('/wp-json/wp/v2/posts/' + id + '?_fields=categories,tags', { headers: H }).then(r => r.json()));
-  const body = { source: id, lang: 'en', title: en.title, slug: en.slug, excerpt: en.excerpt, content: html,
+  const body = { source: id, lang, title: en.title, slug: en.slug, excerpt: en.excerpt, content: html,
     seo: { title: en.seo_title, desc: en.seo_desc, focuskw: en.focuskw }, terms: { category: cats.categories || [], post_tag: cats.tags || [] } };
   const r = await fetch('/wp-json/upv/v1/translate', { method: 'POST', headers: H, body: JSON.stringify(body) });
   const j = await r.json();
