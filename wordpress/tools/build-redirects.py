@@ -23,39 +23,31 @@ for c in ["marketing","social-media","web-a-it"]: add(f"/category/{c}/","/tipy/"
 add("/category/case-studies/","/referencie/")
 add("^/kategoria/(.*)","/tipy/",note="regex: všetky staré kategórie článkov")
 for c in ["case-studies","ppc-reklama","socialne-siete","trendy-a-tipy","weby-a-webove-aplikacie"]: add(f"/kategoria-referencie/{c}/","/referencie/")
-# English: temporary (302) to the Slovak page until the English version exists.
-T="dočasne na SK, po spustení EN verzie zmeniť na EN adresu"
-en_pages={"":"/","contact/":"/kontakt/","careers/":"/kariera/","privacy-policy/":"/informacna-povinnost-gdpr/","cookies-2/":"/cookies/","references/":"/referencie/","blog/":"/tipy/","services/":"/sluzby/","about-us/":"/o-nas/"}
-for k,v in en_pages.items(): add("/en/"+k,v,302,T)
-en_svc={"graphic-design/":"branding/#graficky-dizajn","branding-2/":"branding/","copywriting-2/":"socialne-siete/#copywriting",
- "social-media-marketing/":"socialne-siete/","social-media-marketing/video-on-social-networks/":"video-reklamy/","social-media-marketing/social-network-management/":"socialne-siete/#sprava-socialnych-sieti",
- "social-media-marketing/advertising-campaigns-for-social-networks/":"meta-ads/","social-media-marketing/communication-strategy-on-social-networks/":"socialne-siete/",
- "seo-optimization/":"seo/","creation-of-web-pages/":"weby-a-eshopy/","creation-of-web-pages/ecommerce-and-e-shop-creation/":"weby-a-eshopy/#eshopy",
- "creation-of-web-pages/frontend-and-backend-programming/":"weby-a-eshopy/#tvorba-webovych-stranok","creation-of-web-pages/website-management/":"weby-a-eshopy/#sprava-webu",
- "creation-of-web-pages/implementation-of-gdpr-and-cookies-on-the-web/":"weby-a-eshopy/","ppc-advertising/":"ppc-reklama/","ppc-advertising/web-analytics/":"analytika/",
- "ppc-advertising/remarketing/":"ppc-reklama/","ppc-advertising/facebook-advertising/":"meta-ads/","ppc-advertising/advertising-on-instagram/":"meta-ads/",
- "ppc-advertising/google-advertising/":"google-ads/","ppc-advertising/ppc-strategy/":"ppc-reklama/","ai-solutions/":"ai-riesenia/"}
-for k,v in en_svc.items(): add("/en/service/"+k,N+v,302,T)
-add("/en/service/ppc-advertising/lead-generation-ads/","/riesenia/viac-dopytov/",302,T)
-en_ref={"google-ads-for-gepard-finance":"google-ads-pre-gepard-finance","website-for-talent-solutions-recruitment-agency":"webova-stranka-pre-personalnu-agenturu-talent-solutions",
- "website-for-the-accounting-firm-bps-group":"webova-stranka-pre-uctovnu-firmu-bps-group","we-have-mixed-up-an-experience-for-schweppes-behind-the-tma-campaign":"namiesali-sme-zazitok-pre-schweppes-behind-the-tma-campaign",
- "booking-engine-website-for-storange-sk":"rezervacny-system-webova-stranka-pre-storange-sk","creating-a-website-for-windowglass":"vytvorenie-webovej-stranky",
- "website-development-for-industrial-services":None,"website-of-the-hotel-industry-segment":"webova-stranka-segment-hotelierstvo",
- "website-for-recruitment-agency-storadis-hr":"webova-stranka-pre-personalnu-agenturu-storadis-hr","fintech-startup-website-for-mortgage-from-mobile":"webova-stranka-fintech-startup-pre-hypoteka-z-mobilu",
- "social-networks-facebook-and-instagram-for-kancelaria-ba-sk":"socialne-siete-facebook-a-instagram-pre-kancelaria-ba-sk","web-application-esignature-for-finanzpartner":"webova-aplikacia-epodpis-pre-finanzpartner",
- "presentation-website-for-digfin-fintech-platform":"prezentacny-web-pre-fintech-platformu-digfin","web-content-management-for-syngenta":"obsahova-sprava-webu-pre-syngenta",
- "website-for-devens-law-firm":"webova-stranka-pre-advokatsku-kancelariu-devens","ppc-advertising-google-ads-for-stylish-acupiercing":"ppc-reklama-google-ads-pre-stylovy-akupiercing",
- "adwords-advertising-for-aluminium-systems-manufacturer":"adwords-reklama","social-network-management-for-self-storage-warehouses":"sprava-social-media-pre-self-storage-sklady",
- "social-media-marketing-for-a-global-producer-of-plant-protection-products":"sprava-socials-pre-svetoveho-producenta-pripravkov-na-ochranu-rastlin",
- "social-media-management-facebook-and-instagram":"sprava-socialnych-sieti-facebook-a-instagram","instagram-advertising-and-social-media-management":"instagram-reklama-a-sprava-social-media",
- "online-advertising-on-social-networks-segment-glazing":"online-reklama-na-socialnych-sietach","website-development-for-lugera-croatia-effective-job-portal":"tvorba-webstranky-pre-lugera-chorvatsko-efektivny-job-portal",
- "advertising-portal-web-for-bridee-sk":"inzertny-portal-web-pre-bridee-sk","website-for-ok-mont":"webova-stranka-pre-firmu-ok-mont"}
-for k,v in en_ref.items(): add(f"/en/reference/{k}/",f"/referencia/{v}/" if v else "/referencie/",302,T+("" if v else "; SK náprotivok som nenašiel, prosím o kontrolu"))
-for k in ["social-networks-psychology-and-marketing-in-practice","google-ai-overviews-the-new-era-of-google-search","creating-a-website-based-on-wcag"]: add(f"/en/{k}/","/tipy/",302,T+"; doplním SK článok, ak ho určíte")
-for k in ["assistant-director-in-a-digital-agency","junior-social-media-manager","online-marketer-performance-specialist","graphic-designer"]: add(f"/en/job-position/{k}/","/kariera/",302,T)
-for k in ["marketing-en","social-media-en"]: add(f"/en/category/{k}/","/tipy/",302,T)
-for k in ["case-studies-en","ppc-ads","social-media","trends-and-tips","websites-and-web-apps"]: add(f"/en/reference-category/{k}/","/referencie/",302,T)
+add("/tajomstva-efektivneho-vyhladavania-ktore-pozna-malokto-2/","/tajomstva-efektivneho-vyhladavania-ktore-pozna-malokto/",note="duplicitný článok, novšia verzia na čistej adrese")
+# English: old upvision.sk/en/* addresses -> the new English version (/en/ on the new site, later www.upvision.digital).
+E="/en/services/"
+en_pages={"":"/en/","contact/":"/en/contact/","careers/":"/en/careers/","privacy-policy/":"/en/privacy-policy/","cookies-2/":"/en/cookies/","references/":"/en/references/","blog/":"/en/tips/","services/":"/en/services/","about-us/":"/en/about-us/"}
+for k,v in en_pages.items():
+    if "/en/"+k!=v: add("/en/"+k,v)
+en_svc={"graphic-design/":"branding/","branding-2/":"branding/","copywriting-2/":"social-media/",
+ "social-media-marketing/":"social-media/","social-media-marketing/video-on-social-networks/":"video-ads/","social-media-marketing/social-network-management/":"social-media/",
+ "social-media-marketing/advertising-campaigns-for-social-networks/":"meta-ads/","social-media-marketing/communication-strategy-on-social-networks/":"social-media/",
+ "seo-optimization/":"seo/","creation-of-web-pages/":"websites-and-eshops/","creation-of-web-pages/ecommerce-and-e-shop-creation/":"websites-and-eshops/",
+ "creation-of-web-pages/frontend-and-backend-programming/":"websites-and-eshops/","creation-of-web-pages/website-management/":"websites-and-eshops/",
+ "creation-of-web-pages/implementation-of-gdpr-and-cookies-on-the-web/":"websites-and-eshops/","ppc-advertising/":"ppc-advertising/","ppc-advertising/web-analytics/":"analytics/",
+ "ppc-advertising/remarketing/":"ppc-advertising/","ppc-advertising/facebook-advertising/":"meta-ads/","ppc-advertising/advertising-on-instagram/":"meta-ads/",
+ "ppc-advertising/google-advertising/":"google-ads/","ppc-advertising/ppc-strategy/":"ppc-advertising/","ai-solutions/":"ai-solutions/"}
+for k,v in en_svc.items(): add("/en/service/"+k,E+v)
+add("/en/service/ppc-advertising/lead-generation-ads/","/en/solutions/more-leads/")
+# English references keep their old slugs (/en/reference/<slug>/), only the one without a counterpart moves.
+add("/en/reference/website-development-for-industrial-services/","/en/references/",note="EN referencia na novom webe nie je")
+for k,v in {"social-networks-psychology-and-marketing-in-practice":"social-media-psychology-and-marketing-in-practice",
+ "google-ai-overviews-the-new-era-of-google-search":"google-ai-overviews-a-new-era-of-google-search",
+ "creating-a-website-based-on-wcag":"building-a-website-based-on-wcag"}.items(): add(f"/en/{k}/",f"/en/{v}/")
+for k in ["assistant-director-in-a-digital-agency","junior-social-media-manager","online-marketer-performance-specialist","graphic-designer"]: add(f"/en/job-position/{k}/","/en/careers/")
+for k in ["marketing-en","social-media-en"]: add(f"/en/category/{k}/","/en/tips/")
+for k in ["case-studies-en","ppc-ads","social-media","trends-and-tips","websites-and-web-apps"]: add(f"/en/reference-category/{k}/","/en/references/")
 for p in ("../data/redirects.csv","/mnt/project-files/wordpress/presmerovania-301.csv"):
     with open(os.path.join(HERE,p) if not p.startswith("/mnt") else p,"w",newline="",encoding="utf-8-sig") as f:
-        w=csv.writer(f,delimiter=";"); w.writerow(["Stará adresa","Nová adresa","Kód","Poznámka"]); w.writerows(R)
+        w=csv.writer(f,delimiter=";",lineterminator="\n"); w.writerow(["Stará adresa","Nová adresa","Kód","Poznámka"]); w.writerows(R)
 print(len(R),sum(1 for r in R if r[2]==301),sum(1 for r in R if r[2]==302))
