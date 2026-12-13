@@ -102,7 +102,7 @@ add_action('rest_api_init', function () {
         if (!$sitepress) return new WP_Error('no_wpml', 'WPML is not active', ['status' => 400]);
         $out = [];
         $add = array_map('sanitize_key', (array) $r->get_param('add'));
-        if ($add) {
+        if ($add && method_exists($sitepress, 'set_active_languages')) {
             $cur = array_keys((array) $sitepress->get_active_languages());
             $codes = array_values(array_unique(array_merge($cur, $add)));
             $out['activated'] = $sitepress->set_active_languages($codes);
