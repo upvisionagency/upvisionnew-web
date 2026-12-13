@@ -1,0 +1,26 @@
+{
+"id": 1711,
+"sk_slug": "facebook-coskoro-zrusi-analytics",
+"slug": "facebook-analytics-shutting-down",
+"title": "Facebook Analytics Is Shutting Down Soon",
+"excerpt": "Why Facebook is shutting down Facebook Analytics, what it was used for, and which tools replace it: Business Suite, Ads Manager and Events Manager.",
+"seo_title": "Facebook Analytics Is Shutting Down Soon",
+"seo_desc": "Facebook Analytics is shutting down: export your data by the end of June. Why it failed, why it ends now and which tools replace it.",
+"focuskw": "facebook analytics",
+"seg": [
+"Facebook Analytics is used by advertisers and developers who want to keep <strong>access to their current data. They will have to export all their analytics to their computer by the end of June. </strong>Until then, Analytics will remain accessible. You'll be able to reach reports and statistics without problems and export charts and tables. As a replacement, Facebook offers alternative tools that will partly take over this function: Facebook Business Suite, Ads Manager and Events Manager.",
+"What is Facebook Analytics?",
+"Facebook launched FB Analytics in December 2017 with the aim of imitating Google Analytics, hoping it would become a unified cross-device measurement solution, but the service was never widely adopted.",
+"Its basic purpose was to connect Facebook page data with Facebook Pixel data to show the full conversion path between what happens on Facebook and Instagram – for example, a comment on a post, a possible in-app purchase and so on.",
+"Users could also create funnels, cohorts, overlap charts and other visualisations of the available data, giving them various views of how people interact across platforms tied to their interactions on Facebook and Instagram.",
+"Why wasn't Facebook Analytics successful?",
+"The problem was that very few people used FB Analytics, because it wasn't as useful as expected. Most developers today prefer more robust product analytics tools, such as Amplitude or Mixpanel.",
+"So FB Analytics was generally used for readily available information, such as users' age or gender.",
+"<strong>Why is Facebook Analytics being shut down now?</strong>",
+"The end of FB Analytics is a response to steps Facebook is taking as a company. It's due to the privacy changes that came with Apple's iOS 14 update. For Facebook, shutting down Analytics is an easier choice than adapting the tool to the new data protection rules.",
+"In early March 2020, <a href=\"https://www.adexchanger.com/social-media/apples-ios-14-is-causing-major-changes-to-how-facebook-does-measurement/\" target=\"_blank\" rel=\"noopener noreferrer\">ad buyers were also informed of Facebook's plans</a> to discontinue store visits, lift studies and custom audiences for store visits, and these changes recently took effect on 1 April 2021.",
+"Although the shutdown of FB Analytics won't cause much of a stir on its own, retiring the tool is proof that the ongoing macro-level privacy changes that hastened its end are, and will remain, in play.",
+"Many users won't miss FB Analytics, but there will still be people who miss this option. <strong><em>Our digital agency provides full <a href=\"/en/services/social-media/\">Facebook management</a> and management of other social networks, including analytics and statistics. Get in touch if you have any questions or are interested in having us manage your Facebook. </em></strong>",
+"@alt:company facebook profile management upvision"
+]
+}
