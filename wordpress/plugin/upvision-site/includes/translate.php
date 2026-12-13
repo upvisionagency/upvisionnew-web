@@ -188,3 +188,35 @@ function upv_translate_item(WP_REST_Request $r) {
     clean_post_cache($id);
     return ['id' => $id, 'created' => !$existing, 'link' => get_permalink($id)];
 }
+
+/* Language links for the current page: hreflang in <head> and the header switcher (SK/EN; languages without a site yet are hidden). */
+function upv_lang_urls(): array {
+    $out = [];
+    foreach ((array) apply_filters('wpml_active_languages', null, 'skip_missing=1') as $code => $l) {
+        if (!empty($l['url'])) $out[strtok((string) $code, '-_')] = $l['url'];
+    }
+    return $out;
+}
+add_filter('wpml_hreflangs', '__return_empty_array');
+add_action('wp_head', function () {
+    if (is_admin() || is_404() || is_search()) return;
+    $urls = upv_lang_urls();
+    if (count($urls) < 2) return;
+    foreach ($urls as $code => $u) echo '<link rel="alternate" hreflang="' . esc_attr($code) . '" href="' . esc_url($u) . '">' . "\n";
+    $def = strtok((string) apply_filters('wpml_default_language', 'sk'), '-_');
+    if (isset($urls[$def])) echo '<link rel="alternate" hreflang="x-default" href="' . esc_url($urls[$def]) . '">' . "\n";
+}, 2);
+add_action('wp_footer', function () {
+    if (is_admin()) return;
+    $all = (array) apply_filters('wpml_active_languages', null, 'skip_missing=0');
+    if (!$all) return;
+    $urls = [];
+    foreach ($all as $code => $l) $urls[strtoupper(strtok((string) $code, '-_'))] = $l['url'] ?? '';
+    $cur = strtoupper(upv_lang());
+    ?><script>(function(){var u=<?php echo wp_json_encode($urls, JSON_UNESCAPED_SLASHES); ?>,c=<?php echo wp_json_encode($cur); ?>;
+document.querySelectorAll('.upvh [data-lang]').forEach(function(el){var l=el.getAttribute('data-lang');if(!u[l]){(el.tagName==='A'?el:el).style.display='none';return}
+ if(el.tagName==='A'){el.setAttribute('href',u[l]);el.setAttribute('hreflang',l.toLowerCase());var ck=el.querySelector('.lucide-check');if(l===c&&!ck){var s=document.querySelector('.upvh-lm .lucide-check');if(s)el.appendChild(s.cloneNode(true))}else if(l!==c&&ck)ck.remove()}
+ else{el.setAttribute('aria-pressed',l===c?'true':'false');el.addEventListener('click',function(){if(l!==c)location.href=u[l]})}});
+var r=document.querySelector('.upvh-lrow');if(r)r.style.gridTemplateColumns='repeat('+Object.keys(u).length+',1fr)';
+document.querySelectorAll('.upvh-lang>button').forEach(function(b){b.firstChild.nodeValue=c;b.setAttribute('aria-label',(c==='SK'?'Jazyk: ':'Language: ')+c)});})();</script><?php
+}, 99);
