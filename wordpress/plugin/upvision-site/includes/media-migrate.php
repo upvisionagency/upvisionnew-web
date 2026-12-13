@@ -9,7 +9,8 @@ if (!defined('ABSPATH')) exit;
 
 function upv_lovable_urls(): array {
     global $wpdb;
-    $rows = $wpdb->get_col("SELECT meta_value FROM {$wpdb->postmeta} WHERE meta_value LIKE '%lovable.app%'");
+    // Only places a visitor sees: page/template layouts and fields of non-attachment posts (attachments keep their source address as a note).
+    $rows = $wpdb->get_col("SELECT m.meta_value FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE p.post_type <> 'attachment' AND m.meta_key NOT LIKE '\\_upv\\_src%' AND m.meta_key NOT LIKE '\\_upv\\_source%' AND m.meta_value LIKE '%lovable.app%'");
     $rows = array_merge($rows, $wpdb->get_col("SELECT post_content FROM {$wpdb->posts} WHERE post_content LIKE '%lovable.app%' AND post_status IN ('publish','private','draft')"));
     $urls = [];
     foreach ($rows as $v) {
@@ -37,7 +38,10 @@ function upv_replace_everywhere(string $from, string $to): int {
 }
 add_action('rest_api_init', function () {
     $perm = fn() => current_user_can('manage_options');
-    register_rest_route('upv/v1', '/lovable-media', ['methods' => 'GET', 'permission_callback' => $perm, 'callback' => fn() => upv_lovable_urls()]);
+    register_rest_route('upv/v1', '/lovable-media', ['methods' => 'GET', 'permission_callback' => $perm, 'callback' => function () {
+        global $wpdb;
+        return ['urls' => upv_lovable_urls(), 'keys' => $wpdb->get_results("SELECT p.post_type, m.meta_key, COUNT(*) n FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_value LIKE '%lovable.app%' GROUP BY p.post_type, m.meta_key")];
+    }]);
     register_rest_route('upv/v1', '/lovable-media', ['methods' => 'POST', 'permission_callback' => $perm, 'callback' => function (WP_REST_Request $r) {
         $url = (string) $r->get_param('url');
         if (!preg_match('#^https://upvisionnew\.lovable\.app/__l5e/#', $url)) return new WP_Error('bad_url', 'Only Lovable files', ['status' => 400]);
