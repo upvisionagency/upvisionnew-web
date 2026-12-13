@@ -66,3 +66,13 @@ add_action('rest_api_init', function () {
         return ['id' => $id, 'url' => $new, 'replaced' => $n, 'bytes' => filesize(get_attached_file($id))];
     }]);
 });
+
+/* Admins may add SVG files (our own logos); everyone else cannot. */
+add_filter('upload_mimes', function ($m) { if (current_user_can('manage_options')) $m['svg'] = 'image/svg+xml'; return $m; });
+add_filter('wp_check_filetype_and_ext', function ($d, $file, $filename) {
+    if (current_user_can('manage_options') && strtolower(pathinfo($filename, PATHINFO_EXTENSION)) === 'svg') {
+        $head = (string) @file_get_contents($file, false, null, 0, 2048);
+        if (stripos($head, '<svg') !== false && stripos($head, '<script') === false) return ['ext' => 'svg', 'type' => 'image/svg+xml', 'proper_filename' => $filename];
+    }
+    return $d;
+}, 10, 3);

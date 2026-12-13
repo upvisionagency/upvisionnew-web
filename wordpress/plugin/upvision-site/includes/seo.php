@@ -250,3 +250,22 @@ add_filter('the_content', function ($html) {
         return '<h' . $lvl . $m[3] . '>';
     }, $html);
 }, 30);
+
+/* Small 301 list kept in the database (old or duplicate addresses -> the right page). Set with POST /upv/v1/redirects {"map":{"/old/":"/new/"}}. */
+add_action('template_redirect', function () {
+    $map = (array) get_option('upv_redirects', []);
+    if (!$map) return;
+    $path = '/' . trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/') . '/';
+    if (isset($map[$path])) { wp_safe_redirect(home_url($map[$path]), 301, 'UPVISION'); exit; }
+}, 1);
+add_action('rest_api_init', function () {
+    register_rest_route('upv/v1', '/redirects', ['methods' => 'POST', 'permission_callback' => fn() => current_user_can('manage_options'), 'callback' => function (WP_REST_Request $r) {
+        $map = (array) get_option('upv_redirects', []);
+        foreach ((array) $r->get_param('map') as $from => $to) {
+            $from = '/' . trim((string) $from, '/') . '/';
+            if ($to === null || $to === '') unset($map[$from]); else $map[$from] = '/' . ltrim((string) $to, '/');
+        }
+        update_option('upv_redirects', $map, true);
+        return $map;
+    }]);
+});
