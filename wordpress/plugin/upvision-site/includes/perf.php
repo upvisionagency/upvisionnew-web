@@ -155,3 +155,43 @@ add_action('rest_api_init', function () {
             'server' => $_SERVER['SERVER_SOFTWARE'] ?? '', 'redis' => class_exists('Redis'), 'memcached' => class_exists('Memcached'), 'apcu' => function_exists('apcu_fetch'), 'cpu_load' => function_exists('sys_getloadavg') ? sys_getloadavg() : null];
     }]);
 });
+
+/* Page cache: install/remove the drop-in, and empty it whenever content changes. */
+function upv_cache_purge(): int {
+    $n = 0;
+    foreach ((array) glob(WP_CONTENT_DIR . '/cache/upv-pages/*.html') as $f) { if (@unlink($f)) $n++; }
+    return $n;
+}
+foreach (['save_post', 'deleted_post', 'trashed_post', 'edited_term', 'switch_theme', 'customize_save_after', 'upgrader_process_complete', 'activated_plugin', 'deactivated_plugin', 'update_option_upv_settings', 'elementor/core/files/clear_cache', 'wp_update_nav_menu'] as $hook) {
+    add_action($hook, function () { upv_cache_purge(); });
+}
+add_action('init', function () {
+    if (get_option('upv_cache_ver') !== UPV_VER) { update_option('upv_cache_ver', UPV_VER, true); upv_cache_purge(); }
+});
+function upv_wpconfig_cache(bool $on): bool {
+    $p = ABSPATH . 'wp-config.php';
+    $c = (string) file_get_contents($p);
+    $c = preg_replace("/^define\(\s*'WP_CACHE'.*\n/m", '', $c);
+    if ($on) $c = preg_replace('/<\?php\s*\n/', "<?php\ndefine('WP_CACHE', true); // UPVISION page cache\n", $c, 1);
+    return (bool) file_put_contents($p, $c);
+}
+add_action('rest_api_init', function () {
+    register_rest_route('upv/v1', '/cache-setup', ['methods' => 'POST', 'permission_callback' => fn() => current_user_can('manage_options'), 'callback' => function (WP_REST_Request $r) {
+        $on = (bool) ($r->get_param('enable') ?? true);
+        $drop = WP_CONTENT_DIR . '/advanced-cache.php';
+        if ($on) { $ok = copy(UPV_DIR . 'dropins/advanced-cache.php', $drop); }
+        else { $ok = !file_exists($drop) || unlink($drop); }
+        $cfg = upv_wpconfig_cache($on);
+        $ini = ABSPATH . '.user.ini';
+        if ($r->get_param('opcache') && is_file($ini) && strpos((string) file_get_contents($ini), 'opcache.enable') === false) {
+            file_put_contents($ini, rtrim((string) file_get_contents($ini)) . "\nopcache.enable = 1\nopcache.memory_consumption = 128\nopcache.max_accelerated_files = 10000\nopcache.validate_timestamps = 1\nopcache.revalidate_freq = 60\n");
+        }
+        return ['enabled' => $on, 'dropin' => $ok, 'wpconfig' => $cfg, 'purged' => upv_cache_purge()];
+    }]);
+    register_rest_route('upv/v1', '/cache-purge', ['methods' => 'POST', 'permission_callback' => fn() => current_user_can('manage_options'), 'callback' => fn() => ['purged' => upv_cache_purge()]]);
+});
+/* Keep the drop-in in step with the plugin version. */
+add_action('admin_init', function () {
+    $drop = WP_CONTENT_DIR . '/advanced-cache.php';
+    if (is_file($drop) && strpos((string) file_get_contents($drop), 'UPVISION page cache') !== false && md5_file($drop) !== md5_file(UPV_DIR . 'dropins/advanced-cache.php')) @copy(UPV_DIR . 'dropins/advanced-cache.php', $drop);
+});
