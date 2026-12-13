@@ -278,3 +278,7 @@
 .upv-job-form{background:#fff;padding:24px}@media(min-width:640px){.upv-job-form{padding:40px}}
 @media(min-width:640px){.upv-job-form .upv-form{grid-template-columns:1fr 1fr}.upv-job-form .upv-form .upv-span{grid-column:1/-1}}
 .upv-job-form .upv-note a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+/* cookie declaration tables: readable on phones */
+.upv-legal .wp-block-table table{min-width:720px}
+.upv-legal .wp-block-table td:first-child{font-weight:500;word-break:break-word;min-width:150px}
+.upv-legal .wp-block-table td:nth-child(3){min-width:260px}

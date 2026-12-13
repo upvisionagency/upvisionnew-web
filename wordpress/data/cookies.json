@@ -1,85 +1,354 @@
 [
  {
   "t": "p",
-  "text": "Na tejto stránke vysvetľujeme, čo web upvision.sk ukladá vo vašom prehliadači, čo o návštevách meriame a ako môžete svoju voľbu kedykoľvek zmeniť."
+  "text": "Táto webstránka používa súbory cookies. Na analýzu návštevnosti a pre marketingové účely používame súbory cookies. Informácie o tom, ako používate naše webové stránky, v prípade Vášho súhlasu, poskytujeme aj tretím stranám, ktoré nám poskytujú nástroje na analýzu a marketing. Tretie strany môžu informácie skombinovať s osobnými údajmi, ktoré od Vás získali a následne môže prísť k ich prenosu mimo EÚ. Viac informácií nájdete v Cookies podmienkach."
+ },
+ {
+  "t": "p",
+  "text": "Cookies sú malé textové súbory, ktoré môžu byť použité webovou stránkou, aby zefektívnili užívateľovu skúsenosť počas návštevy webovej stránky. Slúžia na zabezpečenie funkčnosti niektorých prvkov webovej stránky alebo napr. na to, aby webové stránky mohli lepšie zaznamenávať návštevnosť na webovej stránke či personalizáciu reklám."
+ },
+ {
+  "t": "p",
+  "text": "Prevádzkovateľom pri spracúvaní súborov cookies je obchodná spoločnosť upvision.s.r.o., so sídlom Hviezdoslavova 309/1, 905 01 Senica, IČO: 48 067 989 zapísaná v Obchodnom registri Okresného súdu Trnava, oddiel: Sro, vložka č. 35623/T (ďalej ako „Prevádzkovateľ“)."
+ },
+ {
+  "t": "p",
+  "text": "Táto webová stránka používa rôzne druhy súborov cookies. Niektoré z nich môžu byť do Vášho zariadenia umiestnené aj prostredníctvom nástrojov tretích strán, ktoré naša webová stránka používa."
+ },
+ {
+  "t": "p",
+  "text": "Príslušné platné právne predpisy nám ako Prevádzkovateľovi umožňujú ukladať funkčné (nevyhnutné) druhy cookie súborov do Vášho zariadenia bez Vášho súhlasu. Ostatné druhy cookie súborov (analytické a marketingové) ukladáme do Vášho zariadenia iba vtedy, ak nám na ich používanie udelíte súhlas. Svoj súhlas s aktuálnym nastavením používania súborov cookies môžete kedykoľvek zmeniť alebo odvolať na našej webovej stránke."
+ },
+ {
+  "t": "p",
+  "text": "Viac informácií o tom, kto sme, ako nás môžete kontaktovať a ako spracúvame osobné údaje získate v Zásadách ochrany osobných údajov, a v prípade cookie súborov aj v týchto Cookies podmienkach.",
+  "html": "Viac informácií o tom, kto sme, ako nás môžete kontaktovať a ako spracúvame osobné údaje získate v <a href=\"/informacna-povinnost-gdpr\">Zásadách ochrany osobných údajov</a>, a v prípade cookie súborov aj v týchto Cookies podmienkach."
+ },
+ {
+  "t": "p",
+  "text": "Váš súhlas sa vzťahuje na nasledovné oblasti: www.upvision.sk"
+ },
+ {
+  "t": "p",
+  "text": "Prehlásenie o cookies naposledy aktualizované dňa 23. 11. 2026."
  },
  {
   "t": "h2",
-  "text": "Čo sú cookies"
+  "text": "Funkčné (14)"
  },
  {
   "t": "p",
-  "text": "Cookies sú malé textové súbory, ktoré si web ukladá vo vašom prehliadači. Podobne funguje aj úložisko prehliadača, do ktorého si web odkladá jednoduché nastavenia. Niektoré sú potrebné na to, aby web fungoval, iné slúžia na meranie návštevnosti a vyhodnocovanie reklamy."
+  "text": "Funkčné (nevyhnutné) cookie súbory nám pomáhajú vytvárať použiteľnú webovú stránku tak, že umožňujú základné funkcie, ako je navigácia stránky a prístup k chráneným oblastiam webovej stránky. Webová stránka nemôže riadne fungovať bez týchto súborov cookies."
  },
  {
-  "t": "h2",
-  "text": "Nevyhnutné cookies a nastavenia"
- },
- {
-  "t": "p",
-  "text": "Web sám od seba neukladá žiadne reklamné ani analytické cookies. Vo vašom prehliadači si ukladáme iba vašu voľbu z cookie lišty, aby sme sa vás nepýtali pri každej návšteve. Voľba je uložená 6 mesiacov po odmietnutí a 12 mesiacov po prijatí."
- },
- {
-  "t": "h2",
-  "text": "Analytika"
- },
- {
-  "t": "p",
-  "text": "Ak povolíte analytiku, meriame návštevnosť nástrojom Google Analytics od spoločnosti Google. Zaznamenáva navštívené stránky, zdroj návštevy, približnú polohu podľa krajiny, typ zariadenia a prehliadača a to, čo na webe urobíte, napríklad odoslanie formulára. Google si na to vo vašom prehliadači ukladá vlastné cookies."
- },
- {
-  "t": "p",
-  "text": "Bez vášho súhlasu sa Google Analytics nespustí."
- },
- {
-  "t": "h2",
-  "text": "Marketing"
- },
- {
-  "t": "p",
-  "text": "Ak povolíte marketing, používame nástroje Google Ads a Meta (Facebook a Instagram) na vyhodnocovanie reklamných kampaní a na remarketing, teda zobrazovanie reklamy ľuďom, ktorí už náš web navštívili. Tieto spoločnosti si na to ukladajú vlastné cookies."
- },
- {
-  "t": "p",
-  "text": "Bez vášho súhlasu sa tieto nástroje nespustia. Ak váš prehliadač posiela signál Global Privacy Control, analytiku ani marketing nezapneme vôbec."
- },
- {
-  "t": "h2",
-  "text": "Formuláre"
- },
- {
-  "t": "p",
-  "text": "Údaje, ktoré nám pošlete cez formulár, použijeme na odpoveď na váš dopyt. Podrobnosti sú v Zásadách ochrany osobných údajov.",
-  "html": "Údaje, ktoré nám pošlete cez formulár, použijeme na odpoveď na váš dopyt. Podrobnosti sú v <a href=\"/informacna-povinnost-gdpr\">Zásadách ochrany osobných údajov</a>."
- },
- {
-  "t": "h2",
-  "text": "Služby tretích strán"
- },
- {
-  "t": "ul",
-  "items": [
-   "Mapa Google na úvodnej stránke a na stránke Kontakt. Mapa sa načíta, keď sa k nej na stránke dostanete. Google pri tom dostane vašu IP adresu a môže si vo vašom prehliadači uložiť vlastné cookies. Tie môžete zmazať alebo zablokovať v nastaveniach prehliadača. Spracúvanie údajov spoločnosťou Google vysvetľujú jej zásady ochrany súkromia na https://policies.google.com/privacy.",
-   "Google reCAPTCHA. Formuláre chráni pred spamom služba reCAPTCHA od spoločnosti Google. Načíta sa, až keď začnete vypĺňať formulár, a Google pri tom dostane vašu IP adresu a údaje o prehliadači.",
-   "Písma Google Fonts. Písmo webu sa načítava zo serverov spoločnosti Google, ktorá pri tom dostane vašu IP adresu.",
-   "Odkazy na iné weby a sociálne siete. Po kliknutí sa riadite pravidlami daného webu."
+  "t": "table",
+  "head": [
+   "Meno",
+   "Poskytovateľ",
+   "Účel",
+   "Maximálna doba skladovania",
+   "Typ"
+  ],
+  "rows": [
+   [
+    "__cf_bm [x2]",
+    "OpenAI",
+    "Tento cookie sa používa na rozlíšenie medzi ľuďmi a botmi. Je to prínosné pre webovú stránku pri vytváraní platných reportov o používaní webovej stránky.",
+    "1 deň",
+    "Súbor HTTP cookie"
+   ],
+   [
+    "_cfuvid [x2]",
+    "OpenAI",
+    "Tento cookie je súčasťou služieb poskytovaných spoločnosťou Cloudflare - vrátane vyvažovania záťaže, doručovania obsahu webovej stránky a zabezpečovania DNS pripojenia pre prevádzkovateľov webových stránok.",
+    "Relácia",
+    "Súbor HTTP cookie"
+   ],
+   [
+    "_grecaptcha",
+    "Google",
+    "Tento cookie sa používa na rozlíšenie medzi ľuďmi a botmi. Je to prínosné pre webovú stránku pri vytváraní platných reportov o používaní webovej stránky.",
+    "Dlhodobá",
+    "Miestne úložisko HTML"
+   ],
+   [
+    "_GRECAPTCHA",
+    "Google",
+    "Tento cookie sa používa na rozlíšenie medzi ľuďmi a botmi. Je to prínosné pre webovú stránku pri vytváraní platných reportov o používaní webovej stránky.",
+    "180 dní",
+    "Súbor HTTP cookie"
+   ],
+   [
+    "CookieConsent",
+    "Cookiebot",
+    "Ukladá stav súhlasu používateľa s používaním cookies pre aktuálnu doménu",
+    "1 rok",
+    "Súbor HTTP cookie"
+   ],
+   [
+    "rc::a",
+    "Google",
+    "Tento cookie sa používa na rozlíšenie medzi ľuďmi a botmi. Je to prínosné pre webovú stránku pri vytváraní platných reportov o používaní webovej stránky.",
+    "Dlhodobá",
+    "Miestne úložisko HTML"
+   ],
+   [
+    "rc::b",
+    "Google",
+    "Tento cookie sa používa na rozlíšenie medzi ľuďmi a botmi.",
+    "Relácia",
+    "Miestne úložisko HTML"
+   ],
+   [
+    "rc::c",
+    "Google",
+    "Tento cookie sa používa na rozlíšenie medzi ľuďmi a botmi.",
+    "Relácia",
+    "Miestne úložisko HTML"
+   ],
+   [
+    "rc::d-15#",
+    "Google",
+    "Tento cookie sa používa na rozlíšenie medzi ľuďmi a botmi.",
+    "Dlhodobá",
+    "Miestne úložisko HTML"
+   ],
+   [
+    "rc::f",
+    "Google",
+    "Tento cookie sa používa na rozlíšenie medzi ľuďmi a botmi.",
+    "Dlhodobá",
+    "Miestne úložisko HTML"
+   ],
+   [
+    "test_cookie",
+    "Google",
+    "Používa sa na kontrolu, či prehliadač používateľa podporuje cookies.",
+    "1 deň",
+    "Súbor HTTP cookie"
+   ],
+   [
+    "wpEmojiSettingsSupports",
+    "www.upvision.sk",
+    "Táto cookie je súčasťou skupiny cookies, ktoré slúžia na doručovanie a zobrazovanie obsahu. Cookies uchovávajú správny stav písma, posuvníkov blogu/obrázkov, farebných motívov a ďalších nastavení webovej stránky.",
+    "Relácia",
+    "Miestne úložisko HTML"
+   ]
   ]
  },
  {
   "t": "h2",
-  "text": "Ako zmeniť svoju voľbu"
+  "text": "Štatistické (3)"
  },
  {
   "t": "p",
-  "text": "Svoju voľbu môžete kedykoľvek zmeniť cez odkaz „Nastavenia cookies“ v päte každej stránky alebo tlačidlom pod týmto textom. Cookies môžete zmazať alebo zablokovať aj v nastaveniach svojho prehliadača."
+  "text": "Štatistické súbory cookies pomáhajú majiteľom webových stránok, aby pochopili, ako komunikovať s návštevníkmi webových stránok prostredníctvom zberu a hlásenia informácií anonymne."
+ },
+ {
+  "t": "table",
+  "head": [
+   "Meno",
+   "Poskytovateľ",
+   "Účel",
+   "Maximálna doba skladovania",
+   "Typ"
+  ],
+  "rows": [
+   [
+    "_ga",
+    "Google",
+    "Používa sa na odosielanie údajov o zariadení a správaní návštevníka do služby Google Analytics. Sleduje návštevníka naprieč zariadeniami a marketingovými kanálmi.",
+    "2 rokov",
+    "Súbor HTTP cookie"
+   ],
+   [
+    "_ga_#",
+    "Google",
+    "Používa sa na odosielanie údajov o zariadení a správaní návštevníka do služby Google Analytics. Sleduje návštevníka naprieč zariadeniami a marketingovými kanálmi.",
+    "2 rokov",
+    "Súbor HTTP cookie"
+   ],
+   [
+    "_gat",
+    "Google",
+    "Používa sa na odosielanie údajov o zariadení a správaní návštevníka do služby Google Analytics. Sleduje návštevníka naprieč zariadeniami a marketingovými kanálmi.",
+    "1 deň",
+    "Súbor HTTP cookie"
+   ]
+  ]
  },
  {
   "t": "h2",
-  "text": "Kontakt"
+  "text": "Marketingové (26)"
  },
  {
   "t": "p",
-  "text": "Ako spracúvame osobné údaje, popisujú Zásady ochrany osobných údajov. S otázkami nám napíšte na upvision@upvision.sk.",
-  "html": "Ako spracúvame osobné údaje, popisujú <a href=\"/informacna-povinnost-gdpr\">Zásady ochrany osobných údajov</a>. S otázkami nám napíšte na <a href=\"mailto:upvision@upvision.sk\">upvision@upvision.sk</a>."
+  "text": "Marketingové súbory cookies sa používajú na sledovanie návštevníkov na webových stránkach. Zámerom je zobrazovať reklamy, ktoré sú relevantné a pútavé pre jednotlivých užívateľov, a tým cennejšie pre vydavateľov a inzerentov tretích strán."
+ },
+ {
+  "t": "table",
+  "head": [
+   "Meno",
+   "Poskytovateľ",
+   "Účel",
+   "Maximálna doba skladovania",
+   "Typ"
+  ],
+  "rows": [
+   [
+    "__oaiq_domain_probe",
+    "OpenAI",
+    "Tracks the conversion rate between the user and the advertisement banners on the website - This serves to optimise the relevance of the advertisements on the website.",
+    "Relácia",
+    "Súbor HTTP cookie"
+   ],
+   [
+    "__obref",
+    "OpenAI",
+    "Tracks the conversion rate between the user and the advertisement banners on the website - This serves to optimise the relevance of the advertisements on the website.",
+    "Relácia",
+    "Súbor HTTP cookie"
+   ],
+   [
+    "__Secure-ROLLOUT_TOKEN",
+    "YouTube",
+    "Používa sa na sledovanie interakcie používateľa s vloženým obsahom.",
+    "180 dní",
+    "Súbor HTTP cookie"
+   ],
+   [
+    "__Secure-YEC",
+    "YouTube",
+    "Ukladá preferencie používateľa týkajúce sa video prehrávača pri použití vloženého videa YouTube.",
+    "Relácia",
+    "Súbor HTTP cookie"
+   ],
+   [
+    "__Secure-YNID",
+    "YouTube",
+    "Používa sa na sledovanie interakcie používateľa s vloženým obsahom.",
+    "180 dní",
+    "Súbor HTTP cookie"
+   ],
+   [
+    "_fbp",
+    "Meta Platforms, Inc.",
+    "Používa Facebook na doručovanie série reklamných produktov, ako je real-time bidding od reklamných partnerov tretích strán.",
+    "3 mesiacov",
+    "Súbor HTTP cookie"
+   ],
+   [
+    "_gcl_au",
+    "Google",
+    "Používa sa na meranie efektivity reklamných aktivít webovej stránky zhromažďovaním údajov o miere konverzie reklám webovej stránky na viacerých webových stránkach.",
+    "3 mesiacov",
+    "Súbor HTTP cookie"
+   ],
+   [
+    "_gcl_ls",
+    "Google",
+    "Sleduje mieru konverzie medzi používateľom a reklamnými bannermi na webovej stránke - Slúži to na optimalizáciu relevantnosti reklám na webovej stránke.",
+    "Dlhodobá",
+    "Miestne úložisko HTML"
+   ],
+   [
+    "_gid",
+    "Google",
+    "Používa sa na odosielanie údajov o zariadení a správaní návštevníka do služby Google Analytics. Sleduje návštevníka naprieč zariadeniami a marketingovými kanálmi.",
+    "1 deň",
+    "Súbor HTTP cookie"
+   ],
+   [
+    "LAST_RESULT_ENTRY_KEY [x2]",
+    "YouTube",
+    "Používa sa na sledovanie interakcie používateľa s vloženým obsahom.",
+    "Relácia",
+    "Súbor HTTP cookie"
+   ],
+   [
+    "lastExternalReferrer",
+    "Meta Platforms, Inc.",
+    "Zisťuje, akým spôsobom sa používateľ dostal na webovú stránku, zaznamenaním jeho poslednej URL adresy.",
+    "Dlhodobá",
+    "Miestne úložisko HTML"
+   ],
+   [
+    "lastExternalReferrerTime",
+    "Meta Platforms, Inc.",
+    "Zisťuje, akým spôsobom sa používateľ dostal na webovú stránku, zaznamenaním jeho poslednej URL adresy.",
+    "Dlhodobá",
+    "Miestne úložisko HTML"
+   ],
+   [
+    "LogsDatabaseV2:V#||LogsRequestsStore",
+    "YouTube",
+    "Používa sa na sledovanie interakcie používateľa s vloženým obsahom.",
+    "Dlhodobá",
+    "IndexedDB"
+   ],
+   [
+    "oaiq_cs:#",
+    "OpenAI",
+    "Tracks the conversion rate between the user and the advertisement banners on the website - This serves to optimise the relevance of the advertisements on the website.",
+    "Relácia",
+    "Miestne úložisko HTML"
+   ],
+   [
+    "pagead/1p-user-list/#",
+    "Google",
+    "Sleduje, či používateľ prejavil záujem o konkrétne produkty alebo udalosti na viacerých webových stránkach, a zisťuje, ako sa používateľ pohybuje medzi stránkami. Používa sa na meranie účinnosti reklamných kampaní a uľahčuje platby provízií za odporúčania medzi webovými stránkami.",
+    "Relácia",
+    "Sledovač pixelov"
+   ],
+   [
+    "ServiceWorkerLogsDatabase#SWHealthLog",
+    "YouTube",
+    "Nevyhnutný pre implementáciu a funkčnosť video obsahu YouTube na webovej stránke.",
+    "Dlhodobá",
+    "IndexedDB"
+   ],
+   [
+    "TESTCOOKIESENABLED [x2]",
+    "YouTube",
+    "Používa sa na sledovanie interakcie používateľa s vloženým obsahom.",
+    "1 deň",
+    "Súbor HTTP cookie"
+   ],
+   [
+    "VISITOR_INFO1_LIVE",
+    "YouTube",
+    "Snaží sa odhadnúť šírku pásma pripojenia používateľa na stránkach s integrovanými videami YouTube.",
+    "180 dní",
+    "Súbor HTTP cookie"
+   ],
+   [
+    "YSC",
+    "YouTube",
+    "Zaznamenáva jedinečné ID na vedenie štatistík o tom, ktoré videá zo služby YouTube si používateľ pozrel.",
+    "Relácia",
+    "Súbor HTTP cookie"
+   ],
+   [
+    "yt-icons-last-purged [x2]",
+    "YouTube",
+    "Nevyhnutný pre implementáciu a funkčnosť video obsahu YouTube na webovej stránke.",
+    "Dlhodobá",
+    "Miestne úložisko HTML"
+   ],
+   [
+    "ytidb::LAST_RESULT_ENTRY_KEY",
+    "YouTube",
+    "Používa sa na sledovanie interakcie používateľa s vloženým obsahom.",
+    "Dlhodobá",
+    "Miestne úložisko HTML"
+   ],
+   [
+    "YtIdbMeta#databases [x2]",
+    "YouTube",
+    "Používa sa na sledovanie interakcie používateľa s vloženým obsahom.",
+    "Dlhodobá",
+    "IndexedDB"
+   ]
+  ]
  }
 ]
