@@ -98,7 +98,7 @@ function upv_reference_card(int $id): string {
     $h = '<article class="upvt-ref"><a href="' . esc_url(get_permalink($id)) . '" aria-label="' . esc_attr('Pozrieť referenciu: ' . get_post_meta($id, 'upv_client', true)) . '">'
         . '<div class="upvt-ref-media">' . $img . '</div><div class="upvt-ref-body"><div class="upvt-ref-copy">'
         . '<p class="upvt-ref-cat">' . esc_html((string) get_post_meta($id, 'upv_service', true)) . '</p>'
-        . '<h3>' . esc_html((string) get_post_meta($id, 'upv_client', true)) . '</h3>'
+        . '<h2>' . esc_html((string) get_post_meta($id, 'upv_client', true)) . '</h2>'
         . '<p class="upvt-ref-x">' . esc_html(get_the_excerpt($id)) . '</p>'
         . '<span class="upvt-ref-btn">Pozrieť referenciu' . upv_icon('arrow-up-right', 16) . '</span></div>';
     if ($stat) $h .= '<div class="upvt-ref-stat"><p class="upvt-ref-v">' . esc_html($stat) . '</p><p class="upvt-ref-l">' . esc_html((string) get_post_meta($id, 'upv_stat_label', true)) . '</p></div>';
