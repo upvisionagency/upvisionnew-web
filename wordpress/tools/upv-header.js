@@ -10,9 +10,11 @@ function setPanel(p){if(timer){clearTimeout(timer);timer=null}if(panel===p)retur
  h.querySelectorAll('[data-panel]').forEach(function(a){a.setAttribute('aria-expanded',a.dataset.panel===p?'true':'false')});
  document.body.classList.toggle('upvh-lock',!!p);tone()}
 function later(){if(timer)clearTimeout(timer);timer=setTimeout(function(){setPanel(null)},140)}
-h.querySelectorAll('[data-panel]').forEach(function(a){a.addEventListener('mouseenter',function(){setPanel(a.dataset.panel)});a.addEventListener('focus',function(){setPanel(a.dataset.panel)})});
-h.querySelectorAll('[data-nopanel]').forEach(function(a){a.addEventListener('mouseenter',function(){setPanel(null)})});
-var nav=h.querySelector('.upvh-nav');nav&&nav.addEventListener('mouseleave',later);
+// hover intent: open after a short pause over the item, never for a cursor that was already resting there when the page loaded or that just clicked it
+var openT=null;function cancelOpen(){if(openT){clearTimeout(openT);openT=null}}
+h.querySelectorAll('[data-panel]').forEach(function(a){var held=a.matches(':hover');a.addEventListener('mouseenter',function(){if(held)return;cancelOpen();if(panel){setPanel(a.dataset.panel);return}openT=setTimeout(function(){openT=null;setPanel(a.dataset.panel)},180)});a.addEventListener('mouseleave',function(){held=false;cancelOpen()});a.addEventListener('click',function(){held=true;cancelOpen();setPanel(null)});a.addEventListener('focus',function(){var fv=true;try{fv=a.matches(':focus-visible')}catch(e){}if(fv&&!held)setPanel(a.dataset.panel)})});
+h.querySelectorAll('[data-nopanel]').forEach(function(a){a.addEventListener('mouseenter',function(){cancelOpen();setPanel(null)})});
+var nav=h.querySelector('.upvh-nav');nav&&nav.addEventListener('mouseleave',function(){cancelOpen();later()});
 for(var k in megas){(function(m,k){if(!m)return;m.addEventListener('mouseenter',function(){if(timer)clearTimeout(timer)});m.addEventListener('mouseleave',later);
  m.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var over=e.target.closest&&e.target.closest('.upvh-mega-in>*');if(!over&&e.clientY>=innerHeight*2/3)setPanel(null);else if(timer){clearTimeout(timer);timer=null}});})(megas[k],k)}
 function inHdr(t){return t&&t.nodeType===1&&t.closest&&t.closest('.upvh')}
