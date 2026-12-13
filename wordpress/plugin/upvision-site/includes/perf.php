@@ -304,3 +304,32 @@ add_action('template_redirect', function () {
     if (isset($_GET['upv_raw'])) return;
     ob_start('upv_optimize_html');
 }, 0);
+
+// Admin-only: install (and optionally activate) a plugin zip from an allowlisted vendor URL (WPML downloads).
+add_action('rest_api_init', function () {
+    register_rest_route('upv/v1', '/plugin-install', ['methods' => 'POST', 'permission_callback' => fn() => current_user_can('install_plugins') && current_user_can('activate_plugins'), 'callback' => function (WP_REST_Request $r) {
+        $url = (string) $r->get_param('url');
+        $host = strtolower((string) wp_parse_url($url, PHP_URL_HOST));
+        if (!preg_match('/(^|\.)wpml\.org$/', $host) || wp_parse_url($url, PHP_URL_SCHEME) !== 'https') {
+            return new WP_Error('upv_bad_url', 'Only https wpml.org URLs are allowed', ['status' => 400]);
+        }
+        require_once ABSPATH . 'wp-admin/includes/file.php';
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+        require_once ABSPATH . 'wp-admin/includes/misc.php';
+        $before = array_keys(get_plugins());
+        $skin = new WP_Ajax_Upgrader_Skin();
+        $up = new Plugin_Upgrader($skin);
+        $res = $up->install($url, ['overwrite_package' => true]);
+        if (is_wp_error($res)) return $res;
+        if (!$res) return new WP_Error('upv_install_failed', implode(' | ', (array) $skin->get_error_messages()), ['status' => 500]);
+        wp_clean_plugins_cache();
+        $file = $up->plugin_info();
+        $out = ['installed' => $file, 'new' => array_values(array_diff(array_keys(get_plugins()), $before))];
+        if ($file && $r->get_param('activate')) {
+            $a = activate_plugin($file);
+            $out['activated'] = is_wp_error($a) ? $a->get_error_message() : true;
+        }
+        return $out;
+    }]);
+});
