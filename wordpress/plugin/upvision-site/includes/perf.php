@@ -142,3 +142,16 @@ add_action('wp_head', function () {
     $url = $s['background_video_fallback']['url'] ?? ($s['background_image']['url'] ?? '');
     if ($url) echo '<link rel="preload" as="image" href="' . esc_url($url) . '" fetchpriority="high">' . "\n";
 }, 1);
+
+/* Read-only server facts for tuning (admins only). */
+add_action('rest_api_init', function () {
+    register_rest_route('upv/v1', '/diag', ['methods' => 'GET', 'permission_callback' => fn() => current_user_can('manage_options'), 'callback' => function () {
+        $ht = @file_get_contents(ABSPATH . '.htaccess');
+        $up = @file_get_contents(dirname(ABSPATH) . '/.htaccess');
+        $ui = @file_get_contents(ABSPATH . '.user.ini');
+        return ['php' => PHP_VERSION, 'sapi' => PHP_SAPI, 'prepend' => ini_get('auto_prepend_file'), 'opcache' => function_exists('opcache_get_status') ? (bool) (@opcache_get_status(false)['opcache_enabled'] ?? false) : null,
+            'wp_cache' => defined('WP_CACHE') && WP_CACHE, 'adv_cache' => file_exists(WP_CONTENT_DIR . '/advanced-cache.php'), 'obj_cache' => wp_using_ext_object_cache(),
+            'abspath' => ABSPATH, 'htaccess' => $ht, 'parent_htaccess' => $up, 'user_ini' => $ui, 'wpconfig_writable' => is_writable(ABSPATH . 'wp-config.php'),
+            'server' => $_SERVER['SERVER_SOFTWARE'] ?? '', 'redis' => class_exists('Redis'), 'memcached' => class_exists('Memcached'), 'apcu' => function_exists('apcu_fetch'), 'cpu_load' => function_exists('sys_getloadavg') ? sys_getloadavg() : null];
+    }]);
+});
