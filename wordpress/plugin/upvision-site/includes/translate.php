@@ -52,6 +52,7 @@ add_action('rest_api_init', function () {
         $def = $sitepress->get_default_language();
         $cp = (array) $sitepress->get_setting('custom_posts_sync_option', []);
         foreach (UPV_TR_TYPES as $t) $cp[$t] = 1;
+        foreach (['upv_kariera', 'upv_video'] as $t) $cp[$t] = 2;  // shown in Slovak until translated (job ads, video cards)
         $sitepress->set_setting('custom_posts_sync_option', $cp);
         $tx = (array) $sitepress->get_setting('taxonomies_sync_option', []);
         foreach (UPV_TR_TAX as $t) $tx[$t] = 1;

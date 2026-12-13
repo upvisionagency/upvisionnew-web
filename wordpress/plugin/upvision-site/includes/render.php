@@ -63,7 +63,7 @@ add_shortcode('upv_articles', function ($atts) {
     $a = shortcode_atts(['per_page' => 12, 'topic' => ''], $atts);
     $paged = max(1, (int) ($_GET['strana'] ?? 1));
     $topic = sanitize_text_field(wp_unslash($_GET['tema'] ?? $a['topic']));
-    $latest = get_posts(['numberposts' => 1, 'fields' => 'ids']);
+    $latest = get_posts(['suppress_filters' => false, 'numberposts' => 1, 'fields' => 'ids']);
     $args = ['post_type' => 'post', 'posts_per_page' => (int) $a['per_page'], 'paged' => $paged, 'post__not_in' => $latest];
     if ($topic) $args['category_name'] = sanitize_title($topic);
     $q = new WP_Query($args);

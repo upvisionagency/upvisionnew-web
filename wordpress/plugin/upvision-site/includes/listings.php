@@ -31,7 +31,7 @@ function upv_list_url(string $base, array $args, string $hash): string {
 }
 
 function upv_latest_id(): int {
-    $p = get_posts(['numberposts' => 1, 'fields' => 'ids', 'post_status' => 'publish']);
+    $p = get_posts(['suppress_filters' => false, 'numberposts' => 1, 'fields' => 'ids', 'post_status' => 'publish']);
     return $p ? (int) $p[0] : 0;
 }
 
@@ -85,7 +85,7 @@ add_shortcode('upv_latest_article', function () {
 
 /** Catalog order: the five homepage references first, then the rest in their original order. */
 function upv_reference_ids(string $filter = ''): array {
-    $args = ['post_type' => 'upv_referencia', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC', 'fields' => 'ids'];
+    $args = ['suppress_filters' => false, 'post_type' => 'upv_referencia', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC', 'fields' => 'ids'];
     if ($filter) $args['tax_query'] = [['taxonomy' => 'upv_obor', 'field' => 'name', 'terms' => $filter]];
     $ids = get_posts($args);
     $home = array_filter($ids, fn($id) => (int) get_post_meta($id, 'upv_home', true) > 0);

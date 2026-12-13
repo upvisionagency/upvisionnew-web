@@ -109,7 +109,7 @@ function upv_case_study(string $html, string $opening): string {
 
 /** Expanding strips of the homepage projects, the current one replaced by the next catalog case. */
 function upv_ref_showcase(int $current): string {
-    $ids = get_posts(['post_type' => 'upv_referencia', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC', 'fields' => 'ids']);
+    $ids = get_posts(['suppress_filters' => false, 'post_type' => 'upv_referencia', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC', 'fields' => 'ids']);
     $home = array_values(array_filter($ids, fn($i) => (int) get_post_meta($i, 'upv_home', true) > 0));
     usort($home, fn($a, $b) => (int) get_post_meta($a, 'upv_home', true) <=> (int) get_post_meta($b, 'upv_home', true));
     $catalog = array_merge($home, array_values(array_diff($ids, $home)));

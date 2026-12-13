@@ -40,7 +40,7 @@ add_shortcode('upv_job_form', fn($atts) => upv_job_form((string) (shortcode_atts
 
 /** [upv_jobs]: open positions as cards. */
 add_shortcode('upv_jobs', function () {
-    $ids = get_posts(['post_type' => 'upv_kariera', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'menu_order date', 'order' => 'ASC', 'fields' => 'ids']);
+    $ids = get_posts(['suppress_filters' => false, 'post_type' => 'upv_kariera', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'menu_order date', 'order' => 'ASC', 'fields' => 'ids']);
     if (!$ids) return '<p class="upv-jobs-none">' . upv_t('Momentálne nemáme otvorenú žiadnu pozíciu. Životopis nám môžete poslať cez formulár nižšie.') . '</p>';
     $h = '<ul class="upv-jobs">';
     foreach ($ids as $id) {
