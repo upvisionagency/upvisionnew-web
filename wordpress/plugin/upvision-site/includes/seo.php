@@ -150,12 +150,22 @@ function upv_alt_for(int $post_id): string {
     $p = get_post($post_id);
     if (!$p) return '';
     if ($p->post_type === 'upv_referencia') return 'Referencia ' . ((string) get_post_meta($post_id, 'upv_client', true) ?: get_the_title($post_id)) . ' – UPVISION';
-    return wp_strip_all_tags(get_the_title($post_id));
+    if ($p->post_type === 'post') return wp_strip_all_tags(get_the_title($post_id));
+    return ''; // a page title ("Domov") says nothing about the picture
+}
+/** Description from the file name, for site graphics (client logos, reference photos, badges). */
+function upv_alt_from_file(int $att_id): string {
+    static $map = null;
+    if ($map === null) $map = (array) json_decode((string) file_get_contents(UPV_DIR . 'assets/alt-map.json'), true);
+    $stem = pathinfo((string) get_attached_file($att_id), PATHINFO_FILENAME);
+    // exact name, then without the "-2" style suffix WordPress adds to repeated uploads
+    foreach ([$stem, preg_replace('/-\d+$/', '', $stem)] as $k) if (isset($map[$k])) return (string) $map[$k];
+    return '';
 }
 add_filter('wp_get_attachment_image_attributes', function ($attr, $attachment) {
     if (isset($attr['alt']) && trim($attr['alt']) !== '') return $attr;
     $stored = trim((string) get_post_meta($attachment->ID, '_wp_attachment_image_alt', true));
-    $attr['alt'] = $stored !== '' ? $stored : upv_alt_for((int) ($attachment->post_parent ?: get_the_ID()));
+    $attr['alt'] = $stored !== '' ? $stored : (upv_alt_from_file($attachment->ID) ?: upv_alt_for((int) ($attachment->post_parent ?: get_the_ID())));
     return $attr;
 }, 20, 2);
 add_filter('the_content', function ($html) {
@@ -173,9 +183,14 @@ add_filter('the_content', function ($html) {
 add_action('rest_api_init', function () {
     register_rest_route('upv/v1', '/img-alt', ['methods' => 'POST', 'permission_callback' => fn() => current_user_can('manage_options'), 'callback' => function () {
         $ids = get_posts(['post_type' => 'attachment', 'post_mime_type' => 'image', 'post_status' => 'inherit', 'numberposts' => -1, 'fields' => 'ids']);
-        $set = 0;
+        $set = 0; $cleared = 0;
+        $page_titles = array_map('wp_strip_all_tags', wp_list_pluck(get_posts(['post_type' => 'page', 'numberposts' => -1, 'post_status' => 'any']), 'post_title'));
         foreach ($ids as $id) {
-            if (trim((string) get_post_meta($id, '_wp_attachment_image_alt', true)) !== '') continue;
+            $cur = trim((string) get_post_meta($id, '_wp_attachment_image_alt', true));
+            if ($cur !== '' && in_array($cur, $page_titles, true)) { delete_post_meta($id, '_wp_attachment_image_alt'); $cur = ''; $cleared++; }
+            $file_alt = upv_alt_from_file($id);
+            if ($file_alt !== '' && $cur !== $file_alt) { update_post_meta($id, '_wp_attachment_image_alt', $file_alt); $set++; continue; }
+            if ($cur !== '') continue;
             $parent = (int) wp_get_post_parent_id($id);
             if (!$parent) {
                 // featured image of some post?
@@ -187,6 +202,6 @@ add_action('rest_api_init', function () {
             update_post_meta($id, '_wp_attachment_image_alt', $alt);
             $set++;
         }
-        return ['images' => count($ids), 'alt_set' => $set];
+        return ['images' => count($ids), 'alt_set' => $set, 'cleared' => $cleared];
     }]);
 });
