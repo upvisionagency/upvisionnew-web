@@ -79,13 +79,6 @@
     "Súbor HTTP cookie"
    ],
    [
-    "CookieConsent",
-    "Cookiebot",
-    "Ukladá stav súhlasu používateľa s používaním cookies pre aktuálnu doménu",
-    "1 rok",
-    "Súbor HTTP cookie"
-   ],
-   [
     "rc::a",
     "Google",
     "Tento cookie sa používa na rozlíšenie medzi ľuďmi a botmi. Je to prínosné pre webovú stránku pri vytváraní platných reportov o používaní webovej stránky.",
@@ -128,10 +121,10 @@
     "Súbor HTTP cookie"
    ],
    [
-    "wpEmojiSettingsSupports",
+    "cookie_consent_# [x2]",
     "www.upvision.sk",
-    "Táto cookie je súčasťou skupiny cookies, ktoré slúžia na doručovanie a zobrazovanie obsahu. Cookies uchovávajú správny stav písma, posuvníkov blogu/obrázkov, farebných motívov a ďalších nastavení webovej stránky.",
-    "Relácia",
+    "Uchováva voľbu návštevníka v cookie lište (analytické a marketingové súbory cookies), aby sa lišta nezobrazovala pri každej návšteve.",
+    "Dlhodobá",
     "Miestne úložisko HTML"
    ]
   ]
@@ -179,7 +172,7 @@
  },
  {
   "t": "h2",
-  "text": "Marketingové (26)"
+  "text": "Marketingové (10)"
  },
  {
   "t": "p",
@@ -207,27 +200,6 @@
     "OpenAI",
     "Tracks the conversion rate between the user and the advertisement banners on the website - This serves to optimise the relevance of the advertisements on the website.",
     "Relácia",
-    "Súbor HTTP cookie"
-   ],
-   [
-    "__Secure-ROLLOUT_TOKEN",
-    "YouTube",
-    "Používa sa na sledovanie interakcie používateľa s vloženým obsahom.",
-    "180 dní",
-    "Súbor HTTP cookie"
-   ],
-   [
-    "__Secure-YEC",
-    "YouTube",
-    "Ukladá preferencie používateľa týkajúce sa video prehrávača pri použití vloženého videa YouTube.",
-    "Relácia",
-    "Súbor HTTP cookie"
-   ],
-   [
-    "__Secure-YNID",
-    "YouTube",
-    "Používa sa na sledovanie interakcie používateľa s vloženým obsahom.",
-    "180 dní",
     "Súbor HTTP cookie"
    ],
    [
@@ -259,13 +231,6 @@
     "Súbor HTTP cookie"
    ],
    [
-    "LAST_RESULT_ENTRY_KEY [x2]",
-    "YouTube",
-    "Používa sa na sledovanie interakcie používateľa s vloženým obsahom.",
-    "Relácia",
-    "Súbor HTTP cookie"
-   ],
-   [
     "lastExternalReferrer",
     "Meta Platforms, Inc.",
     "Zisťuje, akým spôsobom sa používateľ dostal na webovú stránku, zaznamenaním jeho poslednej URL adresy.",
@@ -280,13 +245,6 @@
     "Miestne úložisko HTML"
    ],
    [
-    "LogsDatabaseV2:V#||LogsRequestsStore",
-    "YouTube",
-    "Používa sa na sledovanie interakcie používateľa s vloženým obsahom.",
-    "Dlhodobá",
-    "IndexedDB"
-   ],
-   [
     "oaiq_cs:#",
     "OpenAI",
     "Tracks the conversion rate between the user and the advertisement banners on the website - This serves to optimise the relevance of the advertisements on the website.",
@@ -299,55 +257,6 @@
     "Sleduje, či používateľ prejavil záujem o konkrétne produkty alebo udalosti na viacerých webových stránkach, a zisťuje, ako sa používateľ pohybuje medzi stránkami. Používa sa na meranie účinnosti reklamných kampaní a uľahčuje platby provízií za odporúčania medzi webovými stránkami.",
     "Relácia",
     "Sledovač pixelov"
-   ],
-   [
-    "ServiceWorkerLogsDatabase#SWHealthLog",
-    "YouTube",
-    "Nevyhnutný pre implementáciu a funkčnosť video obsahu YouTube na webovej stránke.",
-    "Dlhodobá",
-    "IndexedDB"
-   ],
-   [
-    "TESTCOOKIESENABLED [x2]",
-    "YouTube",
-    "Používa sa na sledovanie interakcie používateľa s vloženým obsahom.",
-    "1 deň",
-    "Súbor HTTP cookie"
-   ],
-   [
-    "VISITOR_INFO1_LIVE",
-    "YouTube",
-    "Snaží sa odhadnúť šírku pásma pripojenia používateľa na stránkach s integrovanými videami YouTube.",
-    "180 dní",
-    "Súbor HTTP cookie"
-   ],
-   [
-    "YSC",
-    "YouTube",
-    "Zaznamenáva jedinečné ID na vedenie štatistík o tom, ktoré videá zo služby YouTube si používateľ pozrel.",
-    "Relácia",
-    "Súbor HTTP cookie"
-   ],
-   [
-    "yt-icons-last-purged [x2]",
-    "YouTube",
-    "Nevyhnutný pre implementáciu a funkčnosť video obsahu YouTube na webovej stránke.",
-    "Dlhodobá",
-    "Miestne úložisko HTML"
-   ],
-   [
-    "ytidb::LAST_RESULT_ENTRY_KEY",
-    "YouTube",
-    "Používa sa na sledovanie interakcie používateľa s vloženým obsahom.",
-    "Dlhodobá",
-    "Miestne úložisko HTML"
-   ],
-   [
-    "YtIdbMeta#databases [x2]",
-    "YouTube",
-    "Používa sa na sledovanie interakcie používateľa s vloženým obsahom.",
-    "Dlhodobá",
-    "IndexedDB"
    ]
   ]
  }
