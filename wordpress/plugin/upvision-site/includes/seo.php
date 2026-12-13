@@ -143,3 +143,50 @@ add_filter('wpseo_frontend_presentation', function ($p) {
     $p->twitter_image = $src[0];
     return $p;
 });
+
+/* Images without a description get one from their context, so search engines and screen readers know what they show. */
+function upv_alt_for(int $post_id): string {
+    if (!$post_id) return '';
+    $p = get_post($post_id);
+    if (!$p) return '';
+    if ($p->post_type === 'upv_referencia') return 'Referencia ' . ((string) get_post_meta($post_id, 'upv_client', true) ?: get_the_title($post_id)) . ' – UPVISION';
+    return wp_strip_all_tags(get_the_title($post_id));
+}
+add_filter('wp_get_attachment_image_attributes', function ($attr, $attachment) {
+    if (isset($attr['alt']) && trim($attr['alt']) !== '') return $attr;
+    $stored = trim((string) get_post_meta($attachment->ID, '_wp_attachment_image_alt', true));
+    $attr['alt'] = $stored !== '' ? $stored : upv_alt_for((int) ($attachment->post_parent ?: get_the_ID()));
+    return $attr;
+}, 20, 2);
+add_filter('the_content', function ($html) {
+    if (!is_singular(['post', 'upv_referencia']) || !str_contains($html, '<img')) return $html;
+    $alt = esc_attr(upv_alt_for(get_the_ID()));
+    return preg_replace_callback('/<img\b[^>]*>/i', function ($m) use ($alt) {
+        $tag = $m[0];
+        if (preg_match('/\salt="[^"]+"/i', $tag)) return $tag;
+        $tag = preg_replace('/\salt=""/i', '', $tag);
+        return preg_replace('/^<img\b/i', '<img alt="' . $alt . '"', $tag);
+    }, $html);
+}, 30);
+
+/* POST /upv/v1/img-alt: stores a description on every image in the media library that has none (editable later in Média). */
+add_action('rest_api_init', function () {
+    register_rest_route('upv/v1', '/img-alt', ['methods' => 'POST', 'permission_callback' => fn() => current_user_can('manage_options'), 'callback' => function () {
+        $ids = get_posts(['post_type' => 'attachment', 'post_mime_type' => 'image', 'post_status' => 'inherit', 'numberposts' => -1, 'fields' => 'ids']);
+        $set = 0;
+        foreach ($ids as $id) {
+            if (trim((string) get_post_meta($id, '_wp_attachment_image_alt', true)) !== '') continue;
+            $parent = (int) wp_get_post_parent_id($id);
+            if (!$parent) {
+                // featured image of some post?
+                global $wpdb;
+                $parent = (int) $wpdb->get_var($wpdb->prepare("SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key='_thumbnail_id' AND meta_value=%d LIMIT 1", $id));
+            }
+            $alt = upv_alt_for($parent);
+            if ($alt === '') continue;
+            update_post_meta($id, '_wp_attachment_image_alt', $alt);
+            $set++;
+        }
+        return ['images' => count($ids), 'alt_set' => $set];
+    }]);
+});
