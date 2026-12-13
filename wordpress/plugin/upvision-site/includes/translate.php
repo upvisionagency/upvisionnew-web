@@ -289,3 +289,31 @@ add_action('elementor/document/after_save', function ($doc) {
     $raw = $wpdb->get_var($wpdb->prepare("SELECT meta_value FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key = '_elementor_data' ORDER BY meta_id DESC LIMIT 1", $id));
     if ($raw) update_post_meta($id, '_upv_el_data', wp_slash($raw));
 });
+
+/* Translated layouts come from our generator, so their gallery items carry image URLs but no attachment ids.
+   With no ids, WordPress' gallery falls back to every image attached to the page (that is how the Google Partner
+   logo got into the client logo band). Resolve each item to its attachment by URL and drop the ones not found. */
+add_action('elementor/frontend/widget/before_render', function ($w) {
+    if ($w->get_name() !== 'image-gallery') return;
+    $items = $w->get_settings('wp_gallery');
+    if (!is_array($items) || !$items) return;
+    $out = []; $changed = false;
+    foreach ($items as $it) {
+        if (!empty($it['id'])) { $out[] = $it; continue; }
+        $changed = true;
+        $url = (string) ($it['url'] ?? '');
+        if ($url === '') continue;
+        $id = attachment_url_to_postid($url);
+        if (!$id) {
+            $ids = get_posts(['post_type' => 'attachment', 'post_status' => 'any', 'fields' => 'ids', 'numberposts' => 1, 'meta_key' => '_upv_source', 'meta_value' => $url]);
+            $id = $ids ? (int) $ids[0] : 0;
+        }
+        if (!$id) {  // same file name as an image already in the media library (Elementor import suffixes like -19)
+            global $wpdb;
+            $base = pathinfo(wp_parse_url($url, PHP_URL_PATH), PATHINFO_FILENAME);
+            $id = (int) $wpdb->get_var($wpdb->prepare("SELECT ID FROM {$wpdb->posts} WHERE post_type='attachment' AND (post_name=%s OR post_name LIKE %s) ORDER BY ID ASC LIMIT 1", $base, $wpdb->esc_like($base) . '-%'));
+        }
+        if ($id) $out[] = ['id' => $id, 'url' => wp_get_attachment_url($id)];
+    }
+    if ($changed) $w->set_settings('wp_gallery', $out);
+});
