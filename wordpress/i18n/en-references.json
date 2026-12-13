@@ -143,7 +143,12 @@
     "t": "p",
     "text": "Meta Ads have become one of SLNCO's key sales channels. Not a one-off campaign, but a long-term acquisition system."
    }
-  ]
+  ],
+  "seo": {
+   "title": "SLNCO: 160+ Solar Leads a Month | UPVISION",
+   "desc": "Case study: how we built Meta Ads lead generation for SLNCO.sk that brings in more than 160 solar energy prospects every month.",
+   "focuskw": "solar lead generation"
+  }
  },
  {
   "sk_slug": "ppc-reklamy-pre-x-bionic",
@@ -238,7 +243,12 @@
     "t": "p",
     "text": "PPC for X-BIONIC is now an optimised and scalable system. The campaigns are built on data, clear KPIs and continuous optimisation, and the main goal remains a high ROAS and long-term efficiency of the money invested."
    }
-  ]
+  ],
+  "seo": {
+   "title": "PPC Advertising for X-BIONIC | UPVISION",
+   "desc": "Case study: Meta Ads and Google Ads for X-BIONIC run as a data-driven performance system, optimised by ROAS, cost of sale and real return.",
+   "focuskw": "PPC advertising"
+  }
  },
  {
   "sk_slug": "ppc-kampane-pre-eshop-s-prirodnou-kozmetikou",
@@ -355,7 +365,12 @@
     "t": "p",
     "text": "The newsletter is one of the client's strongest channels, so we also focused on gaining new subscribers, for example people who were already customers and knew the brand but were not yet newsletter subscribers. This significantly reduced the cost per new subscriber and, hand in hand, supported one of the client's most profitable channels."
    }
-  ]
+  ],
+  "seo": {
+   "title": "PPC for a Natural Cosmetics E-shop | UPVISION",
+   "desc": "Case study: PPC campaigns for a natural cosmetics e-shop with an average monthly return on ad spend of 1,166% and 42% annual revenue growth.",
+   "focuskw": "PPC for e-shop"
+  }
  },
  {
   "sk_slug": "webova-platforma-s-integraciou-hr-systemu-pre-dtse",
@@ -431,7 +446,12 @@
     "t": "p",
     "text": "The DTSE project shows how a well-designed website can contribute to more efficient recruitment, simpler content management and a professional brand image among the public and candidates."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Web Platform with HR Integration for DTSE | UPVISION",
+   "desc": "Case study: a Deutsche Telekom (DTSE) careers website on WordPress connected to the Datacruit HR CRM via API, from structure and design to integration.",
+   "focuskw": "web platform HR integration"
+  }
  },
  {
   "sk_slug": "namiesali-sme-zazitok-pre-schweppes-behind-the-tma-campaign",
@@ -579,7 +599,12 @@
     "t": "p",
     "text": "Beyond the product and the place, we offered customers something more: a summer prize that resonates. The contest for Robbie Williams concert tickets created a strong emotional reason to take part. Linking the purchase with the concert created a clear impulse that customers grasp immediately: “I'll buy a drink, and maybe I'll go and see Robbie.” That was exactly the moment we were after: simple, quick and memorable."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Schweppes TMA Campaign and Website | UPVISION",
+   "desc": "Case study: a seasonal Schweppes TMA campaign linking purchases with a summer contest, a music experience and hospitality venues.",
+   "focuskw": "TMA campaign"
+  }
  },
  {
   "sk_slug": "webstranka-pre-najvacsiu-castingovu-firmu-na-trhu",
@@ -709,7 +734,12 @@
     "t": "p",
     "text": "The Komparz.tv project showed the power of modern web solutions that can not only optimise work processes but also increase interactions and opportunities for users. Through careful work on UX, automation and analytics, we created a platform that sets the direction in the casting world."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Website for the Largest Casting Platform | UPVISION",
+   "desc": "Case study: the Komparz.tv website, the largest casting platform in the Czech and Slovak market with more than 100,000 registered actors and extras.",
+   "focuskw": "casting platform website"
+  }
  },
  {
   "sk_slug": "lead-generation-kampane-pre-ziza-sk",
@@ -824,7 +854,12 @@
     "t": "p",
     "text": "This case study shows that well-set-up lead generation campaigns combined with a monthly content plan can create a working, long-term scalable source of new business opportunities in the B2B segment."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Lead Generation Campaigns for ZIZA.sk | UPVISION",
+   "desc": "Case study: how systematic content and Meta Ads bring ZIZA.sk hundreds of B2B leads a year.",
+   "focuskw": "B2B lead generation"
+  }
  },
  {
   "sk_slug": "generovanie-leadov-pre-markizy-sk",
@@ -915,7 +950,12 @@
     "t": "p",
     "text": "Marketing for Markízy now works as a connected system. Content builds trust, video makes the brand more memorable, and Meta Ads together with Google Ads campaigns systematically generate new leads. This case study shows that combining content, video and performance campaigns can create a stable source of enquiries even in the competitive outdoor solutions segment."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Lead Generation for Markízy | UPVISION",
+   "desc": "Case study: how systematic marketing created a stable source of new enquiries for Markízy.",
+   "focuskw": "lead generation"
+  }
  },
  {
   "sk_slug": "ecommerce-strategia-pre-solo-spirits",
@@ -997,7 +1037,12 @@
     "t": "p",
     "text": "The e-commerce business now works as a connected system. Branding, website, content, SEO, social media and campaigns all work towards one goal: increasing sales and building a strong brand. This case study shows that successful e-commerce isn't just about advertising. It's about strategy, identity, technical execution and consistent communication."
    }
-  ]
+  ],
+  "seo": {
+   "title": "E-commerce Strategy for SOLO SPIRITS | UPVISION",
+   "desc": "Case study: logo redesign, new website, SEO content, social media and performance campaigns connected into one e-commerce system for SOLO SPIRITS.",
+   "focuskw": "e-commerce strategy"
+  }
  },
  {
   "sk_slug": "webova-stranka-pre-personalnu-agenturu-talent-solutions",
@@ -1077,7 +1122,12 @@
     "src": "https://upvisionnew.lovable.app/__l5e/assets-v1/24f5dff6-548a-4d20-b680-4a2ea836ff60/ref-46b7d91159.webp",
     "alt": "talent-solutions"
    }
-  ]
+  ],
+  "seo": {
+   "title": "Website for Talent Solutions (Adecco) | UPVISION",
+   "desc": "Case study: a modern website for the Talent Solutions recruitment agency (formerly Adecco) with clear design and automated HR processes.",
+   "focuskw": "recruitment agency website"
+  }
  },
  {
   "sk_slug": "ppc-reklamy-pre-kozmeticky-salon",
@@ -1202,7 +1252,12 @@
     "t": "p",
     "text": "This case study shows that even campaigns originally focused only on directions to the salon can be turned into a full performance system built on data, creativity and a long-term strategy."
    }
-  ]
+  ],
+  "seo": {
+   "title": "PPC Advertising for a Beauty Salon | UPVISION",
+   "desc": "Case study: Meta and Google PPC ads for the Henima salon that generate online bookings and build a strong brand in the beauty segment.",
+   "focuskw": "beauty salon PPC"
+  }
  },
  {
   "sk_slug": "tma-campaign-pre-poctivu-limonadu",
@@ -1272,7 +1327,12 @@
     "t": "p",
     "text": "The campaign's visual identity was fresh and playful, emphasising the summer mood and the distinctive elements of Poctivá limonáda. The POS materials were designed to fit naturally into the sales space, catch attention and encourage customers to take part in the contest."
    }
-  ]
+  ],
+  "seo": {
+   "title": "TMA Campaign for Poctivá limonáda | UPVISION",
+   "desc": "Case study: a summer TMA campaign for Poctivá limonáda that turned an ordinary purchase into a chance to win.",
+   "focuskw": "TMA campaign"
+  }
  },
  {
   "sk_slug": "vytvorenie-webovej-stranky",
@@ -1352,7 +1412,12 @@
     "t": "p",
     "text": "The Windowglass website proves that even a technically oriented company can have an online space that is both visually impressive and practical. The website supports business goals, clearly communicates the service portfolio and looks professional from the first click."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Website Development for Windowglass | UPVISION",
+   "desc": "Case study: a modern presentation website for Windowglass with a custom visual design, language versions and WordPress content management.",
+   "focuskw": "website development"
+  }
  },
  {
   "sk_slug": "tvorba-webstranky-pre-lugera-chorvatsko-efektivny-job-portal",
@@ -1420,7 +1485,12 @@
     "t": "p",
     "text": "This project shows how website development can take a digital HR strategy to a higher level and make recruitment more efficient."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Job Portal Website for LUGERA Croatia | UPVISION",
+   "desc": "Case study: a website for the recruitment agency LUGERA connecting its HR system with a modern job portal to automate recruitment.",
+   "focuskw": "job portal website"
+  }
  },
  {
   "sk_slug": "sprava-socials-pre-svetoveho-producenta-pripravkov-na-ochranu-rastlin",
@@ -1494,7 +1564,12 @@
     "t": "p",
     "text": "Fast-paced content and performance ads helped Syngenta build a stronger online community and communicate more effectively with its target group. The combination of quality visual presentation, dynamic formats and a precisely set strategy brought the company measurable results and strengthened its position in the digital market. 🚀"
    }
-  ]
+  ],
+  "seo": {
+   "title": "Social Media Marketing for Syngenta | UPVISION",
+   "desc": "Case study: Facebook ads and optimised content for Syngenta in the Czech and Slovak markets to raise brand awareness and engagement.",
+   "focuskw": "social media marketing"
+  }
  },
  {
   "sk_slug": "digitalny-marketing-pre-realitnu-kancelariu-re-max-vista",
@@ -1582,7 +1657,12 @@
     "t": "p",
     "text": "This case study shows that well-set-up digital marketing can create a stable source of enquiries in the real estate segment, support sales and build long-term brand value."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Digital Marketing for RE/MAX Vista | UPVISION",
+   "desc": "Case study: how systematic social media management and Meta Ads campaigns support property sales for the RE/MAX Vista real estate agency.",
+   "focuskw": "real estate digital marketing"
+  }
  },
  {
   "sk_slug": "webova-stranka-pre-chirurgicke-centrum",
@@ -1699,7 +1779,12 @@
     "t": "p",
     "text": "This project shows how modern web solutions can digitise and automate healthcare processes. From more efficient booking and e-prescriptions to comprehensive analytics and marketing campaigns, everything was designed so the clinic can serve patients better and run more efficiently."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Website for the Proktovena Surgical Centre | UPVISION",
+   "desc": "Case study: a clear, automated website for the Proktovena surgical centre, built from the supplied design for patients and administrators.",
+   "focuskw": "medical website"
+  }
  },
  {
   "sk_slug": "ppc-reklama-google-ads-pre-stylovy-akupiercing",
@@ -1773,7 +1858,12 @@
     "t": "p",
     "text": "Splitting the campaigns by location and precisely setting up the search ads allowed Akupiercing to reach customers in each city more effectively. Thanks to precise targeting, website traffic increased, the quality of visitors stayed high and the marketing budget was managed better."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Google Ads for Akupiercing | UPVISION",
+   "desc": "Case study: Google Ads PPC for Akupiercing that brought higher website traffic, more relevant users and more efficient conversions.",
+   "focuskw": "Google Ads"
+  }
  },
  {
   "sk_slug": "webova-stranka-pre-advokatsku-kancelariu-devens",
@@ -1848,7 +1938,12 @@
     "t": "p",
     "text": "The law firm website combines precise execution with a representative look. The result is an online space that reflects the brand's values, strengthens trust and offers a professional digital base for communicating with clients."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Website for the DEVENS Law Firm | UPVISION",
+   "desc": "Case study: the DEVENS law firm website, from the Figma design through front-end and back-end development to the language version.",
+   "focuskw": "law firm website"
+  }
  },
  {
   "sk_slug": "adwords-reklama",
@@ -1914,7 +2009,12 @@
     "src": "https://upvisionnew.lovable.app/__l5e/assets-v1/ca842692-5d79-4f1f-bd0d-f12bd9197238/ref-305776622c.webp",
     "alt": "okmont-mockup"
    }
-  ]
+  ],
+  "seo": {
+   "title": "Google Ads for an Aluminium Systems Maker | UPVISION",
+   "desc": "Case study: Google Ads search, remarketing and display campaigns that help OKMONT, a conservatory maker, win new customers.",
+   "focuskw": "Google Ads"
+  }
  },
  {
   "sk_slug": "webova-stranka-pre-personalnu-agenturu-storadis-hr",
@@ -2000,7 +2100,12 @@
     "src": "https://upvisionnew.lovable.app/__l5e/assets-v1/27687cec-e1ef-4424-be2b-fce809f7850a/ref-f377be469c.webp",
     "alt": "webova-stranka-pre-pr-agentura"
    }
-  ]
+  ],
+  "seo": {
+   "title": "Website for the Štoradis.hr Agency | UPVISION",
+   "desc": "Case study: a website for the Štoradis.hr recruitment agency that connects candidates with job opportunities efficiently and digitally.",
+   "focuskw": "recruitment agency website"
+  }
  },
  {
   "sk_slug": "online-reklama-na-socialnych-sietach",
@@ -2068,7 +2173,12 @@
     "src": "https://upvisionnew.lovable.app/__l5e/assets-v1/cbdec2f5-1f77-4ed8-897c-0ef53e5ab164/ref-59d593ed8d.webp",
     "alt": "Social media advertising in the glazing segment"
    }
-  ]
+  ],
+  "seo": {
+   "title": "Social Media Ads in the Glazing Segment | UPVISION",
+   "desc": "Case study: Facebook and Instagram performance campaigns that bring OKMONT, a conservatory manufacturer, quality leads every month.",
+   "focuskw": "social media advertising"
+  }
  },
  {
   "sk_slug": "webova-stranka-pre-uctovnu-firmu-bps-group",
@@ -2143,7 +2253,12 @@
     "t": "p",
     "text": "The accounting firm website combines technical reliability, a clear design and language flexibility. The result is a presentation space that supports the brand's expert image and simplifies the client's journey from the first click to cooperation."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Website for the BPS Group Accounting Firm | UPVISION",
+   "desc": "Case study: a tailor-made website for the BPS Group accounting firm, from Figma design through development to an English version.",
+   "focuskw": "accounting firm website"
+  }
  },
  {
   "sk_slug": "rezervacny-system-webova-stranka-pre-storange-sk",
@@ -2224,7 +2339,12 @@
     "t": "p",
     "text": "The booking system for Storange combines practicality, convenience and clarity in one solution. We created a digital platform that exactly matches the needs of modern self-storage services, with an emphasis on automation, flexibility and user comfort. Easy to use, efficient for the operator and available 24/7."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Booking System Website for Storange.sk | UPVISION",
+   "desc": "Case study: a self-storage booking website for Storange with intuitive use, automated processes and a clear overview of storage units.",
+   "focuskw": "booking system website"
+  }
  },
  {
   "sk_slug": "google-ads-pre-gepard-finance",
@@ -2300,7 +2420,12 @@
     "t": "p",
     "text": "Managing Google campaigns for Gepard Finance shows that an effective PPC strategy starts with the ad account setup. Targeted search, strong remarketing and real-time data help the company become visible exactly where its clients are looking for solutions."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Google Ads for Gepard Finance | UPVISION",
+   "desc": "Case study: Google Ads for Gepard Finance, from account setup and analytics integration to a targeted campaign launch.",
+   "focuskw": "Google Ads"
+  }
  },
  {
   "sk_slug": "webova-stranka-pre-firmu-ok-mont",
@@ -2376,7 +2501,12 @@
     "t": "p",
     "text": "The OKMONT website is a strong communication tool that represents the team's craftsmanship and reliability. A clear presentation of services, support for online enquiries and an emphasis on practicality make it a valuable part of the sales process."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Website for OKMONT | UPVISION",
+   "desc": "Case study: a modern OKMONT website with a clear portfolio that communicates its glazing and conservatory services.",
+   "focuskw": "company website"
+  }
  },
  {
   "sk_slug": "webova-aplikacia-epodpis-pre-finanzpartner",
@@ -2471,7 +2601,12 @@
     "src": "https://upvisionnew.lovable.app/__l5e/assets-v1/999c472b-c0ce-4973-88bc-830a6ee2941b/ref-1be2cef46f.webp",
     "alt": "Webova-aplikacia"
    }
-  ]
+  ],
+  "seo": {
+   "title": "ePodpis Web App for Finanzpartner | UPVISION",
+   "desc": "Case study: the ePodpis web application that digitises the entire contract signing process in financial brokerage for Finanzpartner.",
+   "focuskw": "e-signature web application"
+  }
  },
  {
   "sk_slug": "prezentacny-web-pre-fintech-platformu-digfin",
@@ -2546,7 +2681,12 @@
     "t": "p",
     "text": "The website shows that even technologically complex solutions can be communicated simply and clearly, with an emphasis on user experience. It fulfils its role as a gateway to a modern fintech platform and supports brand growth from the first click."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Website for the DigFin Fintech Platform | UPVISION",
+   "desc": "Case study: a presentation website that puts the DigFin mortgage fintech brand on solid digital foundations.",
+   "focuskw": "fintech website"
+  }
  },
  {
   "sk_slug": "webova-stranka-segment-hotelierstvo",
@@ -2625,7 +2765,12 @@
     "t": "p",
     "text": "Grandcastle proves that even historic venues can have a modern digital base. The new website creates a space where visitors meet the story, elegance and professional service, from the first click to the stay itself."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Hospitality Website for Grand Castle | UPVISION",
+   "desc": "Case study: an elegant website for Grand Castle with booking system connection and integration with the manor's internal processes.",
+   "focuskw": "hotel website"
+  }
  },
  {
   "sk_slug": "webova-stranka-fintech-startup-pre-hypoteka-z-mobilu",
@@ -2700,7 +2845,12 @@
     "t": "p",
     "text": "The Hypotéka z mobilu project is a clear example that even in the financial sector, technological simplicity can be combined with thorough user research. The result is a website that helps people make better decisions when choosing a mortgage. Quickly, clearly and digitally."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Fintech Website for Hypotéka z mobilu | UPVISION",
+   "desc": "Case study: a fintech startup website where people can calculate, compare and start a mortgage quickly, simply and from their phone.",
+   "focuskw": "fintech startup website"
+  }
  },
  {
   "sk_slug": "inzertny-portal-web-pre-bridee-sk",
@@ -2777,7 +2927,12 @@
      "A modern classifieds portal that brings value to both sides: brides and suppliers."
     ]
    }
-  ]
+  ],
+  "seo": {
+   "title": "Classifieds Portal for Bridee.sk | UPVISION",
+   "desc": "Case study: Bridee.sk, a classifieds portal that brings brides and wedding suppliers together with an intuitive, modern interface.",
+   "focuskw": "classifieds portal website"
+  }
  },
  {
   "sk_slug": "obsahova-sprava-webu-pre-syngenta",
@@ -2866,7 +3021,12 @@
     "src": "https://upvisionnew.lovable.app/__l5e/assets-v1/d5d40ca8-b34f-4a5d-8bb9-92a816308620/ref-e8776a6345.webp",
     "alt": "syngenta-obsahova-sprava-webu"
    }
-  ]
+  ],
+  "seo": {
+   "title": "Website Content Management for Syngenta | UPVISION",
+   "desc": "Case study: website content management that keeps Syngenta's corporate digital environment fast, up to date and fully functional.",
+   "focuskw": "website content management"
+  }
  },
  {
   "sk_slug": "instagram-reklama-a-sprava-social-media",
@@ -2947,7 +3107,12 @@
     "t": "p",
     "text": "Instagram advertising and social media management allow Akupiercing to keep growing brand awareness and the number of bookings. The combination of education, visually attractive content and targeted campaigns creates a stable marketing channel that supports the brand's growth and differentiation over the long term."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Instagram Ads for Akupiercing | UPVISION",
+   "desc": "Case study: Instagram advertising, Reels, contests and educational posts that grow awareness, engagement and bookings for Akupiercing.",
+   "focuskw": "Instagram advertising"
+  }
  },
  {
   "sk_slug": "sprava-socialnych-sieti-facebook-a-instagram",
@@ -3014,7 +3179,12 @@
     "t": "p",
     "text": "A strategic combination of regular content and effective recruitment campaigns allowed S.R. – WELDINGSTEEL to reach the right candidates and strengthen its position on the job market. Combining visually unified communication with performance ads created a stable recruitment channel that brings the company relevant professionals for its projects."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Facebook and Instagram for Weldingsteel | UPVISION",
+   "desc": "Case study: social media management and performance campaigns that raised brand awareness and reached customers and professionals for Weldingsteel.",
+   "focuskw": "social media management"
+  }
  },
  {
   "sk_slug": "ppc-reklama-pre-chirurgicke-centrum",
@@ -3094,7 +3264,12 @@
     "t": "p",
     "text": "Careful campaign optimisation and strategic targeting brought the surgical centre not only higher visibility but also a real increase in patients. PPC ads proved to be an effective tool for strengthening the centre's digital presence and further growth."
    }
-  ]
+  ],
+  "seo": {
+   "title": "PPC Advertising for Proktovena | UPVISION",
+   "desc": "Case study: PPC campaigns for the Proktovena surgical centre with up to 45% year-on-year traffic growth and up to 50% more new users.",
+   "focuskw": "medical PPC advertising"
+  }
  },
  {
   "sk_slug": "facebook-a-instagram-reklama-pre-ambulanciu",
@@ -3133,7 +3308,12 @@
     "src": "https://upvisionnew.lovable.app/__l5e/assets-v1/7a5b315f-9579-4211-b3b9-04d5b6f18efd/ref-a8fd3db352.webp",
     "alt": "facebook-reklama"
    }
-  ]
+  ],
+  "seo": {
+   "title": "Facebook and Instagram Ads for a Clinic | UPVISION",
+   "desc": "Case study: Facebook and Instagram ads for the Proktovena.sk clinic with over 1,200,000 impressions and a significant rise in website traffic.",
+   "focuskw": "clinic advertising"
+  }
  },
  {
   "sk_slug": "socialne-siete-facebook-a-instagram-pre-kancelaria-ba-sk",
@@ -3204,7 +3384,12 @@
     "t": "p",
     "text": "Social media became a powerful brand-building tool. A consistent visual line, an emphasis on current formats and a long-term content approach create a stable base for sustainable growth and communication with customers."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Facebook and Instagram for kancelaria-ba.sk | UPVISION",
+   "desc": "Case study: a new visual identity and authentic video content on social media that drove traffic to the kancelaria-ba.sk e-shop and store.",
+   "focuskw": "social media"
+  }
  },
  {
   "sk_slug": "sprava-social-media-pre-self-storage-sklady",
@@ -3280,6 +3465,11 @@
     "t": "p",
     "text": "Combining strategic social media management with performance ads allowed Storange.sk to reach potential customers effectively and support booking growth. Thanks to consistent communication and well-thought-out remarketing campaigns, the brand was strengthened and a stable online marketing channel was created."
    }
-  ]
+  ],
+  "seo": {
+   "title": "Social Media for Storange Self-Storage | UPVISION",
+   "desc": "Case study: social media management and targeted ads for Storange.sk, a 24/7 self-storage provider, to grow traffic and bookings.",
+   "focuskw": "social media management"
+  }
  }
 ]
