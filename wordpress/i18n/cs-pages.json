@@ -1,0 +1,312 @@
+[
+ {
+  "sk": "/",
+  "file": "page-home.json",
+  "cs": "/",
+  "slug": "domu",
+  "title": "Domů",
+  "seo_title": "Online marketingová agentura s výsledky | UPVISION",
+  "seo_desc": "Online marketingová agentura UPVISION: strategie, reklama, video a měření v jednom týmu. ROAS 1 166 % pro e-shop. Audit zdarma, odpověď do 24 hodin.",
+  "focuskw": "online marketingová agentura"
+ },
+ {
+  "sk": "/sluzby",
+  "file": "page-sluzby.json",
+  "cs": "/sluzby/",
+  "slug": "sluzby",
+  "title": "Služby",
+  "seo_title": "Marketingové služby od strategie po reklamu | UPVISION",
+  "seo_desc": "Marketingové služby v jednom týmu: strategie, PPC reklama, video, weby, SEO a měření. Každou službu dokládáme výsledkem klienta. Audit zdarma.",
+  "focuskw": "marketingové služby"
+ },
+ {
+  "sk": "/riesenia",
+  "file": "page-riesenia.json",
+  "cs": "/reseni/",
+  "slug": "reseni",
+  "title": "Řešení",
+  "seo_title": "Online marketingová strategie podle vašeho cíle | UPVISION",
+  "seo_desc": "Online marketingová strategie podle toho, co potřebujete: víc prodejů, víc poptávek, silnější značka. Výsledky klientů a audit zdarma.",
+  "focuskw": "online marketingová strategie"
+ },
+ {
+  "sk": "/tipy",
+  "file": "page-tipy.json",
+  "cs": "/tipy/",
+  "slug": "tipy",
+  "title": "Tipy",
+  "seo_title": "Tipy z online marketingu | UPVISION",
+  "seo_desc": "Praktické rady a novinky z online marketingu: PPC reklama, SEO, sociální sítě a weby.",
+  "focuskw": "tipy online marketing"
+ },
+ {
+  "sk": "/referencie",
+  "file": "page-referencie.json",
+  "cs": "/reference/",
+  "slug": "reference",
+  "title": "Reference",
+  "seo_title": "Reference a výsledky klientů | UPVISION",
+  "seo_desc": "Reference UPVISION se skutečnými čísly: Deutsche Telekom, Syngenta, Schweppes, X-BIONIC, Annemarie Börlind.",
+  "focuskw": "reference marketingové agentury"
+ },
+ {
+  "sk": "/o-nas",
+  "file": "page-o-nas.json",
+  "cs": "/o-nas/",
+  "slug": "o-nas",
+  "title": "O nás",
+  "seo_title": "Marketingová agentura z Bratislavy a Senice, od roku 2015 | UPVISION",
+  "seo_desc": "Online marketingová agentura z Bratislavy a Senice, na trhu od roku 2015. Google Partner, klienti jako Deutsche Telekom a Syngenta.",
+  "focuskw": "marketingová agentura"
+ },
+ {
+  "sk": "/kontakt",
+  "file": "page-kontakt.json",
+  "cs": "/kontakt/",
+  "slug": "kontakt",
+  "title": "Kontakt",
+  "seo_title": "Kontakt: marketingový audit zdarma | UPVISION",
+  "seo_desc": "Kontaktujte marketingovou agenturu UPVISION. Objednejte si marketingový audit zdarma, ozveme se do 24 hodin. Tel. +421 918 995 516.",
+  "focuskw": "marketingový audit zdarma"
+ },
+ {
+  "sk": "/kariera",
+  "file": "page-kariera.json",
+  "cs": "/kariera/",
+  "slug": "kariera",
+  "title": "Kariéra",
+  "seo_title": "Kariéra: volné pozice | UPVISION",
+  "seo_desc": "Volné pracovní pozice v online marketingové agentuře UPVISION v Senici. Podívejte se na nabídky nebo nám pošlete životopis.",
+  "focuskw": "kariéra marketingová agentura"
+ },
+ {
+  "sk": "/reklamy",
+  "file": "page-reklamy.json",
+  "cs": "/video-reklamy-ukazky/",
+  "slug": "video-reklamy-ukazky",
+  "title": "Ukázky video reklam",
+  "seo_title": "Video reklamy a Reels pro sociální sítě: ukázky | UPVISION",
+  "seo_desc": "Ukázky video reklam a Instagram Reels od UPVISION: celkový dosah 12 videí 1 136 834. Scénář, natáčení, střih i reklama v jednom týmu.",
+  "focuskw": "ukázky video reklam"
+ },
+ {
+  "sk": "/pre-marketingovych-riaditelov",
+  "file": "page-pre-marketingovych-riaditelov.json",
+  "cs": "/pro-marketingove-reditele/",
+  "slug": "pro-marketingove-reditele",
+  "title": "Pro marketingové ředitele",
+  "seo_title": "Marketingový outsourcing pro interní týmy | UPVISION",
+  "seo_desc": "Marketingový outsourcing pro marketingové ředitele: PPC, video a weby podle vaší strategie, s reporty pro vedení.",
+  "focuskw": "marketingový outsourcing"
+ },
+ {
+  "sk": "/informacna-povinnost-gdpr",
+  "file": "page-informacna-povinnost-gdpr.json",
+  "cs": "/ochrana-osobnich-udaju/",
+  "slug": "ochrana-osobnich-udaju",
+  "title": "Ochrana osobních údajů",
+  "seo_title": "Zásady ochrany osobních údajů | UPVISION",
+  "seo_desc": "Jak upvision.s.r.o. zpracovává osobní údaje a jaká máte práva.",
+  "focuskw": "ochrana osobních údajů"
+ },
+ {
+  "sk": "/cookies",
+  "file": "page-cookies.json",
+  "cs": "/cookies/",
+  "slug": "cookies",
+  "title": "Cookies",
+  "seo_title": "Cookies | UPVISION",
+  "seo_desc": "Co tento web ukládá ve vašem prohlížeči, co měříme o návštěvnosti a jak svou volbu změníte.",
+  "focuskw": "cookies"
+ },
+ {
+  "sk": "/tipy/caste-otazky",
+  "file": "page-tipy-caste-otazky.json",
+  "cs": "/tipy/caste-dotazy/",
+  "slug": "caste-dotazy",
+  "title": "Časté dotazy",
+  "seo_title": "Časté dotazy o online marketingu | UPVISION",
+  "seo_desc": "Srozumitelné odpovědi o PPC reklamě, Googlu, sociálních sítích, remarketingu a měření výsledků.",
+  "focuskw": "časté dotazy online marketing"
+ },
+ {
+  "sk": "/sluzby/ppc-reklama",
+  "file": "page-sluzby-ppc-reklama.json",
+  "cs": "/sluzby/ppc-reklama/",
+  "slug": "ppc-reklama",
+  "title": "PPC reklama",
+  "seo_title": "PPC reklama, která se zaplatí | UPVISION",
+  "seo_desc": "PPC reklama na Googlu, Facebooku a Instagramu řízená podle ROAS a skutečných objednávek. ROAS 1 166 % pro Annemarie Börlind. Audit účtu zdarma.",
+  "focuskw": "PPC reklama"
+ },
+ {
+  "sk": "/sluzby/google-ads",
+  "file": "page-sluzby-google-ads.json",
+  "cs": "/sluzby/google-ads/",
+  "slug": "google-ads",
+  "title": "Google Ads",
+  "seo_title": "Správa Google Ads s výsledky | UPVISION",
+  "seo_desc": "Správa Google Ads: vyhledávání, Shopping, Performance Max a YouTube. Google Partner. Audit Google Ads a měření zdarma, odpověď do 24 hodin.",
+  "focuskw": "správa Google Ads"
+ },
+ {
+  "sk": "/sluzby/meta-ads",
+  "file": "page-sluzby-meta-ads.json",
+  "cs": "/sluzby/meta-ads/",
+  "slug": "meta-ads",
+  "title": "Meta Ads",
+  "seo_title": "Reklama na Facebooku a Instagramu | UPVISION",
+  "seo_desc": "Reklama na Facebooku a Instagramu, která přináší poptávky a prodeje. 160+ leadů měsíčně pro SLNCO. Audit Meta Ads zdarma.",
+  "focuskw": "reklama na Facebooku a Instagramu"
+ },
+ {
+  "sk": "/sluzby/chatgpt-ads",
+  "file": "page-sluzby-chatgpt-ads.json",
+  "cs": "/sluzby/chatgpt-ads/",
+  "slug": "chatgpt-ads",
+  "title": "ChatGPT Ads",
+  "seo_title": "ChatGPT Ads: reklama v ChatGPT pro firmy | UPVISION",
+  "seo_desc": "Reklama v ChatGPT (ChatGPT Ads): nastavení účtu, měření konverzí, inzeráty a reporting spolu s Google Ads a Meta Ads. Audit zdarma.",
+  "focuskw": "ChatGPT Ads"
+ },
+ {
+  "sk": "/sluzby/video-reklamy",
+  "file": "page-sluzby-video-reklamy.json",
+  "cs": "/sluzby/video-reklamy/",
+  "slug": "video-reklamy",
+  "title": "Video reklamy",
+  "seo_title": "Video reklamy a Reels, které lidé opravdu sledují | UPVISION",
+  "seo_desc": "Video reklamy a Reels od scénáře po kampaň. Celkový dosah 12 videí: 1 136 834. Natočíme, sestříháme a spustíme reklamu.",
+  "focuskw": "video reklamy"
+ },
+ {
+  "sk": "/sluzby/seo",
+  "file": "page-sluzby-seo.json",
+  "cs": "/sluzby/seo/",
+  "slug": "seo",
+  "title": "SEO",
+  "seo_title": "SEO a AI vyhledávání (GEO) | UPVISION",
+  "seo_desc": "SEO webu a příprava na doporučení v ChatGPT a Gemini. Technické a obsahové SEO, linkbuilding a lokální SEO od UPVISION.",
+  "focuskw": "SEO"
+ },
+ {
+  "sk": "/sluzby/socialne-siete",
+  "file": "page-sluzby-socialne-siete.json",
+  "cs": "/sluzby/socialni-site/",
+  "slug": "socialni-site",
+  "title": "Sociální sítě",
+  "seo_title": "Správa sociálních sítí a video reklamy | UPVISION",
+  "seo_desc": "Správa sociálních sítí, Reels a video reklamy, které sami natočíme a spustíme. Obsah, který přináší poptávky.",
+  "focuskw": "správa sociálních sítí"
+ },
+ {
+  "sk": "/sluzby/weby-a-eshopy",
+  "file": "page-sluzby-weby-a-eshopy.json",
+  "cs": "/sluzby/weby-a-eshopy/",
+  "slug": "weby-a-eshopy",
+  "title": "Weby a e-shopy",
+  "seo_title": "Tvorba webů a e-shopů | UPVISION",
+  "seo_desc": "Weby a e-shopy napojené na vaše systémy. Weby pro Deutsche Telekom, LUGERA a Komparz.tv. Připravené na reklamu a měření.",
+  "focuskw": "tvorba webů"
+ },
+ {
+  "sk": "/sluzby/branding",
+  "file": "page-sluzby-branding.json",
+  "cs": "/sluzby/branding/",
+  "slug": "branding",
+  "title": "Branding",
+  "seo_title": "Branding, logo a reklamní kampaně | UPVISION",
+  "seo_desc": "Strategie značky, logo, vizuální identita a kreativní kampaně. Branding, který prodává, od online marketingové agentury UPVISION.",
+  "focuskw": "branding"
+ },
+ {
+  "sk": "/sluzby/ai-riesenia",
+  "file": "page-sluzby-ai-riesenia.json",
+  "cs": "/sluzby/ai-reseni/",
+  "slug": "ai-reseni",
+  "title": "AI řešení",
+  "seo_title": "AI řešení a automatizace pro firmy | UPVISION",
+  "seo_desc": "AI asistenti, automatizace marketingu a AI školení pro týmy. Zmapujeme vaše procesy a nasadíme AI tam, kde šetří čas.",
+  "focuskw": "AI řešení pro firmy"
+ },
+ {
+  "sk": "/sluzby/analytika",
+  "file": "page-sluzby-analytika.json",
+  "cs": "/sluzby/analytika/",
+  "slug": "analytika",
+  "title": "Analytika",
+  "seo_title": "Analytika, GA4 a měření konverzí | UPVISION",
+  "seo_desc": "Nastavení GA4, server-side měření a reporty tržeb, kterým vedení věří. Měření objednávek a poptávek od UPVISION.",
+  "focuskw": "měření konverzí"
+ },
+ {
+  "sk": "/riesenia/viac-predajov-z-eshopu",
+  "file": "page-riesenia-viac-predajov-z-eshopu.json",
+  "cs": "/reseni/vic-prodeju-z-eshopu/",
+  "slug": "vic-prodeju-z-eshopu",
+  "title": "Víc prodejů z e-shopu",
+  "seo_title": "Víc prodejů z e-shopu | UPVISION",
+  "seo_desc": "Pomůžeme vašemu e-shopu k více objednávkám a vyšším tržbám. Reklama na Googlu a sociálních sítích tam, kde se nejvíc prodává.",
+  "focuskw": "víc prodejů z e-shopu"
+ },
+ {
+  "sk": "/riesenia/viac-dopytov",
+  "file": "page-riesenia-viac-dopytov.json",
+  "cs": "/reseni/vic-poptavek/",
+  "slug": "vic-poptavek",
+  "title": "Víc poptávek",
+  "seo_title": "Víc poptávek od zákazníků | UPVISION",
+  "seo_desc": "Pravidelné poptávky z Googlu, sociálních sítí a webu. Reklama, web a měření v jednom týmu.",
+  "focuskw": "víc poptávek"
+ },
+ {
+  "sk": "/riesenia/prva-strana-na-googli",
+  "file": "page-riesenia-prva-strana-na-googli.json",
+  "cs": "/reseni/prvni-strana-na-googlu/",
+  "slug": "prvni-strana-na-googlu",
+  "title": "První strana na Googlu",
+  "seo_title": "První strana na Googlu | UPVISION",
+  "seo_desc": "Posuneme vás výš na Googlu i ve vyhledávání s AI. SEO, obsah a reklama v jednom týmu.",
+  "focuskw": "první strana na Googlu"
+ },
+ {
+  "sk": "/riesenia/silna-znacka",
+  "file": "page-riesenia-silna-znacka.json",
+  "cs": "/reseni/silna-znacka/",
+  "slug": "silna-znacka",
+  "title": "Silná značka",
+  "seo_title": "Silná a známá značka | UPVISION",
+  "seo_desc": "Strategie, branding a kreativa pro značku, která vyčnívá nad konkurencí.",
+  "focuskw": "silná značka"
+ },
+ {
+  "sk": "/riesenia/novy-web-alebo-eshop",
+  "file": "page-riesenia-novy-web-alebo-eshop.json",
+  "cs": "/reseni/novy-web-nebo-eshop/",
+  "slug": "novy-web-nebo-eshop",
+  "title": "Nový web nebo e-shop",
+  "seo_title": "Nový web nebo e-shop | UPVISION",
+  "seo_desc": "Weby a e-shopy, které spojují moderní design, rychlost a marketing. Od návrhu po spuštění.",
+  "focuskw": "nový web nebo e-shop"
+ },
+ {
+  "sk": "/riesenia/firma-s-ai",
+  "file": "page-riesenia-firma-s-ai.json",
+  "cs": "/reseni/firma-s-ai/",
+  "slug": "firma-s-ai",
+  "title": "Firma s AI",
+  "seo_title": "Firma s AI | UPVISION",
+  "seo_desc": "AI a automatizace, které vašemu týmu ušetří čas a omezí ruční práci.",
+  "focuskw": "firma s AI"
+ },
+ {
+  "sk": "/riesenia/kompletny-marketing-na-kluc",
+  "file": "page-riesenia-kompletny-marketing-na-kluc.json",
+  "cs": "/reseni/kompletni-marketing-na-klic/",
+  "slug": "kompletni-marketing-na-klic",
+  "title": "Kompletní marketing na klíč",
+  "seo_title": "Kompletní marketing na klíč pro majitele firem | UPVISION",
+  "seo_desc": "UPVISION převezme celý marketing vaší firmy: strategii, kanály, procesy, produkci i reklamu. Audit zdarma, odpověď do 24 hodin.",
+  "focuskw": "kompletní marketing na klíč"
+ }
+]
