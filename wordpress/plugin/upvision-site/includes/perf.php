@@ -25,6 +25,14 @@ add_action('wp_head', function () {
 
 /* Files the visitor's page does not use. */
 add_action('wp_enqueue_scripts', function () {
+    if (upv_is_editor()) return;
+    // Icons are inline SVG (Elementor "Inline Font Icons"); the icon fonts and the header plugin's widget styles are unused.
+    foreach (['elementor-icons', 'elementor-icons-shared-0', 'elementor-icons-fa-solid', 'elementor-icons-fa-regular', 'elementor-icons-fa-brands', 'font-awesome-5-all', 'font-awesome-4-shim',
+              'hfe-widgets-style', 'hfe-elementor-icons', 'hfe-icons-list', 'hfe-social-icons', 'hfe-social-share-icons-brands', 'hfe-social-share-icons-fontawesome', 'hfe-nav-menu-icons'] as $h) {
+        wp_dequeue_style($h);
+    }
+}, 1002);
+add_action('wp_enqueue_scripts', function () {
     if (upv_is_editor() || is_user_logged_in()) return;
     foreach (['wp-block-library', 'wp-block-library-theme', 'classic-theme-styles', 'global-styles', 'dashicons'] as $h) wp_dequeue_style($h);
 }, 1001);
