@@ -195,3 +195,15 @@ add_action('admin_init', function () {
     $drop = WP_CONTENT_DIR . '/advanced-cache.php';
     if (is_file($drop) && strpos((string) file_get_contents($drop), 'UPVISION page cache') !== false && md5_file($drop) !== md5_file(UPV_DIR . 'dropins/advanced-cache.php')) @copy(UPV_DIR . 'dropins/advanced-cache.php', $drop);
 });
+add_action('rest_api_init', function () {
+    register_rest_route('upv/v1', '/gate-info', ['methods' => 'GET', 'permission_callback' => fn() => current_user_can('manage_options'), 'callback' => function () {
+        $f = (string) ini_get('auto_prepend_file');
+        $src = is_file($f) ? (string) file_get_contents($f) : '';
+        // Structure only: string literals are masked so no password, hash or key leaves the server.
+        $masked = preg_replace(["/'(?:[^'\\\\]|\\\\.)*'/", '/"(?:[^"\\\\]|\\\\.)*"/'], ["'…'", '"…"'], $src);
+        $keys = [];
+        preg_match_all('/\$_(SERVER|GET|COOKIE|POST|REQUEST)\[\s*[\'"]([A-Za-z0-9_\-]+)[\'"]\s*\]/', $src, $m, PREG_SET_ORDER);
+        foreach ($m as $x) $keys[] = $x[1] . ':' . $x[2];
+        return ['bytes' => strlen($src), 'keys' => array_values(array_unique($keys)), 'masked' => substr($masked, 0, 6000)];
+    }]);
+});
