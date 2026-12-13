@@ -207,3 +207,98 @@ add_action('rest_api_init', function () {
         return ['bytes' => strlen($src), 'keys' => array_values(array_unique($keys)), 'masked' => substr($masked, 0, 6000)];
     }]);
 });
+
+/* Visitors' HTML: one combined stylesheet instead of ~20, and theme/Elementor/jQuery scripts start on the first interaction
+   (scroll, touch, mouse, key). Our own small scripts (upv.js, cookie.js) still run right away. */
+function upv_optimize_html(string $html): string {
+    if (strlen($html) < 2000 || stripos($html, '</head>') === false) return $html;
+    $html = upv_combine_css($html);
+    $html = upv_delay_js($html);
+    return $html;
+}
+function upv_url_to_path(string $url): string {
+    $u = strtok(html_entity_decode($url), '?');
+    $base = content_url();
+    if (strpos($u, $base) === 0) return WP_CONTENT_DIR . substr($u, strlen($base));
+    $inc = includes_url();
+    if (strpos($u, $inc) === 0) return ABSPATH . WPINC . '/' . substr($u, strlen($inc));
+    return '';
+}
+function upv_combine_css(string $html): string {
+    $head_end = stripos($html, '</head>');
+    $head = substr($html, 0, $head_end);
+    if (!preg_match_all('#<link\b[^>]*rel=[\'"]stylesheet[\'"][^>]*>#i', $head, $links, PREG_OFFSET_CAPTURE) || count($links[0]) < 2) return $html;
+    $first = $links[0][0][1];
+    $lastTag = end($links[0]);
+    $last = $lastTag[1] + strlen($lastTag[0]);
+    $range = substr($head, $first, $last - $first);
+    // Everything in the range, in order: stylesheets and inline <style> blocks.
+    preg_match_all('#<link\b[^>]*rel=[\'"]stylesheet[\'"][^>]*>|<style\b[^>]*>.*?</style>#is', $range, $parts);
+    $chunks = []; $sig = '';
+    foreach ($parts[0] as $tag) {
+        if (stripos($tag, '<style') === 0) {
+            $css = preg_replace('#^<style\b[^>]*>|</style>$#i', '', $tag);
+            $chunks[] = ['css', $css]; $sig .= md5($css);
+            continue;
+        }
+        if (!preg_match('#href=[\'"]([^\'"]+)[\'"]#i', $tag, $h)) return $html;
+        $path = upv_url_to_path($h[1]);
+        if (!$path || !is_file($path)) return $html; // something external: leave the page as it is
+        $media = preg_match('#media=[\'"]([^\'"]+)[\'"]#i', $tag, $m) ? $m[1] : 'all';
+        $chunks[] = ['file', $path, $h[1], $media]; $sig .= $path . filemtime($path) . $media;
+    }
+    $name = 'css-' . substr(md5($sig . UPV_VER), 0, 16) . '.css';
+    $dir = WP_CONTENT_DIR . '/cache/upv-assets';
+    $file = $dir . '/' . $name;
+    if (!is_file($file)) {
+        $out = '';
+        foreach ($chunks as $c) {
+            if ($c[0] === 'css') { $out .= $c[1] . "\n"; continue; }
+            $css = (string) file_get_contents($c[1]);
+            $baseUrl = dirname(strtok(html_entity_decode($c[2]), '?')) . '/';
+            $css = preg_replace_callback('#url\(\s*([\'"]?)(?!data:|https?:|//|/|\#)([^\'")]+)\1\s*\)#i', fn($m) => 'url(' . $m[1] . $baseUrl . $m[2] . $m[1] . ')', $css);
+            $css = preg_replace('#@charset[^;]+;#i', '', $css);
+            if ($c[3] !== 'all' && $c[3] !== '') $css = '@media ' . $c[3] . '{' . $css . '}';
+            $out .= $css . "\n";
+        }
+        $out = preg_replace('#/\*(?!!).*?\*/#s', '', $out);
+        $out = preg_replace('/\s*([{};,>])\s*/', '$1', $out);
+        $out = preg_replace('/;}/', '}', $out);
+        $out = preg_replace('/\s+/', ' ', $out);
+        if (!is_dir($dir)) @mkdir($dir, 0755, true);
+        @file_put_contents($file, $out);
+    }
+    $href = content_url('cache/upv-assets/' . $name);
+    $tag = '<link rel="stylesheet" id="upv-combined-css" href="' . esc_url($href) . '" media="all">';
+    return substr($head, 0, $first) . $tag . substr($head, $last) . substr($html, $head_end);
+}
+function upv_delay_js(string $html): string {
+    $delay = '#/wp-includes/js/|/plugins/elementor/|/themes/hello-elementor/|/plugins/header-footer-elementor/#';
+    $count = 0;
+    $html = preg_replace_callback('#<script\b([^>]*)>(.*?)</script>#is', function ($m) use ($delay, &$count) {
+        $attrs = $m[1];
+        if (preg_match('#\btype=[\'"](?!text/javascript|module)[^\'"]*[\'"]#i', $attrs)) return $m[0]; // JSON-LD, speculation rules, templates
+        $src = preg_match('#\bsrc=[\'"]([^\'"]+)[\'"]#i', $attrs, $s) ? $s[1] : '';
+        $id = preg_match('#\bid=[\'"]([^\'"]+)[\'"]#i', $attrs, $i) ? $i[1] : '';
+        $hit = $src ? preg_match($delay, $src) : preg_match('#^(jquery|jquery-ui|elementor|hello|hfe|header-footer)[\w-]*-js-(before|after|extra)$#', $id);
+        if (!$hit) return $m[0];
+        $count++;
+        $attrs = preg_replace('#\s(type|defer|async)(=[\'"][^\'"]*[\'"])?#i', '', $attrs);
+        if ($src) $attrs = str_replace($s[0], 'data-src="' . $src . '"', $attrs);
+        return '<script type="upv/delay"' . $attrs . '>' . $m[2] . '</script>';
+    }, $html);
+    if (!$count) return $html;
+    $loader = '<script>(function(w,d){var done=0,ev=["pointerdown","keydown","touchstart","scroll","mousemove","wheel"];'
+        . 'function run(){if(done)return;done=1;ev.forEach(function(e){w.removeEventListener(e,run,{passive:true});});'
+        . 'var list=[].slice.call(d.querySelectorAll("script[type=\"upv/delay\"]"));(function next(){var o=list.shift();if(!o){'
+        . 'return;}'
+        . 'var n=d.createElement("script");[].forEach.call(o.attributes,function(a){if(a.name!=="type"&&a.name!=="data-src")n.setAttribute(a.name,a.value);});'
+        . 'if(o.dataset.src){n.src=o.dataset.src;n.onload=n.onerror=next;o.parentNode.replaceChild(n,o);}else{n.text=o.textContent;o.parentNode.replaceChild(n,o);next();}})();}'
+        . 'ev.forEach(function(e){w.addEventListener(e,run,{passive:true});});w.upvRunDelayed=run;})(window,document);</script>';
+    return str_replace('</body>', $loader . '</body>', $html);
+}
+add_action('template_redirect', function () {
+    if (is_admin() || upv_is_editor() || is_user_logged_in() || is_feed() || (defined('REST_REQUEST') && REST_REQUEST) || is_customize_preview()) return;
+    if (isset($_GET['upv_raw'])) return;
+    ob_start('upv_optimize_html');
+}, 0);

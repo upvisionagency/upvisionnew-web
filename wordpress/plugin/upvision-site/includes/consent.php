@@ -11,7 +11,7 @@ gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user
 <?php
     $gtm = upv_gtm_id();
     if ($gtm) : ?>
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',<?php echo wp_json_encode($gtm); ?>);</script>
+<script>/* GTM loads on the visitor's first interaction, so it never slows the first paint. */(function(w,d,i){var done=0,ev=['pointerdown','keydown','touchstart','scroll','mousemove','wheel'];function go(){if(done)return;done=1;ev.forEach(function(e){w.removeEventListener(e,go,{passive:true});});w.dataLayer=w.dataLayer||[];w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(j);}ev.forEach(function(e){w.addEventListener(e,go,{passive:true});});w.upvLoadGtm=go;})(window,document,<?php echo wp_json_encode($gtm); ?>);</script>
 <?php endif;
     $gsc = trim((string) get_option('upv_gsc_verification', ''));
     if ($gsc) echo '<meta name="google-site-verification" content="' . esc_attr($gsc) . '">' . "\n";
