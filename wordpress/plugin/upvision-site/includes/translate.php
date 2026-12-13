@@ -1,0 +1,182 @@
+<?php
+/*
+ * Translations through WPML (admin only).
+ *   POST /upv/v1/wpml-setup                -> our post types and taxonomies become translatable; untagged content is marked Slovak
+ *   GET  /upv/v1/translate?type=page       -> SK items of a type with their translation ids
+ *   POST /upv/v1/translate {source, lang, title, slug, ...} -> creates or updates the translation of one item
+ *        optional: status, excerpt, content (HTML), blocks (import format), elementor (array), page_settings, meta {key: value},
+ *                  seo {title, desc, focuskw}, terms {taxonomy: [source term ids]}
+ *   POST /upv/v1/translate-term {source, taxonomy, lang, name, slug, description}
+ */
+if (!defined('ABSPATH')) exit;
+
+const UPV_TR_TYPES = ['page', 'post', 'upv_referencia', 'upv_video', 'upv_kariera', 'elementor-hf'];
+const UPV_TR_TAX = ['category', 'post_tag'];
+
+function upv_tr_lookup(int $id, string $type, string $lang): int {
+    return (int) apply_filters('wpml_object_id', $id, $type, false, $lang);
+}
+
+function upv_tr_trid(int $id, string $elType): int {
+    return (int) apply_filters('wpml_element_trid', null, $id, $elType);
+}
+
+/** Files that still point to Lovable are swapped for the copies already in the media library. */
+function upv_tr_local_media(string $s): string {
+    if (strpos($s, 'lovable.app') === false) return $s;
+    $plain = str_replace('\\/', '/', $s);
+    preg_match_all('#https://upvisionnew\.lovable\.app/__l5e/[^"\'\s)\\\\<>]+#', $plain, $m);
+    foreach (array_unique($m[0]) as $u) {
+        $ids = get_posts(['post_type' => 'attachment', 'post_status' => 'any', 'fields' => 'ids', 'numberposts' => 1, 'meta_key' => '_upv_source', 'meta_value' => $u]);
+        if (!$ids) continue;
+        $new = wp_get_attachment_url($ids[0]);
+        $s = str_replace([$u, str_replace('/', '\\/', $u)], [$new, str_replace('/', '\\/', $new)], $s);
+    }
+    return $s;
+}
+
+add_action('rest_api_init', function () {
+    $perm = fn() => current_user_can('manage_options');
+
+    register_rest_route('upv/v1', '/wpml-setup', ['methods' => 'POST', 'permission_callback' => $perm, 'callback' => function () {
+        global $sitepress, $wpdb;
+        if (!$sitepress) return new WP_Error('no_wpml', 'WPML is not active', ['status' => 400]);
+        $def = $sitepress->get_default_language();
+        $cp = (array) $sitepress->get_setting('custom_posts_sync_option', []);
+        foreach (UPV_TR_TYPES as $t) $cp[$t] = 1;
+        $sitepress->set_setting('custom_posts_sync_option', $cp);
+        $tx = (array) $sitepress->get_setting('taxonomies_sync_option', []);
+        foreach (UPV_TR_TAX as $t) $tx[$t] = 1;
+        $sitepress->set_setting('taxonomies_sync_option', $tx);
+        $sitepress->save_settings();
+        $marked = [];
+        foreach (UPV_TR_TYPES as $t) {
+            $ids = $wpdb->get_col($wpdb->prepare(
+                "SELECT p.ID FROM {$wpdb->posts} p LEFT JOIN {$wpdb->prefix}icl_translations t ON t.element_id = p.ID AND t.element_type = %s
+                 WHERE p.post_type = %s AND p.post_status NOT IN ('auto-draft','inherit') AND t.translation_id IS NULL", 'post_' . $t, $t));
+            foreach ($ids as $id) do_action('wpml_set_element_language_details', ['element_id' => (int) $id, 'element_type' => 'post_' . $t, 'trid' => false, 'language_code' => $def]);
+            $marked[$t] = count($ids);
+        }
+        foreach (UPV_TR_TAX as $tax) {
+            $ids = $wpdb->get_col($wpdb->prepare(
+                "SELECT tt.term_taxonomy_id FROM {$wpdb->term_taxonomy} tt LEFT JOIN {$wpdb->prefix}icl_translations t ON t.element_id = tt.term_taxonomy_id AND t.element_type = %s
+                 WHERE tt.taxonomy = %s AND t.translation_id IS NULL", 'tax_' . $tax, $tax));
+            foreach ($ids as $id) do_action('wpml_set_element_language_details', ['element_id' => (int) $id, 'element_type' => 'tax_' . $tax, 'trid' => false, 'language_code' => $def]);
+            $marked['tax_' . $tax] = count($ids);
+        }
+        return ['default' => $def, 'languages' => array_keys((array) apply_filters('wpml_active_languages', [], 'skip_missing=0')), 'marked' => $marked];
+    }]);
+
+    register_rest_route('upv/v1', '/translate', ['methods' => 'GET', 'permission_callback' => $perm, 'callback' => function (WP_REST_Request $r) {
+        $type = sanitize_key($r->get_param('type') ?: 'page');
+        $lang = sanitize_key($r->get_param('lang') ?: 'en');
+        $def = apply_filters('wpml_default_language', 'sk');
+        do_action('wpml_switch_language', $def);
+        $ids = get_posts(['post_type' => $type, 'post_status' => ['publish', 'draft', 'private'], 'numberposts' => -1, 'fields' => 'ids', 'suppress_filters' => false]);
+        do_action('wpml_switch_language', null);
+        $out = [];
+        foreach ($ids as $id) {
+            $tr = upv_tr_lookup($id, $type, $lang);
+            $out[] = ['id' => $id, 'slug' => get_post_field('post_name', $id), 'parent' => (int) get_post_field('post_parent', $id), 'path' => wp_make_link_relative(get_permalink($id)), $lang => $tr ?: null, $lang . '_path' => $tr ? wp_make_link_relative(get_permalink($tr)) : null];
+        }
+        return $out;
+    }]);
+
+    register_rest_route('upv/v1', '/translate', ['methods' => 'POST', 'permission_callback' => $perm, 'callback' => 'upv_translate_item']);
+
+    register_rest_route('upv/v1', '/translate-term', ['methods' => 'POST', 'permission_callback' => $perm, 'callback' => function (WP_REST_Request $r) {
+        $src = (int) $r->get_param('source');
+        $tax = sanitize_key($r->get_param('taxonomy') ?: 'category');
+        $lang = sanitize_key($r->get_param('lang') ?: 'en');
+        $term = get_term($src, $tax);
+        if (!$term || is_wp_error($term)) return new WP_Error('bad_source', 'Unknown term', ['status' => 400]);
+        $args = ['slug' => sanitize_title($r->get_param('slug') ?: $r->get_param('name')), 'description' => (string) $r->get_param('description')];
+        $existing = (int) apply_filters('wpml_object_id', $src, $tax, false, $lang);
+        do_action('wpml_switch_language', $lang);
+        if ($existing && $existing !== $src) {
+            $res = wp_update_term($existing, $tax, $args + ['name' => (string) $r->get_param('name')]);
+        } else {
+            $res = wp_insert_term((string) $r->get_param('name'), $tax, $args);
+        }
+        do_action('wpml_switch_language', null);
+        if (is_wp_error($res)) return $res;
+        $tt = (int) $res['term_taxonomy_id'];
+        $trid = upv_tr_trid((int) $term->term_taxonomy_id, 'tax_' . $tax);
+        do_action('wpml_set_element_language_details', ['element_id' => $tt, 'element_type' => 'tax_' . $tax, 'trid' => $trid, 'language_code' => $lang, 'source_language_code' => apply_filters('wpml_default_language', 'sk')]);
+        return ['id' => (int) $res['term_id'], 'link' => get_term_link((int) $res['term_id'], $tax)];
+    }]);
+});
+
+function upv_translate_item(WP_REST_Request $r) {
+    @set_time_limit(120);
+    $src = (int) $r->get_param('source');
+    $lang = sanitize_key($r->get_param('lang') ?: 'en');
+    $sp = get_post($src);
+    if (!$sp) return new WP_Error('bad_source', 'Unknown source post', ['status' => 400]);
+    $type = $sp->post_type;
+    $def = apply_filters('wpml_default_language', 'sk');
+    $existing = upv_tr_lookup($src, $type, $lang);
+    if ($existing === $src) $existing = 0;
+
+    $parent = 0;
+    if ($sp->post_parent) {
+        $parent = upv_tr_lookup((int) $sp->post_parent, $type, $lang);
+        if (!$parent) return new WP_Error('no_parent', 'Translate the parent page first', ['status' => 400, 'parent' => $sp->post_parent]);
+    }
+    $arr = [
+        'post_type' => $type,
+        'post_title' => (string) $r->get_param('title'),
+        'post_name' => sanitize_title($r->get_param('slug') ?: $r->get_param('title')),
+        'post_status' => $r->get_param('status') ?: $sp->post_status,
+        'post_parent' => $parent,
+        'menu_order' => $sp->menu_order,
+        'post_author' => $sp->post_author,
+        'comment_status' => $sp->comment_status,
+        'post_date' => $sp->post_date,
+        'post_date_gmt' => $sp->post_date_gmt,
+    ];
+    if ($r->get_param('excerpt') !== null) $arr['post_excerpt'] = (string) $r->get_param('excerpt');
+    $content = $r->get_param('content');
+    if ($content === null && is_array($r->get_param('blocks'))) $content = upv_blocks_to_html($r->get_param('blocks'), $existing ?: 0);
+    if ($content !== null) $arr['post_content'] = upv_tr_local_media((string) $content);
+    elseif (!$existing) $arr['post_content'] = $sp->post_content;
+
+    do_action('wpml_switch_language', $lang);
+    if ($existing) { $arr['ID'] = $existing; $id = wp_update_post(wp_slash($arr), true); }
+    else $id = wp_insert_post(wp_slash($arr), true);
+    do_action('wpml_switch_language', null);
+    if (is_wp_error($id)) return $id;
+
+    $elType = 'post_' . $type;
+    do_action('wpml_set_element_language_details', ['element_id' => $id, 'element_type' => $elType, 'trid' => upv_tr_trid($src, $elType), 'language_code' => $lang, 'source_language_code' => $def]);
+
+    // Copy what makes the page look the same (template, thumbnail, Elementor settings, our own fields), then apply what was sent.
+    if (!$existing) {
+        foreach (get_post_meta($src) as $k => $vals) {
+            if (preg_match('/^(_yoast_wpseo_|_edit_|_wp_old_|_elementor_css|_elementor_element_cache|_elementor_page_assets|_wpml|_icl)/', $k)) continue;
+            foreach ($vals as $v) add_post_meta($id, $k, wp_slash(maybe_unserialize($v)));
+        }
+    }
+    $el = $r->get_param('elementor');
+    if (is_array($el)) {
+        $json = upv_tr_local_media(wp_json_encode($el, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+        update_post_meta($id, '_elementor_data', wp_slash($json));
+        update_post_meta($id, '_elementor_edit_mode', 'builder');
+        if (is_array($r->get_param('page_settings'))) update_post_meta($id, '_elementor_page_settings', $r->get_param('page_settings'));
+        delete_post_meta($id, '_elementor_css');
+        delete_post_meta($id, '_elementor_element_cache');
+    }
+    foreach ((array) $r->get_param('meta') as $k => $v) update_post_meta($id, sanitize_key($k), is_string($v) ? wp_slash($v) : $v);
+    $seo = (array) $r->get_param('seo');
+    if (isset($seo['title'])) update_post_meta($id, '_yoast_wpseo_title', wp_slash($seo['title']));
+    if (isset($seo['desc'])) update_post_meta($id, '_yoast_wpseo_metadesc', wp_slash($seo['desc']));
+    if (isset($seo['focuskw'])) update_post_meta($id, '_yoast_wpseo_focuskw', wp_slash($seo['focuskw']));
+    foreach ((array) $r->get_param('terms') as $tax => $srcTerms) {
+        $ids = array_values(array_filter(array_map(fn($t) => (int) apply_filters('wpml_object_id', (int) $t, $tax, false, $lang), (array) $srcTerms)));
+        if ($ids) wp_set_object_terms($id, $ids, $tax);
+    }
+    if (class_exists('\Elementor\Plugin')) \Elementor\Plugin::$instance->files_manager->clear_cache();
+    if (function_exists('upv_cache_purge')) upv_cache_purge();
+    clean_post_cache($id);
+    return ['id' => $id, 'created' => !$existing, 'link' => get_permalink($id)];
+}
