@@ -12,16 +12,21 @@ function upv_bind_short(string $text): string {
 function upv_bind_html(string $html): string {
     $parts = preg_split('/(<[^>]*>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE);
     if (!$parts) return $html;
-    $skip = 0;
-    $skipTags = 'script|style|textarea|pre|code|svg|title|noscript';
+    $raw = '';   // inside <script>/<style>/...: only its own closing tag counts
+    $svg = 0;
     foreach ($parts as $i => $p) {
         if ($p === '') continue;
-        if ($p[0] === '<') {
-            if (preg_match('#^<(' . $skipTags . ')\b(?![^>]*/>)#i', $p)) $skip++;
-            elseif ($skip && preg_match('#^</(' . $skipTags . ')\s*>#i', $p)) $skip--;
+        if ($raw !== '') {
+            if (preg_match('#^</' . $raw . '\s*>#i', $p)) $raw = '';
             continue;
         }
-        if (!$skip) $parts[$i] = upv_bind_short($p);
+        if ($p[0] === '<') {
+            if (preg_match('#^<(script|style|textarea|pre|code|title|noscript)\b#i', $p, $m) && substr($p, -2) !== '/>') $raw = strtolower($m[1]);
+            elseif (preg_match('#^<svg\b#i', $p) && substr($p, -2) !== '/>') $svg++;
+            elseif ($svg && preg_match('#^</svg\s*>#i', $p)) $svg--;
+            continue;
+        }
+        if (!$svg) $parts[$i] = upv_bind_short($p);
     }
     return implode('', $parts);
 }
@@ -31,7 +36,6 @@ add_action('template_redirect', function () {
     if (function_exists('upv_is_editor') && upv_is_editor()) return;
     ob_start(function ($html) {
         if (!is_string($html) || stripos($html, '<html') === false) return $html;
-        $out = upv_bind_html($html);
-        return $out . '<!-- upv-typo ' . strlen($html) . ' ' . (int) ($out !== $html) . ' ' . preg_last_error() . ' -->';
+        return upv_bind_html($html);
     });
 }, 1);
