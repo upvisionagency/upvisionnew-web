@@ -39,7 +39,7 @@ add_action('admin_menu', function () {
         $fields = [
             'upv_gtm_id' => ['Google Tag Manager ID', 'Napr. GTM-XXXXXXX. Cez GTM sa nasadzuje GA4, Google Ads aj Meta pixel. Značky sa spustia až po súhlase v cookie lište.'],
             'upv_gsc_verification' => ['Google Search Console – overovací kód', 'Hodnota z meta značky google-site-verification (len kód, nie celá značka).'],
-            'upv_form_to' => ['E-mail pre formuláre', 'Kam chodia správy z formulárov. Prázdne = e-mail správcu webu.'],
+            'upv_form_to' => ['E-mail pre formuláre', 'Kam chodia správy z formulárov. Prázdne = hello@upvision.sk.'],
             'upv_recaptcha_site' => ['Google reCAPTCHA v3 – kľúč webu (site key)', 'Ochrana formulárov pred spamom. Kľúče vytvoríte na google.com/recaptcha/admin (typ „Score based (v3)“, doména webu). Prázdne = len skrytá pasca a časový limit.'],
             'upv_recaptcha_secret' => ['Google reCAPTCHA v3 – tajný kľúč (secret key)', ''],
         ];
