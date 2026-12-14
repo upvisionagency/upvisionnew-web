@@ -337,9 +337,9 @@ def trust_badges():
     google=glow_panel([IMG(asset("partners/google-partner-dark.png"),"Google Partner",cls="upv-gp",extra={"align":"center","width":px(100,"%"),"height":px(128),"object-fit":"contain"})],
                       pad=box(16),pad_m=box(12),extra={"flex_justify_content":"center","flex_align_items":"center","min_height":px(144)})
     return grid([clutch,google],2,2,1)
-def stats_row(stats):
+def stats_row(stats,count=True):
     n=len(stats)
-    cards=[glow_panel([H(v,tag="p",size=36 if n==4 else 48,t=48,m=36,weight="700",lh=1.1,color=FG_D,cls="upv-count upv-num"),
+    cards=[glow_panel([H(v,tag="p",size=36 if n==4 else 48,t=48,m=36,weight="700",lh=1.1,color=FG_D,cls="upv-count upv-num" if count else "upv-num"),
                        T(f"<p>{l}</p>",color=MFG_D,size=14,lh=1.43,extra={"_margin":mt(8),"_max_width":px(288)})],pad=box(32),pad_m=box(24)) for v,l in stats]
     return grid(cards,n,2 if n==4 else n,1)
 def cta_band(title,lead=None,cta="Bezplatný marketingový audit",url="/kontakt",aside=None):
