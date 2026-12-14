@@ -239,6 +239,8 @@ function upv_optimize_html(string $html): string {
     $html = upv_combine_css($html);
     $html = upv_delay_js($html);
     $html = upv_img_tune($html);
+    // WPML's own footer language list: the site has its switcher in the header.
+    $html = preg_replace('#<div[^>]*class="[^"]*wpml-ls-statics-footer[^"]*"[^>]*>.*?</ul>\s*</div>#is', '', $html);
     // Videos with a cover image download nothing until someone presses play.
     $html = preg_replace('#(<video class="elementor-video"[^>]*?)preload="metadata"#', '$1preload="none"', $html);
     // Older saved layouts have the spam-trap field without a name for screen readers (accessibility audit).
