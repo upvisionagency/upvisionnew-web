@@ -39,6 +39,18 @@ export default defineConfig({
   // asset pointers use relative /__l5e/ URLs, so proxy them to the published Lovable site.
   nitro: {
     routeRules: {
+      // Security headers for every response. No script allow-list (CSP script-src) yet: tag manager
+      // and ad tools will add their own hosts; until then the policy only blocks framing and plugins.
+      "/**": {
+        headers: {
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "SAMEORIGIN",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+          "Content-Security-Policy": "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests",
+        },
+      },
       "/__l5e/**": { proxy: "https://upvisionnew.lovable.app/__l5e/**" },
     },
     // Vercel Image Optimization; sizes must match IMAGE_WIDTHS in src/lib/image.ts.
