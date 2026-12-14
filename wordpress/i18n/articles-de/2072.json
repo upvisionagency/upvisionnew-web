@@ -10,7 +10,7 @@
 "seg": [
 "Wenn Sie sich für Performance-Marketing interessieren, haben Sie wahrscheinlich bemerkt, dass Google Analytics 4 bald Universal Analytics vollständig ersetzt. GA4 bringt viele Änderungen, darunter eine neue Art der Datenerfassung und Analyse. Wir erklären, wie sich Analytics an eine Onlinewelt angepasst hat, aus der Cookies langsam verschwinden.",
 "Google Analytics 4 nutzt maschinelles Lernen",
-"Im <a href=\"/en/services/ppc-advertising/\">Onlinemarketing</a> rückt der Datenschutz in den Vordergrund, und potenzielle Kunden zu identifizieren wird schwieriger. Google plant, <strong>Drittanbieter-Cookies</strong> in seinen Browsern <strong>schrittweise abzuschaffen</strong>.",
+"Im <a href=\"/de/leistungen/ppc-werbung/\">Onlinemarketing</a> rückt der Datenschutz in den Vordergrund, und potenzielle Kunden zu identifizieren wird schwieriger. Google plant, <strong>Drittanbieter-Cookies</strong> in seinen Browsern <strong>schrittweise abzuschaffen</strong>.",
 "GA4 ist auf Datenschutz ausgerichtet, stützt sich daher weniger auf Cookie-Daten und <strong>mehr auf maschinelles Lernen</strong>.",
 "Wie ersetzt GA4 verlorene Cookie-Daten?",
 "Datenlücken, die durch das Wegfallen von Cookies entstehen können, sollen mit messbaren Werten gefüllt werden, die <strong>von Algorithmen erzeugt</strong> werden. GA4 ordnet die Daten keinem konkreten Nutzer zu.",
@@ -19,7 +19,7 @@
 "Tracking in GA4",
 "Google Analytics 4 nutzt für das Tracking eine völlig neue Datenstruktur. Im Vergleich zum Vorgänger Universal Analytics erfasst es Daten nach anderen Parametern. Diese Methode beruht auf maschinellem Lernen, Google nennt sie <strong>Conversion-Modellierung</strong>.",
 "Neue Messwerte in GA4",
-"Universal Analytics bietet viele Messwerte zur <a href=\"/en/services/analytics/\">Auswertung von Kampagnen</a> und zur Messung des Traffics, etwa Seitenaufrufe, Verweildauer und mehr. Im neuen GA4 wurden manche Messwerte ersetzt oder verbessert, andere sind ganz verschwunden. Einige der neuen Messwerte in GA4:",
+"Universal Analytics bietet viele Messwerte zur <a href=\"/de/leistungen/analytics/\">Auswertung von Kampagnen</a> und zur Messung des Traffics, etwa Seitenaufrufe, Verweildauer und mehr. Im neuen GA4 wurden manche Messwerte ersetzt oder verbessert, andere sind ganz verschwunden. Einige der neuen Messwerte in GA4:",
 "<strong>aktive Nutzer,</strong>",
 "<strong>Aufrufe,</strong>",
 "<strong>Conversion-Ereignisse,</strong>",

@@ -8,10 +8,10 @@
 "seo_desc": "IT-Begriffe für Website-Betreiber erklärt: API, HTML, CMS, DMP, ERP, iframe, Responsivität, Opt-in, Opt-out und Open Source.",
 "focuskw": "IT-Glossar",
 "seg": [
-"<em>Willkommen beim dritten Teil des UPVISION-„Glossars digitaler Begriffe“. Ist das der erste Artikel der Serie, den Sie geöffnet haben, empfehlen wir Ihnen, den <a href=\"/en/digital-marketing-glossary-part-1/\">ersten</a> und den <a href=\"/en/digital-glossary-design/\">zweiten Teil</a> zu lesen</em>, damit Ihnen der Zusammenhang nicht entgeht. Darin haben wir digitale Begriffe aus der Welt des Performance-Marketings und des Designs behandelt.",
+"<em>Willkommen beim dritten Teil des UPVISION-„Glossars digitaler Begriffe“. Ist das der erste Artikel der Serie, den Sie geöffnet haben, empfehlen wir Ihnen, den <a href=\"/de/digitales-glossar-teil-1/\">ersten</a> und den <a href=\"/de/digitales-glossar-design/\">zweiten Teil</a> zu lesen</em>, damit Ihnen der Zusammenhang nicht entgeht. Darin haben wir digitale Begriffe aus der Welt des Performance-Marketings und des Designs behandelt.",
 "Im heutigen Artikel sehen wir uns wichtige Begriffe aus der IT an, die Ihnen in der Kommunikation mit dem Entwickler Ihrer neuen Website oder App helfen. Wir glauben, dass Ihnen die Kenntnis dieser Begriffe den ganzen Weg zur gewünschten Website erleichtert.",
 "API",
-"API, kurz für Application Programming Interface, ist eine <strong>Schnittstelle für die</strong> <a href=\"/en/services/websites-and-eshops/\">Programmierung von Anwendungen</a>: ein vollständiger Satz von Funktionen, Prozeduren, Bibliotheken und Protokollen, die Entwickler beim Bau von Anwendungen nutzen. Einzelne APIs erweitern die Funktionalität einer Website und automatisieren bestimmte Prozesse.",
+"API, kurz für Application Programming Interface, ist eine <strong>Schnittstelle für die</strong> <a href=\"/de/leistungen/websites-und-onlineshops/\">Programmierung von Anwendungen</a>: ein vollständiger Satz von Funktionen, Prozeduren, Bibliotheken und Protokollen, die Entwickler beim Bau von Anwendungen nutzen. Einzelne APIs erweitern die Funktionalität einer Website und automatisieren bestimmte Prozesse.",
 "Zweck einer API ist es, Kommunikation und Informationsaustausch zwischen zwei Anwendungen zu ermöglichen. So kann ein Entwickler bereits programmierte Lösungen (bestimmte Code-Schichten) nutzen und in seine eigene Website oder Software integrieren.",
 "<strong>Praktische Beispiele sind:</strong>",
 "Anzeige des Standorts Ihres Unternehmens über Google Maps direkt auf Ihrer Website",
@@ -42,6 +42,6 @@
 "Open Source",
 "Im Grunde <strong>jede Information, die der breiten Öffentlichkeit zugänglich ist, unter der Bedingung</strong>, dass die Möglichkeit ihrer freien Weitergabe erhalten bleibt.",
 "Eng verwandt ist der Begriff Open-Source-Software: frei verbreitbare Software, deren Quellcode unter einer Lizenz verfügbar ist, die erlaubt, ihn zu studieren, zu ändern und zu verbessern und in ursprünglicher oder veränderter Form weiterzugeben. Die Idee ist, dass sich jeder auf der Welt an ihrer Änderung beteiligen oder sie einfach studieren, eine eigene Idee einbringen und sie weiterentwickeln kann.",
-"<em>Wir hoffen, Sie bringen Ihre Website erfolgreich ins Ziel, und wenn Sie Hilfe brauchen, übernimmt unser Team aus IT-Spezialisten gern Ihr Projekt. Ein großer Teil unserer Arbeit konzentriert sich auf professionelle IT-Leistungen und Entwicklung. Wir haben viele interessante Projekte hinter uns und würden gern <a href=\"/en/contact/\">auch Ihr IT-Partner werden.</a></em>"
+"<em>Wir hoffen, Sie bringen Ihre Website erfolgreich ins Ziel, und wenn Sie Hilfe brauchen, übernimmt unser Team aus IT-Spezialisten gern Ihr Projekt. Ein großer Teil unserer Arbeit konzentriert sich auf professionelle IT-Leistungen und Entwicklung. Wir haben viele interessante Projekte hinter uns und würden gern <a href=\"/de/kontakt/\">auch Ihr IT-Partner werden.</a></em>"
 ]
 }
