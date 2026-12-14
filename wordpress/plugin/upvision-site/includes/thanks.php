@@ -86,6 +86,14 @@ function upv_send_thanks(string $type, string $lang, string $email, string $name
     return wp_mail($email, $subject, $body, ['Reply-To: UPVISION <' . $box . '>']);
 }
 
+/** Copy of every enquiry (Jan 14 Dec 2026: jan.majek@upvision.sk). */
+function upv_form_cc(): array {
+    $v = trim((string) get_option('upv_form_cc', ''));
+    if ($v === '-') return [];
+    if ($v === '') $v = 'jan.majek@upvision.sk';
+    return array_values(array_filter(array_map('sanitize_email', explode(',', $v))));
+}
+
 function upv_form_mailbox(): string {
     return sanitize_email((string) get_option('upv_form_to', '')) ?: UPV_FORM_MAILBOX;
 }

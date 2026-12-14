@@ -32,7 +32,7 @@ add_action('wp_enqueue_scripts', function () {
 
 /* Nastavenia > UPVISION: IDs the owner fills in without touching code. */
 add_action('admin_init', function () {
-    foreach (['upv_gtm_id', 'upv_gsc_verification', 'upv_recaptcha_site', 'upv_recaptcha_secret', 'upv_form_to'] as $k) register_setting('upv_settings', $k, ['sanitize_callback' => 'sanitize_text_field']);
+    foreach (['upv_gtm_id', 'upv_gsc_verification', 'upv_recaptcha_site', 'upv_recaptcha_secret', 'upv_form_to', 'upv_form_cc'] as $k) register_setting('upv_settings', $k, ['sanitize_callback' => 'sanitize_text_field']);
 });
 add_action('admin_menu', function () {
     add_options_page('UPVISION', 'UPVISION', 'manage_options', 'upv-settings', function () {
@@ -40,6 +40,7 @@ add_action('admin_menu', function () {
             'upv_gtm_id' => ['Google Tag Manager ID', 'Napr. GTM-XXXXXXX. Cez GTM sa nasadzuje GA4, Google Ads aj Meta pixel. Značky sa spustia až po súhlase v cookie lište.'],
             'upv_gsc_verification' => ['Google Search Console – overovací kód', 'Hodnota z meta značky google-site-verification (len kód, nie celá značka).'],
             'upv_form_to' => ['E-mail pre formuláre', 'Kam chodia správy z formulárov. Prázdne = hello@upvision.sk.'],
+            'upv_form_cc' => ['Kópia správ z formulárov', 'Kto dostane kópiu každého dopytu. Viac adries oddeľte čiarkou. Prázdne = jan.majek@upvision.sk, „-“ = bez kópie.'],
             'upv_recaptcha_site' => ['Google reCAPTCHA v3 – kľúč webu (site key)', 'Ochrana formulárov pred spamom. Kľúče vytvoríte na google.com/recaptcha/admin (typ „Score based (v3)“, doména webu). Prázdne = len skrytá pasca a časový limit.'],
             'upv_recaptcha_secret' => ['Google reCAPTCHA v3 – tajný kľúč (secret key)', ''],
         ];
