@@ -30,7 +30,7 @@ function upv_geo_text(int $id): string {
 }
 
 /** Prefix of a language on this site ('' for Slovak). */
-function upv_geo_prefix(string $lang): string { return $lang === 'sk' ? '' : '/' . $lang; }
+function upv_geo_prefix(string $lang): string { return $lang === 'sk' ? '' : '/' . upv_lang_dir($lang); }
 
 add_action('parse_request', function () {
     $path = trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
@@ -89,7 +89,7 @@ add_action('parse_request', function () {
     header('Content-Type: text/plain; charset=utf-8');
     header('Cache-Control: public, max-age=3600');
     header('X-Robots-Tag: noindex'); // for AI assistants, not a page for search results
-    echo implode("\n", $out) . "\n";
+    echo upv_ua_out(implode("\n", $out)) . "\n";
     exit;
 }, 0);
 

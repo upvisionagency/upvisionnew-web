@@ -114,3 +114,19 @@ add_filter('language_attributes', function ($out) {
     if ($l === 'sk' || $l === 'en') return $out;
     return preg_replace('/lang="[^"]*"/', 'lang="' . esc_attr(upv_hreflang($l)) . '"', $out);
 }, 100);
+
+/* Ukrainian is served at /ua/ (country code, Jan 14 Dec 2026); WPML keeps "uk" inside, the page cache drop-in maps the request.
+   Everything the site sends out (HTML, sitemaps, llms.txt, redirects) shows /ua/. hreflang stays "uk" (the language code). */
+function upv_lang_dir(string $lang): string { return $lang === 'uk' ? 'ua' : $lang; }
+function upv_ua_out(string $s): string {
+    if (strpos($s, 'uk') === false) return $s;
+    $s = preg_replace('~(upvision\.(?:sk|site|digital)(?::\d+)?\\\\?/)uk(?=\\\\?/|["\'?#<\s&]|$)~', '$1ua', $s);
+    $s = preg_replace('~((?:href|action|content|src)=["\']|["\'(]|\\\\")(\\\\?/)uk(?=\\\\?/|["\'?#])~', '$1$2ua', $s);
+    return $s;
+}
+add_filter('wp_redirect', fn($l) => is_string($l) ? upv_ua_out($l) : $l, 99);
+/* Yoast sitemaps print and exit early; buffer them so their URLs show /ua/ too. */
+add_action('init', function () {
+    $p = (string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
+    if (preg_match('~sitemap[^/]*\.xml$~', $p)) ob_start('upv_ua_out');
+}, 0);
