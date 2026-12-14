@@ -274,3 +274,11 @@ add_action('rest_api_init', function () {
         return $map;
     }]);
 });
+
+/* Social share images must be absolute https URLs (a scheme-less "//host/..." value shows no picture on Facebook/LinkedIn). */
+$upv_abs = fn($u) => (is_string($u) && strpos($u, '//') === 0) ? 'https:' . $u : $u;
+foreach (['wpseo_opengraph_image', 'wpseo_twitter_image', 'wpseo_opengraph_url', 'wpseo_canonical'] as $f) add_filter($f, $upv_abs, 99);
+add_filter('wpseo_frontend_presentation', function ($p) use ($upv_abs) {
+    if (!empty($p->open_graph_images) && is_array($p->open_graph_images)) foreach ($p->open_graph_images as $k => $img) { if (isset($img['url'])) $p->open_graph_images[$k]['url'] = $upv_abs($img['url']); }
+    return $p;
+}, 99);
