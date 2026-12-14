@@ -47,6 +47,9 @@ add_action('rest_api_init', function () {
     register_rest_route('upv/v1', '/form', ['methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => function (WP_REST_Request $r) {
         $p = (array) $r->get_json_params();
         $s = fn(string $k, int $max = 200) => mb_substr(trim(sanitize_text_field((string) ($p[$k] ?? ''))), 0, $max);
+        // Messages follow the language of the page the form was sent from, not WPML's REST/admin guess.
+        $fl = $s('lang', 5);
+        if (in_array($fl, ['sk', 'en', 'cs', 'uk', 'de'], true)) $GLOBALS['upv_lang_override'] = $fl;
         $type = $s('formType', 20);
         $types = upv_form_types();
         if (!isset($types[$type])) return new WP_Error('upv_type', upv_t('Neznámy formulár.'), ['status' => 400]);
