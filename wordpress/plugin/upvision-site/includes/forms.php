@@ -16,7 +16,7 @@ add_action('init', function () {
 });
 
 function upv_form_types(): array {
-    return ['contact' => 'Kontakt', 'audit' => 'Bezplatný audit', 'full' => 'Dopyt', 'short' => 'Krátky dopyt', 'newsletter' => 'Newsletter', 'career' => 'Kariéra'];
+    return ['contact' => 'Kontakt', 'audit' => 'Bezplatný audit', 'full' => 'Dopyt', 'short' => 'Krátky dopyt', 'newsletter' => 'Newsletter', 'career' => 'Kariéra', 'training' => 'Prihláška na školenie'];
 }
 function upv_form_ts(): string {
     $t = (string) time();
@@ -75,6 +75,10 @@ add_action('rest_api_init', function () {
         if (!is_email($email)) $errors['email'] = upv_t('Zadajte platný e-mail.');
         if ($type !== 'newsletter' && $s('name') === '') $errors['name'] = 'Zadajte meno.';
         if (empty($p['consent'])) $errors['consent'] = upv_t('Bez súhlasu správu nemôžeme prijať.');
+        // Training sign-up also needs billing details.
+        $x = (array) ($p['x'] ?? []);
+        $xs = fn(string $k, int $max = 200) => mb_substr(trim(sanitize_text_field((string) ($x[$k] ?? ''))), 0, $max);
+        if ($type === 'training') foreach (['company' => 'Zadajte názov firmy.', 'ico' => 'Zadajte IČO.', 'address' => 'Zadajte fakturačnú adresu.'] as $k => $m) if ($xs($k) === '') $errors[$k] = upv_t($m);
         if ($errors) return new WP_REST_Response(['ok' => false, 'errors' => $errors], 422);
         if (!upv_recaptcha_ok((string) ($p['recaptcha'] ?? ''))) return new WP_Error('upv_spam', upv_t('Overenie proti spamu zlyhalo. Skúste to znova.'), ['status' => 403]);
         set_transient($key, $n + 1, 10 * MINUTE_IN_SECONDS);
@@ -82,7 +86,9 @@ add_action('rest_api_init', function () {
         $message = mb_substr(trim(sanitize_textarea_field((string) ($p['message'] ?? ''))), 0, 5000);
         $rows = array_filter([
             'Formulár' => $types[$type], 'Meno' => $s('name'), 'E-mail' => $email, 'Telefón' => $s('phone', 40), 'Web' => $s('web'),
-            'Odvetvie' => $s('industry'), 'Cieľ' => $s('goal'), 'Pozícia' => $s('position'), 'Správa' => $message,
+            'Odvetvie' => $s('industry'), 'Cieľ' => $s('goal'), 'Pozícia' => $s('position'),
+            'Školenie' => $xs('training'), 'Firma' => $xs('company'), 'IČO' => $xs('ico', 20), 'DIČ' => $xs('dic', 20), 'IČ DPH' => $xs('icdph', 20), 'Fakturačná adresa' => $xs('address', 300), 'Počet účastníkov' => $xs('seats', 5),
+            'Správa' => $message,
             'Stránka' => $s('page', 300), 'Jazyk' => $s('lang', 5),
         ], fn($v) => $v !== '');
         $body = '';

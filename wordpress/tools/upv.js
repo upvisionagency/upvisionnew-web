@@ -142,7 +142,7 @@ $$('.upv-form').forEach(function(f){
  var type=(f.elements.formType||{}).value||'contact',nl=type==='newsletter';
  var OK=nl?T('Ďakujeme, ste prihlásený na odber tipov.'):T('Ďakujeme! Ozveme sa vám do 24 hodín.');
  function thanks(){var old=f.querySelector('.upv-thanks');if(old)old.remove();var d=document.createElement('div');d.className='upv-thanks upv-span'+(nl?' upv-thanks-s':'');d.setAttribute('role','status');d.tabIndex=-1;
-  d.innerHTML='<span class="upv-thanks-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><p class="upv-thanks-t">'+(nl?T('Ďakujeme, ste prihlásený na odber tipov.'):''+T('Ďakujeme, správa je odoslaná')+'')+'</p>'+(nl?'':'<p class="upv-thanks-d">'+T('Ozveme sa vám do 24 hodín v pracovný deň. Ak to ponáhľa, zavolajte na')+' <a href="tel:+421918995516">+421 918 995 516</a>.</p><button type="button" class="upv-thanks-b">'+T('Poslať ďalšiu správu')+'</button>')+'</div>';
+  d.innerHTML='<span class="upv-thanks-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><p class="upv-thanks-t">'+(nl?T('Ďakujeme, ste prihlásený na odber tipov.'):(f.dataset.thxT||T('Ďakujeme, správa je odoslaná')))+'</p>'+(nl?'':'<p class="upv-thanks-d">'+(f.dataset.thxD||T('Ozveme sa vám do 24 hodín v pracovný deň. Ak to ponáhľa, zavolajte na'))+' <a href="tel:+421918995516">+421 918 995 516</a>.</p><button type="button" class="upv-thanks-b">'+T('Poslať ďalšiu správu')+'</button>')+'</div>';
   f.classList.add('upv-sent');f.appendChild(d);d.focus({preventScroll:true});var r=d.getBoundingClientRect();if(r.top<110||r.bottom>innerHeight)window.scrollTo({top:r.top+scrollY-140,behavior:'smooth'});
   var bb=d.querySelector('.upv-thanks-b');if(bb)bb.addEventListener('click',function(){d.remove();f.classList.remove('upv-sent');var i=f.querySelector('input[name=name]');if(i)i.focus();});
   if(nl)setTimeout(function(){d.remove();f.classList.remove('upv-sent');},8000);}
@@ -160,14 +160,16 @@ $$('.upv-form').forEach(function(f){
   if(E.name&&E.name.type==='text'&&!v('name'))need(E.name,'Zadajte meno.');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')))need(E.email,T('Zadajte platný e-mail.'));
   var c=f.querySelector('.upv-consent input');if(c&&!c.checked)need(c,T('Bez súhlasu správu nemôžeme prijať.'));
+  [].forEach.call(f.querySelectorAll('[data-x][required]'),function(el){if(!String(el.value||'').trim())need(el,T('Toto pole je povinné.'));});
   if(first){say(T('Skontrolujte prosím označené polia.'),true);first.focus();return;}
   busy=true;btn.disabled=true;btn.setAttribute('aria-busy','true');say('Odosielam…');
   var data={formType:type,fax:v('fax'),name:v('name'),email:v('email'),phone:v('phone'),web:v('web'),industry:v('industry'),goal:v('goal'),position:v('position'),message:v('message'),consent:true,page:location.pathname,lang:document.documentElement.lang.slice(0,2)||'sk'};
+  var xx={};[].forEach.call(f.querySelectorAll('[data-x]'),function(el){xx[el.name]=String(el.value||'').trim();});data.x=xx;
   upvToken().then(function(t){data.ts=t?t.ts:'';return rc(t);}).then(function(k){data.recaptcha=k;
    return fetch('/wp-json/upv/v1/form',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});})
   .then(function(r){return r.json().then(function(j){return{s:r.status,j:j};});})
   .then(function(x){if(x.s===200&&x.j&&x.j.ok){f.reset();say('');thanks();upvTok=null;(window.dataLayer=window.dataLayer||[]).push({event:'form_submit_success',form_type:type,page_path:location.pathname});}
-   else if(x.s===422&&x.j.errors){var er=x.j.errors;if(er.name)bad(E.name,er.name);if(er.email)bad(E.email,er.email);if(er.consent)bad(c,er.consent);say(T('Skontrolujte prosím označené polia.'),true);}
+   else if(x.s===422&&x.j.errors){var er=x.j.errors;if(er.name)bad(E.name,er.name);if(er.email)bad(E.email,er.email);if(er.consent)bad(c,er.consent);Object.keys(er).forEach(function(k){if(['name','email','consent'].indexOf(k)<0&&E[k])bad(E[k],er[k]);});say(T('Skontrolujte prosím označené polia.'),true);}
    else say((x.j&&x.j.message&&x.s!==500)?x.j.message:FAIL,true);})
   .catch(function(){say(FAIL,true);})
   .then(function(){busy=false;btn.disabled=false;btn.removeAttribute('aria-busy');});

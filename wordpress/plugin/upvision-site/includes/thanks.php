@@ -17,6 +17,7 @@ function upv_thanks_texts(): array {
         'career' => ['Ďakujeme za váš záujem o prácu v UPVISION', "ďakujeme za vašu reakciu%s. Prejdeme ju a ozveme sa vám najneskôr do 7 pracovných dní."],
         'pos' => ' na pozíciu %s',
         'newsletter' => ['Vitajte medzi odberateľmi tipov UPVISION', "ďakujeme za prihlásenie. Raz za čas vám pošleme praktické tipy z Google Ads, Meta, SEO a webov, ktoré používame u klientov.\n\nOdhlásiť sa môžete kedykoľvek, stačí odpovedať na tento e-mail."],
+        'training' => ['Ďakujeme za prihlášku na školenie', "vašu prihlášku na školenie sme dostali. Do 24 hodín vám ju potvrdíme e-mailom spolu s ďalšími informáciami.\n\nAk máte otázku, zavolajte mi na +421 918 995 516."],
         'sent' => 'Čo ste nám poslali:', 'bye' => "S pozdravom\ntím UPVISION",
         'cta' => ['Pozrite si naše referencie', '/referencie/'], 'tag' => 'Online marketingová a IT agentúra',
         'labels' => ['Meno' => 'Meno', 'E-mail' => 'E-mail', 'Telefón' => 'Telefón', 'Web' => 'Web', 'Odvetvie' => 'Odvetvie', 'Cieľ' => 'Cieľ', 'Pozícia' => 'Pozícia', 'Správa' => 'Správa'],
@@ -87,12 +88,23 @@ function upv_thanks_more(string $lang): array {
     return $M[$lang] ?? $M['sk'];
 }
 
+/** The current training (Jan, 14 Dec 2026): one place for date, venue and price used in the thank-you e-mail. */
+function upv_training_info(): array {
+    return [
+        'eyebrow' => 'Detaily školenia', 'title' => 'Prídete bez webu, odídete s vlastným',
+        'rows' => ['Termín' => '21. januára 2027 (štvrtok), 9:00', 'Miesto' => 'UPVISION, Hurbanova 40/2941, 905 01 Senica', 'Cena' => '690 € na účastníka'],
+        'bringT' => 'Čo si pripravte', 'bring' => ['Notebook', 'Claude (platená verzia)', 'Lovable (platená verzia)', 'GitHub účet', 'Hosting a doménu (napr. Websupport)'],
+        'more' => ['Detail školenia', '/skolenie-tvorba-webu/'], 'role' => 'Lektor školenia, konateľ UPVISION',
+    ];
+}
+
 /** Sends the thank-you e-mail; $rows are the stored form fields (Slovak keys). */
 function upv_send_thanks(string $type, string $lang, string $email, string $name, array $rows): bool {
     $all = upv_thanks_texts();
     $lang = strtolower(substr($lang, 0, 2));
     $T = $all[$lang] ?? $all['sk'];
-    $kind = in_array($type, ['audit', 'career', 'newsletter'], true) ? $type : 'contact';
+    $kind = in_array($type, ['audit', 'career', 'newsletter', 'training'], true) ? $type : 'contact';
+    if ($kind === 'training' && !isset($T['training'])) { $T = $all['sk']; $lang = 'sk'; } // other languages after Jan approves the SK page
     [$subject, $text] = $T[$kind];
     if ($kind === 'career') $text = sprintf($text, !empty($rows['Pozícia']) ? sprintf($T['pos'], $rows['Pozícia']) : '');
 
@@ -105,10 +117,18 @@ function upv_send_thanks(string $type, string $lang, string $email, string $name
     $site = $home . ($L !== 'sk' ? '/' . $L . '/' : '/');
     [$welcome, $role, $contactLbl, $intro, $about, $refs, $helpT, $svcs] = upv_thanks_more($L);
     $X = compact('welcome', 'role', 'contactLbl', 'intro', 'about', 'refs', 'helpT', 'svcs');
-    $X['svc'] = $kind !== 'career';
+    $X['svc'] = !in_array($kind, ['career', 'training'], true);
+    if ($kind === 'training') {
+        $TI = upv_training_info();
+        $X['training'] = $TI;
+        $X['role'] = $TI['role'];
+        $sum = $TI['rows'];
+        foreach (['Firma', 'Počet účastníkov'] as $k) if (!empty($rows[$k])) $sum[$k] = $rows[$k];
+    }
 
-    $text = $greet . "\n\n" . $msg . "\n\n" . $welcome . "\n";
-    if ($sum) { $text .= "\n" . $T['sent'] . "\n"; foreach ($sum as $k => $v) $text .= $k . ': ' . $v . "\n"; }
+    $text = $greet . "\n\n" . $msg . "\n\n" . (empty($X['training']) ? $welcome . "\n" : '');
+    if (!empty($X['training'])) { $text .= $X['training']['eyebrow'] . ":\n"; foreach ($sum as $k => $v) $text .= $k . ': ' . $v . "\n"; $text .= "\n" . $X['training']['bringT'] . ":\n- " . implode("\n- ", $X['training']['bring']) . "\n" . $X['training']['more'][0] . ': ' . $home . $X['training']['more'][1] . "\n"; }
+    if ($sum && empty($X['training'])) { $text .= "\n" . $T['sent'] . "\n"; foreach ($sum as $k => $v) $text .= $k . ': ' . $v . "\n"; }
     $text .= "\n" . $intro . "\n" . $about[0] . ': ' . $home . $about[1] . "\n" . $refs[0] . ': ' . $home . $refs[1] . "\n";
     if ($X['svc']) { $text .= "\n" . $helpT . ":\n"; foreach ($svcs as [$l, $u]) $text .= '- ' . $l . ': ' . $home . $u . "\n"; }
     $text .= "\n" . $T['bye'] . "\nJán Májek\n" . $role . "\n+421 918 995 516\njan.majek@upvision.sk\n" . preg_replace('#^https?://#', '', $site) . "\n";
@@ -142,6 +162,18 @@ function upv_thanks_html(string $lang, string $subject, string $greet, string $m
         $svc = '<tr><td class="upx" style="' . $pad . 'padding-top:36px;">' . $eyebrow($X['helpT']) . '<div style="line-height:1;">' . $chips . '</div></td></tr>';
     }
 
+    $trainBlock = '';
+    if (!empty($X['training'])) {
+        $TI = $X['training'];
+        $li = '';
+        foreach ($TI['bring'] as $b) $li .= '<tr><td style="padding:6px 10px 6px 0;vertical-align:top;' . $F . 'font-size:15px;font-weight:700;color:#EC1B35;">&#10003;</td><td style="padding:6px 0;' . $F . 'font-size:15px;color:#161616;">' . $e($b) . '</td></tr>';
+        $trainBlock = '<tr><td class="upx" style="' . $pad . 'padding-top:40px;">' . $eyebrow($TI['eyebrow'])
+            . '<p class="upw" style="margin:0 0 18px;' . $F . 'font-size:22px;line-height:1.3;font-weight:700;letter-spacing:-.01em;color:#161616;">' . $e($TI['title']) . '</p>'
+            . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid #DEDEDE;">' . $sumRows . '</table></td></tr>'
+            . '<tr><td class="upx" style="' . $pad . 'padding-top:32px;">' . $eyebrow($TI['bringT'], '#5B5B5B')
+            . '<table role="presentation" cellpadding="0" cellspacing="0">' . $li . '</table>'
+            . '<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:24px;"><tr><td style="background:#EC1B35;"><a href="' . esc_url($home . $TI['more'][1]) . '" style="display:inline-block;padding:12px 20px;' . $F . 'font-size:14px;font-weight:600;color:#FFFFFF;text-decoration:none;">' . $e($TI['more'][0]) . '&nbsp;&nbsp;&rarr;</a></td></tr></table></td></tr>';
+    }
     $host = preg_replace('#^https?://#', '', rtrim($site, '/'));
     return '<!DOCTYPE html><html lang="' . esc_attr($lang) . '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>' . $e($subject) . '</title>'
         . '<style>@media (max-width:620px){.upx{padding-left:24px!important;padding-right:24px!important}.uph{font-size:30px!important}.upw{font-size:21px!important}.upc{display:block!important;width:100%!important}.upg{display:none!important}}</style></head>'
@@ -156,6 +188,7 @@ function upv_thanks_html(string $lang, string $subject, string $greet, string $m
         . '<p style="margin:0 0 12px;' . $F . 'font-size:17px;line-height:1.6;color:#FAFAFA;">' . $e($greet) . '</p>'
         . implode('', array_map(fn($t) => '<p style="margin:0 0 12px;' . $F . 'font-size:16px;line-height:1.65;color:#A4A4A4;">' . nl2br($e($t)) . '</p>', preg_split("/\n\n+/", trim($msg))))
         . '</td></tr>'
+        . (!empty($X['training']) ? $trainBlock : ''
         // welcome statement
         . '<tr><td class="upx" style="' . $pad . 'padding-top:44px;">'
         . '<p class="upw" style="margin:0 0 24px;' . $F . 'font-size:20px;line-height:1.45;font-weight:600;letter-spacing:-.01em;color:#161616;">' . $e($X['welcome']) . '</p>'
@@ -163,7 +196,7 @@ function upv_thanks_html(string $lang, string $subject, string $greet, string $m
         . '<td style="background:#EC1B35;"><a href="' . esc_url($home . $X['about'][1]) . '" style="display:inline-block;padding:12px 20px;' . $F . 'font-size:14px;font-weight:600;color:#FFFFFF;text-decoration:none;">' . $e($X['about'][0]) . '&nbsp;&nbsp;&rarr;</a></td>'
         . '<td style="width:8px;font-size:0;">&nbsp;</td>'
         . '<td style="border:1px solid #161616;"><a href="' . esc_url($home . $X['refs'][1]) . '" style="display:inline-block;padding:11px 19px;' . $F . 'font-size:14px;font-weight:600;color:#161616;text-decoration:none;">' . $e($X['refs'][0]) . '&nbsp;&nbsp;&rarr;</a></td>'
-        . '</tr></table></td></tr>'
+        . '</tr></table></td></tr>')
         . $svc
         // signature
         . '<tr><td class="upx" style="' . $pad . 'padding-top:40px;padding-bottom:44px;">'
@@ -216,7 +249,7 @@ add_action('rest_api_init', function () {
         $html = '';
         $cap = function ($null, $atts) use (&$html) { $html = $atts['message']; return true; };
         add_filter('pre_wp_mail', $cap, 10, 2);
-        upv_send_thanks((string) ($r->get_param('type') ?: 'contact'), (string) ($r->get_param('lang') ?: 'sk'), 'preview@example.com', 'Ján Novák', ['Meno' => 'Ján Novák', 'Telefón' => '+421 900 000 000', 'Web' => 'firma.sk', 'Pozícia' => 'Grafik', 'Správa' => 'Ukážková správa z formulára.']);
+        upv_send_thanks((string) ($r->get_param('type') ?: 'contact'), (string) ($r->get_param('lang') ?: 'sk'), 'preview@example.com', 'Ján Novák', ['Meno' => 'Ján Novák', 'Telefón' => '+421 900 000 000', 'Web' => 'firma.sk', 'Pozícia' => 'Grafik', 'Firma' => 'Firma s.r.o.', 'Počet účastníkov' => '2', 'Správa' => 'Ukážková správa z formulára.']);
         remove_filter('pre_wp_mail', $cap, 10);
         header('Content-Type: text/html; charset=UTF-8');
         echo $html;

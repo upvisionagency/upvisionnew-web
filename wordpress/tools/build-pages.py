@@ -83,6 +83,68 @@ def corporations():
                         anchor="stretnutie",submit="Dohodnúť stretnutie"),
     ]
 
+def training_form():
+    """Training sign-up: personal + billing details; extra fields go to the form endpoint as data-x."""
+    x=lambda n,l,req=False,ac="",span=False,ph="",typ="text",val="": (f'<label{" class=\"upv-span\"" if span else ""}><span class="upv-lbl">{l}{"" if req else " (nepovinné)"}</span>'
+        f'<input data-x name="{n}" type="{typ}"{" required" if req else ""}{f" autocomplete=\"{ac}\"" if ac else ""}{f" placeholder=\"{ph}\"" if ph else ""}{f" value=\"{val}\"" if val else ""}{" min=\"1\" max=\"20\" inputmode=\"numeric\"" if typ=="number" else ""}></label>')
+    f=['<form class="upv-form" method="post" novalidate data-thx-t="Ďakujeme, prihláška je odoslaná" data-thx-d="Do 24 hodín vám ju potvrdíme e-mailom. Ak máte otázku, zavolajte na">',
+       '<input type="hidden" name="formType" value="training"><input type="hidden" data-x name="training" value="Prídete bez webu, odídete s vlastným (21. 1. 2027, Senica)">',
+       '<input type="text" name="fax" class="upv-hp" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Toto pole nevypĺňajte">',
+       '<p class="upv-span upv-lbl" style="margin:0;font-weight:600">Účastník</p>',
+       '<label><span class="upv-lbl">Meno a priezvisko</span><input required name="name" autocomplete="name" type="text"></label>',
+       '<label><span class="upv-lbl">E-mail</span><input required type="email" name="email" autocomplete="email"></label>',
+       '<label><span class="upv-lbl">Telefón</span><input type="tel" name="phone" autocomplete="tel"></label>',
+       x("seats","Počet účastníkov",True,typ="number",val="1"),
+       '<p class="upv-span upv-lbl" style="margin:16px 0 0;font-weight:600">Fakturačné údaje</p>',
+       x("company","Názov firmy",True,"organization",True),
+       x("ico","IČO",True), x("dic","DIČ"), x("icdph","IČ DPH",ph="SK…"),
+       x("address","Fakturačná adresa",True,"street-address",True,"Ulica a číslo, PSČ, mesto"),
+       '<label class="upv-span"><span class="upv-lbl">Poznámka (nepovinné)</span><textarea name="message" rows="3"></textarea></label>',
+       '<label class="upv-consent upv-span"><input type="checkbox" required name="privacyConsent"><span><a href="/informacna-povinnost-gdpr" target="_blank">Súhlasím so spracovaním osobných údajov na účely prihlášky na školenie.</a></span></label>',
+       '<div class="upv-span" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px"><button type="submit">Prihlásiť sa na školenie</button><p class="upv-msg" role="status" style="margin:0"></p></div>',
+       '<p class="upv-span upv-note">Prihlášku potvrdíme do 24 hodín.</p></form>']
+    return "".join(f)
+
+@page("skolenie-tvorba-webu","Školenie: Prídete bez webu, odídete s vlastným")
+def training():
+    result=[("Hotový web","Postavený na WordPresse a pripravený pre Google aj AI vyhľadávače."),("Zručnosť ho riadiť","Texty, stránky aj nastavenia zmeníte kedykoľvek sami."),
+            ("Ochranu proti spamu","Formuláre a prihlásenie zabezpečené pred botmi."),("Nezávislosť","Web, ktorý je váš. Bez prenájmu a bez čakania na agentúru.")]
+    prog=[("Štruktúra webu","Poskladáte stránky tak, aby sa v nich návštevník vyznal na prvý pohľad."),("Grafický dizajn","Navrhnete vzhľad: farby, písma a rozloženie pre mobil aj počítač."),
+          ("Inštalácia WordPressu","Rozbehnete WordPress od nuly, vrátane hostingu a základov."),("Napojenie a programovanie","Dizajn oživíte: šablóny, stránky, menu aj formuláre."),
+          ("SEO","Nastavíte web tak, aby ho Google ľahko našiel a pochopil."),("GEO","Pripravíte web na AI vyhľadávače (ChatGPT, Gemini), aby odporúčali aj vás."),
+          ("Ochrana proti spamu","Zabezpečíte formuláre a prihlásenie pred spamom a botmi."),("Správa webu cez WordPress a AI","Naučíte sa web riadiť a tvoriť obsah s Claude a AI, rýchlo a bez agentúry.")]
+    tk="".join(f'<li><div class="upv-tk"><span class="upv-tk-top"><span class="upv-tk-n" aria-hidden="true">{i+1:02d}</span></span><h3>{t}</h3><p>{d}</p></div></li>' for i,(t,d) in enumerate(prog))
+    tk+='<li><div class="upv-tk" style="background:#171717;color:#FAFAFA"><span class="upv-tk-top"><span class="upv-tk-n" aria-hidden="true" style="color:#EC1B35">BONUS</span></span><h3 style="color:#FAFAFA">Profi content na sociálne siete</h3><p style="color:#A4A4A4">Grafiky a príspevky, ktoré vyzerajú ako od profíkov. S rovnakými nástrojmi, aké používame my.</p></div></li>'
+    bring=["Notebook","Claude (platená verzia)","Lovable (platená verzia)","GitHub účet","Websupport: hosting a doména"]
+    faqs=[{"q":"Musím vedieť programovať?","a":["Nie. Kódovať nemusíte a IT vzdelanie nepotrebujete. Ideme krok za krokom."]},
+          {"q":"Čo si mám priniesť?","a":["Notebook a prístupy k nástrojom: Claude a Lovable (platené verzie), GitHub účet a hosting s doménou, napríklad na Websupporte."]},
+          {"q":"Ako sa prihlásim?","a":["Vyplňte prihlášku nižšie aj s fakturačnými údajmi. Prihlášku vám potvrdíme e-mailom do 24 hodín."]},
+          {"q":"Kde a kedy školenie prebieha?","a":["21. januára 2027 (štvrtok) od 9:00 naživo v Senici, u nás v agentúre UPVISION na Hurbanovej 40."]}]
+    lector=T('<div class="upv-avatar"><div class="upv-avatar-img"><img src="'+asset("wf/jan-majek-portrait.png")+'" alt="Ján Májek" loading="lazy"></div><div><h3 style="margin:0">Ján Májek</h3><p>Konateľ agentúry UPVISION</p></div></div>')
+    price=T('<div class="upv-card50"><p class="upv-lbl" style="margin:0 0 8px">Cena</p><p style="font-size:48px;font-weight:700;line-height:1.1;color:#161616;margin:0">690 €</p><p>na účastníka, vrátane bonusu</p>'
+            '<p class="upv-lbl" style="margin:24px 0 8px">Termín a miesto</p><h3>21. januára 2027, 9:00</h3><p>Senica, u nás v agentúre UPVISION</p></div>')
+    prep=con([H("Čo budete potrebovať",tag="h3",size=24,color=FG_L,extra={"_margin":mb(20)}),checklist(bring,tone="light",size=17)],bg=WHITE,pad=box(32),pad_m=box(24),w=None,extra={"_flex_size":"grow","border_border":"solid","border_width":box(1),"border_color":BORDER_L})
+    form_l=con([eyebrow("Prihláška"),H("Odíďte s vlastným webom.",color=FG_L),T("<p>Pár údajov o vás a vašej firme. Zvyšok vybavíme my. Prihlášku potvrdíme do 24 hodín.</p>",size=18,extra={"_margin":mt(20),"_max_width":px(448)}),
+                T('<div class="upv-crows">'+contact_row("Phone","Otázky ku školeniu",CONTACT["phone"],CONTACT["phoneHref"])+contact_row("Mail","Napíšte e-mail",CONTACT["email"],"mailto:"+CONTACT["email"])+'</div>',cls="upv-crows-w",extra={"_margin":mt(40)})],
+               w=None,cls="upv-contact-l",extra={"_flex_size":"grow"})
+    form_r=con([el("widget",{"html":training_form(),"_title":"Prihláška na školenie"},w="html")],bg="#FAFAFA",pad=box(40),pad_m=box(24),w=55,w_t=100,w_m=100,cls="upv-form-light",extra={"_flex_size":"none","align_self":"flex-start"})
+    form=con([con([form_l,form_r],d="row",d_t="column",g=64,g_t=48,g_m=48)],bg=WHITE,pad=box(112,32),pad_m=box(80,20),boxed=True,cls="upv-page upv-tone-white",extra={"html_tag":"section","_title":"Prihláška","_element_id":"prihlaska"}); form["isInner"]=False
+    return [
+        page_hero([("Školenie: tvorba webu",None)],["Prídete bez webu,"],"odídete s vlastným.",
+                  "Nový web nemusíte zadávať agentúre. Na školení si ho postavíte sami, od štruktúry a dizajnu až po SEO a ochranu proti spamu. Umelá inteligencia vám ušetrí hodiny práce pri obsahu aj správe.",
+                  actions=[B("Prihlásiť sa na školenie","#prihlaska",lg=True),T("<p>Školenie naživo v Senici. Bez programovania.</p>",color=MFG_D,size=14,extra={"_element_width":"initial","_element_custom_width":px(100,"%")})],
+                  eyebrow_text="Školenie",children=[stats_row([("21. 1. 2027","štvrtok"),("9:00","začiatok"),("Senica","u nás v agentúre"),("690 €","na účastníka")])]),
+        section([sheader("Pre ľudí, ktorí chcú web vo vlastných rukách","Komu to sedí","Pre podnikateľov, živnostníkov a marketérov, ktorí nechcú čakať na agentúru ani platiť faktúru za každú zmenu. Skúsenosti s programovaním nepotrebujete, ideme krok za krokom.")],"white",title="Komu to sedí",cls="upv-page"),
+        section([sheader("Čo vám po školení zostane","Výsledok"),grid([T(f'<div class="upv-card50"><h3>{t}</h3><p>{d}</p></div>') for t,d in result],4,2,1)],"surface",title="Výsledok",cls="upv-page"),
+        section([sheader("Z čoho sa školenie skladá","Program"),T(f'<ul class="upv-tks">{tk}</ul>',extra={"_title":"Program"})],"white",title="Program",cls="upv-page"),
+        section([sheader("Kto školenie vedie","Lektor",tone="dark"),con([con([lector],w=None,extra={"_flex_size":"none"}),
+                 checklist(["Weby a marketing pre firmy robíme od roku 2015.","Ukážem vám presný postup, akým staviame weby pre klientov.","Naživo, v Senici u nás v agentúre."])],d="row",d_t="column",g=56,g_t=32,g_m=32)],"dark",title="Lektor",cls="upv-page upv-train-lector"),
+        refs_section(cta="Všetky referencie"),
+        section([sheader("Cena a termín","Kedy a za koľko"),con([con([price],w=None,extra={"_flex_size":"grow"}),prep],d="row",d_t="column",g=24)],"surface",title="Cena a termín",cls="upv-page"),
+        section([sheader("Časté otázky","Otázky"),T(faq_list(faqs),extra={"_title":"Otázky (accordion)"}),faq_schema(faqs)],"light",title="Časté otázky",cls="upv-page"),
+        form,
+    ]
+
 DATA=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..")
 @page("informacna-povinnost-gdpr","Zásady ochrany osobných údajov")
 def gdpr():
