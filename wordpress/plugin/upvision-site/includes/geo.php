@@ -220,3 +220,39 @@ add_action('rest_api_init', function () {
 add_action('wp_head', function () {
     if (is_front_page()) echo '<meta name="msvalidate.01" content="C3ED0B48CA60B1A45A3389CFD5AF58A4" />' . "\n";
 }, 1);
+
+/* Founder as a Person entity (one @id shared by the Organization), AboutPage / ContactPage types, and a contact point,
+   so search engines and AI assistants connect the agency, its founder and his profiles. */
+function upv_person_id(): string { return trailingslashit(home_url()) . '#jan-majek'; }
+add_filter('wpseo_schema_organization', function ($data) {
+    $data['founder'] = ['@id' => upv_person_id()];
+    $data['contactPoint'] = [['@type' => 'ContactPoint', 'contactType' => 'sales', 'telephone' => '+421918995516', 'email' => 'jan.majek@upvision.sk',
+        'availableLanguage' => ['Slovak', 'Czech', 'English'], 'areaServed' => ['SK', 'CZ', 'HR']]];
+    return $data;
+}, 20);
+add_filter('wpseo_schema_graph', function ($graph) {
+    if (is_admin()) return $graph;
+    $up = wp_upload_dir();
+    $img = $up['baseurl'] . '/upv-mail/jan.jpg';
+    $graph[] = [
+        '@type' => 'Person',
+        '@id' => upv_person_id(),
+        'name' => 'Ján Májek',
+        'jobTitle' => upv_t('Zakladateľ a konateľ'),
+        'description' => upv_t('Ján Májek založil UPVISION v roku 2015 a osobne vedie stratégiu online marketingu pre klientov.'),
+        'image' => is_file($up['basedir'] . '/upv-mail/jan.jpg') ? $img : null,
+        'worksFor' => ['@id' => trailingslashit(home_url()) . '#organization'],
+        'knowsAbout' => ['Google Ads', 'Meta Ads', 'SEO', 'online marketing', 'AI'],
+        'sameAs' => ['https://www.linkedin.com/in/majekjan/'],
+    ];
+    if (is_page()) {
+        $sk = (int) apply_filters('wpml_object_id', get_the_ID(), 'page', true, 'sk');
+        $slug = $sk ? get_post_field('post_name', $sk) : '';
+        $type = ['o-nas' => 'AboutPage', 'kontakt' => 'ContactPage'][$slug] ?? '';
+        if ($type) foreach ($graph as &$n) {
+            if (is_array($n) && ($n['@type'] ?? '') === 'WebPage') { $n['@type'] = ['WebPage', $type]; if ($type === 'AboutPage') $n['mainEntity'] = ['@id' => trailingslashit(home_url()) . '#organization']; }
+        }
+        unset($n);
+    }
+    return array_map(fn($n) => is_array($n) ? array_filter($n, fn($v) => $v !== null) : $n, $graph);
+}, 20);

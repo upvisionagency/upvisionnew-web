@@ -112,6 +112,8 @@ return [
         'Zadajte IČO.' => 'Вкажіть код компанії.',
         'Zadajte fakturačnú adresu.' => 'Вкажіть адресу для рахунку.',
         'Toto pole je povinné.' => 'Це поле обов\'язкове.',
+        'Zakladateľ a konateľ' => 'Засновник і директор',
+        'Ján Májek založil UPVISION v roku 2015 a osobne vedie stratégiu online marketingu pre klientov.' => 'Ян Маєк заснував UPVISION у 2015 році й особисто веде стратегію онлайн-маркетингу для клієнтів.',
     ],
     'js' => [
         'Analytika, poskytuje Google' => 'Аналітика, надає Google',

@@ -53,6 +53,7 @@ add_action('admin_menu', function () {
                 . ($help ? '<p class="description">' . esc_html($help) . '</p>' : '') . '</td></tr>';
         }
         echo '</table>';
+        do_action('upv_settings_extra');
         submit_button();
         echo '</form></div>';
     });
