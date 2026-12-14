@@ -100,6 +100,7 @@ add_action('template_redirect', function () {
     if (upv_lang() === 'sk' || is_admin() || wp_doing_ajax()) return;
     $pre = rtrim((string) parse_url(home_url('/'), PHP_URL_PATH), '/');
     if ($pre === '' || $pre === '/') return;
+    if ($pre === '/uk') $pre = '/ua'; // Ukrainian is shown at /ua/ (see upv_ua_out)
     $d = upv_dict();
     $first = [];
     foreach (array_merge(array_values($d['urls'] ?? []), ['/' . upv_ref_base() . '/']) as $u) { $s = explode('/', trim($u, '/'))[0]; if ($s !== '') $first[$s] = 1; }
