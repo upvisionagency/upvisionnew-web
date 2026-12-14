@@ -15,7 +15,7 @@
 "Wie ersetzt GA4 verlorene Cookie-Daten?",
 "Datenlücken, die durch das Wegfallen von Cookies entstehen können, sollen mit messbaren Werten gefüllt werden, die <strong>von Algorithmen erzeugt</strong> werden. GA4 ordnet die Daten keinem konkreten Nutzer zu.",
 "Diese Berechnungen beruhen zum Beispiel auf älteren Daten, die das Tool analysiert und als <strong>anonyme Berichte</strong> bereitstellt. Google Analytics 4 ist darauf ausgelegt, Datenlücken mit maschinellem Lernen zu füllen. Google hat das in seinem <a href=\"https://blog.google/products/marketingplatform/analytics/new_google_analytics/\" target=\"_blank\" rel=\"noopener noreferrer\">Blog</a> so erklärt:",
-"@same",
+"<em>„Da sich die technologische Landschaft ständig weiterentwickelt, ist das neue Analytics so konzipiert, dass es sich an eine Zukunft mit oder ohne Cookies oder Kennungen anpassen kann. Es verfolgt einen flexiblen Ansatz bei der Messung und wird künftig Modellierung einsetzen, um Lücken zu füllen, wo Daten unvollständig sein könnten. So können Sie sich auf Google Analytics verlassen, um Ihre Marketingergebnisse zu messen und die Bedürfnisse Ihrer Kunden zu erfüllen – jetzt, während der Erholung, und auch in einer ungewissen Zukunft.“</em>",
 "Tracking in GA4",
 "Google Analytics 4 nutzt für das Tracking eine völlig neue Datenstruktur. Im Vergleich zum Vorgänger Universal Analytics erfasst es Daten nach anderen Parametern. Diese Methode beruht auf maschinellem Lernen, Google nennt sie <strong>Conversion-Modellierung</strong>.",
 "Neue Messwerte in GA4",
