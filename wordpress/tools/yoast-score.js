@@ -1,8 +1,8 @@
 // Run in a wp-admin tab of the test site. Yoast computes SEO/readability scores only inside the editor, so each post
 // is opened in a hidden iframe; once the scores are stable they are written to _yoast_wpseo_linkdex / content_score.
-// __score([ids], concurrency) -> results in window.__sres, progress in window.__sprog, window.__sdone when finished.
+// __score([ids], concurrency, restBase, maxTicks) -> results in window.__sres, progress in window.__sprog, window.__sdone when finished.
 // A hidden browser tab throttles setInterval to about once a minute, so the polling clock runs in a Web Worker.
-window.__score = async function (ids, conc = 3, rest = 'posts') {
+window.__score = async function (ids, conc = 3, rest = 'posts', maxTicks = 120) {
   const W = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),1000)'], { type: 'text/javascript' })));
   const ticks = new Set(); W.onmessage = () => ticks.forEach(f => f());
   const H = { 'X-WP-Nonce': wpApiSettings.nonce, 'Content-Type': 'application/json' };
@@ -22,7 +22,7 @@ window.__score = async function (ids, conc = 3, rest = 'posts') {
     };
     let n = 0;
     const tick = () => {
-      if (++n > 60) return fin(null);
+      if (++n > maxTicks) return fin(null);
       try {
         const w = f.contentWindow, st = w.wp.data.select('yoast-seo/editor');
         const s = st.getResultsForKeyword(st.getFocusKeyphrase())?.overallScore, rd = st.getReadabilityResults()?.overallScore;
