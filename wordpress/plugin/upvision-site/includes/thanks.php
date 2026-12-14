@@ -123,7 +123,7 @@ function upv_send_thanks(string $type, string $lang, string $email, string $name
 
 /** HTML e-mail in the look of the website: dark hero, red accents, sharp corners, bordered cards. Table layout for Gmail and Outlook. */
 function upv_thanks_html(string $lang, string $subject, string $greet, string $msg, array $sum, array $T, array $X, string $home, string $site): string {
-    $e = fn($v) => esc_html($v);
+    $e = fn($v) => upv_bind_short(esc_html($v));
     $F = "font-family:'Poppins',Helvetica,Arial,sans-serif;";
     $logo = upv_mail_asset('logo.png');
     $photo = upv_mail_asset('jan.jpg');
@@ -155,7 +155,7 @@ function upv_thanks_html(string $lang, string $subject, string $greet, string $m
         . '<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="width:100%;max-width:640px;background:#FFFFFF;">'
         // dark hero
         . '<tr><td class="upx" style="background:#171717;' . $pad . 'padding-top:36px;padding-bottom:48px;">'
-        . ($logo ? '<img src="' . esc_url($logo) . '" width="120" height="37" alt="UPVISION" style="display:block;border:0;width:120px;height:37px;">' : '<span style="' . $F . 'font-size:20px;font-weight:800;color:#FFFFFF;background:#EC1B35;padding:8px 14px;">UPVISION</span>')
+        . '<a href="' . esc_url($site) . '" style="text-decoration:none;display:inline-block;">' . ($logo ? '<img src="' . esc_url($logo) . '" width="120" height="37" alt="UPVISION" style="display:block;border:0;width:120px;height:37px;">' : '<span style="' . $F . 'font-size:20px;font-weight:800;color:#FFFFFF;background:#EC1B35;padding:8px 14px;">UPVISION</span>') . '</a>'
         . '<div style="height:56px;line-height:56px;font-size:0;">&nbsp;</div>'
         . '<h1 class="uph" style="margin:0 0 20px;' . $F . 'font-size:38px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:#FAFAFA;">' . $e($subject) . '<span style="color:#EC1B35;">.</span></h1>'
         . '<p style="margin:0 0 12px;' . $F . 'font-size:17px;line-height:1.6;color:#FAFAFA;">' . $e($greet) . '</p>'
