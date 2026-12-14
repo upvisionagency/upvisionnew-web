@@ -2,14 +2,14 @@
 /**
  * Plugin Name: UPVISION web
  * Description: Obsahové sekcie (Články, Referencie, Videá, Kariéra), šablóny článkov a referencií, štýly a skripty webu, import obsahu z pôvodného webu.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: upvision.s.r.o.
  * Text Domain: upvision
  * Requires PHP: 8.0
  */
 if (!defined('ABSPATH')) exit;
 
-define('UPV_VER', '1.0.2');
+define('UPV_VER', '1.0.3');
 define('UPV_DIR', plugin_dir_path(__FILE__));
 define('UPV_URL', plugin_dir_url(__FILE__));
 
@@ -88,9 +88,10 @@ function upv_asset_js(string $name): string {
     $src = UPV_DIR . "assets/$name.js"; $min = UPV_DIR . "assets/$name.min.js";
     return (is_file($min) && filemtime($min) >= filemtime($src)) ? "assets/$name.min.js" : "assets/$name.js";
 }
-/* WPML's language cookie script is not needed on the front end (languages live in the URL). */
+/* WPML's language cookie script is not needed on the front end (languages live in the URL).
+   Hello theme's hello-frontend.js only drives the theme's own header menu (.site-header), which the Elementor header replaces. */
 add_action('wp_enqueue_scripts', function () {
     if (is_admin()) return;
     global $wp_scripts;
-    foreach ((array) ($wp_scripts->registered ?? []) as $h => $d) if (!empty($d->src) && strpos((string) $d->src, 'language-cookie.js') !== false) { wp_dequeue_script($h); }
+    foreach ((array) ($wp_scripts->registered ?? []) as $h => $d) if (!empty($d->src) && (strpos((string) $d->src, 'language-cookie.js') !== false || strpos((string) $d->src, 'hello-frontend.js') !== false)) { wp_dequeue_script($h); }
 }, 100);
