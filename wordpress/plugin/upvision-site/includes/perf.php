@@ -397,6 +397,7 @@ function upv_delay_js(string $html): string {
         $id = preg_match('#\bid=[\'"]([^\'"]+)[\'"]#i', $attrs, $i) ? $i[1] : '';
         $hit = $src ? preg_match($delay, $src) : preg_match('#^(jquery|jquery-ui|elementor|hello|hfe|header-footer)[\w-]*-js-(before|after|extra)$#', $id);
         if (!$hit) return $m[0];
+        if (strpos($src, 'hello-frontend') !== false) return ''; // theme header menu script; our header is Elementor, it does nothing here
         $count++;
         $attrs = preg_replace('#\s(type|defer|async)(=[\'"][^\'"]*[\'"])?#i', '', $attrs);
         if ($src) $attrs = str_replace($s[0], 'data-src="' . $src . '"', $attrs);
