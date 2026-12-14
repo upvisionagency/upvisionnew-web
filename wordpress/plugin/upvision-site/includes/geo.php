@@ -39,7 +39,7 @@ add_action('parse_request', function () {
     if ($lang !== 'sk' && !in_array($lang, upv_live_langs(), true)) return;
     $full = !empty($m[2]);
     $GLOBALS['upv_lang_override'] = $lang;
-    do_action('wpml_switch_language', $lang === 'en' ? apply_filters('upv_wpml_code', 'en') : $lang);
+    do_action('wpml_switch_language', upv_wpml_code($lang));
 
     $line = function (int $id): string {
         $d = trim((string) get_post_meta($id, '_yoast_wpseo_metadesc', true)) ?: trim(wp_strip_all_tags(get_the_excerpt($id)));
