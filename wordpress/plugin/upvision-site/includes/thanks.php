@@ -137,20 +137,9 @@ function upv_thanks_html(string $lang, string $subject, string $greet, string $m
 
     $svc = '';
     if ($X['svc']) {
-        $cells = [];
-        foreach ($X['svcs'] as $i => [$l, $u]) {
-            $cells[] = '<a href="' . esc_url($home . $u) . '" style="display:block;text-decoration:none;background:#F5F5F5;padding:22px 22px 20px;">'
-                . '<span style="display:block;' . $F . 'font-size:28px;line-height:1;font-weight:700;color:#EC1B35;letter-spacing:-.02em;">0' . ($i + 1) . '</span>'
-                . '<span style="display:block;height:36px;line-height:36px;font-size:0;">&nbsp;</span>'
-                . '<span style="display:block;' . $F . 'font-size:16px;line-height:1.35;font-weight:600;color:#161616;">' . $e($l) . '</span>'
-                . '<span style="display:block;margin-top:14px;' . $F . 'font-size:18px;color:#161616;">&rarr;</span></a>';
-        }
-        $grid = '';
-        for ($i = 0; $i < count($cells); $i += 2) {
-            if (!isset($cells[$i + 1])) { $grid .= '<tr><td colspan="3" class="upc" style="padding-top:10px;">' . $cells[$i] . '</td></tr>'; break; }
-            $grid .= '<tr><td class="upc" width="49%" style="padding-top:10px;vertical-align:top;">' . $cells[$i] . '</td><td class="upg" width="2%" style="font-size:0;">&nbsp;</td><td class="upc" width="49%" style="padding-top:10px;vertical-align:top;">' . $cells[$i + 1] . '</td></tr>';
-        }
-        $svc = '<tr><td class="upx" style="' . $pad . 'padding-top:64px;">' . $eyebrow($X['helpT']) . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $grid . '</table></td></tr>';
+        $chips = '';
+        foreach ($X['svcs'] as [$l, $u]) $chips .= '<a href="' . esc_url($home . $u) . '" style="display:inline-block;margin:0 6px 8px 0;padding:9px 14px;border:1px solid #DEDEDE;' . $F . 'font-size:13px;font-weight:500;color:#161616;text-decoration:none;white-space:nowrap;">' . $e($l) . '</a>';
+        $svc = '<tr><td class="upx" style="' . $pad . 'padding-top:36px;">' . $eyebrow($X['helpT']) . '<div style="line-height:1;">' . $chips . '</div></td></tr>';
     }
 
     $host = preg_replace('#^https?://#', '', rtrim($site, '/'));
@@ -160,32 +149,27 @@ function upv_thanks_html(string $lang, string $subject, string $greet, string $m
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EDEDED;"><tr><td align="center" style="padding:28px 10px;">'
         . '<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="width:100%;max-width:640px;background:#FFFFFF;">'
         // dark hero
-        . '<tr><td class="upx" style="background:#171717;' . $pad . 'padding-top:36px;padding-bottom:48px;">'
+        . '<tr><td class="upx" style="background:#171717;' . $pad . 'padding-top:32px;padding-bottom:40px;">'
         . '<a href="' . esc_url($site) . '" style="text-decoration:none;display:inline-block;">' . ($logo ? '<img src="' . esc_url($logo) . '" width="120" height="37" alt="UPVISION" style="display:block;border:0;width:120px;height:37px;">' : '<span style="' . $F . 'font-size:20px;font-weight:800;color:#FFFFFF;background:#EC1B35;padding:8px 14px;">UPVISION</span>') . '</a>'
-        . '<div style="height:56px;line-height:56px;font-size:0;">&nbsp;</div>'
-        . '<h1 class="uph" style="margin:0 0 20px;' . $F . 'font-size:38px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:#FAFAFA;">' . $e($subject) . '<span style="color:#EC1B35;">.</span></h1>'
+        . '<div style="height:40px;line-height:40px;font-size:0;">&nbsp;</div>'
+        . '<h1 class="uph" style="margin:0 0 20px;' . $F . 'font-size:32px;line-height:1.18;font-weight:700;letter-spacing:-.02em;color:#FAFAFA;">' . $e($subject) . '<span style="color:#EC1B35;">.</span></h1>'
         . '<p style="margin:0 0 12px;' . $F . 'font-size:17px;line-height:1.6;color:#FAFAFA;">' . $e($greet) . '</p>'
         . implode('', array_map(fn($t) => '<p style="margin:0 0 12px;' . $F . 'font-size:16px;line-height:1.65;color:#A4A4A4;">' . nl2br($e($t)) . '</p>', preg_split("/\n\n+/", trim($msg))))
         . '</td></tr>'
         // welcome statement
-        . '<tr><td class="upx" style="' . $pad . 'padding-top:64px;">'
-        . '<p class="upw" style="margin:0;' . $F . 'font-size:26px;line-height:1.35;font-weight:600;letter-spacing:-.015em;color:#161616;">' . $e($X['welcome']) . '</p>'
-        . '</td></tr>'
-        // summary
-        . ($sumRows ? '<tr><td class="upx" style="' . $pad . 'padding-top:56px;">' . $eyebrow(rtrim($T['sent'], ':')) . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $sumRows . '</table></td></tr>' : '')
-        // about + references as two big tiles
-        . '<tr><td class="upx" style="' . $pad . 'padding-top:56px;">' . $eyebrow($X['intro'], '#5B5B5B')
-        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
-        . '<td class="upc" width="49%" style="vertical-align:top;"><a href="' . esc_url($home . $X['about'][1]) . '" style="display:block;text-decoration:none;background:#171717;padding:26px 24px;"><span style="display:block;' . $F . 'font-size:20px;font-weight:700;color:#FAFAFA;letter-spacing:-.01em;">' . $e($X['about'][0]) . '</span><span style="display:block;margin-top:28px;' . $F . 'font-size:20px;color:#EC1B35;">&rarr;</span></a></td>'
-        . '<td class="upg" width="2%" style="font-size:0;">&nbsp;</td>'
-        . '<td class="upc" width="49%" style="vertical-align:top;"><a href="' . esc_url($home . $X['refs'][1]) . '" style="display:block;text-decoration:none;background:#EC1B35;padding:26px 24px;"><span style="display:block;' . $F . 'font-size:20px;font-weight:700;color:#FFFFFF;letter-spacing:-.01em;">' . $e($X['refs'][0]) . '</span><span style="display:block;margin-top:28px;' . $F . 'font-size:20px;color:#FFFFFF;">&rarr;</span></a></td>'
+        . '<tr><td class="upx" style="' . $pad . 'padding-top:44px;">'
+        . '<p class="upw" style="margin:0 0 24px;' . $F . 'font-size:20px;line-height:1.45;font-weight:600;letter-spacing:-.01em;color:#161616;">' . $e($X['welcome']) . '</p>'
+        . '<table role="presentation" cellpadding="0" cellspacing="0"><tr>'
+        . '<td style="background:#EC1B35;"><a href="' . esc_url($home . $X['about'][1]) . '" style="display:inline-block;padding:12px 20px;' . $F . 'font-size:14px;font-weight:600;color:#FFFFFF;text-decoration:none;">' . $e($X['about'][0]) . '&nbsp;&nbsp;&rarr;</a></td>'
+        . '<td style="width:8px;font-size:0;">&nbsp;</td>'
+        . '<td style="border:1px solid #161616;"><a href="' . esc_url($home . $X['refs'][1]) . '" style="display:inline-block;padding:11px 19px;' . $F . 'font-size:14px;font-weight:600;color:#161616;text-decoration:none;">' . $e($X['refs'][0]) . '&nbsp;&nbsp;&rarr;</a></td>'
         . '</tr></table></td></tr>'
         . $svc
         // signature
-        . '<tr><td class="upx" style="' . $pad . 'padding-top:64px;padding-bottom:56px;">'
-        . '<p style="margin:0 0 18px;' . $F . 'font-size:16px;color:#5B5B5B;">' . $e(explode("\n", $T['bye'])[0]) . '</p>'
+        . '<tr><td class="upx" style="' . $pad . 'padding-top:40px;padding-bottom:44px;">'
+        . '<p style="margin:0 0 14px;' . $F . 'font-size:15px;color:#5B5B5B;">' . $e(explode("\n", $T['bye'])[0]) . '</p>'
         . '<table role="presentation" cellpadding="0" cellspacing="0"><tr>'
-        . ($photo ? '<td width="88" style="vertical-align:middle;padding-right:20px;"><img src="' . esc_url($photo) . '" width="88" height="88" alt="Ján Májek" style="display:block;border:0;width:88px;height:88px;border-radius:44px;"></td>' : '')
+        . ($photo ? '<td width="64" style="vertical-align:middle;padding-right:16px;"><img src="' . esc_url($photo) . '" width="64" height="64" alt="Ján Májek" style="display:block;border:0;width:64px;height:64px;border-radius:32px;"></td>' : '')
         . '<td style="vertical-align:middle;">'
         . '<p style="margin:0;' . $F . 'font-size:20px;font-weight:700;color:#161616;letter-spacing:-.01em;">Ján Májek</p>'
         . '<p style="margin:2px 0 10px;' . $F . 'font-size:13px;color:#5B5B5B;">' . $e($X['role']) . '</p>'
