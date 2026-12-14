@@ -96,6 +96,16 @@ add_action('rest_api_init', function () {
         return ['slugs' => $slugRes, 'default' => $def, 'languages' => array_keys((array) apply_filters('wpml_active_languages', [], 'skip_missing=0')), 'marked' => $marked];
     }]);
 
+    /* {id, lang}: fix the language of one post (a page created over REST takes the admin's WPML language). */
+    register_rest_route('upv/v1', '/set-lang', ['methods' => 'POST', 'permission_callback' => $perm, 'callback' => function (WP_REST_Request $r) {
+        $id = (int) $r->get_param('id');
+        $p = get_post($id);
+        if (!$p) return new WP_Error('upv_id', 'No post', ['status' => 404]);
+        $lang = upv_wpml_code(sanitize_key((string) $r->get_param('lang')));
+        do_action('wpml_set_element_language_details', ['element_id' => $id, 'element_type' => 'post_' . $p->post_type, 'trid' => false, 'language_code' => $lang, 'source_language_code' => null]);
+        return ['id' => $id, 'lang' => apply_filters('wpml_element_language_code', null, ['element_id' => $id, 'element_type' => 'post_' . $p->post_type])];
+    }]);
+
     /* {add: ['cs','uk','de']} activates WPML languages (directories /cs/ …); {live: ['sk','en']} sets what visitors can switch to. */
     register_rest_route('upv/v1', '/languages', ['methods' => 'POST', 'permission_callback' => $perm, 'callback' => function (WP_REST_Request $r) {
         global $sitepress;
