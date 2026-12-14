@@ -192,3 +192,26 @@ add_action('rest_api_init', function () {
         return $out;
     }]);
 });
+
+/* Content backup for the GitHub repo: POST upv/v1/export-file writes the WordPress export (all content, gzip) plus the plugin's
+   options (redirects, languages; no keys or passwords) to a randomly named file and returns its URL; DELETE removes it. */
+add_action('rest_api_init', function () {
+    register_rest_route('upv/v1', '/export-file', ['methods' => 'POST,DELETE', 'permission_callback' => fn() => current_user_can('manage_options'), 'callback' => function (WP_REST_Request $r) {
+        $dir = WP_CONTENT_DIR . '/uploads/upv-export';
+        if ($r->get_method() === 'DELETE') { foreach (glob($dir . '/*') ?: [] as $f) @unlink($f); @rmdir($dir); return ['deleted' => true]; }
+        if (!is_dir($dir)) wp_mkdir_p($dir);
+        @file_put_contents($dir . '/index.html', '');
+        require_once ABSPATH . 'wp-admin/includes/export.php';
+        ob_start();
+        export_wp(['content' => 'all']);
+        $xml = ob_get_clean();
+        header_remove('Content-Disposition'); header_remove('Content-Description');
+        $name = wp_generate_password(24, false);
+        file_put_contents("$dir/$name-content.xml.gz", gzencode($xml, 9));
+        $opts = [];
+        foreach (['upv_redirects', 'upv_live_langs', 'page_on_front', 'permalink_structure', 'blogname', 'blogdescription', 'wpseo_titles'] as $k) $opts[$k] = get_option($k);
+        file_put_contents("$dir/$name-options.json", wp_json_encode($opts, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+        $u = content_url('uploads/upv-export/' . $name);
+        return ['content' => "$u-content.xml.gz", 'options' => "$u-options.json", 'bytes' => strlen($xml)];
+    }]);
+});
