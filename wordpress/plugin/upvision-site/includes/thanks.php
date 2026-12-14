@@ -73,15 +73,15 @@ function upv_thanks_texts(): array {
 /** "About us / references / how we can help" block under the thank-you text (Jan 14 Dec 2026). */
 function upv_thanks_more(string $lang): array {
     $M = [
-        'sk' => ['Kým sa vám ozveme, môžete sa o nás dozvedieť viac:', ['Viac o nás', '/o-nas/'], ['Naše referencie', '/referencie/'], 'S čím vám vieme pomôcť',
+        'sk' => ['Sme online marketingová a IT agentúra z Bratislavy a Senice. Od roku 2015 pomáhame firmám rásť: reklama, web, dáta aj AI u nás fungujú ako jeden systém a stará sa o ne jeden tím. Teší nás, že ste sa ozvali.', 'Zakladateľ a majiteľ, stratégia a obchod', 'Váš kontakt v UPVISION', 'Kým sa vám ozveme, môžete sa o nás dozvedieť viac:', ['Viac o nás', '/o-nas/'], ['Naše referencie', '/referencie/'], 'S čím vám vieme pomôcť',
             [['IT a programovanie webov a e-shopov', '/sluzby/weby-a-eshopy/'], ['Reklama na Facebooku a Instagrame (Meta Ads)', '/sluzby/meta-ads/'], ['Reklama vo vyhľadávaní (Google Ads)', '/sluzby/google-ads/'], ['Marketingová stratégia a obsah', '/riesenia/kompletny-marketing-na-kluc/'], ['Zavedenie AI do firmy', '/sluzby/ai-riesenia/']]],
-        'cs' => ['Než se vám ozveme, můžete se o nás dozvědět víc:', ['Více o nás', '/cs/o-nas/'], ['Naše reference', '/cs/reference/'], 'S čím vám umíme pomoct',
+        'cs' => ['Jsme online marketingová a IT agentura z Bratislavy a Senice. Od roku 2015 pomáháme firmám růst: reklama, web, data i AI u nás fungují jako jeden systém a stará se o ně jeden tým. Těší nás, že jste se ozvali.', 'Zakladatel a majitel, strategie a obchod', 'Váš kontakt v UPVISION', 'Než se vám ozveme, můžete se o nás dozvědět víc:', ['Více o nás', '/cs/o-nas/'], ['Naše reference', '/cs/reference/'], 'S čím vám umíme pomoct',
             [['IT a programování webů a e-shopů', '/cs/sluzby/weby-a-eshopy/'], ['Reklama na Facebooku a Instagramu (Meta Ads)', '/cs/sluzby/meta-ads/'], ['Reklama ve vyhledávání (Google Ads)', '/cs/sluzby/google-ads/'], ['Marketingová strategie a obsah', '/cs/reseni/kompletni-marketing-na-klic/'], ['Zavedení AI do firmy', '/cs/sluzby/ai-reseni/']]],
-        'en' => ['While you wait for our reply, find out more about us:', ['About us', '/en/about-us/'], ['Our case studies', '/en/references/'], 'How we can help you',
+        'en' => ['We are an online marketing and IT agency from Bratislava and Senica. Since 2015 we have been helping companies grow: ads, websites, data and AI work as one system, run by one team. We are glad you got in touch.', 'Founder and owner, strategy and sales', 'Your contact at UPVISION', 'While you wait for our reply, find out more about us:', ['About us', '/en/about-us/'], ['Our case studies', '/en/references/'], 'How we can help you',
             [['IT and development of websites and e-shops', '/en/services/websites-and-eshops/'], ['Facebook and Instagram advertising (Meta Ads)', '/en/services/meta-ads/'], ['Search advertising (Google Ads)', '/en/services/google-ads/'], ['Marketing strategy and content', '/en/solutions/full-service-marketing/'], ['AI implementation in your company', '/en/services/ai-solutions/']]],
-        'uk' => ['Поки ми готуємо відповідь, дізнайтеся про нас більше:', ['Про нас', '/uk/pro-nas/'], ['Наші кейси', '/uk/keisy/'], 'З чим ми можемо допомогти',
+        'uk' => ['Ми агенція онлайн-маркетингу та IT з Братислави та Сениці. З 2015 року допомагаємо компаніям зростати: реклама, сайт, дані та AI у нас працюють як одна система, і про неї дбає одна команда. Раді, що ви звернулися.', 'Засновник і власник, стратегія та продажі', 'Ваш контакт в UPVISION', 'Поки ми готуємо відповідь, дізнайтеся про нас більше:', ['Про нас', '/uk/pro-nas/'], ['Наші кейси', '/uk/keisy/'], 'З чим ми можемо допомогти',
             [['IT та розробка сайтів і інтернет-магазинів', '/uk/posluhy/saity-ta-internet-mahazyny/'], ['Реклама у Facebook та Instagram (Meta Ads)', '/uk/posluhy/meta-ads/'], ['Пошукова реклама (Google Ads)', '/uk/posluhy/google-ads/'], ['Маркетингова стратегія та контент', '/uk/rishennia/marketynh-pid-kliuch/'], ['Впровадження AI у компанії', '/uk/posluhy/ai-rishennia/']]],
-        'de' => ['Bis wir uns melden, können Sie uns hier näher kennenlernen:', ['Über uns', '/de/ueber-uns/'], ['Unsere Referenzen', '/de/referenzen/'], 'Wobei wir Sie unterstützen',
+        'de' => ['Wir sind eine Online-Marketing- und IT-Agentur aus Bratislava und Senica. Seit 2015 helfen wir Unternehmen zu wachsen: Werbung, Website, Daten und KI arbeiten bei uns als ein System, betreut von einem Team. Schön, dass Sie sich gemeldet haben.', 'Gründer und Inhaber, Strategie und Vertrieb', 'Ihr Ansprechpartner bei UPVISION', 'Bis wir uns melden, können Sie uns hier näher kennenlernen:', ['Über uns', '/de/ueber-uns/'], ['Unsere Referenzen', '/de/referenzen/'], 'Wobei wir Sie unterstützen',
             [['IT und Programmierung von Websites und Onlineshops', '/de/leistungen/websites-und-onlineshops/'], ['Werbung auf Facebook und Instagram (Meta Ads)', '/de/leistungen/meta-ads/'], ['Suchmaschinenwerbung (Google Ads)', '/de/leistungen/google-ads/'], ['Marketingstrategie und Content', '/de/loesungen/marketing-komplettloesung/'], ['KI-Einführung im Unternehmen', '/de/leistungen/ki-loesungen/']]],
     ];
     return $M[$lang] ?? $M['sk'];
@@ -101,66 +101,95 @@ function upv_send_thanks(string $type, string $lang, string $email, string $name
     $sum = [];
     if ($kind !== 'newsletter') foreach ($T['labels'] as $k => $label) if (!empty($rows[$k]) && $k !== 'E-mail') $sum[$label] = $rows[$k];
     $home = rtrim(home_url('/'), '/');
-    $site = $home . ($lang !== 'sk' && isset($all[$lang]) ? '/' . $lang . '/' : '/');
-    $ctaUrl = $home . $T['cta'][1];
+    $L = isset($all[$lang]) ? $lang : 'sk';
+    $site = $home . ($L !== 'sk' ? '/' . $L . '/' : '/');
+    [$welcome, $role, $contactLbl, $intro, $about, $refs, $helpT, $svcs] = upv_thanks_more($L);
+    $X = compact('welcome', 'role', 'contactLbl', 'intro', 'about', 'refs', 'helpT', 'svcs');
+    $X['svc'] = $kind !== 'career';
 
-    $text = $greet . "\n\n" . $text . "\n";
+    $text = $greet . "\n\n" . $msg . "\n\n" . $welcome . "\n";
     if ($sum) { $text .= "\n" . $T['sent'] . "\n"; foreach ($sum as $k => $v) $text .= $k . ': ' . $v . "\n"; }
-    $X = upv_thanks_more(isset($all[$lang]) ? $lang : 'sk');
-    $text .= "\n" . $X[0] . "\n" . $X[1][0] . ': ' . $home . $X[1][1] . "\n" . $X[2][0] . ': ' . $home . $X[2][1] . "\n";
-    if ($kind !== 'career') { $text .= "\n" . $X[3] . ":\n"; foreach ($X[4] as [$l, $u]) $text .= '- ' . $l . ': ' . $home . $u . "\n"; }
-    $text .= "\n" . $T['bye'] . "\n" . preg_replace('#^https?://#', '', $site) . "\n";
+    $text .= "\n" . $intro . "\n" . $about[0] . ': ' . $home . $about[1] . "\n" . $refs[0] . ': ' . $home . $refs[1] . "\n";
+    if ($X['svc']) { $text .= "\n" . $helpT . ":\n"; foreach ($svcs as [$l, $u]) $text .= '- ' . $l . ': ' . $home . $u . "\n"; }
+    $text .= "\n" . $T['bye'] . "\nJán Májek\n" . $role . "\n+421 918 995 516\njan.majek@upvision.sk\n" . preg_replace('#^https?://#', '', $site) . "\n";
 
-    $html = upv_thanks_html($lang, $subject, $greet, $msg, $sum, $T, $ctaUrl, $site, $X, $home, $kind !== 'career');
+    $html = upv_thanks_html($L, $subject, $greet, $msg, $sum, $T, $X, $home, $site);
     $alt = function ($m) use ($text) { $m->AltBody = $text; };
     add_action('phpmailer_init', $alt);
-    $ok = wp_mail($email, $subject, $html, ['Content-Type: text/html; charset=UTF-8', 'Reply-To: UPVISION <' . upv_form_mailbox() . '>']);
+    $ok = wp_mail($email, $subject, $html, ['Content-Type: text/html; charset=UTF-8', 'Reply-To: Ján Májek <' . upv_form_mailbox() . '>']);
     remove_action('phpmailer_init', $alt);
     return $ok;
 }
 
-/** Table-based HTML in the site's look (dark band, red #EC1B35, sharp corners), safe for Gmail and Outlook. */
-function upv_thanks_html(string $lang, string $subject, string $greet, string $msg, array $sum, array $T, string $ctaUrl, string $site, array $X = [], string $home = '', bool $svc = true): string {
+/** HTML e-mail in the look of the website: dark hero, red accents, sharp corners, bordered cards. Table layout for Gmail and Outlook. */
+function upv_thanks_html(string $lang, string $subject, string $greet, string $msg, array $sum, array $T, array $X, string $home, string $site): string {
     $e = fn($v) => esc_html($v);
-    $p = fn($t) => '<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#161616;">' . nl2br(esc_html($t)) . '</p>';
-    $paras = implode('', array_map($p, preg_split("/\n\n+/", trim($msg))));
-    $rows = '';
-    foreach ($sum as $k => $v) $rows .= '<tr><td style="padding:8px 12px 8px 0;font-size:14px;color:#5B5B5B;vertical-align:top;white-space:nowrap;">' . $e($k) . '</td><td style="padding:8px 0;font-size:14px;color:#161616;line-height:1.5;">' . nl2br($e($v)) . '</td></tr>';
-    $box = $rows ? '<tr><td style="padding:8px 40px 8px;"><p style="margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#EC1B35;">' . $e($T['sent']) . '</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F5F5;border-left:3px solid #EC1B35;"><tr><td style="padding:12px 16px;"><table role="presentation" cellpadding="0" cellspacing="0">' . $rows . '</table></td></tr></table></td></tr>' : '';
-    $icon = esc_url(content_url('uploads/upv-favicon/favicon-180.png'));
-    $font = "'Poppins',Arial,Helvetica,sans-serif";
+    $F = "font-family:'Poppins',Helvetica,Arial,sans-serif;";
+    $logo = upv_mail_asset('logo.png');
+    $photo = upv_mail_asset('jan.jpg');
+    $eyebrow = fn($t, $c = '#EC1B35') => '<p style="margin:0 0 14px;' . $F . 'font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:' . $c . ';">' . $e($t) . '</p>';
+    $para = fn($t, $c = '#5B5B5B', $sz = 16) => '<p style="margin:0 0 16px;' . $F . 'font-size:' . $sz . 'px;line-height:1.65;color:' . $c . ';">' . nl2br($e($t)) . '</p>';
+    $btn = fn($label, $url, $dark = false) => '<td style="background:' . ($dark ? '#FFFFFF' : '#EC1B35') . ';' . ($dark ? 'border:1px solid #161616;' : '') . '"><a href="' . esc_url($url) . '" style="display:inline-block;padding:15px 26px;' . $F . 'font-size:15px;font-weight:600;color:' . ($dark ? '#161616' : '#FFFFFF') . ';text-decoration:none;">' . $e($label) . '&nbsp;&nbsp;&rarr;</a></td>';
+    $pad = 'padding-left:44px;padding-right:44px;';
+
+    $sumRows = '';
+    foreach ($sum as $k => $v) $sumRows .= '<tr><td style="padding:10px 0;border-bottom:1px solid #DEDEDE;' . $F . 'font-size:13px;color:#5B5B5B;width:110px;vertical-align:top;">' . $e($k) . '</td><td style="padding:10px 0;border-bottom:1px solid #DEDEDE;' . $F . 'font-size:14px;color:#161616;line-height:1.55;">' . nl2br($e($v)) . '</td></tr>';
+
+    $svc = '';
+    if ($X['svc']) {
+        $i = 0;
+        foreach ($X['svcs'] as [$l, $u]) {
+            $i++;
+            $svc .= '<tr><td style="padding:18px 0;border-top:1px solid #DEDEDE;' . $F . 'font-size:13px;font-weight:600;color:#EC1B35;width:44px;vertical-align:top;">0' . $i . '</td>'
+                . '<td style="padding:18px 0;border-top:1px solid #DEDEDE;"><a href="' . esc_url($home . $u) . '" style="' . $F . 'font-size:16px;font-weight:600;color:#161616;text-decoration:none;">' . $e($l) . '</a></td>'
+                . '<td align="right" style="padding:18px 0;border-top:1px solid #DEDEDE;width:30px;"><a href="' . esc_url($home . $u) . '" style="' . $F . 'font-size:18px;color:#161616;text-decoration:none;">&rarr;</a></td></tr>';
+        }
+        $svc = '<tr><td style="' . $pad . 'padding-top:48px;">' . $eyebrow($X['helpT']) . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $svc . '<tr><td colspan="3" style="border-top:1px solid #DEDEDE;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>';
+    }
+
     $host = preg_replace('#^https?://#', '', rtrim($site, '/'));
-    return '<!DOCTYPE html><html lang="' . esc_attr($lang) . '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . $e($subject) . '</title></head>'
-        . '<body style="margin:0;padding:0;background:#F5F5F5;font-family:' . $font . ';">'
-        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F5F5;"><tr><td align="center" style="padding:24px 12px;">'
-        . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#FFFFFF;font-family:' . $font . ';">'
-        // header
-        . '<tr><td style="background:#171717;padding:24px 40px;"><table role="presentation" cellpadding="0" cellspacing="0"><tr>'
-        . '<td style="padding-right:12px;"><img src="' . $icon . '" width="36" height="36" alt="" style="display:block;border:0;"></td>'
-        . '<td style="font-size:22px;font-weight:800;letter-spacing:.04em;color:#FAFAFA;">UPVISION</td></tr></table>'
-        . '<p style="margin:8px 0 0;font-size:13px;color:#A4A4A4;">' . $e($T['tag']) . '</p></td></tr>'
-        . '<tr><td style="height:4px;background:#EC1B35;line-height:4px;font-size:0;">&nbsp;</td></tr>'
-        // body
-        . '<tr><td style="padding:40px 40px 8px;"><h1 style="margin:0 0 24px;font-size:26px;line-height:1.25;font-weight:700;color:#161616;">' . $e($subject) . '</h1>'
-        . $p($greet) . $paras . '</td></tr>'
-        . $box
-        . '<tr><td style="padding:24px 40px 8px;">' . $p($X[0])
-        . '<table role="presentation" cellpadding="0" cellspacing="0"><tr>'
-        . '<td style="background:#EC1B35;"><a href="' . esc_url($home . $X[1][1]) . '" style="display:inline-block;padding:14px 24px;font-size:15px;font-weight:600;color:#FFFFFF;text-decoration:none;font-family:' . $font . ';">' . $e($X[1][0]) . ' &rarr;</a></td>'
-        . '<td style="width:12px;">&nbsp;</td>'
-        . '<td style="border:2px solid #161616;"><a href="' . esc_url($home . $X[2][1]) . '" style="display:inline-block;padding:12px 22px;font-size:15px;font-weight:600;color:#161616;text-decoration:none;font-family:' . $font . ';">' . $e($X[2][0]) . ' &rarr;</a></td>'
+    return '<!DOCTYPE html><html lang="' . esc_attr($lang) . '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>' . $e($subject) . '</title>'
+        . '<style>@media (max-width:620px){.upx{padding-left:24px!important;padding-right:24px!important}.uph{font-size:30px!important}}</style></head>'
+        . '<body style="margin:0;padding:0;background:#EDEDED;">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EDEDED;"><tr><td align="center" style="padding:28px 10px;">'
+        . '<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="width:100%;max-width:640px;background:#FFFFFF;">'
+        // dark hero
+        . '<tr><td class="upx" style="background:#171717;' . $pad . 'padding-top:36px;padding-bottom:48px;">'
+        . ($logo ? '<img src="' . esc_url($logo) . '" width="120" height="37" alt="UPVISION" style="display:block;border:0;width:120px;height:37px;">' : '<span style="' . $F . 'font-size:20px;font-weight:800;color:#FFFFFF;background:#EC1B35;padding:8px 14px;">UPVISION</span>')
+        . '<div style="height:56px;line-height:56px;font-size:0;">&nbsp;</div>'
+        . '<h1 class="uph" style="margin:0 0 20px;' . $F . 'font-size:38px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:#FAFAFA;">' . $e($subject) . '<span style="color:#EC1B35;">.</span></h1>'
+        . '<p style="margin:0 0 12px;' . $F . 'font-size:17px;line-height:1.6;color:#FAFAFA;">' . $e($greet) . '</p>'
+        . implode('', array_map(fn($t) => '<p style="margin:0 0 12px;' . $F . 'font-size:16px;line-height:1.65;color:#A4A4A4;">' . nl2br($e($t)) . '</p>', preg_split("/\n\n+/", trim($msg))))
+        . '</td></tr>'
+        // welcome from Jan
+        . '<tr><td class="upx" style="' . $pad . 'padding-top:44px;">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
+        . ($photo ? '<td width="64" style="vertical-align:top;padding-right:18px;"><img src="' . esc_url($photo) . '" width="64" height="64" alt="Ján Májek" style="display:block;border:0;width:64px;height:64px;"></td>' : '')
+        . '<td style="vertical-align:top;border-left:3px solid #EC1B35;padding-left:18px;"><p style="margin:0;' . $F . 'font-size:17px;line-height:1.6;color:#161616;font-weight:500;">' . $e($X['welcome']) . '</p></td>'
         . '</tr></table></td></tr>'
-        . ($svc ? '<tr><td style="padding:32px 40px 8px;"><p style="margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#EC1B35;">' . $e($X[3]) . '</p>'
-            . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
-            . implode('', array_map(fn($s) => '<tr><td style="border-top:1px solid #DEDEDE;padding:12px 0;"><a href="' . esc_url($home . $s[1]) . '" style="font-size:15px;font-weight:600;color:#161616;text-decoration:none;font-family:' . $font . ';">' . $e($s[0]) . '</a></td><td align="right" style="border-top:1px solid #DEDEDE;padding:12px 0;"><a href="' . esc_url($home . $s[1]) . '" style="font-size:16px;font-weight:700;color:#EC1B35;text-decoration:none;">&rarr;</a></td></tr>', $X[4]))
-            . '<tr><td colspan="2" style="border-top:1px solid #DEDEDE;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>' : '')
-        . '<tr><td style="padding:24px 40px 40px;">' . $p($T['bye']) . '</td></tr>'
+        // summary
+        . ($sumRows ? '<tr><td class="upx" style="' . $pad . 'padding-top:44px;">' . $eyebrow($T['sent'] === '' ? '' : rtrim($T['sent'], ':')) . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F9F9F9;border:1px solid #DEDEDE;"><tr><td style="padding:8px 22px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $sumRows . '</table></td></tr></table></td></tr>' : '')
+        // about + references
+        . '<tr><td class="upx" style="' . $pad . 'padding-top:44px;">' . $para($X['intro'], '#161616') . '<table role="presentation" cellpadding="0" cellspacing="0"><tr>' . $btn($X['about'][0], $home . $X['about'][1]) . '<td style="width:10px;">&nbsp;</td>' . $btn($X['refs'][0], $home . $X['refs'][1], true) . '</tr></table></td></tr>'
+        . $svc
+        // signature card
+        . '<tr><td class="upx" style="' . $pad . 'padding-top:48px;padding-bottom:48px;">'
+        . $para(explode("\n", $T['bye'])[0], '#161616')
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#171717;"><tr>'
+        . ($photo ? '<td width="112" style="vertical-align:top;"><img src="' . esc_url($photo) . '" width="112" height="112" alt="Ján Májek" style="display:block;border:0;width:112px;height:112px;"></td>' : '')
+        . '<td style="padding:16px 22px;vertical-align:middle;">'
+        . '<p style="margin:0 0 4px;' . $F . 'font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#EC1B35;">' . $e($X['contactLbl']) . '</p>'
+        . '<p style="margin:0;' . $F . 'font-size:18px;font-weight:700;color:#FAFAFA;">Ján Májek</p>'
+        . '<p style="margin:0 0 8px;' . $F . 'font-size:13px;color:#A4A4A4;">' . $e($X['role']) . '</p>'
+        . '<p style="margin:0;' . $F . 'font-size:14px;line-height:1.6;"><a href="tel:+421918995516" style="color:#FAFAFA;text-decoration:none;">+421 918 995 516</a><br><a href="mailto:jan.majek@upvision.sk" style="color:#FAFAFA;text-decoration:none;">jan.majek@upvision.sk</a></p>'
+        . '</td></tr></table></td></tr>'
         // footer
-        . '<tr><td style="background:#171717;padding:24px 40px;font-size:13px;line-height:1.6;color:#A4A4A4;">'
-        . '<p style="margin:0 0 4px;color:#FAFAFA;font-weight:600;">upvision.s.r.o.</p>'
-        . '<p style="margin:0;">Hurbanova 40/2941, 905 01 Senica</p>'
-        . '<p style="margin:0;"><a href="tel:+421918995516" style="color:#A4A4A4;text-decoration:none;">+421 918 995 516</a> &middot; <a href="' . esc_url($site) . '" style="color:#FAFAFA;text-decoration:none;">' . $e($host) . '</a></p>'
-        . '</td></tr></table></td></tr></table></body></html>';
+        . '<tr><td class="upx" style="background:#0F0F0F;' . $pad . 'padding-top:26px;padding-bottom:26px;">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
+        . '<td style="' . $F . 'font-size:12px;line-height:1.7;color:#A4A4A4;">upvision.s.r.o. &middot; Hurbanova 40/2941, 905 01 Senica</td>'
+        . '<td align="right" style="' . $F . 'font-size:12px;"><a href="' . esc_url($site) . '" style="color:#FAFAFA;text-decoration:none;font-weight:600;">' . $e($host) . '</a></td>'
+        . '</tr></table></td></tr>'
+        . '</table></td></tr></table></body></html>';
 }
 
 /** Optional copies of every enquiry (Nastavenia > UPVISION), comma separated. */
@@ -176,3 +205,34 @@ function upv_form_mailbox(): string {
 /* Site sender: hello@upvision.sk as "UPVISION" unless an SMTP plugin forces its own. */
 add_filter('wp_mail_from', fn($from) => (str_starts_with((string) $from, 'wordpress@') || $from === '') ? UPV_FORM_SENDER : $from, 5);
 add_filter('wp_mail_from_name', fn($n) => ($n === 'WordPress' || $n === '') ? 'UPVISION' : $n, 5);
+
+/* E-mail images (logo PNG, portrait JPG) stored as-is in uploads/upv-mail/, outside the media library so they are never turned into WebP (Outlook cannot show WebP). */
+add_action('rest_api_init', function () {
+    register_rest_route('upv/v1', '/mail-asset', ['methods' => 'POST', 'permission_callback' => fn() => current_user_can('manage_options'), 'callback' => function (WP_REST_Request $r) {
+        $name = (string) $r->get_param('name');
+        if (!in_array($name, ['logo.png', 'jan.jpg'], true)) return new WP_Error('upv_name', 'Bad name', ['status' => 400]);
+        $bin = base64_decode((string) $r->get_param('data'), true);
+        if ($bin === false || strlen($bin) > 400000 || !@getimagesizefromstring($bin)) return new WP_Error('upv_img', 'Bad image', ['status' => 400]);
+        $up = wp_upload_dir();
+        $dir = trailingslashit($up['basedir']) . 'upv-mail/';
+        wp_mkdir_p($dir);
+        file_put_contents($dir . $name, $bin);
+        return ['url' => trailingslashit($up['baseurl']) . 'upv-mail/' . $name . '?v=' . time()];
+    }]);
+    // Admin preview of the thank-you e-mail: /wp-json/upv/v1/mail-preview?type=audit&lang=de
+    register_rest_route('upv/v1', '/mail-preview', ['methods' => 'GET', 'permission_callback' => fn() => current_user_can('manage_options'), 'callback' => function (WP_REST_Request $r) {
+        $html = '';
+        $cap = function ($null, $atts) use (&$html) { $html = $atts['message']; return true; };
+        add_filter('pre_wp_mail', $cap, 10, 2);
+        upv_send_thanks((string) ($r->get_param('type') ?: 'contact'), (string) ($r->get_param('lang') ?: 'sk'), 'preview@example.com', 'Ján Novák', ['Meno' => 'Ján Novák', 'Telefón' => '+421 900 000 000', 'Web' => 'firma.sk', 'Pozícia' => 'Grafik', 'Správa' => 'Ukážková správa z formulára.']);
+        remove_filter('pre_wp_mail', $cap, 10);
+        header('Content-Type: text/html; charset=UTF-8');
+        echo $html;
+        exit;
+    }]);
+});
+function upv_mail_asset(string $name): string {
+    $up = wp_upload_dir();
+    $f = trailingslashit($up['basedir']) . 'upv-mail/' . $name;
+    return file_exists($f) ? trailingslashit($up['baseurl']) . 'upv-mail/' . $name . '?v=' . filemtime($f) : '';
+}
