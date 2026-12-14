@@ -215,3 +215,8 @@ add_action('rest_api_init', function () {
         return ['content' => "$u-content.xml.gz", 'options' => "$u-options.json", 'bytes' => strlen($xml)];
     }]);
 });
+
+/* Bing Webmaster Tools ownership (www.upvision.sk). The tag must stay after verification. */
+add_action('wp_head', function () {
+    if (is_front_page()) echo '<meta name="msvalidate.01" content="C3ED0B48CA60B1A45A3389CFD5AF58A4" />' . "\n";
+}, 1);
