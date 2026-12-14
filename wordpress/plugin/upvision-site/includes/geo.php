@@ -30,7 +30,7 @@ function upv_geo_text(int $id): string {
 }
 
 /** Prefix of a language on this site ('' for Slovak). */
-function upv_geo_prefix(string $lang): string { return $lang === 'sk' ? '' : '/' . $lang; }
+function upv_geo_prefix(string $lang): string { return $lang === 'sk' ? '' : '/' . upv_lang_dir($lang); }
 
 add_action('parse_request', function () {
     $path = trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
@@ -89,7 +89,7 @@ add_action('parse_request', function () {
     header('Content-Type: text/plain; charset=utf-8');
     header('Cache-Control: public, max-age=3600');
     header('X-Robots-Tag: noindex'); // for AI assistants, not a page for search results
-    echo implode("\n", $out) . "\n";
+    echo upv_ua_out(implode("\n", $out)) . "\n";
     exit;
 }, 0);
 
@@ -215,3 +215,73 @@ add_action('rest_api_init', function () {
         return ['content' => "$u-content.xml.gz", 'options' => "$u-options.json", 'bytes' => strlen($xml)];
     }]);
 });
+
+/* Bing Webmaster Tools ownership (www.upvision.sk). The tag must stay after verification. */
+add_action('wp_head', function () {
+    if (is_front_page()) echo '<meta name="msvalidate.01" content="C3ED0B48CA60B1A45A3389CFD5AF58A4" />' . "\n";
+}, 1);
+
+/* Founder as a Person entity (one @id shared by the Organization), AboutPage / ContactPage types, and a contact point,
+   so search engines and AI assistants connect the agency, its founder and his profiles. */
+function upv_person_id(): string { return trailingslashit(home_url()) . '#jan-majek'; }
+add_filter('wpseo_schema_organization', function ($data) {
+    $data['founder'] = ['@id' => upv_person_id()];
+    $data['contactPoint'] = [['@type' => 'ContactPoint', 'contactType' => 'sales', 'telephone' => '+421918995516', 'email' => 'jan.majek@upvision.sk',
+        'availableLanguage' => ['Slovak', 'Czech', 'English'], 'areaServed' => ['SK', 'CZ', 'HR']]];
+    return $data;
+}, 20);
+add_filter('wpseo_schema_graph', function ($graph) {
+    if (is_admin()) return $graph;
+    $up = wp_upload_dir();
+    $img = $up['baseurl'] . '/upv-mail/jan.jpg';
+    $graph[] = [
+        '@type' => 'Person',
+        '@id' => upv_person_id(),
+        'name' => 'Ján Májek',
+        'jobTitle' => upv_t('Zakladateľ a konateľ'),
+        'description' => upv_t('Ján Májek založil UPVISION v roku 2015 a osobne vedie stratégiu online marketingu pre klientov.'),
+        'image' => is_file($up['basedir'] . '/upv-mail/jan.jpg') ? $img : null,
+        'worksFor' => ['@id' => trailingslashit(home_url()) . '#organization'],
+        'knowsAbout' => ['Google Ads', 'Meta Ads', 'SEO', 'online marketing', 'AI'],
+        'sameAs' => ['https://www.linkedin.com/in/majekjan/'],
+    ];
+    if (is_page()) {
+        $sk = (int) apply_filters('wpml_object_id', get_the_ID(), 'page', true, 'sk');
+        $slug = $sk ? get_post_field('post_name', $sk) : '';
+        $type = ['o-nas' => 'AboutPage', 'kontakt' => 'ContactPage'][$slug] ?? '';
+        if ($type) foreach ($graph as &$n) {
+            if (is_array($n) && ($n['@type'] ?? '') === 'WebPage') { $n['@type'] = ['WebPage', $type]; if ($type === 'AboutPage') $n['mainEntity'] = ['@id' => trailingslashit(home_url()) . '#organization']; }
+        }
+        unset($n);
+    }
+    return array_map(fn($n) => is_array($n) ? array_filter($n, fn($v) => $v !== null) : $n, $graph);
+}, 20);
+
+/* Case studies: a CreativeWork made by UPVISION for the named client, so AI assistants can cite "UPVISION did X for Y". */
+add_filter('wpseo_schema_graph', function ($graph) {
+    if (!is_singular('upv_referencia')) return $graph;
+    $id = get_the_ID();
+    $url = get_permalink($id);
+    $client = trim((string) get_post_meta($id, 'upv_client', true));
+    $desc = trim((string) get_post_meta($id, '_yoast_wpseo_metadesc', true));
+    $stat = trim((string) get_post_meta($id, 'upv_stat', true));
+    $statL = trim((string) get_post_meta($id, 'upv_stat_label', true));
+    $graph[] = array_filter([
+        '@type' => 'CreativeWork',
+        '@id' => $url . '#case-study',
+        'name' => wp_strip_all_tags(get_the_title($id)),
+        'headline' => wp_strip_all_tags(get_the_title($id)),
+        'description' => $desc ?: null,
+        'url' => $url,
+        'genre' => upv_t('Prípadová štúdia'),
+        'about' => trim((string) get_post_meta($id, 'upv_service', true)) ?: null,
+        'abstract' => ($stat && $statL) ? $stat . ' ' . $statL : null,
+        'sourceOrganization' => $client ? ['@type' => 'Organization', 'name' => $client] : null,
+        'creator' => ['@id' => trailingslashit(home_url()) . '#organization'],
+        'datePublished' => get_the_date('c', $id),
+        'dateModified' => get_the_modified_date('c', $id),
+        'inLanguage' => upv_hreflang(upv_lang()),
+        'mainEntityOfPage' => ['@id' => $url],
+    ], fn($v) => $v !== null && $v !== '');
+    return $graph;
+}, 21);

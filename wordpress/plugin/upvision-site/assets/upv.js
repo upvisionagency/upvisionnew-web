@@ -172,7 +172,7 @@ $$('.upv-form').forEach(function(f){
   upvToken().then(function(t){data.ts=t?t.ts:'';return rc(t);}).then(function(k){data.recaptcha=k;
    return fetch('/wp-json/upv/v1/form',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});})
   .then(function(r){return r.json().then(function(j){return{s:r.status,j:j};});})
-  .then(function(x){if(x.s===200&&x.j&&x.j.ok){f.reset();say('');thanks();upvTok=null;(window.dataLayer=window.dataLayer||[]).push({event:'form_submit_success',form_type:type,page_path:location.pathname});}
+  .then(function(x){if(x.s===200&&x.j&&x.j.ok){f.reset();say('');thanks();upvTok=null;(window.dataLayer=window.dataLayer||[]).push({event:'form_submit_success',form_type:type,form_language:(document.documentElement.lang||'sk').slice(0,2),page_path:location.pathname});}
    else if(x.s===422&&x.j.errors){var er=x.j.errors;if(er.name)bad(E.name,er.name);if(er.email)bad(E.email,er.email);if(er.consent)bad(c,er.consent);Object.keys(er).forEach(function(k){if(['name','email','consent'].indexOf(k)<0&&E[k])bad(E[k],er[k]);});say(T('Skontrolujte prosím označené polia.'),true);}
    else say((x.j&&x.j.message&&x.s!==500)?x.j.message:FAIL,true);})
   .catch(function(){say(FAIL,true);})
@@ -187,3 +187,16 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 (function(){var b=document.querySelector('.upv-sticky');if(!b)return;b.hidden=false;var f=document.getElementById('prihlaska');
  function u(){var r=f?f.getBoundingClientRect():null,fv=!!(r&&r.top<innerHeight&&r.bottom>0),on=window.scrollY>innerHeight*0.8&&!fv;b.classList.toggle('on',on);document.body.classList.toggle('upv-sticky-on',on);}
  addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();})();
+
+/* Analytics events for GTM / GA4: phone and e-mail clicks, calls to action, language switches. Sent to dataLayer only; tags fire after consent. */
+(function(){
+  var dl=function(o){o.page_language=(document.documentElement.lang||'sk').slice(0,2);(window.dataLayer=window.dataLayer||[]).push(o);};
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var h=a.getAttribute('href')||'',t=(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,80);
+    if(/^tel:/i.test(h))return dl({event:'contact_click',contact_method:'phone',link_text:t});
+    if(/^mailto:/i.test(h))return dl({event:'contact_click',contact_method:'email',link_text:t});
+    if(a.hreflang||a.closest('.upv-lang,.wpml-ls,[data-lang]'))return dl({event:'language_switch',language_to:(a.hreflang||a.getAttribute('data-lang')||t).slice(0,5).toLowerCase(),link_url:a.href});
+    if(a.matches('.elementor-button,.upv-btn,.upv-cta,[class*="button"]')||/#audit|kontakt|contact|kontakty|kontaktieren/i.test(h))dl({event:'cta_click',link_text:t,link_url:a.href});
+  },true);
+})();

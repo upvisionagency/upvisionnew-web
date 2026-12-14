@@ -120,7 +120,7 @@ function upv_send_thanks(string $type, string $lang, string $email, string $name
     if ($kind !== 'newsletter') foreach ($T['labels'] as $k => $label) if (!empty($rows[$k]) && $k !== 'E-mail') $sum[$label] = $rows[$k];
     $home = rtrim(home_url('/'), '/');
     $L = isset($all[$lang]) ? $lang : 'sk';
-    $site = $home . ($L !== 'sk' ? '/' . $L . '/' : '/');
+    $site = $home . ($L !== 'sk' ? '/' . upv_lang_dir($L) . '/' : '/');
     [$welcome, $role, $contactLbl, $intro, $about, $refs, $helpT, $svcs] = upv_thanks_more($L);
     $X = compact('welcome', 'role', 'contactLbl', 'intro', 'about', 'refs', 'helpT', 'svcs');
     $X['svc'] = !in_array($kind, ['career', 'training'], true);

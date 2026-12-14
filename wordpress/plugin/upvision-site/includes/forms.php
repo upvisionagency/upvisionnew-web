@@ -105,6 +105,7 @@ add_action('rest_api_init', function () {
         update_post_meta($id, '_upv_mailed', $sent ? '1' : '0');
         $thanked = upv_send_thanks($type, $s('lang', 5) ?: upv_lang(), $email, $s('name'), $rows);
         update_post_meta($id, '_upv_thanked', $thanked ? '1' : '0');
+        if ($type === 'newsletter' && function_exists('upv_mc_subscribe')) { $mc = upv_mc_subscribe($email, $s('name'), $fl ?: 'sk'); if ($mc !== '') update_post_meta($id, '_upv_mailchimp', $mc); }
         return ['ok' => true];
     }]);
 });
@@ -113,5 +114,6 @@ add_action('rest_api_init', function () {
 add_filter('manage_upv_dopyt_posts_columns', fn($c) => array_merge(array_slice($c, 0, 2), ['upv_mail' => 'E-mail odoslaný', 'upv_thx' => 'Ďakovný e-mail'], array_slice($c, 2)));
 add_action('manage_upv_dopyt_posts_custom_column', function ($col, $id) {
     if ($col === 'upv_mail') echo get_post_meta($id, '_upv_mailed', true) === '1' ? 'áno' : 'NIE (skontrolujte SMTP)';
+    if ($col === 'upv_thx' && ($mc = get_post_meta($id, '_upv_mailchimp', true)) !== '') echo 'Mailchimp: ' . esc_html($mc) . '<br>';
     if ($col === 'upv_thx') echo ['1' => 'áno', '0' => 'NIE'][get_post_meta($id, '_upv_thanked', true)] ?? '–';
 }, 10, 2);

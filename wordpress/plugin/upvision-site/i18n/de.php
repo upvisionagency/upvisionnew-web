@@ -112,6 +112,9 @@ return [
         'Zadajte IČO.' => 'Geben Sie die Firmenbuchnummer ein.',
         'Zadajte fakturačnú adresu.' => 'Geben Sie die Rechnungsadresse ein.',
         'Toto pole je povinné.' => 'Dieses Feld ist erforderlich.',
+        'Zakladateľ a konateľ' => 'Gründer und Geschäftsführer',
+        'Ján Májek založil UPVISION v roku 2015 a osobne vedie stratégiu online marketingu pre klientov.' => 'Ján Májek hat UPVISION 2015 gegründet und leitet die Online-Marketing-Strategie für Kunden persönlich.',
+        'Prípadová štúdia' => 'Fallstudie',
     ],
     'js' => [
         'Analytika, poskytuje Google' => 'Analytics, bereitgestellt von Google',
