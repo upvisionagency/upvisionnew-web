@@ -98,38 +98,7 @@ add_filter('wpseo_meta_author', fn($a) => is_singular('post') ? UPV_AUTHOR : $a)
 add_filter('wpseo_enhanced_slack_data', function ($d) { if (is_singular('post')) $d[__('Written by', 'wordpress-seo')] = UPV_AUTHOR; return $d; });
 add_filter('wpseo_opengraph_type', fn($t) => is_singular('upv_referencia') ? 'article' : $t);
 
-/* /llms.txt: a plain map of the site for AI assistants (llmstxt.org). */
-add_action('parse_request', function ($wp) {
-    $path = trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
-    if ($path !== 'llms.txt') return;
-    $line = function (int $id): string {
-        $d = trim((string) get_post_meta($id, '_yoast_wpseo_metadesc', true)) ?: trim(wp_strip_all_tags(get_the_excerpt($id)));
-        return '- [' . wp_strip_all_tags(get_the_title($id)) . '](' . get_permalink($id) . ')' . ($d ? ': ' . preg_replace('/\s+/u', ' ', $d) : '');
-    };
-    $out = ["# UPVISION", '', '> ' . upv_t(UPV_ORG_DESC), '',
-        upv_t('Obchodné meno: upvision.s.r.o. Kancelária: Hurbanova 40/2941, 905 01 Senica. Telefón: +421 918 995 516. E-mail: jan.majek@upvision.sk. Zakladateľ: Ján Májek. Google Partner, hodnotenie 4,8 z 5 na Clutch.'), ''];
-    $groups = ['Služby' => 'sluzby', 'Riešenia' => 'riesenia'];
-    foreach ($groups as $label => $slug) {
-        $parent = upv_page($slug);
-        if (!$parent) continue;
-        $out[] = '## ' . upv_t($label); $out[] = ''; $out[] = $line($parent->ID);
-        foreach (get_pages(['parent' => $parent->ID, 'sort_column' => 'menu_order,post_title']) as $p) $out[] = $line($p->ID);
-        $out[] = '';
-    }
-    $out[] = '## ' . upv_t('Agentúra'); $out[] = '';
-    foreach (['o-nas', 'referencie', 'kontakt', 'tipy', 'tipy/caste-otazky', 'reklamy', 'pre-marketingovych-riaditelov'] as $slug) { $p = upv_page($slug); if ($p) $out[] = $line($p->ID); }
-    $out[] = ''; $out[] = '## ' . upv_t('Referencie'); $out[] = '';
-    foreach (get_posts(['post_type' => 'upv_referencia', 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC', 'fields' => 'ids']) as $id) $out[] = $line($id);
-    $out[] = ''; $out[] = '## ' . upv_t('Najnovšie články'); $out[] = '';
-    foreach (get_posts(['numberposts' => 30, 'fields' => 'ids']) as $id) $out[] = $line($id);
-    $out[] = ''; $out[] = '## ' . upv_t('Voliteľné'); $out[] = '';
-    foreach (['informacna-povinnost-gdpr', 'cookies'] as $slug) { $p = upv_page($slug); if ($p) $out[] = $line($p->ID); }
-    status_header(200);
-    header('Content-Type: text/plain; charset=utf-8');
-    header('Cache-Control: public, max-age=3600');
-    echo implode("\n", $out) . "\n";
-    exit;
-});
+/* llms.txt / llms-full.txt for AI assistants: see includes/geo.php. */
 
 /* Pages without a featured image share the default social image instead of the first image found in the layout (a partner logo). */
 add_filter('wpseo_frontend_presentation', function ($p) {
