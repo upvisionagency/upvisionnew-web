@@ -108,6 +108,10 @@ return [
         'Lokalita' => 'Standort',
         'Úväzok' => 'Beschäftigungsausmaß',
         'Plat' => 'Gehalt',
+        'Zadajte názov firmy.' => 'Geben Sie den Firmennamen ein.',
+        'Zadajte IČO.' => 'Geben Sie die Firmenbuchnummer ein.',
+        'Zadajte fakturačnú adresu.' => 'Geben Sie die Rechnungsadresse ein.',
+        'Toto pole je povinné.' => 'Dieses Feld ist erforderlich.',
     ],
     'js' => [
         'Analytika, poskytuje Google' => 'Analytics, bereitgestellt von Google',
@@ -128,6 +132,7 @@ return [
         'Skontrolujte prosím označené polia.' => 'Bitte prüfen Sie die markierten Felder.',
         'Správu sa nepodarilo odoslať. Skúste to znova alebo nám napíšte na jan.majek@upvision.sk.' => 'Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns an jan.majek@upvision.sk.',
         'Späť' => 'Zurück',
+        'Toto pole je povinné.' => 'Dieses Feld ist erforderlich.',
         'Toto pole nevypĺňajte' => 'Dieses Feld leer lassen',
         'Uložiť nastavenia' => 'Einstellungen speichern',
         'Viac o cookies' => 'Mehr über Cookies',
@@ -174,6 +179,7 @@ return [
         '/cookies' => '/cookies/',
         '/' => '//',
         '/spolupraca-pre-korporacie' => '/fuer-konzerne/',
+        '/skolenie-tvorba-webu' => '/website-schulung/',
     ],
     'refs' => [
         'generovanie-leadov-pre-slnco-sk' => 'leadgenerierung-fuer-slnco',

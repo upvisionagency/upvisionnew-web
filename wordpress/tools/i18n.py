@@ -9,7 +9,7 @@ DICT = {}
 HERE = os.path.dirname(os.path.abspath(__file__))
 BLOCK = r'(?:p|li|h[1-6]|td|th|div|button|label|option|figcaption|dt|dd|section|ul|ol|table|thead|tbody|tr|form|select|textarea|figure|blockquote|header|footer|nav|address|dl|article|aside|main|details|summary|iframe|video|picture|source|img|input|svg|path|script|style|noscript)'
 SPLIT = re.compile(r'(<script\b.*?</script>|<style\b.*?</style>|<svg\b.*?</svg>|</?' + BLOCK + r'\b[^>]*>)', re.S | re.I)
-ATTR = re.compile(r'\b(alt|aria-label|placeholder|title|data-label)="([^"]*)"')
+ATTR = re.compile(r'\b(alt|aria-label|placeholder|title|data-label|data-thx-t|data-thx-d)="([^"]*)"')
 SK = re.compile('[a-zA-ZáäčďéíĺľňóôŕšťúýžÁÄČĎÉÍĹĽŇÓÔŔŠŤÚÝŽ]{2}')
 SKIPKEYS = {'url', 'id', '_id', 'library', 'custom_css', '_css_classes', 'css_classes', '_element_id', 'elType', 'widgetType',
             'html_tag', 'header_size', 'typography_font_family', 'link', 'background_video_link', 'video_type', 'hosted_url', 'shortcode'}

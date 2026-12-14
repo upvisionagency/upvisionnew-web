@@ -108,6 +108,10 @@ return [
         'Lokalita' => 'Місце роботи',
         'Úväzok' => 'Зайнятість',
         'Plat' => 'Зарплата',
+        'Zadajte názov firmy.' => 'Вкажіть назву компанії.',
+        'Zadajte IČO.' => 'Вкажіть код компанії.',
+        'Zadajte fakturačnú adresu.' => 'Вкажіть адресу для рахунку.',
+        'Toto pole je povinné.' => 'Це поле обов\'язкове.',
     ],
     'js' => [
         'Analytika, poskytuje Google' => 'Аналітика, надає Google',
@@ -128,6 +132,7 @@ return [
         'Skontrolujte prosím označené polia.' => 'Перевірте, будь ласка, позначені поля.',
         'Správu sa nepodarilo odoslať. Skúste to znova alebo nám napíšte na jan.majek@upvision.sk.' => 'Не вдалося надіслати повідомлення. Спробуйте ще раз або напишіть нам на jan.majek@upvision.sk.',
         'Späť' => 'Назад',
+        'Toto pole je povinné.' => 'Це поле обов\'язкове.',
         'Toto pole nevypĺňajte' => 'Не заповнюйте це поле',
         'Uložiť nastavenia' => 'Зберегти налаштування',
         'Viac o cookies' => 'Більше про cookies',
@@ -174,6 +179,7 @@ return [
         '/cookies' => '/cookies/',
         '/' => '//',
         '/spolupraca-pre-korporacie' => '/dlia-korporatsii/',
+        '/skolenie-tvorba-webu' => '/navchannia-stvorennia-saitu/',
     ],
     'refs' => [
         'generovanie-leadov-pre-slnco-sk' => 'lidoheneratsiia-dlia-slnco',

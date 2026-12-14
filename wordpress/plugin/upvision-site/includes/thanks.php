@@ -32,6 +32,7 @@ function upv_thanks_texts(): array {
             'career' => ['Děkujeme za váš zájem o práci v UPVISION', "děkujeme za vaši reakci%s. Projdeme ji a ozveme se vám nejpozději do 7 pracovních dnů."],
             'pos' => ' na pozici %s',
             'newsletter' => ['Vítejte mezi odběrateli tipů UPVISION', "děkujeme za přihlášení. Jednou za čas vám pošleme praktické tipy z Google Ads, Meta, SEO a webů, které používáme u klientů.\n\nOdhlásit se můžete kdykoli, stačí odpovědět na tento e-mail."],
+            'training' => ['Děkujeme za přihlášku na školení', "vaši přihlášku na školení jsme obdrželi. Do 24 hodin vám ji potvrdíme e-mailem spolu s dalšími informacemi.\n\nPokud máte dotaz, zavolejte mi na +421 918 995 516."],
             'sent' => 'Co jste nám poslali:', 'bye' => "S pozdravem\ntým UPVISION",
             'labels' => ['Meno' => 'Jméno', 'E-mail' => 'E-mail', 'Telefón' => 'Telefon', 'Web' => 'Web', 'Odvetvie' => 'Obor', 'Cieľ' => 'Cíl', 'Pozícia' => 'Pozice', 'Správa' => 'Zpráva'],
         ],
@@ -43,6 +44,7 @@ function upv_thanks_texts(): array {
             'career' => ['Thank you for your interest in working at UPVISION', "Thank you for your application%s. We will review it and get back to you within 7 business days at the latest."],
             'pos' => ' for the %s position',
             'newsletter' => ['Welcome to UPVISION tips', "Thank you for subscribing. From time to time we will send you practical tips on Google Ads, Meta, SEO and websites that we use with our clients.\n\nYou can unsubscribe at any time by replying to this e-mail."],
+            'training' => ['Thank you for signing up for the training', "we have received your training registration. We will confirm it by e-mail within 24 hours, together with further details.\n\nIf you have a question, call me on +421 918 995 516."],
             'sent' => 'What you sent us:', 'bye' => "Kind regards\nThe UPVISION team",
             'labels' => ['Meno' => 'Name', 'E-mail' => 'E-mail', 'Telefón' => 'Phone', 'Web' => 'Website', 'Odvetvie' => 'Industry', 'Cieľ' => 'Goal', 'Pozícia' => 'Position', 'Správa' => 'Message'],
         ],
@@ -54,6 +56,7 @@ function upv_thanks_texts(): array {
             'career' => ['Дякуємо за інтерес до роботи в UPVISION', "дякуємо за ваш відгук%s. Ми його розглянемо і зв'яжемося з вами не пізніше ніж за 7 робочих днів."],
             'pos' => ' на вакансію %s',
             'newsletter' => ['Вітаємо серед підписників порад UPVISION', "дякуємо за підписку. Час від часу ми надсилатимемо вам практичні поради щодо Google Ads, Meta, SEO та сайтів, які використовуємо в роботі з клієнтами.\n\nВідписатися можна будь-коли, просто відповівши на цей лист."],
+            'training' => ['Дякуємо за заявку на навчання', "ми отримали вашу заявку на навчання. Протягом 24 годин підтвердимо її електронною поштою разом з іншою інформацією.\n\nЯкщо маєте питання, телефонуйте мені: +421 918 995 516."],
             'sent' => 'Що ви нам надіслали:', 'bye' => "З повагою\nкоманда UPVISION",
             'labels' => ['Meno' => "Ім'я", 'E-mail' => 'E-mail', 'Telefón' => 'Телефон', 'Web' => 'Сайт', 'Odvetvie' => 'Галузь', 'Cieľ' => 'Мета', 'Pozícia' => 'Вакансія', 'Správa' => 'Повідомлення'],
         ],
@@ -65,6 +68,7 @@ function upv_thanks_texts(): array {
             'career' => ['Danke für Ihr Interesse an einer Stelle bei UPVISION', "danke für Ihre Bewerbung%s. Wir sehen sie uns an und melden uns spätestens innerhalb von 7 Werktagen."],
             'pos' => ' als %s',
             'newsletter' => ['Willkommen bei den UPVISION-Tipps', "danke für Ihre Anmeldung. Von Zeit zu Zeit schicken wir Ihnen praktische Tipps zu Google Ads, Meta, SEO und Websites, die wir bei unseren Kunden einsetzen.\n\nSie können sich jederzeit abmelden, indem Sie auf diese E-Mail antworten."],
+            'training' => ['Danke für Ihre Anmeldung zur Schulung', "wir haben Ihre Anmeldung zur Schulung erhalten. Innerhalb von 24 Stunden bestätigen wir sie per E-Mail, zusammen mit weiteren Informationen.\n\nBei Fragen rufen Sie mich an: +421 918 995 516."],
             'sent' => 'Ihre Angaben:', 'bye' => "Freundliche Grüße\nIhr UPVISION-Team",
             'labels' => ['Meno' => 'Name', 'E-mail' => 'E-Mail', 'Telefón' => 'Telefon', 'Web' => 'Website', 'Odvetvie' => 'Branche', 'Cieľ' => 'Ziel', 'Pozícia' => 'Stelle', 'Správa' => 'Nachricht'],
         ],
@@ -89,13 +93,16 @@ function upv_thanks_more(string $lang): array {
 }
 
 /** The current training (Jan, 14 Dec 2026): one place for date, venue and price used in the thank-you e-mail. */
-function upv_training_info(): array {
-    return [
-        'eyebrow' => 'Detaily školenia', 'title' => 'Prídete bez webu, odídete s vlastným',
-        'rows' => ['Termín' => '21. januára 2027 (štvrtok), 9:00', 'Miesto' => 'UPVISION, Hurbanova 40/2941, 905 01 Senica', 'Cena' => '690 € bez DPH na účastníka'],
-        'bringT' => 'Čo si pripravte', 'bring' => ['Notebook', 'Claude (platená verzia)', 'Lovable (platená verzia)', 'GitHub účet', 'Hosting a doménu (napr. Websupport)'],
-        'more' => ['Detail školenia', '/skolenie-tvorba-webu/'], 'role' => 'Lektor školenia, konateľ UPVISION',
+function upv_training_info(string $lang = 'sk'): array {
+    $I = [
+        'sk' => ['Detaily školenia', 'Prídete bez webu, odídete s vlastným', ['Termín' => '21. januára 2027 (štvrtok), 9:00', 'Miesto' => 'UPVISION, Hurbanova 40/2941, 905 01 Senica', 'Cena' => '690 € bez DPH na účastníka'], 'Čo si pripravte', ['Notebook', 'Claude (platená verzia)', 'Lovable (platená verzia)', 'GitHub účet', 'Hosting a doménu (napr. Websupport)'], ['Detail školenia', '/skolenie-tvorba-webu/'], 'Lektor školenia, konateľ UPVISION', ['Firma' => 'Firma', 'Počet účastníkov' => 'Počet účastníkov']],
+        'cs' => ['Detaily školení', 'Přijdete bez webu, odejdete s vlastním', ['Termín' => '21. ledna 2027 (čtvrtek), 9:00', 'Místo' => 'UPVISION, Hurbanova 40/2941, 905 01 Senica, Slovensko', 'Cena' => '690 € bez DPH za účastníka'], 'Co si připravte', ['Notebook', 'Claude (placená verze)', 'Lovable (placená verze)', 'Účet na GitHubu', 'Hosting a doménu (např. Websupport)'], ['Detail školení', '/cs/skoleni-tvorba-webu/'], 'Lektor školení, jednatel UPVISION', ['Firma' => 'Firma', 'Počet účastníkov' => 'Počet účastníků']],
+        'en' => ['Training details', 'Arrive without a website, leave with your own', ['Date' => '21 January 2027 (Thursday), 9:00', 'Venue' => 'UPVISION, Hurbanova 40/2941, 905 01 Senica, Slovakia', 'Price' => '€690 excl. VAT per participant'], 'What to prepare', ['Laptop', 'Claude (paid plan)', 'Lovable (paid plan)', 'GitHub account', 'Hosting and a domain (e.g. Websupport)'], ['Training details', '/en/web-design-training/'], 'Trainer, managing director of UPVISION', ['Firma' => 'Company', 'Počet účastníkov' => 'Participants']],
+        'uk' => ['Деталі навчання', 'Прийдете без сайту, підете з власним', ['Дата' => '21 січня 2027 (четвер), 9:00', 'Місце' => 'UPVISION, Hurbanova 40/2941, 905 01 Senica, Словаччина', 'Ціна' => '690 € без ПДВ за учасника'], 'Що підготувати', ['Ноутбук', 'Claude (платна версія)', 'Lovable (платна версія)', 'Акаунт GitHub', 'Хостинг і домен (наприклад, Websupport)'], ['Деталі навчання', '/uk/navchannia-stvorennia-saitu/'], 'Лектор, директор UPVISION', ['Firma' => 'Компанія', 'Počet účastníkov' => 'Кількість учасників']],
+        'de' => ['Details zur Schulung', 'Ohne Website kommen, mit eigener gehen', ['Termin' => '21. Jänner 2027 (Donnerstag), 9:00', 'Ort' => 'UPVISION, Hurbanova 40/2941, 905 01 Senica, Slowakei', 'Preis' => '690 € exkl. USt. pro Person'], 'Was Sie vorbereiten', ['Laptop', 'Claude (kostenpflichtige Version)', 'Lovable (kostenpflichtige Version)', 'GitHub-Konto', 'Hosting und Domain (z. B. Websupport)'], ['Details zur Schulung', '/de/website-schulung/'], 'Trainer, Geschäftsführer von UPVISION', ['Firma' => 'Firma', 'Počet účastníkov' => 'Teilnehmer']],
     ];
+    [$eb, $title, $rows, $bringT, $bring, $more, $role, $lbl] = $I[$lang] ?? $I['sk'];
+    return compact('title', 'rows', 'bringT', 'bring', 'more', 'role', 'lbl') + ['eyebrow' => $eb];
 }
 
 /** Sends the thank-you e-mail; $rows are the stored form fields (Slovak keys). */
@@ -104,7 +111,6 @@ function upv_send_thanks(string $type, string $lang, string $email, string $name
     $lang = strtolower(substr($lang, 0, 2));
     $T = $all[$lang] ?? $all['sk'];
     $kind = in_array($type, ['audit', 'career', 'newsletter', 'training'], true) ? $type : 'contact';
-    if ($kind === 'training' && !isset($T['training'])) { $T = $all['sk']; $lang = 'sk'; } // other languages after Jan approves the SK page
     [$subject, $text] = $T[$kind];
     if ($kind === 'career') $text = sprintf($text, !empty($rows['Pozícia']) ? sprintf($T['pos'], $rows['Pozícia']) : '');
 
@@ -119,11 +125,11 @@ function upv_send_thanks(string $type, string $lang, string $email, string $name
     $X = compact('welcome', 'role', 'contactLbl', 'intro', 'about', 'refs', 'helpT', 'svcs');
     $X['svc'] = !in_array($kind, ['career', 'training'], true);
     if ($kind === 'training') {
-        $TI = upv_training_info();
+        $TI = upv_training_info($L);
         $X['training'] = $TI;
         $X['role'] = $TI['role'];
         $sum = $TI['rows'];
-        foreach (['Firma', 'Počet účastníkov'] as $k) if (!empty($rows[$k])) $sum[$k] = $rows[$k];
+        foreach (['Firma', 'Počet účastníkov'] as $k) if (!empty($rows[$k])) $sum[$TI['lbl'][$k]] = $rows[$k];
     }
 
     $text = $greet . "\n\n" . $msg . "\n\n" . (empty($X['training']) ? $welcome . "\n" : '');

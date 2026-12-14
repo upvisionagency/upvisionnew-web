@@ -103,5 +103,9 @@
  "Nástup": "Eintritt",
  "Lokalita": "Standort",
  "Úväzok": "Beschäftigungsausmaß",
- "Plat": "Gehalt"
+ "Plat": "Gehalt",
+ "Zadajte názov firmy.": "Geben Sie den Firmennamen ein.",
+ "Zadajte IČO.": "Geben Sie die Firmenbuchnummer ein.",
+ "Zadajte fakturačnú adresu.": "Geben Sie die Rechnungsadresse ein.",
+ "Toto pole je povinné.": "Dieses Feld ist erforderlich."
 }

@@ -29,6 +29,7 @@ svc=f'<div class="upvh-svc"><div class="upvh-svc-l">{left}</div><div>{panes}</di
 sol=('<div class="upvh-sol"><div><p class="upvh-cat">Podľa cieľa</p><ul class="upvh-grid">'
      +"".join(card(f'/riesenia/{s["slug"]}',SOL.get(s["slug"],("Target",""))[0],e(s["want"]),SOL.get(s["slug"],("",""))[1]) for s in D["solutions"])
      +card('/spolupraca-pre-korporacie','UsersRound','Spolupráca pre korporácie','Celý marketing aj report pre centrálu.')
+     +card('/skolenie-tvorba-webu','GraduationCap','Školenie: vlastný web','Postavte si web sami, s pomocou AI.')
      +'</ul></div><div><p class="upvh-cat">Podľa odvetvia</p><ul class="upvh-grid">'
      +"".join(card("/kontakt?odvetvie="+e(i["name"]).replace(" ","+"),"ind:"+i["name"],e(i["long"])) for i in D["industries"])
      +'</ul></div></div>')
@@ -38,7 +39,7 @@ lang=('<div class="upvh-lang"><button type="button" aria-haspopup="menu" aria-ex
       +"".join(f'<a role="menuitem" href="#" data-lang="{c}"><span><b translate="no">{c}</b> <span>{n}</span></span>{ic("Check") if c=="SK" else ""}</a>' for c,n in LANGS)+'</div></div>')
 c=D["contact"]
 mob_s="".join(f'<div><p class="upvh-cat">{e(g["name"])}</p>'+"".join(f'<a href="/sluzby/{a["slug"]}">{e(a["name"])}</a>' for a in g["areas"])+'</div>' for g in D["groups"])
-mob_r="".join(f'<li><a href="/riesenia/{s["slug"]}">{e(s["short"])}</a></li>' for s in D["solutions"])+'<li><a href="/spolupraca-pre-korporacie">Pre korporácie</a></li>'
+mob_r="".join(f'<li><a href="/riesenia/{s["slug"]}">{e(s["short"])}</a></li>' for s in D["solutions"])+'<li><a href="/spolupraca-pre-korporacie">Pre korporácie</a></li>'+'<li><a href="/skolenie-tvorba-webu">Školenie: vlastný web</a></li>'
 mob=(f'<div class="upvh-mob"><div class="upvh-mob-in">'
      f'<button type="button" class="upvh-row" aria-expanded="false" aria-controls="upvh-acc-s">Služby {ic("ChevronDown")}</button><div class="upvh-acc" id="upvh-acc-s"><div class="upvh-acc-s">{mob_s}</div></div>'
      f'<a class="upvh-row" href="/referencie">Referencie</a>'
