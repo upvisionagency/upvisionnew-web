@@ -238,6 +238,7 @@ function upv_optimize_html(string $html): string {
     if (strlen($html) < 2000 || stripos($html, '</head>') === false) return $html;
     $html = upv_combine_css($html);
     $html = upv_delay_js($html);
+    $html = upv_img_tune($html);
     // Videos with a cover image download nothing until someone presses play.
     $html = preg_replace('#(<video class="elementor-video"[^>]*?)preload="metadata"#', '$1preload="none"', $html);
     // Older saved layouts have the spam-trap field without a name for screen readers (accessibility audit).
@@ -245,6 +246,59 @@ function upv_optimize_html(string $html): string {
     $html = preg_replace('#<input(?![^>]*aria-label)([^>]*name="fax"[^>]*?)(/?)>#', '<input aria-label="' . $hp . '"$1$2>', $html);
     return $html;
 }
+/* Images in visitors' HTML: older PNG/JPG uploads point at their WebP copy (made by POST upv/v1/webp-copies), and small
+   badges get a realistic "sizes" so phones don't download the 900px original for a 128px logo. */
+function upv_img_tune(string $html): string {
+    static $seen = [];
+    $up = wp_get_upload_dir();
+    $base = $up['baseurl']; $dir = $up['basedir'];
+    $webp = function ($url) use ($base, $dir, &$seen) {
+        if (strpos($url, $base . '/') !== 0 || !preg_match('#\.(png|jpe?g)$#i', $url)) return $url;
+        if (!isset($seen[$url])) $seen[$url] = is_file($dir . substr($url, strlen($base)) . '.webp');
+        return $seen[$url] ? $url . '.webp' : $url;
+    };
+    return preg_replace_callback('#<img\b[^>]*>#i', function ($m) use ($webp) {
+        $tag = $m[0];
+        $tag = preg_replace_callback('#\b(src|data-src)="([^"]+)"#', fn($a) => $a[1] . '="' . $webp($a[2]) . '"', $tag);
+        $tag = preg_replace_callback('#\bsrcset="([^"]+)"#', function ($a) use ($webp) {
+            return 'srcset="' . implode(', ', array_map(function ($part) use ($webp) {
+                $bits = preg_split('/\s+/', trim($part), 2);
+                return $webp($bits[0]) . (isset($bits[1]) ? ' ' . $bits[1] : '');
+            }, explode(',', $a[1]))) . '"';
+        }, $tag);
+        foreach (['21a8b6e8364658e249407cd83bd0d521' => '128px', 'google-partner-dark' => '200px'] as $needle => $sz) {
+            if (strpos($tag, $needle) !== false) $tag = preg_replace('#\bsizes="[^"]*"#', 'sizes="' . $sz . '"', $tag);
+        }
+        return $tag;
+    }, $html);
+}
+add_action('rest_api_init', function () {
+    // Admin-only: write "<file>.webp" next to each PNG/JPG upload and its sizes (originals stay untouched). Batches by offset.
+    register_rest_route('upv/v1', '/webp-copies', ['methods' => 'POST', 'permission_callback' => fn() => current_user_can('manage_options'), 'callback' => function (WP_REST_Request $r) {
+        $off = (int) $r->get_param('offset'); $lim = max(1, min(40, (int) ($r->get_param('limit') ?: 20)));
+        $ids = get_posts(['post_type' => 'attachment', 'post_status' => 'inherit', 'post_mime_type' => ['image/png', 'image/jpeg'], 'fields' => 'ids', 'numberposts' => $lim, 'offset' => $off, 'orderby' => 'ID', 'order' => 'ASC']);
+        $made = 0; $skip = 0; $saved = 0; $err = [];
+        foreach ($ids as $id) {
+            $file = get_attached_file($id);
+            if (!$file || !is_file($file)) { $skip++; continue; }
+            $files = [$file];
+            $meta = wp_get_attachment_metadata($id);
+            foreach ((array) ($meta['sizes'] ?? []) as $sz) if (!empty($sz['file'])) $files[] = dirname($file) . '/' . $sz['file'];
+            if (!empty($meta['original_image'])) $files[] = dirname($file) . '/' . $meta['original_image'];
+            foreach (array_unique($files) as $f) {
+                if (!is_file($f) || !preg_match('#\.(png|jpe?g)$#i', $f) || is_file($f . '.webp')) { $skip++; continue; }
+                $ed = wp_get_image_editor($f);
+                if (is_wp_error($ed)) { $err[] = basename($f); continue; }
+                $ed->set_quality(80);
+                $res = $ed->save($f . '.webp', 'image/webp');
+                if (is_wp_error($res) || !is_file($f . '.webp')) { $err[] = basename($f); continue; }
+                if (filesize($f . '.webp') >= filesize($f)) { @unlink($f . '.webp'); $skip++; continue; } // no gain: keep the original
+                $saved += filesize($f) - filesize($f . '.webp'); $made++;
+            }
+        }
+        return ['ids' => count($ids), 'made' => $made, 'skipped' => $skip, 'saved_kb' => (int) round($saved / 1024), 'errors' => array_slice($err, 0, 10), 'next' => count($ids) < $lim ? null : $off + $lim];
+    }]);
+});
 function upv_url_to_path(string $url): string {
     $u = strtok(html_entity_decode($url), '?');
     $base = content_url();
