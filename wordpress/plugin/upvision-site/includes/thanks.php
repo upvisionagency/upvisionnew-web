@@ -133,23 +133,29 @@ function upv_thanks_html(string $lang, string $subject, string $greet, string $m
     $pad = 'padding-left:44px;padding-right:44px;';
 
     $sumRows = '';
-    foreach ($sum as $k => $v) $sumRows .= '<tr><td style="padding:10px 0;border-bottom:1px solid #DEDEDE;' . $F . 'font-size:13px;color:#5B5B5B;width:110px;vertical-align:top;">' . $e($k) . '</td><td style="padding:10px 0;border-bottom:1px solid #DEDEDE;' . $F . 'font-size:14px;color:#161616;line-height:1.55;">' . nl2br($e($v)) . '</td></tr>';
+    foreach ($sum as $k => $v) $sumRows .= '<tr><td style="padding:14px 0;border-top:1px solid #DEDEDE;' . $F . 'font-size:13px;color:#5B5B5B;width:120px;vertical-align:top;">' . $e($k) . '</td><td style="padding:14px 0;border-top:1px solid #DEDEDE;' . $F . 'font-size:15px;color:#161616;line-height:1.55;font-weight:500;">' . nl2br($e($v)) . '</td></tr>';
 
     $svc = '';
     if ($X['svc']) {
-        $i = 0;
-        foreach ($X['svcs'] as [$l, $u]) {
-            $i++;
-            $svc .= '<tr><td style="padding:18px 0;border-top:1px solid #DEDEDE;' . $F . 'font-size:13px;font-weight:600;color:#EC1B35;width:44px;vertical-align:top;">0' . $i . '</td>'
-                . '<td style="padding:18px 0;border-top:1px solid #DEDEDE;"><a href="' . esc_url($home . $u) . '" style="' . $F . 'font-size:16px;font-weight:600;color:#161616;text-decoration:none;">' . $e($l) . '</a></td>'
-                . '<td align="right" style="padding:18px 0;border-top:1px solid #DEDEDE;width:30px;"><a href="' . esc_url($home . $u) . '" style="' . $F . 'font-size:18px;color:#161616;text-decoration:none;">&rarr;</a></td></tr>';
+        $cells = [];
+        foreach ($X['svcs'] as $i => [$l, $u]) {
+            $cells[] = '<a href="' . esc_url($home . $u) . '" style="display:block;text-decoration:none;background:#F5F5F5;padding:22px 22px 20px;">'
+                . '<span style="display:block;' . $F . 'font-size:28px;line-height:1;font-weight:700;color:#EC1B35;letter-spacing:-.02em;">0' . ($i + 1) . '</span>'
+                . '<span style="display:block;height:36px;line-height:36px;font-size:0;">&nbsp;</span>'
+                . '<span style="display:block;' . $F . 'font-size:16px;line-height:1.35;font-weight:600;color:#161616;">' . $e($l) . '</span>'
+                . '<span style="display:block;margin-top:14px;' . $F . 'font-size:18px;color:#161616;">&rarr;</span></a>';
         }
-        $svc = '<tr><td style="' . $pad . 'padding-top:48px;">' . $eyebrow($X['helpT']) . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $svc . '<tr><td colspan="3" style="border-top:1px solid #DEDEDE;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>';
+        $grid = '';
+        for ($i = 0; $i < count($cells); $i += 2) {
+            if (!isset($cells[$i + 1])) { $grid .= '<tr><td colspan="3" class="upc" style="padding-top:10px;">' . $cells[$i] . '</td></tr>'; break; }
+            $grid .= '<tr><td class="upc" width="49%" style="padding-top:10px;vertical-align:top;">' . $cells[$i] . '</td><td class="upg" width="2%" style="font-size:0;">&nbsp;</td><td class="upc" width="49%" style="padding-top:10px;vertical-align:top;">' . $cells[$i + 1] . '</td></tr>';
+        }
+        $svc = '<tr><td class="upx" style="' . $pad . 'padding-top:64px;">' . $eyebrow($X['helpT']) . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $grid . '</table></td></tr>';
     }
 
     $host = preg_replace('#^https?://#', '', rtrim($site, '/'));
     return '<!DOCTYPE html><html lang="' . esc_attr($lang) . '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>' . $e($subject) . '</title>'
-        . '<style>@media (max-width:620px){.upx{padding-left:24px!important;padding-right:24px!important}.uph{font-size:30px!important}}</style></head>'
+        . '<style>@media (max-width:620px){.upx{padding-left:24px!important;padding-right:24px!important}.uph{font-size:30px!important}.upw{font-size:21px!important}.upc{display:block!important;width:100%!important}.upg{display:none!important}}</style></head>'
         . '<body style="margin:0;padding:0;background:#EDEDED;">'
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EDEDED;"><tr><td align="center" style="padding:28px 10px;">'
         . '<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="width:100%;max-width:640px;background:#FFFFFF;">'
@@ -161,26 +167,29 @@ function upv_thanks_html(string $lang, string $subject, string $greet, string $m
         . '<p style="margin:0 0 12px;' . $F . 'font-size:17px;line-height:1.6;color:#FAFAFA;">' . $e($greet) . '</p>'
         . implode('', array_map(fn($t) => '<p style="margin:0 0 12px;' . $F . 'font-size:16px;line-height:1.65;color:#A4A4A4;">' . nl2br($e($t)) . '</p>', preg_split("/\n\n+/", trim($msg))))
         . '</td></tr>'
-        // welcome from Jan
-        . '<tr><td class="upx" style="' . $pad . 'padding-top:44px;">'
-        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
-        . '<td style="vertical-align:top;border-left:3px solid #EC1B35;padding-left:18px;"><p style="margin:0;' . $F . 'font-size:17px;line-height:1.6;color:#161616;font-weight:500;">' . $e($X['welcome']) . '</p></td>'
-        . '</tr></table></td></tr>'
+        // welcome statement
+        . '<tr><td class="upx" style="' . $pad . 'padding-top:64px;">'
+        . '<p class="upw" style="margin:0;' . $F . 'font-size:26px;line-height:1.35;font-weight:600;letter-spacing:-.015em;color:#161616;">' . $e($X['welcome']) . '</p>'
+        . '</td></tr>'
         // summary
-        . ($sumRows ? '<tr><td class="upx" style="' . $pad . 'padding-top:44px;">' . $eyebrow($T['sent'] === '' ? '' : rtrim($T['sent'], ':')) . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F9F9F9;border:1px solid #DEDEDE;"><tr><td style="padding:8px 22px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $sumRows . '</table></td></tr></table></td></tr>' : '')
-        // about + references
-        . '<tr><td class="upx" style="' . $pad . 'padding-top:44px;">' . $para($X['intro'], '#161616') . '<table role="presentation" cellpadding="0" cellspacing="0"><tr>' . $btn($X['about'][0], $home . $X['about'][1]) . '<td style="width:10px;">&nbsp;</td>' . $btn($X['refs'][0], $home . $X['refs'][1], true) . '</tr></table></td></tr>'
+        . ($sumRows ? '<tr><td class="upx" style="' . $pad . 'padding-top:56px;">' . $eyebrow(rtrim($T['sent'], ':')) . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $sumRows . '</table></td></tr>' : '')
+        // about + references as two big tiles
+        . '<tr><td class="upx" style="' . $pad . 'padding-top:56px;">' . $eyebrow($X['intro'], '#5B5B5B')
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
+        . '<td class="upc" width="49%" style="vertical-align:top;"><a href="' . esc_url($home . $X['about'][1]) . '" style="display:block;text-decoration:none;background:#171717;padding:26px 24px;"><span style="display:block;' . $F . 'font-size:20px;font-weight:700;color:#FAFAFA;letter-spacing:-.01em;">' . $e($X['about'][0]) . '</span><span style="display:block;margin-top:28px;' . $F . 'font-size:20px;color:#EC1B35;">&rarr;</span></a></td>'
+        . '<td class="upg" width="2%" style="font-size:0;">&nbsp;</td>'
+        . '<td class="upc" width="49%" style="vertical-align:top;"><a href="' . esc_url($home . $X['refs'][1]) . '" style="display:block;text-decoration:none;background:#EC1B35;padding:26px 24px;"><span style="display:block;' . $F . 'font-size:20px;font-weight:700;color:#FFFFFF;letter-spacing:-.01em;">' . $e($X['refs'][0]) . '</span><span style="display:block;margin-top:28px;' . $F . 'font-size:20px;color:#FFFFFF;">&rarr;</span></a></td>'
+        . '</tr></table></td></tr>'
         . $svc
-        // signature card
-        . '<tr><td class="upx" style="' . $pad . 'padding-top:48px;padding-bottom:48px;">'
-        . $para(explode("\n", $T['bye'])[0], '#161616')
-        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#171717;"><tr>'
-        . ($photo ? '<td width="112" style="vertical-align:top;"><img src="' . esc_url($photo) . '" width="112" height="112" alt="Ján Májek" style="display:block;border:0;width:112px;height:112px;"></td>' : '')
-        . '<td style="padding:16px 22px;vertical-align:middle;">'
-        . '<p style="margin:0 0 4px;' . $F . 'font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#EC1B35;">' . $e($X['contactLbl']) . '</p>'
-        . '<p style="margin:0;' . $F . 'font-size:18px;font-weight:700;color:#FAFAFA;">Ján Májek</p>'
-        . '<p style="margin:0 0 8px;' . $F . 'font-size:13px;color:#A4A4A4;">' . $e($X['role']) . '</p>'
-        . '<p style="margin:0;' . $F . 'font-size:14px;line-height:1.6;"><a href="tel:+421918995516" style="color:#FAFAFA;text-decoration:none;">+421 918 995 516</a><br><a href="mailto:jan.majek@upvision.sk" style="color:#FAFAFA;text-decoration:none;">jan.majek@upvision.sk</a></p>'
+        // signature
+        . '<tr><td class="upx" style="' . $pad . 'padding-top:64px;padding-bottom:56px;">'
+        . '<p style="margin:0 0 18px;' . $F . 'font-size:16px;color:#5B5B5B;">' . $e(explode("\n", $T['bye'])[0]) . '</p>'
+        . '<table role="presentation" cellpadding="0" cellspacing="0"><tr>'
+        . ($photo ? '<td width="88" style="vertical-align:middle;padding-right:20px;"><img src="' . esc_url($photo) . '" width="88" height="88" alt="Ján Májek" style="display:block;border:0;width:88px;height:88px;border-radius:44px;"></td>' : '')
+        . '<td style="vertical-align:middle;">'
+        . '<p style="margin:0;' . $F . 'font-size:20px;font-weight:700;color:#161616;letter-spacing:-.01em;">Ján Májek</p>'
+        . '<p style="margin:2px 0 10px;' . $F . 'font-size:13px;color:#5B5B5B;">' . $e($X['role']) . '</p>'
+        . '<p style="margin:0;' . $F . 'font-size:14px;line-height:1.7;"><a href="tel:+421918995516" style="color:#161616;text-decoration:none;font-weight:600;">+421 918 995 516</a><span style="color:#DEDEDE;">&nbsp;&nbsp;/&nbsp;&nbsp;</span><a href="mailto:jan.majek@upvision.sk" style="color:#EC1B35;text-decoration:none;font-weight:600;">jan.majek@upvision.sk</a></p>'
         . '</td></tr></table></td></tr>'
         // footer
         . '<tr><td class="upx" style="background:#0F0F0F;' . $pad . 'padding-top:26px;padding-bottom:26px;">'
