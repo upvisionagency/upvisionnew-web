@@ -25,14 +25,17 @@ add_action('rest_api_init', function () {
         [$dir, $base] = upv_fav_dir();
         wp_mkdir_p($dir);
         $out = [];
+        $keepPng = fn() => [];  // our WebP conversion (perf.php) must not touch these files
+        add_filter('image_editor_output_format', $keepPng, 99);
         foreach (UPV_FAV_SIZES as $s) {
             $ed = wp_get_image_editor($tmp);
-            if (is_wp_error($ed)) { @unlink($tmp); return $ed; }
+            if (is_wp_error($ed)) { remove_filter('image_editor_output_format', $keepPng, 99); @unlink($tmp); return $ed; }
             $ed->resize($s, $s, true);
             $saved = $ed->save("$dir/favicon-$s.png", 'image/png');
-            if (is_wp_error($saved)) { @unlink($tmp); return $saved; }
+            if (is_wp_error($saved)) { remove_filter('image_editor_output_format', $keepPng, 99); @unlink($tmp); return $saved; }
             $out[$s] = "$base/favicon-$s.png";
         }
+        remove_filter('image_editor_output_format', $keepPng, 99);
         @unlink($tmp);
         update_option('upv_favicon', ['v' => time(), 'files' => $out], true);
         if (function_exists('upv_cache_purge')) upv_cache_purge();
