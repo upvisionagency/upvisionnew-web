@@ -162,3 +162,33 @@ add_action('rest_api_init', function () {
         return ['key' => upv_indexnow_key(), 'status' => upv_indexnow_send((array) $r->get_param('urls'), true)];
     }]);
 });
+
+/* Housekeeping after launch: GET upv/v1/cleanup lists wp-content folders with sizes; POST {paths:[relative to wp-content]} deletes them.
+   Never touches plugins/, themes/, uploads/ themselves, or anything outside wp-content. */
+function upv_dir_size(string $d): int {
+    $s = 0;
+    try { foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($d, FilesystemIterator::SKIP_DOTS)) as $f) $s += $f->getSize(); } catch (Throwable $e) {}
+    return $s;
+}
+function upv_rrmdir(string $d): void {
+    if (is_file($d) || is_link($d)) { @unlink($d); return; }
+    foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($d, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST) as $f) $f->isDir() ? @rmdir($f->getPathname()) : @unlink($f->getPathname());
+    @rmdir($d);
+}
+add_action('rest_api_init', function () {
+    register_rest_route('upv/v1', '/cleanup', ['methods' => 'GET,POST', 'permission_callback' => fn() => current_user_can('manage_options'), 'callback' => function (WP_REST_Request $r) {
+        $base = realpath(WP_CONTENT_DIR);
+        if ($r->get_method() === 'POST') {
+            $done = [];
+            foreach ((array) $r->get_param('paths') as $rel) {
+                $p = realpath($base . '/' . ltrim((string) $rel, '/'));
+                if (!$p || !str_starts_with($p, $base . '/') || in_array(substr($p, strlen($base) + 1), ['plugins', 'themes', 'uploads', 'mu-plugins', 'languages'], true)) { $done[$rel] = 'refused'; continue; }
+                upv_rrmdir($p); $done[$rel] = file_exists($p) ? 'failed' : 'deleted';
+            }
+            return $done;
+        }
+        $out = [];
+        foreach (array_merge(glob($base . '/*') ?: [], glob($base . '/cache/*') ?: [], glob($base . '/mu-plugins/*') ?: [], glob($base . '/uploads/*', GLOB_ONLYDIR) ?: []) as $p) $out[substr($p, strlen($base) + 1)] = is_dir($p) ? upv_dir_size($p) : filesize($p);
+        return $out;
+    }]);
+});
