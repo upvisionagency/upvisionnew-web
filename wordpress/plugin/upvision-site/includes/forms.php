@@ -28,9 +28,15 @@ function upv_form_ts_ok(string $ts): bool {
     $age = time() - (int) $t;
     return $age >= 3 && $age < DAY_IN_SECONDS; // nobody fills a form in under 3 seconds
 }
+/** reCAPTCHA runs only on the live domains the key is registered for; the test web keeps the trap, timer and rate limit. */
+function upv_recaptcha_active(): bool {
+    if (trim((string) get_option('upv_recaptcha_secret', '')) === '' || trim((string) get_option('upv_recaptcha_site', '')) === '') return false;
+    $host = strtolower((string) parse_url(home_url(), PHP_URL_HOST));
+    return (bool) preg_match('/(^|\.)upvision\.(sk|digital)$/', $host) || (bool) preg_match('/(^|\.)upvision\.(sk|digital)$/', strtolower((string) ($_SERVER['HTTP_HOST'] ?? '')));
+}
 function upv_recaptcha_ok(string $token): bool {
     $secret = trim((string) get_option('upv_recaptcha_secret', ''));
-    if ($secret === '' || trim((string) get_option('upv_recaptcha_site', '')) === '') return true; // not configured yet
+    if (!upv_recaptcha_active()) return true; // not configured, or not a live domain
     if ($token === '') return false;
     $r = wp_remote_post('https://www.google.com/recaptcha/api/siteverify', ['timeout' => 8, 'body' => ['secret' => $secret, 'response' => $token]]);
     if (is_wp_error($r)) return true; // Google unreachable: the other protections still apply, do not lose a real enquiry
@@ -40,7 +46,7 @@ function upv_recaptcha_ok(string $token): bool {
 
 add_action('rest_api_init', function () {
     register_rest_route('upv/v1', '/form-token', ['methods' => 'GET', 'permission_callback' => '__return_true', 'callback' => function () {
-        $res = new WP_REST_Response(['ts' => upv_form_ts(), 'recaptcha' => trim((string) get_option('upv_recaptcha_secret', '')) !== '' ? trim((string) get_option('upv_recaptcha_site', '')) : '']);
+        $res = new WP_REST_Response(['ts' => upv_form_ts(), 'recaptcha' => upv_recaptcha_active() ? trim((string) get_option('upv_recaptcha_site', '')) : '']);
         $res->header('Cache-Control', 'no-store');
         return $res;
     }]);
