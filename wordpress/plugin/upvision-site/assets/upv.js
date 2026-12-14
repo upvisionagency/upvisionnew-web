@@ -178,3 +178,8 @@ $$('.upv-form').forEach(function(f){
 });
 })();
 document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.upv-hp').forEach(function(i){i.setAttribute('aria-label',(window.upvT&&window.upvT['Toto pole nevypĺňajte'])||'Toto pole nevypĺňajte');});});
+
+/* Sticky sign-up bar (training page): shows after the hero, hides while the form is on screen. */
+(function(){var b=document.querySelector('.upv-sticky');if(!b)return;b.hidden=false;var f=document.getElementById('prihlaska');
+ function u(){var r=f?f.getBoundingClientRect():null,fv=!!(r&&r.top<innerHeight&&r.bottom>0),on=window.scrollY>innerHeight*0.8&&!fv;b.classList.toggle('on',on);document.body.classList.toggle('upv-sticky-on',on);}
+ addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();})();

@@ -109,8 +109,8 @@ STICKY='''<div class="upv-sticky" hidden style="position:fixed;left:0;right:0;bo
 <div style="max-width:1280px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
 <p style="margin:0;font-size:15px;line-height:1.4"><strong style="font-weight:600">Školenie: vlastný web</strong><span class="upv-sticky-d" style="color:#A4A4A4"> · 21. 1. 2027, 9:00 · Senica · 690 € bez DPH</span></p>
 <a href="#prihlaska" style="background:#EC1B35;color:#fff;padding:12px 22px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap">Prihlásiť sa &rarr;</a></div></div>
-<style>@media (max-width:640px){.upv-sticky>div{padding:10px 16px!important}.upv-sticky-d{display:none}}.upv-sticky.on{transform:none!important}@media (prefers-reduced-motion:reduce){.upv-sticky{transition:none!important}}</style>
-<script>(function(){var b=document.querySelector('.upv-sticky');if(!b)return;b.hidden=false;var f=document.getElementById('prihlaska');function u(){var y=window.scrollY>innerHeight*0.8;var r=f?f.getBoundingClientRect():null;var fv=r&&r.top<innerHeight&&r.bottom>0;b.classList.toggle('on',y&&!fv);}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();})();</script>'''
+<style>@media (max-width:640px){.upv-sticky>div{padding:10px 16px!important}.upv-sticky-d{display:none}}.upv-sticky.on{transform:none!important}body.upv-sticky-on .upvf-top-btn{bottom:84px!important}@media (prefers-reduced-motion:reduce){.upv-sticky{transition:none!important}}</style>
+'''
 def training_form():
     """Training sign-up: personal + billing details; extra fields go to the form endpoint as data-x."""
     x=lambda n,l,req=False,ac="",span=False,ph="",typ="text",val="": (f'<label{" class=\"upv-span\"" if span else ""}><span class="upv-lbl">{l}{"" if req else " (nepovinné)"}</span>'
