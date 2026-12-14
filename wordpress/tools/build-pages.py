@@ -104,6 +104,13 @@ WEB_ILLU='''<svg class="upv-illu" viewBox="0 0 520 440" width="100%" role="img" 
 </g>
 <path d="M300 196 l0 30 8 -8 6 13 6 -3 -6 -12 11 0z" fill="#FAFAFA" stroke="#161616" stroke-width="1.5"/>
 </svg>'''
+U='https://upvisionnew.upvision.site/wp-content/uploads/2026/12/'
+STICKY='''<div class="upv-sticky" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:60;background:#171717;border-top:1px solid rgba(255,255,255,.12);color:#FAFAFA;transform:translateY(100%);transition:transform .3s ease">
+<div style="max-width:1280px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+<p style="margin:0;font-size:15px;line-height:1.4"><strong style="font-weight:600">Školenie: vlastný web</strong><span class="upv-sticky-d" style="color:#A4A4A4"> · 21. 1. 2027, 9:00 · Senica · 690 € bez DPH</span></p>
+<a href="#prihlaska" style="background:#EC1B35;color:#fff;padding:12px 22px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap">Prihlásiť sa &rarr;</a></div></div>
+<style>@media (max-width:640px){.upv-sticky>div{padding:10px 16px!important}.upv-sticky-d{display:none}}.upv-sticky.on{transform:none!important}@media (prefers-reduced-motion:reduce){.upv-sticky{transition:none!important}}</style>
+<script>(function(){var b=document.querySelector('.upv-sticky');if(!b)return;b.hidden=false;var f=document.getElementById('prihlaska');function u(){var y=window.scrollY>innerHeight*0.8;var r=f?f.getBoundingClientRect():null;var fv=r&&r.top<innerHeight&&r.bottom>0;b.classList.toggle('on',y&&!fv);}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();})();</script>'''
 def training_form():
     """Training sign-up: personal + billing details; extra fields go to the form endpoint as data-x."""
     x=lambda n,l,req=False,ac="",span=False,ph="",typ="text",val="": (f'<label{" class=\"upv-span\"" if span else ""}><span class="upv-lbl">{l}{"" if req else " (nepovinné)"}</span>'
@@ -142,8 +149,8 @@ def training():
           {"q":"Ako sa prihlásim?","a":["Vyplňte prihlášku nižšie aj s fakturačnými údajmi. Prihlášku vám potvrdíme e-mailom do 24 hodín."]},
           {"q":"Kde a kedy školenie prebieha?","a":["21. januára 2027 (štvrtok) od 9:00 naživo v Senici, u nás v agentúre UPVISION na Hurbanovej 40."]}]
     lector=T('<div class="upv-avatar"><div class="upv-avatar-img"><img src="'+asset("wf/jan-majek-portrait.png")+'" alt="Ján Májek" loading="lazy"></div><div><h3 style="margin:0;color:#FAFAFA">Ján Májek</h3><p style="color:#A4A4A4">Konateľ agentúry UPVISION</p></div></div>')
-    price=T('<div><p class="upv-lbl" style="margin:0 0 8px">Cena</p><p style="font-size:48px;font-weight:700;line-height:1.1;color:#161616;margin:0">690 €</p><p>na účastníka, vrátane bonusu</p>'
-            '<p class="upv-lbl" style="margin:24px 0 8px">Termín a miesto</p><h3>21. januára 2027, 9:00</h3><p>Senica, u nás v agentúre UPVISION</p></div>')
+    price=T('<div><p class="upv-lbl" style="margin:0 0 8px">Cena</p><p style="font-size:48px;font-weight:700;line-height:1.1;color:#161616;margin:0">690 €</p><p>bez DPH na účastníka, vrátane bonusu</p>'
+            '<p class="upv-lbl" style="margin:24px 0 8px">Termín a miesto</p><h3>21. januára 2027, 9:00</h3><p>Senica, u nás v agentúre UPVISION</p><p style="margin-top:28px"><a class="upv-train-cta" href="#prihlaska" style="display:inline-flex;align-items:center;gap:10px;background:#EC1B35;color:#fff;padding:16px 28px;font-weight:600;text-decoration:none">Rezervovať miesto &rarr;</a></p></div>')
     price=con([price],bg=WHITE,pad=box(32),pad_m=box(24),w=None,extra={"_flex_size":"grow","border_border":"solid","border_width":box(1),"border_color":BORDER_L})
     prep=con([H("Čo budete potrebovať",tag="h3",size=24,color=FG_L,extra={"_margin":mb(20)}),checklist(bring,tone="light",size=17)],bg=WHITE,pad=box(32),pad_m=box(24),w=None,extra={"_flex_size":"grow","border_border":"solid","border_width":box(1),"border_color":BORDER_L})
     form_l=con([eyebrow("Prihláška"),H("Odíďte s vlastným webom.",color=FG_L),T("<p>Pár údajov o vás a vašej firme. Zvyšok vybavíme my. Prihlášku potvrdíme do 24 hodín.</p>",size=18,extra={"_margin":mt(20),"_max_width":px(448)}),
@@ -151,20 +158,29 @@ def training():
                w=None,cls="upv-contact-l",extra={"_flex_size":"grow"})
     form_r=con([el("widget",{"html":training_form(),"_title":"Prihláška na školenie"},w="html")],bg="#FAFAFA",pad=box(40),pad_m=box(24),w=55,w_t=100,w_m=100,cls="upv-form-light",extra={"_flex_size":"none","align_self":"flex-start"})
     form=con([con([form_l,form_r],d="row",d_t="column",g=64,g_t=48,g_m=48)],bg=WHITE,pad=box(112,32),pad_m=box(80,20),boxed=True,cls="upv-page upv-tone-white",extra={"html_tag":"section","_title":"Prihláška","_element_id":"prihlaska"}); form["isInner"]=False
+    build=section([sheader("Čo budeme stavať","Ukážka","Žiadny kód. Žiadne IT. Len vy, notebook a dobrý plán. Web, ktorý vznikne, bude váš. AI vám pri tom ušetrí hodiny práce s obsahom aj správou.",tone="dark"),
+                   con([con([T('<img src="'+U+'skolenie-ilustracia-web.webp" width="1240" height="840" loading="lazy" alt="Ukážka webu, ktorý si postavíte: počítač aj mobil, pripravený pre SEO a AI vyhľadávače" style="display:block;width:100%;height:auto">')],w=None,extra={"_flex_size":"grow"}),
+                        con([T('<img src="'+U+'skolenie-postup.webp" width="1240" height="416" loading="lazy" alt="Postup: nápad, štruktúra a dizajn, živý web. Žiadny kód." style="display:block;width:100%;height:auto">'),
+                             T("<p>Z prázdnej stránky cez štruktúru a dizajn až po živý web, ktorý nájde Google aj AI vyhľadávače.</p>",color=MFG_D,size=16,extra={"_margin":mt(20)}),
+                             con([B("Chcem takýto web","#prihlaska",lg=True)],d="row",extra={"margin":mt(28)})],w=px(440,"px"),w_t=100,w_m=100,extra={"_flex_size":"none"})],d="row",d_t="column",g=48,align="center")],
+                  "dark",title="Ukážka webu",cls="upv-page")
+    sticky=T(STICKY,extra={"_title":"Lišta s prihláškou (sticky)"})
     return [
         page_hero([("Školenie: tvorba webu",None)],["Prídete bez webu,"],"odídete s vlastným.",
-                  "Nový web nemusíte zadávať agentúre. Na školení si ho postavíte sami, od štruktúry a dizajnu až po SEO a ochranu proti spamu. Umelá inteligencia vám ušetrí hodiny práce pri obsahu aj správe.",
-                  actions=[B("Prihlásiť sa na školenie","#prihlaska",lg=True),T("<p>Školenie naživo v Senici. Bez programovania.</p>",color=MFG_D,size=14,extra={"_element_width":"initial","_element_custom_width":px(100,"%")})],
-                  eyebrow_text="Školenie",aside=[T(WEB_ILLU,extra={"_title":"Ilustrácia webu"})],aside_w=520,big=True,children=[stats_row([("21. 1. 2027","štvrtok"),("9:00","začiatok"),("Senica","u nás v agentúre"),("690 €","na účastníka")])]),
+                  "Profi web si postavíte sami, krok za krokom. Bez programovania a bez IT vzdelania. Od štruktúry a dizajnu až po SEO a ochranu proti spamu, s pomocou AI.",
+                  actions=[B("Prihlásiť sa na školenie","#prihlaska",lg=True),B("Pozrieť program","#program",style="outline",tone="dark",lg=True,icon=False)],
+                  eyebrow_text="Školenie",aside=[T('<figure class="upv-train-photo" style="margin:0;position:relative"><img src="https://upvisionnew.upvision.site/wp-content/uploads/2026/12/skolenie-jan-majek-prednaska.webp" width="400" height="500" alt="Ján Májek prednáša na školení" style="display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover"><figcaption style="position:absolute;left:0;bottom:0;background:#EC1B35;color:#fff;padding:10px 16px;font-size:14px;font-weight:600">Ján Májek, lektor</figcaption></figure>',extra={"_title":"Foto lektora"})],aside_w=400,big=True,children=[stats_row([("21. 1. 2027","štvrtok"),("9:00","začiatok"),("Senica","u nás v agentúre"),("690 €","na účastníka, bez DPH")])]),
         section([sheader("Pre ľudí, ktorí chcú web vo vlastných rukách","Komu to sedí","Pre podnikateľov, živnostníkov a marketérov, ktorí nechcú čakať na agentúru ani platiť faktúru za každú zmenu. Skúsenosti s programovaním nepotrebujete, ideme krok za krokom."),checklist(["Podnikatelia a živnostníci, ktorí chcú web meniť sami.","Marketéri, ktorí nechcú čakať na agentúru.","Bez skúseností s programovaním, ideme krok za krokom."],tone="light",size=18)],"white",title="Komu to sedí",cls="upv-page"),
         section([sheader("Čo vám po školení zostane","Výsledok"),grid([T(f'<div class="upv-card50"><h3>{t}</h3><p>{d}</p></div>') for t,d in result],4,2,1)],"surface",title="Výsledok",cls="upv-page"),
-        section([sheader("Z čoho sa školenie skladá","Program"),T(f'<ul class="upv-tks">{tk}</ul>',extra={"_title":"Program"})],"white",title="Program",cls="upv-page"),
+        build,
+        section([sheader("Z čoho sa školenie skladá","Program"),T(f'<ul class="upv-tks">{tk}</ul>',extra={"_title":"Program"})],"white",anchor="program",title="Program",cls="upv-page"),
         section([sheader("Kto školenie vedie","Lektor",tone="dark"),con([con([lector],w=None,extra={"_flex_size":"none"}),
                  checklist(["Weby a marketing pre firmy robíme od roku 2015.","Ukážem vám presný postup, akým staviame weby pre klientov.","Naživo, v Senici u nás v agentúre."])],d="row",d_t="column",g=56,g_t=32,g_m=32)],"dark",title="Lektor",cls="upv-page upv-train-lector"),
         refs_section(cta="Všetky referencie"),
         section([sheader("Cena a termín","Kedy a za koľko"),con([price,prep],d="row",d_t="column",g=24)],"surface",title="Cena a termín",cls="upv-page"),
         section([sheader("Časté otázky","Otázky"),T(faq_list(faqs),extra={"_title":"Otázky (accordion)"}),faq_schema(faqs)],"light",title="Časté otázky",cls="upv-page"),
         form,
+        sticky,
     ]
 
 DATA=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..")

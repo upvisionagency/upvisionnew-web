@@ -92,7 +92,7 @@ function upv_thanks_more(string $lang): array {
 function upv_training_info(): array {
     return [
         'eyebrow' => 'Detaily školenia', 'title' => 'Prídete bez webu, odídete s vlastným',
-        'rows' => ['Termín' => '21. januára 2027 (štvrtok), 9:00', 'Miesto' => 'UPVISION, Hurbanova 40/2941, 905 01 Senica', 'Cena' => '690 € na účastníka'],
+        'rows' => ['Termín' => '21. januára 2027 (štvrtok), 9:00', 'Miesto' => 'UPVISION, Hurbanova 40/2941, 905 01 Senica', 'Cena' => '690 € bez DPH na účastníka'],
         'bringT' => 'Čo si pripravte', 'bring' => ['Notebook', 'Claude (platená verzia)', 'Lovable (platená verzia)', 'GitHub účet', 'Hosting a doménu (napr. Websupport)'],
         'more' => ['Detail školenia', '/skolenie-tvorba-webu/'], 'role' => 'Lektor školenia, konateľ UPVISION',
     ];
