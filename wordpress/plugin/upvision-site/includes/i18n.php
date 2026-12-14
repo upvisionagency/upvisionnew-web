@@ -113,4 +113,4 @@ add_filter('language_attributes', function ($out) {
     $l = upv_lang();
     if ($l === 'sk' || $l === 'en') return $out;
     return preg_replace('/lang="[^"]*"/', 'lang="' . esc_attr(upv_hreflang($l)) . '"', $out);
-});
+}, 100);

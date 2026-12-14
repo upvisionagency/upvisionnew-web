@@ -99,7 +99,7 @@ def url_fn(lang):
         path, rest = mm.group(1), mm.group(2) or ''
         key = path.rstrip('/') or '/'
         r = re.match(r'^/referencia/([^/]+)$', key)
-        if r and r.group(1) in refs: return '/reference/' + refs[r.group(1)] + '/' + rest
+        if r and r.group(1) in refs: return '/' + {'uk': 'keis', 'de': 'referenz'}.get(lang, 'reference') + '/' + refs[r.group(1)] + '/' + rest
         rest = re.sub(r'([?&]odvetvie=)([^&#]+)', lambda q: q.group(1) + quote_plus(DICT.get(unquote_plus(q.group(2)), unquote_plus(q.group(2)))), rest)
         if key in m: return m[key] + rest
         return u
