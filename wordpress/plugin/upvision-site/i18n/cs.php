@@ -173,6 +173,7 @@ return [
         '/informacna-povinnost-gdpr' => '/ochrana-osobnich-udaju/',
         '/cookies' => '/cookies/',
         '/' => '//',
+        '/spolupraca-pre-korporacie' => '/spoluprace-pro-korporace/',
     ],
     'refs' => [
         'generovanie-leadov-pre-slnco-sk' => 'generovani-leadu-pro-slnco',
