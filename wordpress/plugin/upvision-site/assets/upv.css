@@ -479,3 +479,4 @@ a.upv-dproof:hover{text-decoration-color:#EC1B35}a.upv-dproof svg{flex:none;widt
 
 .upvf-bot div a,.upvf-bot .upvf-cookie{display:inline-flex;align-items:center;min-height:24px}
 .wpml-ls-statics-footer,.wpml-ls-statics-shortcode_actions{display:none!important}
+.upv-showcase>.upv-strip[data-open]{cursor:pointer}

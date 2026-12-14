@@ -59,7 +59,11 @@ $$('.upv-showcase').forEach(function(root){
  var measure=function(){var tall=0;strips.forEach(function(s){var d=s.querySelector(':scope > .upv-strip-detail');if(!d)return;var body=d.querySelector('.upv-strip-body')||d.firstElementChild;var cs=getComputedStyle(d);var h=Math.ceil((body?body.offsetHeight:0)+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom));s.style.setProperty('--detail-h',h+'px');tall=Math.max(tall,h);});root.style.setProperty('--detail-max',tall+'px');};
  strips.forEach(function(s,i){s.setAttribute('tabindex','0');s.setAttribute('role','group');
   s.addEventListener('mouseenter',function(){if(matchMedia('(hover: hover)').matches)open(s);});
-  s.addEventListener('click',function(e){if(!s.hasAttribute('data-open')){e.preventDefault();open(s);}});
+  s.addEventListener('click',function(e){if(!s.hasAttribute('data-open')){e.preventDefault();open(s);return;}
+   /* an open card is one big link to its case study */
+   if(e.target.closest('a'))return;var a=s.querySelector('a[href*="/"]');if(!a)return;
+   if(e.metaKey||e.ctrlKey){window.open(a.href,'_blank');}else{location.href=a.href;}});
+  s.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target===s){var a=s.querySelector('a[href]');if(a)location.href=a.href;}});
   s.addEventListener('focusin',function(){open(s);});});
  open(strips[0]);measure();if('ResizeObserver' in window){var ro=new ResizeObserver(measure);strips.forEach(function(s){var b=s.querySelector('.upv-strip-body');if(b)ro.observe(b);});}
 });
