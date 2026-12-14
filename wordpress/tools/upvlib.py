@@ -207,14 +207,14 @@ def display_title(lines,highlight=None,tag="h1",small=False):
     if highlight: html+=f'<span class="upv-line upv-hl-line"><span class="upv-hl">{highlight}</span></span>'
     if small: return H(html,tag=tag,size=48,t=48,m=40,weight="600",lh=1.1,color=FG_D,cls="upv-dt")
     return H(html,tag=tag,size=72,t=60,m=40,weight="600",lh=1.1,color=FG_D,cls="upv-dt")
-def page_hero(crumbs,lines,highlight=None,lead=None,actions=None,eyebrow_text=None,children=None,aside=None,title="Úvod",compact=False):
+def page_hero(crumbs,lines,highlight=None,lead=None,actions=None,eyebrow_text=None,children=None,aside=None,title="Úvod",compact=False,aside_w=360,big=False):
     left=[]
     if eyebrow_text: left.append(eyebrow(eyebrow_text))
-    left.append(display_title(lines,highlight,small=bool(aside)))
+    left.append(display_title(lines,highlight,small=bool(aside) and not big))
     if lead: left.append(T(f"<p>{lead}</p>",color=MFG_D,size=18,extra={"_margin":mt(32),"_max_width":px(672)},cls="upv-lead"))
     if actions: left.append(con(actions,d="row",d_m="row",wrap=True,g=12,align="center",extra={"margin":mt(36),"flex_wrap_mobile":"wrap"}))
     body=con(left,w=None,extra={"_flex_size":"grow"})
-    if aside: body=con([body,con(aside,w=None,extra={"width":px(360,"px"),"width_tablet":px(100,"%"),"width_mobile":px(100,"%"),"_flex_size":"none"})],d="row",d_t="column",g=48,align="flex-end",extra={"flex_align_items_tablet":"stretch"})
+    if aside: body=con([body,con(aside,w=None,extra={"width":px(aside_w,"px"),"width_tablet":px(100,"%"),"width_mobile":px(100,"%"),"_flex_size":"none"})],d="row",d_t="column",g=48,align="flex-end",extra={"flex_align_items_tablet":"stretch"})
     kids=[T(crumbs_html(crumbs),color=MFG_D,size=12,extra={"_margin":mb(24 if compact else 40)}),body]
     if children: kids.append(con(children,extra={"margin":mt(64)}))
     e=con(kids,bg=DARK,boxed=True,pad=box(24,32,40,32) if compact else box(40,32,96,32),pad_m=box(24,20,32,20) if compact else box(40,20,64,20),cls="upv-page upv-page-hero upv-tone-dark",extra={"html_tag":"section","_title":title})

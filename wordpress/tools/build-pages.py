@@ -83,6 +83,27 @@ def corporations():
                         anchor="stretnutie",submit="Dohodnúť stretnutie"),
     ]
 
+WEB_ILLU='''<svg class="upv-illu" viewBox="0 0 520 440" width="100%" role="img" aria-label="Ilustrácia: vlastný web postavený na školení" xmlns="http://www.w3.org/2000/svg" style="display:block;max-width:520px;height:auto">
+<defs><linearGradient id="ug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A2A2A"/><stop offset="1" stop-color="#1B1B1B"/></linearGradient>
+<linearGradient id="ur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EC1B35"/><stop offset="1" stop-color="#B3122A"/></linearGradient></defs>
+<rect x="20" y="30" width="460" height="360" fill="url(#ug)" stroke="rgba(255,255,255,.12)"/>
+<rect x="20" y="30" width="460" height="34" fill="#161616"/>
+<circle cx="40" cy="47" r="5" fill="#EC1B35"/><circle cx="56" cy="47" r="5" fill="#5B5B5B"/><circle cx="72" cy="47" r="5" fill="#5B5B5B"/>
+<rect x="100" y="38" width="250" height="18" rx="9" fill="#262626"/><text x="116" y="51" font-family="Poppins,Arial,sans-serif" font-size="11" fill="#A4A4A4">vasafirma.sk</text>
+<rect x="44" y="84" width="54" height="14" fill="#EC1B35"/><rect x="300" y="88" width="34" height="6" fill="#5B5B5B"/><rect x="342" y="88" width="34" height="6" fill="#5B5B5B"/><rect x="384" y="88" width="34" height="6" fill="#5B5B5B"/><rect x="426" y="84" width="34" height="14" fill="#EC1B35"/>
+<rect x="44" y="124" width="200" height="16" fill="#FAFAFA"/><rect x="44" y="148" width="150" height="16" fill="#FAFAFA"/><rect x="44" y="176" width="190" height="6" fill="#5B5B5B"/><rect x="44" y="188" width="160" height="6" fill="#5B5B5B"/>
+<rect x="44" y="210" width="86" height="26" fill="url(#ur)"/><rect x="138" y="210" width="70" height="26" fill="none" stroke="#5B5B5B"/>
+<rect x="268" y="118" width="192" height="122" fill="#2F2F2F"/><path d="M268 240 L322 182 L356 214 L392 170 L460 240 Z" fill="#3A3A3A"/><circle cx="420" cy="146" r="12" fill="#EC1B35" opacity=".85"/>
+<g fill="#242424" stroke="rgba(255,255,255,.08)"><rect x="44" y="262" width="130" height="104"/><rect x="185" y="262" width="130" height="104"/><rect x="326" y="262" width="134" height="104"/></g>
+<g fill="#EC1B35"><rect x="58" y="278" width="20" height="20"/><rect x="199" y="278" width="20" height="20"/><rect x="340" y="278" width="20" height="20"/></g>
+<g fill="#5B5B5B"><rect x="58" y="312" width="96" height="7"/><rect x="58" y="326" width="76" height="5"/><rect x="199" y="312" width="96" height="7"/><rect x="199" y="326" width="76" height="5"/><rect x="340" y="312" width="96" height="7"/><rect x="340" y="326" width="76" height="5"/></g>
+<g font-family="Poppins,Arial,sans-serif" font-weight="600">
+<g transform="translate(372 8)"><rect width="128" height="40" fill="#FAFAFA"/><circle cx="20" cy="20" r="9" fill="none" stroke="#161616" stroke-width="2"/><text x="14" y="25" font-size="13" font-weight="700" fill="#161616">W</text><text x="38" y="25" font-size="13" fill="#161616">WordPress</text></g>
+<g transform="translate(0 214)"><rect width="104" height="40" fill="#EC1B35"/><path d="M18 12 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z" fill="#FFF"/><text x="36" y="25" font-size="13" fill="#FFF">AI obsah</text></g>
+<g transform="translate(360 372)"><rect width="150" height="44" fill="#FAFAFA"/><text x="14" y="18" font-size="10" fill="#5B5B5B">SEO a GEO</text><text x="14" y="35" font-size="15" font-weight="700" fill="#161616">Google aj AI</text><path d="M122 26 l6 6 12 -14" fill="none" stroke="#EC1B35" stroke-width="3"/></g>
+</g>
+<path d="M300 196 l0 30 8 -8 6 13 6 -3 -6 -12 11 0z" fill="#FAFAFA" stroke="#161616" stroke-width="1.5"/>
+</svg>'''
 def training_form():
     """Training sign-up: personal + billing details; extra fields go to the form endpoint as data-x."""
     x=lambda n,l,req=False,ac="",span=False,ph="",typ="text",val="": (f'<label{" class=\"upv-span\"" if span else ""}><span class="upv-lbl">{l}{"" if req else " (nepovinné)"}</span>'
@@ -134,7 +155,7 @@ def training():
         page_hero([("Školenie: tvorba webu",None)],["Prídete bez webu,"],"odídete s vlastným.",
                   "Nový web nemusíte zadávať agentúre. Na školení si ho postavíte sami, od štruktúry a dizajnu až po SEO a ochranu proti spamu. Umelá inteligencia vám ušetrí hodiny práce pri obsahu aj správe.",
                   actions=[B("Prihlásiť sa na školenie","#prihlaska",lg=True),T("<p>Školenie naživo v Senici. Bez programovania.</p>",color=MFG_D,size=14,extra={"_element_width":"initial","_element_custom_width":px(100,"%")})],
-                  eyebrow_text="Školenie",children=[stats_row([("21. 1. 2027","štvrtok"),("9:00","začiatok"),("Senica","u nás v agentúre"),("690 €","na účastníka")])]),
+                  eyebrow_text="Školenie",aside=[T(WEB_ILLU,extra={"_title":"Ilustrácia webu"})],aside_w=520,big=True,children=[stats_row([("21. 1. 2027","štvrtok"),("9:00","začiatok"),("Senica","u nás v agentúre"),("690 €","na účastníka")])]),
         section([sheader("Pre ľudí, ktorí chcú web vo vlastných rukách","Komu to sedí","Pre podnikateľov, živnostníkov a marketérov, ktorí nechcú čakať na agentúru ani platiť faktúru za každú zmenu. Skúsenosti s programovaním nepotrebujete, ideme krok za krokom."),checklist(["Podnikatelia a živnostníci, ktorí chcú web meniť sami.","Marketéri, ktorí nechcú čakať na agentúru.","Bez skúseností s programovaním, ideme krok za krokom."],tone="light",size=18)],"white",title="Komu to sedí",cls="upv-page"),
         section([sheader("Čo vám po školení zostane","Výsledok"),grid([T(f'<div class="upv-card50"><h3>{t}</h3><p>{d}</p></div>') for t,d in result],4,2,1)],"surface",title="Výsledok",cls="upv-page"),
         section([sheader("Z čoho sa školenie skladá","Program"),T(f'<ul class="upv-tks">{tk}</ul>',extra={"_title":"Program"})],"white",title="Program",cls="upv-page"),
