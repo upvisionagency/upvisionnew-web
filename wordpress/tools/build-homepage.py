@@ -1,0 +1,203 @@
+"""Builds the UPVISION homepage as an Elementor (free) template JSON, 1:1 with the Lovable design.
+Usage: python3 -I build-homepage.py OUT.json"""
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from upvlib import *
+content=[]
+
+# ---------- HERO ----------
+h1=H('<span class="upv-line">Online marketingová agentúra,</span><span class="upv-line upv-hl-line"><span class="upv-hl">ktorá predáva.</span></span>',
+     tag="h1",size=72,t=60,m=40,weight="600",lh=1.1,color=FG_D,cls="upv-typing upv-rise")
+hero_text=con([
+    T('<p>UPVISION je online marketingová a IT agentúra z Bratislavy a Senice, ktorá funguje od roku 2015. Firmám na Slovensku, v Česku a Chorvátsku spravujeme Google Ads a Meta Ads, sociálne siete, tvoríme weby a e-shopy, robíme SEO a nasadzujeme AI riešenia. <span style="color:#FAFAFA">Marketing aj vývoj robí jeden tím</span>, takže reklama, web a dáta fungujú ako jeden systém.</p>',
+      color=MFG_D,size=20,t=18,m=18),
+    con([B("Bezplatný marketingový audit","#audit",lg=True),
+         T('<p><a href="/referencie">Pozrieť výsledky klientov</a></p>',color=MFG_D,size=16,cls="upv-quiet")],
+        d="row",d_m="row",g=24,g_m=16,align="center",wrap=True,extra={"margin":mt(40)}),
+    T("<p>Ozveme sa do 24 hodín. Bez záväzkov.</p>",color=MFG_D,size=14,extra={"_margin":mt(16)}),
+],w=50,w_t=100,w_m=100,cls="upv-rise upv-rise-1")
+clutch=glow_panel([
+    IMG(asset("wf/21a8b6e8364658e249407cd83bd0d521.png"),"Clutch",extra={"width":px(128),"height":px(36),"object-fit":"contain","align":"left"}),
+    con([H('<span class="upv-count-n">4,8</span><span style="font-size:14px;font-weight:400;color:#A4A4A4;margin-left:4px">/ 5</span> <span style="color:#EC1B35;font-size:13px;letter-spacing:1px;margin-left:6px">★★★★★</span>',
+           tag="p",size=20,m=20,weight="600",lh=1,color=FG_D,cls="upv-count"),
+         T("<p>8 recenzií</p>",color=MFG_D,size=14,extra={"_margin":mt(8)})])
+],pad=box(24),pad_m=box(20),cls="upv-clutch",extra={"justify_content":"space-between","flex_justify_content":"space-between","min_height":px(144)})
+google=glow_panel([IMG(asset("partners/google-partner-dark.png"),"Google Partner",cls="upv-gp",extra={"align":"center","width":px(100,"%"),"height":px(128),"object-fit":"contain"})],
+                  pad=box(16),pad_m=box(12),extra={"flex_justify_content":"center","flex_align_items":"center","min_height":px(144)})
+trust=con([grid([clutch,google],2,2,1)],w=None,extra={"_flex_size":"grow","flex_justify_content":"flex-end","align_self":"flex-end"},cls="upv-rise upv-rise-2")
+stats=[("fas fa-chart-line","1 166 %","priemerný mesačný ROAS pre e-shop Annemarie Börlind"),("fas fa-inbox","190+","dopytov mesačne pre Markízy"),
+       ("fas fa-shopping-cart","440 %","nárast nákupov z PPC pre X-BIONIC"),("fas fa-users","1 136 834","celkový dosah 12 videí")]
+stat_cards=[glow_panel([IB(i,v,l,"dark",ts=36,tw="700",stacked=True,isz=20,cls="upv-count upv-stat",tm=36,
+                            extra={"title_size":"div","icon_space":px(24),"title_bottom_space":px(8),"title_typography_font_size_tablet":px(48),"title_typography_line_height":px(1.1,"em")})],
+                       pad=box(32),pad_m=box(24)) for i,v,l in stats]
+logos=[("Deutsche Telekom","05"),("Finanzpartner reality","08"),("SLNCO","25"),("Syngenta","29"),("Schweppes","19"),
+ ("Annemarie Börlind","01"),("Bauer","02"),("Henima","03"),("Komparz.tv","06"),("Digfin","07"),("Gepard","09"),("Grand Castle","10"),
+ ("Hypotéka z mobilu","11"),("Devens","12"),("Lux Prešov","13"),("Poctivá limonáda","14"),("Markízy","15"),("Euro Sports","16"),
+ ("Keylight Group","17"),("Akupiercing","18"),("Lugera","20"),("OKMONT Moravia","21"),("OKMONT","22"),("RE/MAX Vista","23"),
+ ("Sentop","24"),("Solo Spirits","26"),("S.R-Weldingsteel","27"),("Storadis","28"),("Talent Solutions","30"),("Adonea","31"),
+ ("WindowGlass","32"),("X-BIONIC","33"),("Žiža","34")]
+gallery=el("widget",{"wp_gallery":[{"id":"","url":asset(f"clients/client-supplied-{n}.png")} for _,n in logos],
+                     "thumbnail_size":"medium","gallery_columns":"10","gallery_link":"none","gallery_display_caption":"none",
+                     "_css_classes":"upv-logos","_title":"Logá klientov (pás)"},w="image-gallery")
+logo_band=con([con([gallery],boxed=True,pad=box(0,32),pad_m=box(0,20))],bg="rgba(38,38,38,0.6)",cls="upv-glass",pad=box(24,0),pad_m=box(16,0))
+hero_inner=con([
+    h1,
+    con([hero_text,trust],d="row",d_t="column",g=104,g_t=40,g_m=40,justify="space-between",align="flex-end",
+        extra={"margin":mt(40),"flex_align_items_tablet":"stretch"}),
+    grid(stat_cards,4,2,1,extra={"margin":mt(80)}),
+    T("<p>Bratislava a Senica · od roku 2015 · Slovensko, Česko, Chorvátsko · Google Partner · marketing aj vývoj v jednom tíme</p>",color=MFG_D,size=14,extra={"_margin":mt(24)}),
+],boxed=True,pad=box(48,32,64,32),pad_t=box(64,32,64,32),pad_m=box(48,20,64,20))
+hero=con([hero_inner,logo_band],bg=DARK,cls="upv-hero upv-page upv-tone-dark",extra={
+    "html_tag":"section","_title":"Hero",
+    "background_background":"video","background_video_link":asset("hero/home-hero-seamless.mp4"),
+    "background_video_fallback":{"url":asset("hero/home-hero-poster.jpg"),"id":"","source":"library"},"background_play_on_mobile":"yes",
+    "background_overlay_background":"gradient","background_overlay_color":"rgba(23,23,23,0.94)","background_overlay_color_stop":px(0,"%"),
+    "background_overlay_color_b":"rgba(23,23,23,0.25)","background_overlay_color_b_stop":px(100,"%"),
+    "background_overlay_gradient_type":"linear","background_overlay_gradient_angle":px(90,"deg"),"background_overlay_opacity":px(1)})
+hero["isInner"]=False
+content.append(hero)
+
+# ---------- REFERENCES ----------
+content.append(refs_section())
+
+# ---------- WHY ----------
+reasons=[("fas fa-chart-line","Výsledky v objednávkach, nie v klikoch","Kampane riadime podľa ROAS, PNO a počtu dopytov. V reporte vidíte, čo vám priniesla každá investovaná suma."),
+ ("fas fa-film","Video, ktoré si ľudia pozrú","Reels a video reklamy natáčame a strihame sami. Celkový dosah 12 videí: 1 136 834."),
+ ("fas fa-handshake","Korporátna skúsenosť, priamy kontakt","Robili sme pre Deutsche Telekom aj Syngentu, no s vaším projektom hovoríte priamo so zakladateľom Jánom Májekom."),
+ ("fas fa-layer-group","Marketing aj vývoj v jednom tíme","Reklamu, web aj meranie robí ten istý tím, takže reklama, web a dáta fungujú ako jeden systém.")]
+owner=con([eyebrow("Majitelia a konatelia firiem",{"_margin":mb(20)}),
+   H("Marketing vám berie čas aj peniaze a nevidíte, čo prináša.",tag="p",size=24,m=24,weight="600",lh=1.375,color=FG_D),
+   T("<p>Jeden tím namiesto piatich dodávateľov: stratégia, kanály, produkcia, reklamy a nastavené procesy. Jeden mesačný report v eurách.</p>",color=MFG_D,size=16,extra={"_margin":mt(16)}),
+   con([B("Bezplatný marketingový audit","#audit"),
+        T('<p><a href="/riesenia/kompletny-marketing-na-kluc">Ako funguje kompletný marketing na kľúč <span style="color:#EC1B35">↗</span></a></p>',color=FG_D,size=14,cls="upv-ulink")],
+       d="row",d_m="row",g=24,g_m=8,align="center",wrap=True,extra={"margin":mt(32)})],
+  bg=DARK,pad=box(40),pad_m=box(28),extra={"flex_justify_content":"flex-start"})
+cmo=con([eyebrow("Marketingoví riaditelia",{"_margin":mb(20)}),
+   H("Máte stratégiu, chýbajú ruky, produkcia a čísla pre vedenie.",tag="p",size=24,m=24,weight="600",lh=1.375,color=FG_L),
+   T("<p>Výkonnostný tím pre PPC, video a web, ktorý pracuje podľa vašej stratégie. Reporty, ktoré obhájite pred vedením.</p>",color=MFG_L,size=16,extra={"_margin":mt(16)}),
+   T('<p><a href="/pre-marketingovych-riaditelov">Dohodnúť hovor so špecialistom <span style="color:#EC1B35">↗</span></a></p>',color=FG_L,size=14,cls="upv-ulink upv-ulink-l",extra={"_margin":mt(32)})],
+  bg=WHITE,pad=box(40),pad_m=box(28))
+content.append(section([
+    header("Prečo UPVISION","Prečo si nás vyberajú veľké značky aj rodinné firmy","Ako online marketingová agentúra za vás prevezmeme celý marketing: stratégiu, výber kanálov, procesy medzi marketingom a obchodom, produkciu aj reklamy. Vy sledujete jedno číslo: koľko objednávok a dopytov marketing priniesol.",tone="light"),
+    grid([con([IB(i,t,d,"light",isz=20,ts=20,extra={"icon_space":px(20)})],bg=WHITE,pad=box(28)) for i,t,d in reasons],4,2,1),
+    H("S kým spolupracujeme",tag="h3",size=30,m=24,weight="600",lh=1.25,extra={"_margin":{"unit":"px","top":"80","right":"0","bottom":"32","left":"0","isLinked":False},
+      "_margin_mobile":{"unit":"px","top":"64","right":"0","bottom":"32","left":"0","isLinked":False}}),
+    grid([owner,cmo],2,1,1),
+],"light",title="Prečo UPVISION",cls="upv-page"))
+
+# ---------- SERVICES ----------
+content.append(section([
+    header("Služby","Čo pre vás urobí naša online marketingová agentúra","Začíname tým, čo potrebujete dosiahnuť. Služby potom skladáme tak, aby sa navzájom posilňovali.",
+           B("Všetky služby","/sluzby",style="outline",tone="light"),tone="light"),
+    services_ecosystem()],"white",title="Služby",cls="upv-page"))
+
+# ---------- SOLUTIONS (custom tabs) ----------
+content.append(solutions_explorer())
+
+# ---------- INDUSTRIES ----------
+content.append(section([
+    con([con([eyebrow("Odvetvia"),H("Vaše odvetvie poznáme zvnútra"),
+              T("<p>V týchto oblastiach máme najviac skúseností a výsledkov. Kliknite na svoje odvetvie a pripravíme vám návrh na mieru.</p>",size=18,extra={"_margin":mt(20)}),
+              con([B("Bezplatný marketingový audit","#audit")],extra={"margin":mt(32)}),
+              T('<p>Vaše odvetvie tu nie je? <a href="/kontakt">Napíšte nám aj tak.</a></p>',size=14,cls="upv-quiet-l",extra={"_margin":mt(16)})],
+             w=px(340,"px"),w_t=100,w_m=100,extra={"_flex_size":"none"} ),
+         con([industries_grid()],w=None,extra={"_flex_size":"grow"})],d="row",d_t="column",g=48,align="center",extra={"flex_align_items_tablet":"stretch"})
+],"surface",title="Odvetvia",cls="upv-page"))
+
+# ---------- TESTIMONIALS ----------
+quotes=[("PPC kampaň bola veľmi úspešná. Počet dopytov stúpol o 400 %. Kvalita dopytov je tiež veľmi dobrá.","Barbora Kalčoková","Head of Marketing, Gepard Finance"),
+        ("Dopyt nám stúpol o 50 %. Spolupráca bola rýchla a transparentná.","Matej Kratochvíl","CEO, Fashion Sound"),
+        ("Vždy splnili, čo sľúbili, a vďaka tomu sme si vybudovali úprimný pracovný vzťah.","Peter Drinka","riaditeľ, Maslen")]
+qc=[con([T(f"<p>„{q}“</p>",color=FG_D,size=18,weight="500",lh=1.625),
+         con([H(n,tag="p",size=16,m=16,weight="600",lh=1.375,color=FG_D),T(f"<p>{r}</p>",color=MFG_D,size=14,extra={"_margin":mt(4)}),
+              T("<p>Overená recenzia na Clutch</p>",color=MFG_D,size=12,extra={"_margin":mt(8)})],extra={"margin":mt(24)})],
+        bg=GLASS,pad=box(32),pad_m=box(24),extra={"flex_justify_content":"space-between"}) for q,n,r in quotes]
+content.append(section([grid(qc,3,2,1),
+    con([T("<p>Clutch 4,8 / 5 z 8 overených recenzií</p>",color=MFG_D,size=14),
+         T(f'<p><a href="{CLUTCH}" target="_blank" rel="noopener">Všetky recenzie na Clutch <span style="color:#EC1B35">↗</span></a></p>',color=FG_D,size=14,cls="upv-ulink")],
+        d="row",d_m="row",g=16,g_m=8,align="center",wrap=True,extra={"margin":mt(32)})],"soft",title="Recenzie",cls="upv-page"))
+
+# ---------- PROCESS ----------
+steps=[("Do 24 hodín sa ozveme","a dohodneme krátky hovor."),("Pozrieme sa na vaše čísla","Účty, web a meranie."),("Navrhneme riešenie a cenu","Ponuku pošleme až keď je jasné, čo vám prinesie."),("Spustíme a meriame","Výsledky vám pravidelne reportujeme v eurách.")]
+sc=[con([H(f"{i+1:02d}",tag="span",size=15,m=15,weight="500",lh=1,color=MFG_L,cls="upv-step-num"),
+         H(t,tag="h3",size=18,m=18,weight="600",lh=1.4,extra={"_margin":mt(20)}),T(f"<p>{d}</p>",size=14,extra={"_margin":mt(12)})],cls="upv-step") for i,(t,d) in enumerate(steps)]
+content.append(section([header("Ako spolupracujeme","Od prvého telefonátu k spusteným kampaniam",tone="light"),
+    grid(sc,4,4,1,g=0,cls="upv-steps")],"light",title="Ako spolupracujeme",cls="upv-page"))
+
+# ---------- VIDEOS ----------
+vids=[("OKMONT","214 624","333 293","wf/2197531189f6f451c9fff2c0542d15e3.jpg","reklama-okmont-vyska"),
+      ("Annemarie Börlind","102 400","306 402","wf/8cf9cbf9338cd1ee9943236fd5756a34.jpg","reklama-annemarie-borlind-makeup"),
+      ("Akupiercing","187 122","409 873","wf/a1b7ae87b54e2b3135ef5b39cb99fffe.jpg","reklama-akupiercing"),
+      ("ZIZA","51 879","93 456","wf/0faad2027fe040bbfd035c44a45f6054.jpg","reklama-ziza"),
+      ("Proktovena","112 689","232 986","wf/612e9b984c8ea37b33d97aca81e5c152.jpg","reklama-proktovena-1")]
+reels=[con([
+    el("widget",{"video_type":"hosted","insert_url":"yes","external_url":{"url":asset(f"videos/{v}.mp4"),"is_external":"","nofollow":""},
+                 "aspect_ratio":"916","controls":"yes","show_image_overlay":"yes","image_overlay":{"url":asset(cover),"id":"","alt":f"Video reklama {c}","source":"library"},
+                 "image_overlay_size":"full","show_play_icon":"yes","lightbox":"","play_icon_color":WHITE,"_title":f"Video {c}"},w="video"),
+    con([H(c,tag="h3",size=18,m=18,weight="600",lh=1.375,color=FG_D),
+         grid([T(f'<p><span class="upv-k">Dosah</span><span class="upv-v">{r}</span></p>',color=MFG_D,size=14,cls="upv-count"),
+               T(f'<p><span class="upv-k">Impresie</span><span class="upv-v">{im}</span></p>',color=MFG_D,size=14,cls="upv-count")],2,2,2,g=12,extra={"margin":mt(16)})],
+        bg="#1F1F1F",pad=box(24),pad_m=box(20),cls="upv-reel-cap",extra={"border_border":"solid","border_width":{"unit":"px","top":"1","right":"0","bottom":"0","left":"0","isLinked":False},"border_color":BORDER_D})
+],cls="upv-reel") for c,r,im,cover,v in vids]
+content.append(section([header("Video reklamy a Reels",'Videá, ktoré si ľudia naozaj pozrú. Celkový dosah 12 videí: <span class="upv-nowrap" style="font-weight:700">1 136 834</span>',
+        action=B("Všetky video reklamy","/reklamy",style="outline",tone="dark"),tone="dark"),
+    con(reels,d="row",d_t="row",d_m="row",g=20,cls="upv-reels")],"deep",title="Video reklamy",cls="upv-page"))
+
+# ---------- TIPS ----------
+art=con([con([IMG(BASE+"/__l5e/assets-v1/0a539118-44be-47ef-ab44-f5b1ac0d3e41/blog-d5be1ef45bd0.webp","",cls="upv-tip-img",link="/backend-co-je-skryte-pozadie-webu-a-preco-je-dolezite")]),
+   con([T('<p>Článok · 5 min čítania</p>',color=RED,size=14,weight="500"),
+        H('<a href="/backend-co-je-skryte-pozadie-webu-a-preco-je-dolezite">Backend: Čo je skryté pozadie webu a prečo je dôležité?</a>',tag="h3",size=28,m=24,weight="600",lh=1.375,extra={"_margin":mt(12),"_max_width":px(576)}),
+        T("<p>Backend je časť webu, ktorú návštevník nevidí. Prijíma požiadavky, overuje údaje, ukladá ich a posiela späť výsledok. Beží na serveri, teda na počítači, ktorý je stále pripojený na internet. Údaje ukladá do databázy, ktorú si môžete…</p>",size=14,cls="upv-clamp3",extra={"_margin":mt(12)}),
+        T('<div class="upv-byline"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><div><p class="upv-by-n">Alena Šimeková</p><p class="upv-by-d">8. decembra 2026</p></div></div>',size=14,
+          extra={"_margin":mt(20)})],
+       pad=box(32,80,32,32),pad_m=box(28,76,28,28),cls="upv-tip-body upv-arrow-card upv-arrow-red")],bg=WHITE,w=58,w_t=100,w_m=100,cls="upv-tip upv-hover upv-hover-l",extra={"_title":"Najnovší článok (upraviť ručne)"})
+Q_ICON='<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>'
+faq=con([T(f'<span class="upv-faq-ic">{Q_ICON}</span><p class="upv-faq-k">Časté otázky</p><p class="upv-faq-t">Koľko stojí PPC reklama a za ako dlho prinesie výsledky?</p><p class="upv-faq-d">Odpovede na časté otázky o PPC reklame, Googli, sociálnych sieťach, remarketingu a meraní výsledkov.</p>',size=14,cls="upv-faq")],
+        bg=WHITE,pad=box(28),pad_m=box(24),w=None,cls="upv-hover upv-hover-l upv-arrow-card upv-arrow-red",
+        extra={"html_tag":"a","link":{"url":"/tipy/caste-otazky","is_external":"","nofollow":""},"_title":"Časté otázky"})
+content.append(section([header("Tipy","Tipy na online marketing z našej praxe",action=B("Všetky tipy","/tipy",style="outline",tone="light"),tone="light"),
+    SC("[upv_tips_teaser]","Tipy (najnovší článok, automaticky)")],"surface",title="Tipy",cls="upv-page"))
+
+# ---------- AUDIT ----------
+pts=[("Stratégia:","komu predávate, s akým odkazom a ako sa odlišujete"),("Kanály a rozpočet:","Google Ads, Meta, SEO, video. Ktoré zarábajú a ktoré len míňajú"),
+     ("Meranie:","či GA4 a reklamné účty správne zapíšu objednávky a dopyty"),("Proces od dopytu k obchodu:","kam dopyty padajú a ako rýchlo sa obchod ozve"),("Web:","či z návštevy spraví objednávku alebo dopyt")]
+pc=[con([H(f"{i+1:02d}",tag="span",size=14,m=14,weight="600",lh=1.7,color=RED,extra={"_element_width":"auto","_flex_size":"none"}),
+         T(f'<p><strong style="color:#FAFAFA;font-weight:600">{l}</strong> {t}</p>',color=MFG_D,size=16,extra={"_flex_size":"grow"})],d="row",d_m="row",g=16,bg="rgba(38,38,38,0.5)",pad=box(16),cls="upv-pt",
+         extra={"flex_wrap":"nowrap","flex_wrap_tablet":"nowrap","flex_wrap_mobile":"nowrap"}) for i,(l,t) in enumerate(pts)]
+FORM='''<form class="upv-form" method="post" novalidate>
+<input type="hidden" name="formType" value="audit"><input type="text" name="fax" class="upv-hp" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Toto pole nevypĺňajte">
+<label><span class="upv-lbl">Meno</span><input required name="name" autocomplete="name" type="text"></label>
+<label><span class="upv-lbl">E-mail</span><input required type="email" name="email" autocomplete="email"></label>
+<label><span class="upv-lbl">Telefón</span><input type="tel" name="phone" autocomplete="tel"></label>
+<label><span class="upv-lbl">Adresa webu</span><input name="web" type="text" placeholder="www.vasafirma.sk"></label>
+<label class="upv-span"><span class="upv-lbl">Aký výsledok potrebujete?</span><select name="goal"><option value="">Vyberte</option><option>Viac predajov z e-shopu</option><option>Viac dopytov</option><option>Silnejšia značka</option><option>Nový web</option><option>Kompletný marketing na kľúč</option><option>Iné</option></select></label>
+<label class="upv-span"><span class="upv-lbl">Čo vás na marketingu dnes najviac trápi? (nepovinné)</span><textarea name="message" rows="4"></textarea></label>
+<label class="upv-consent upv-span"><input type="checkbox" required name="privacyConsent"><span><a href="/informacna-povinnost-gdpr" target="_blank">Súhlasím so spracovaním osobných údajov na účely odpovede na dopyt.</a></span></label>
+<div class="upv-span" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px"><button type="submit">Chcem bezplatný audit</button><p class="upv-msg" role="status" style="margin:0"></p></div>
+<p class="upv-span" style="margin:0;font-size:14px;line-height:1.6;color:#A4A4A4">Ozveme sa do 24 hodín. Do účtov nič nemeníme bez vášho súhlasu.</p>
+</form>'''
+content.append(section([con([
+    con([eyebrow("Zadarmo"),H("Bezplatný marketingový audit vašej firmy",color=FG_D),
+         T("<p>Prejdeme váš marketing od stratégie po poslednú reklamu a ukážeme vám, kde strácate peniaze a dopyty. Na stretnutí dostanete zoznam konkrétnych krokov zoradených podľa dopadu. Audit robí senior špecialista spolu so zakladateľom, nie automat.</p>",color=MFG_D,size=18,extra={"_margin":mt(20)}),
+         con(pc,g=12,extra={"margin":mt(40)}),
+         T("<p>Termín stretnutia dohodneme pri prvom telefonáte, osobne v Senici alebo online.</p>",color=MFG_D,size=14,extra={"_margin":mt(32)})],w=45,w_t=100,w_m=100),
+    con([H("Chcem bezplatný audit",tag="h3",size=30,m=24,weight="600",lh=1.25,color=FG_L,extra={"_margin":mb(32)}),
+         el("widget",{"html":FORM,"_title":"Formulár audit (odosielanie doplníme)"},w="html")],
+        bg="#FBFBFB",pad=box(40),pad_m=box(24),w=None,cls="upv-form-light",extra={"_flex_size":"grow","align_self":"flex-start"})],
+    d="row",d_t="column",g=64,g_t=48,g_m=48)],"dark",anchor="audit",title="Bezplatný audit",cls="upv-page"))
+
+# ---------- MAP ----------
+mapbox=con([el("widget",{"html":'<div style="display:flex;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 24px;text-align:center;font-family:Poppins,sans-serif">'
+    '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#EC1B35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>'
+    '<p style="margin:0;font-weight:600;color:#161616">Hurbanova 40/2941, 905 01 Senica</p>'
+    '<p style="margin:0;max-width:32rem;font-size:14px;line-height:1.6;color:#5B5B5B">Google mapa sa načíta až po kliknutí. Pri načítaní Google dostane vašu IP adresu a môže uložiť cookies.</p>'
+    '<a href="#" class="upv-map-load" data-q="Hurbanova 40, 905 01 Senica" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border:1px solid #DEDEDE;color:#161616;font-size:14px;font-weight:500;text-decoration:none">Zobraziť mapu</a></div>',
+    "_title":"Mapa (načíta sa po kliknutí)"},w="html")],
+    cls="upv-map upv-tone-light",bg="rgba(245,245,245,0.5)",extra={"min_height":px(420),"min_height_mobile":px(320),"height":px(420),"_title":"Mapa"})
+mapbox["isInner"]=False; mapbox["settings"]["min_height_tablet"]=px(420)
+content.append(mapbox)
+
+tpl={"version":"0.4","title":"UPVISION – Homepage (SK)","type":"page",
+     "page_settings":{"hide_title":"yes","background_background":"classic","background_color":LIGHT,"template":"elementor_header_footer"},"content":content}
+json.dump(tpl,open(sys.argv[1],"w"),ensure_ascii=False,separators=(",",":"))
+print("ok",os.path.getsize(sys.argv[1]))

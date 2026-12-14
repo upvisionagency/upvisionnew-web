@@ -1,0 +1,332 @@
+[
+ {
+  "sk": "/",
+  "file": "page-home.json",
+  "en": "/",
+  "slug": "home",
+  "title": "Home",
+  "seo_title": "Online Marketing Agency That Delivers Results | UPVISION",
+  "seo_desc": "UPVISION online marketing agency: strategy, ads, video and measurement in one team. 1,166% ROAS for an e-shop. Free audit, reply within 24 hours.",
+  "focuskw": "online marketing agency"
+ },
+ {
+  "sk": "/sluzby",
+  "file": "page-sluzby.json",
+  "en": "/services/",
+  "slug": "services",
+  "title": "Services",
+  "seo_title": "Marketing Services from Strategy to Ads | UPVISION",
+  "seo_desc": "Marketing services in one team: strategy, PPC ads, video, websites, SEO and measurement. Each service backed by a real client result. Free audit.",
+  "focuskw": "marketing services"
+ },
+ {
+  "sk": "/riesenia",
+  "file": "page-riesenia.json",
+  "en": "/solutions/",
+  "slug": "solutions",
+  "title": "Solutions",
+  "seo_title": "Online Marketing Strategy Built Around Your Goal | UPVISION",
+  "seo_desc": "Online marketing strategy built around what you need: more sales, more leads, a stronger brand. Client results and a free audit.",
+  "focuskw": "online marketing strategy"
+ },
+ {
+  "sk": "/tipy",
+  "file": "page-tipy.json",
+  "en": "/tips/",
+  "slug": "tips",
+  "title": "Tips",
+  "seo_title": "Online Marketing Tips | UPVISION",
+  "seo_desc": "Practical advice and news from online marketing: PPC advertising, SEO, social media and websites.",
+  "focuskw": "online marketing tips"
+ },
+ {
+  "sk": "/referencie",
+  "file": "page-referencie.json",
+  "en": "/references/",
+  "slug": "references",
+  "title": "References",
+  "seo_title": "Case Studies and Client Results | UPVISION",
+  "seo_desc": "UPVISION case studies with real numbers: Deutsche Telekom, Syngenta, Schweppes, X-BIONIC, Annemarie Börlind.",
+  "focuskw": "marketing agency case studies"
+ },
+ {
+  "sk": "/o-nas",
+  "file": "page-o-nas.json",
+  "en": "/about-us/",
+  "slug": "about-us",
+  "title": "About us",
+  "seo_title": "Marketing Agency from Slovakia, Since 2015 | UPVISION",
+  "seo_desc": "Online marketing agency based in Bratislava and Senica, on the market since 2015. Google Partner, clients like Deutsche Telekom and Syngenta.",
+  "focuskw": "marketing agency"
+ },
+ {
+  "sk": "/kontakt",
+  "file": "page-kontakt.json",
+  "en": "/contact/",
+  "slug": "contact",
+  "title": "Contact",
+  "seo_title": "Contact: Free Marketing Audit | UPVISION",
+  "seo_desc": "Contact UPVISION marketing agency. Book a free marketing audit and we'll get back to you within 24 hours. Tel. +421 918 995 516.",
+  "focuskw": "free marketing audit"
+ },
+ {
+  "sk": "/kariera",
+  "file": "page-kariera.json",
+  "en": "/careers/",
+  "slug": "careers",
+  "title": "Careers",
+  "seo_title": "Careers: Open Positions | UPVISION",
+  "seo_desc": "Job openings at UPVISION online marketing agency in Senica. See open positions or send us your CV.",
+  "focuskw": "marketing agency careers"
+ },
+ {
+  "sk": "/reklamy",
+  "file": "page-reklamy.json",
+  "en": "/video-ads-portfolio/",
+  "slug": "video-ads-portfolio",
+  "title": "Video ads portfolio",
+  "seo_title": "Video Ads and Reels for Social Media: Portfolio | UPVISION",
+  "seo_desc": "UPVISION video ad and Instagram Reels portfolio: total reach of 12 videos 1,136,834. Script, filming, editing and ads in one team.",
+  "focuskw": "video ads portfolio"
+ },
+ {
+  "sk": "/pre-marketingovych-riaditelov",
+  "file": "page-pre-marketingovych-riaditelov.json",
+  "en": "/for-marketing-directors/",
+  "slug": "for-marketing-directors",
+  "title": "For marketing directors",
+  "seo_title": "Marketing Outsourcing for In-House Teams | UPVISION",
+  "seo_desc": "Marketing outsourcing for marketing directors: PPC, video and websites that follow your strategy, with reports for management.",
+  "focuskw": "marketing outsourcing"
+ },
+ {
+  "sk": "/informacna-povinnost-gdpr",
+  "file": "page-informacna-povinnost-gdpr.json",
+  "en": "/privacy-policy/",
+  "slug": "privacy-policy",
+  "title": "Privacy policy",
+  "seo_title": "Privacy Policy | UPVISION",
+  "seo_desc": "How upvision.s.r.o. processes personal data and what your rights are.",
+  "focuskw": "privacy policy"
+ },
+ {
+  "sk": "/cookies",
+  "file": "page-cookies.json",
+  "en": "/cookies/",
+  "slug": "cookies",
+  "title": "Cookies",
+  "seo_title": "Cookies | UPVISION",
+  "seo_desc": "What this website stores in your browser, what we measure about visits and how to change your choice.",
+  "focuskw": "cookies"
+ },
+ {
+  "sk": "/tipy/caste-otazky",
+  "file": "page-tipy-caste-otazky.json",
+  "en": "/tips/faq/",
+  "slug": "faq",
+  "title": "FAQ",
+  "seo_title": "Online Marketing FAQ | UPVISION",
+  "seo_desc": "Clear answers about PPC advertising, Google, social media, remarketing and measuring results.",
+  "focuskw": "online marketing FAQ"
+ },
+ {
+  "sk": "/sluzby/ppc-reklama",
+  "file": "page-sluzby-ppc-reklama.json",
+  "en": "/services/ppc-advertising/",
+  "slug": "ppc-advertising",
+  "title": "PPC advertising",
+  "seo_title": "PPC Advertising That Pays for Itself | UPVISION",
+  "seo_desc": "PPC ads on Google, Facebook and Instagram managed by ROAS and real orders. 1,166% ROAS for Annemarie Börlind. Free account audit.",
+  "focuskw": "PPC advertising"
+ },
+ {
+  "sk": "/sluzby/google-ads",
+  "file": "page-sluzby-google-ads.json",
+  "en": "/services/google-ads/",
+  "slug": "google-ads",
+  "title": "Google Ads",
+  "seo_title": "Google Ads Campaign Management with Results | UPVISION",
+  "seo_desc": "Google Ads management: Search, Shopping, Performance Max and YouTube. Google Partner. Free Google Ads and tracking audit, reply within 24 hours.",
+  "focuskw": "Google Ads management"
+ },
+ {
+  "sk": "/sluzby/meta-ads",
+  "file": "page-sluzby-meta-ads.json",
+  "en": "/services/meta-ads/",
+  "slug": "meta-ads",
+  "title": "Meta Ads",
+  "seo_title": "Facebook and Instagram Advertising | UPVISION",
+  "seo_desc": "Facebook and Instagram ads that bring leads and sales. 160+ leads per month for SLNCO. Free Meta Ads audit.",
+  "focuskw": "Facebook and Instagram advertising"
+ },
+ {
+  "sk": "/sluzby/chatgpt-ads",
+  "file": "page-sluzby-chatgpt-ads.json",
+  "en": "/services/chatgpt-ads/",
+  "slug": "chatgpt-ads",
+  "title": "ChatGPT Ads",
+  "seo_title": "ChatGPT Ads: Advertising in ChatGPT for Business | UPVISION",
+  "seo_desc": "Advertising in ChatGPT (ChatGPT Ads): account setup, conversion tracking, ads and reporting alongside Google Ads and Meta Ads. Free audit.",
+  "focuskw": "ChatGPT Ads"
+ },
+ {
+  "sk": "/sluzby/video-reklamy",
+  "file": "page-sluzby-video-reklamy.json",
+  "en": "/services/video-ads/",
+  "slug": "video-ads",
+  "title": "Video ads",
+  "seo_title": "Video Ads and Reels People Actually Watch | UPVISION",
+  "seo_desc": "Video ads and Reels from script to campaign. Total reach of 12 videos: 1,136,834. We film, edit and launch the ads.",
+  "focuskw": "video ads"
+ },
+ {
+  "sk": "/sluzby/seo",
+  "file": "page-sluzby-seo.json",
+  "en": "/services/seo/",
+  "slug": "seo",
+  "title": "SEO",
+  "seo_title": "SEO and AI Search (GEO) | UPVISION",
+  "seo_desc": "Website SEO and preparation for ChatGPT and Gemini recommendations. Technical and content SEO, link building and local SEO from UPVISION.",
+  "focuskw": "SEO"
+ },
+ {
+  "sk": "/sluzby/socialne-siete",
+  "file": "page-sluzby-socialne-siete.json",
+  "en": "/services/social-media/",
+  "slug": "social-media",
+  "title": "Social media",
+  "seo_title": "Social Media Management and Video Ads | UPVISION",
+  "seo_desc": "Social media management, Reels and video ads we film and launch ourselves. Content that brings leads, from UPVISION online marketing agency.",
+  "focuskw": "social media management"
+ },
+ {
+  "sk": "/sluzby/weby-a-eshopy",
+  "file": "page-sluzby-weby-a-eshopy.json",
+  "en": "/services/websites-and-eshops/",
+  "slug": "websites-and-eshops",
+  "title": "Websites and e-shops",
+  "seo_title": "Website and E-shop Development | UPVISION",
+  "seo_desc": "Websites and e-shops connected to your systems. Websites for Deutsche Telekom, LUGERA and Komparz.tv. Ready for ads and measurement.",
+  "focuskw": "website development"
+ },
+ {
+  "sk": "/sluzby/branding",
+  "file": "page-sluzby-branding.json",
+  "en": "/services/branding/",
+  "slug": "branding",
+  "title": "Branding",
+  "seo_title": "Branding, Logo and Advertising Campaigns | UPVISION",
+  "seo_desc": "Brand strategy, logo, visual identity and creative campaigns. Branding that sells, from UPVISION online marketing agency.",
+  "focuskw": "branding"
+ },
+ {
+  "sk": "/sluzby/ai-riesenia",
+  "file": "page-sluzby-ai-riesenia.json",
+  "en": "/services/ai-solutions/",
+  "slug": "ai-solutions",
+  "title": "AI solutions",
+  "seo_title": "AI Solutions and Automation for Business | UPVISION",
+  "seo_desc": "AI assistants, marketing automation and AI training for teams. We map your processes and deploy AI where it saves time.",
+  "focuskw": "AI solutions for business"
+ },
+ {
+  "sk": "/sluzby/analytika",
+  "file": "page-sluzby-analytika.json",
+  "en": "/services/analytics/",
+  "slug": "analytics",
+  "title": "Analytics",
+  "seo_title": "Analytics, GA4 and Conversion Tracking | UPVISION",
+  "seo_desc": "GA4 setup, server-side tracking and revenue reports management will trust. Tracking of orders and leads from UPVISION.",
+  "focuskw": "conversion tracking"
+ },
+ {
+  "sk": "/riesenia/viac-predajov-z-eshopu",
+  "file": "page-riesenia-viac-predajov-z-eshopu.json",
+  "en": "/solutions/more-eshop-sales/",
+  "slug": "more-eshop-sales",
+  "title": "More e-shop sales",
+  "seo_title": "More E-shop Sales | UPVISION",
+  "seo_desc": "We help your e-shop win more orders and higher revenue. Google and social ads set up so every euro works where it sells most.",
+  "focuskw": "more e-shop sales"
+ },
+ {
+  "sk": "/riesenia/viac-dopytov",
+  "file": "page-riesenia-viac-dopytov.json",
+  "en": "/solutions/more-leads/",
+  "slug": "more-leads",
+  "title": "More leads",
+  "seo_title": "More Leads from Customers | UPVISION",
+  "seo_desc": "Steady leads from Google, social media and your website. Ads, website and measurement in one team.",
+  "focuskw": "more leads"
+ },
+ {
+  "sk": "/riesenia/prva-strana-na-googli",
+  "file": "page-riesenia-prva-strana-na-googli.json",
+  "en": "/solutions/first-page-on-google/",
+  "slug": "first-page-on-google",
+  "title": "First page on Google",
+  "seo_title": "First Page on Google | UPVISION",
+  "seo_desc": "We move you higher on Google and in AI search. SEO, content and ads in one team.",
+  "focuskw": "first page on Google"
+ },
+ {
+  "sk": "/riesenia/silna-znacka",
+  "file": "page-riesenia-silna-znacka.json",
+  "en": "/solutions/strong-brand/",
+  "slug": "strong-brand",
+  "title": "Strong brand",
+  "seo_title": "A Strong, Well-Known Brand | UPVISION",
+  "seo_desc": "Strategy, branding and creative work for a brand that stands out from the competition.",
+  "focuskw": "strong brand"
+ },
+ {
+  "sk": "/riesenia/novy-web-alebo-eshop",
+  "file": "page-riesenia-novy-web-alebo-eshop.json",
+  "en": "/solutions/new-website-or-eshop/",
+  "slug": "new-website-or-eshop",
+  "title": "New website or e-shop",
+  "seo_title": "New Website or E-shop | UPVISION",
+  "seo_desc": "Websites and e-shops that combine modern design, speed and marketing. From design to launch.",
+  "focuskw": "new website or e-shop"
+ },
+ {
+  "sk": "/riesenia/firma-s-ai",
+  "file": "page-riesenia-firma-s-ai.json",
+  "en": "/solutions/ai-for-business/",
+  "slug": "ai-for-business",
+  "title": "AI for business",
+  "seo_title": "AI for Your Business | UPVISION",
+  "seo_desc": "AI and automation that save your team time and cut manual work.",
+  "focuskw": "AI for business"
+ },
+ {
+  "sk": "/riesenia/kompletny-marketing-na-kluc",
+  "file": "page-riesenia-kompletny-marketing-na-kluc.json",
+  "en": "/solutions/full-service-marketing/",
+  "slug": "full-service-marketing",
+  "title": "Full-service marketing",
+  "seo_title": "Full-Service Marketing for Business Owners | UPVISION",
+  "seo_desc": "UPVISION takes over your company's entire marketing: strategy, channels, processes, production and ads. Free audit, reply within 24 hours.",
+  "focuskw": "full-service marketing"
+ },
+ {
+  "sk": "/spolupraca-pre-korporacie",
+  "file": "page-spolupraca-pre-korporacie.json",
+  "en": "/for-corporations/",
+  "slug": "for-corporations",
+  "title": "Partnership for corporations",
+  "seo_title": "Full-Service Marketing for Corporations | UPVISION",
+  "seo_desc": "Full-service marketing for corporations and subsidiaries of international groups: strategy, budget, creative, video, ads, reporting, AI and IT.",
+  "focuskw": "marketing for corporations"
+ },
+ {
+  "sk": "/skolenie-tvorba-webu",
+  "file": "page-skolenie-tvorba-webu.json",
+  "en": "/web-design-training/",
+  "slug": "web-design-training",
+  "title": "Web design training",
+  "seo_title": "Web Design Training with AI in Slovakia | UPVISION",
+  "seo_desc": "Hands-on training on 21 Jan 2027 in Senica, Slovakia: build your own WordPress website with AI. No coding, incl. SEO, GEO and spam protection. €690 excl. VAT.",
+  "focuskw": "web design training"
+ }
+]

@@ -1,0 +1,332 @@
+[
+ {
+  "sk": "/",
+  "file": "page-home.json",
+  "uk": "/",
+  "slug": "holovna",
+  "title": "Головна",
+  "seo_title": "Агенція інтернет-маркетингу з результатами | UPVISION",
+  "seo_desc": "Агенція інтернет-маркетингу UPVISION: стратегія, реклама, відео й аналітика в одній команді. ROAS 1 166 % для інтернет-магазину. Безкоштовний аудит.",
+  "focuskw": "агенція інтернет-маркетингу"
+ },
+ {
+  "sk": "/sluzby",
+  "file": "page-sluzby.json",
+  "uk": "/posluhy/",
+  "slug": "posluhy",
+  "title": "Послуги",
+  "seo_title": "Маркетингові послуги від стратегії до реклами | UPVISION",
+  "seo_desc": "Маркетингові послуги в одній команді: стратегія, PPC-реклама, відео, сайти, SEO та аналітика. Кожну послугу підтверджуємо результатом клієнта.",
+  "focuskw": "маркетингові послуги"
+ },
+ {
+  "sk": "/riesenia",
+  "file": "page-riesenia.json",
+  "uk": "/rishennia/",
+  "slug": "rishennia",
+  "title": "Рішення",
+  "seo_title": "Стратегія інтернет-маркетингу під вашу ціль | UPVISION",
+  "seo_desc": "Стратегія інтернет-маркетингу під те, що вам потрібно: більше продажів, більше заявок, сильніший бренд. Результати клієнтів і безкоштовний аудит.",
+  "focuskw": "стратегія інтернет-маркетингу"
+ },
+ {
+  "sk": "/tipy",
+  "file": "page-tipy.json",
+  "uk": "/porady/",
+  "slug": "porady",
+  "title": "Поради",
+  "seo_title": "Поради з інтернет-маркетингу | UPVISION",
+  "seo_desc": "Практичні поради та новини інтернет-маркетингу: PPC-реклама, SEO, соцмережі та сайти.",
+  "focuskw": "поради інтернет-маркетинг"
+ },
+ {
+  "sk": "/referencie",
+  "file": "page-referencie.json",
+  "uk": "/keisy/",
+  "slug": "keisy",
+  "title": "Кейси",
+  "seo_title": "Кейси та результати клієнтів | UPVISION",
+  "seo_desc": "Кейси UPVISION з реальними цифрами: Deutsche Telekom, Syngenta, Schweppes, X-BIONIC, Annemarie Börlind.",
+  "focuskw": "кейси маркетингової агенції"
+ },
+ {
+  "sk": "/o-nas",
+  "file": "page-o-nas.json",
+  "uk": "/pro-nas/",
+  "slug": "pro-nas",
+  "title": "Про нас",
+  "seo_title": "Маркетингова агенція з Братислави та Сениці, з 2015 року | UPVISION",
+  "seo_desc": "Агенція інтернет-маркетингу з Братислави та Сениці (Словаччина), на ринку з 2015 року. Google Partner, клієнти як Deutsche Telekom і Syngenta.",
+  "focuskw": "маркетингова агенція"
+ },
+ {
+  "sk": "/kontakt",
+  "file": "page-kontakt.json",
+  "uk": "/kontakty/",
+  "slug": "kontakty",
+  "title": "Контакти",
+  "seo_title": "Контакти: безкоштовний маркетинговий аудит | UPVISION",
+  "seo_desc": "Зв'яжіться з маркетинговою агенцією UPVISION. Замовте безкоштовний маркетинговий аудит, відповімо протягом 24 годин. Тел. +421 918 995 516.",
+  "focuskw": "безкоштовний маркетинговий аудит"
+ },
+ {
+  "sk": "/kariera",
+  "file": "page-kariera.json",
+  "uk": "/kariera/",
+  "slug": "kariera",
+  "title": "Кар'єра",
+  "seo_title": "Кар'єра: вакансії | UPVISION",
+  "seo_desc": "Вакансії в агенції інтернет-маркетингу UPVISION у Сениці (Словаччина). Перегляньте пропозиції або надішліть нам резюме.",
+  "focuskw": "кар'єра маркетингова агенція"
+ },
+ {
+  "sk": "/reklamy",
+  "file": "page-reklamy.json",
+  "uk": "/pryklady-videoreklamy/",
+  "slug": "pryklady-videoreklamy",
+  "title": "Приклади відеореклами",
+  "seo_title": "Відеореклама та Reels для соцмереж: приклади | UPVISION",
+  "seo_desc": "Приклади відеореклами та Instagram Reels від UPVISION: загальне охоплення 12 відео 1 136 834. Сценарій, зйомка, монтаж і реклама в одній команді.",
+  "focuskw": "приклади відеореклами"
+ },
+ {
+  "sk": "/pre-marketingovych-riaditelov",
+  "file": "page-pre-marketingovych-riaditelov.json",
+  "uk": "/dlia-marketynh-dyrektoriv/",
+  "slug": "dlia-marketynh-dyrektoriv",
+  "title": "Для маркетинг-директорів",
+  "seo_title": "Маркетинговий аутсорсинг для внутрішніх команд | UPVISION",
+  "seo_desc": "Маркетинговий аутсорсинг для маркетинг-директорів: PPC, відео та сайти за вашою стратегією, зі звітами для керівництва.",
+  "focuskw": "маркетинговий аутсорсинг"
+ },
+ {
+  "sk": "/informacna-povinnost-gdpr",
+  "file": "page-informacna-povinnost-gdpr.json",
+  "uk": "/polityka-konfidentsiinosti/",
+  "slug": "polityka-konfidentsiinosti",
+  "title": "Політика конфіденційності",
+  "seo_title": "Політика конфіденційності | UPVISION",
+  "seo_desc": "Як upvision.s.r.o. обробляє персональні дані та які у вас права.",
+  "focuskw": "політика конфіденційності"
+ },
+ {
+  "sk": "/cookies",
+  "file": "page-cookies.json",
+  "uk": "/cookies/",
+  "slug": "cookies",
+  "title": "Cookies",
+  "seo_title": "Cookies | UPVISION",
+  "seo_desc": "Що цей сайт зберігає у вашому браузері, що ми вимірюємо щодо відвідуваності і як змінити свій вибір.",
+  "focuskw": "cookies"
+ },
+ {
+  "sk": "/tipy/caste-otazky",
+  "file": "page-tipy-caste-otazky.json",
+  "uk": "/porady/chasti-zapytannia/",
+  "slug": "chasti-zapytannia",
+  "title": "Часті запитання",
+  "seo_title": "Часті запитання про інтернет-маркетинг | UPVISION",
+  "seo_desc": "Зрозумілі відповіді про PPC-рекламу, Google, соцмережі, ремаркетинг і вимірювання результатів.",
+  "focuskw": "часті запитання інтернет-маркетинг"
+ },
+ {
+  "sk": "/sluzby/ppc-reklama",
+  "file": "page-sluzby-ppc-reklama.json",
+  "uk": "/posluhy/ppc-reklama/",
+  "slug": "ppc-reklama",
+  "title": "PPC-реклама",
+  "seo_title": "PPC-реклама, яка окупається | UPVISION",
+  "seo_desc": "PPC-реклама в Google, Facebook та Instagram, керована за ROAS і реальними замовленнями. ROAS 1 166 % для Annemarie Börlind. Безкоштовний аудит.",
+  "focuskw": "PPC-реклама"
+ },
+ {
+  "sk": "/sluzby/google-ads",
+  "file": "page-sluzby-google-ads.json",
+  "uk": "/posluhy/google-ads/",
+  "slug": "google-ads",
+  "title": "Google Ads",
+  "seo_title": "Ведення Google Ads з результатами | UPVISION",
+  "seo_desc": "Ведення Google Ads: пошук, Shopping, Performance Max і YouTube. Google Partner. Безкоштовний аудит Google Ads, відповідь протягом 24 годин.",
+  "focuskw": "ведення Google Ads"
+ },
+ {
+  "sk": "/sluzby/meta-ads",
+  "file": "page-sluzby-meta-ads.json",
+  "uk": "/posluhy/meta-ads/",
+  "slug": "meta-ads",
+  "title": "Meta Ads",
+  "seo_title": "Реклама у Facebook та Instagram | UPVISION",
+  "seo_desc": "Реклама у Facebook та Instagram, яка приносить заявки й продажі. 160+ лідів на місяць для SLNCO. Безкоштовний аудит Meta Ads.",
+  "focuskw": "реклама у Facebook та Instagram"
+ },
+ {
+  "sk": "/sluzby/chatgpt-ads",
+  "file": "page-sluzby-chatgpt-ads.json",
+  "uk": "/posluhy/chatgpt-ads/",
+  "slug": "chatgpt-ads",
+  "title": "ChatGPT Ads",
+  "seo_title": "ChatGPT Ads: реклама в ChatGPT для бізнесу | UPVISION",
+  "seo_desc": "Реклама в ChatGPT (ChatGPT Ads): налаштування акаунта, вимірювання конверсій, оголошення та звіти разом із Google Ads і Meta Ads.",
+  "focuskw": "ChatGPT Ads"
+ },
+ {
+  "sk": "/sluzby/video-reklamy",
+  "file": "page-sluzby-video-reklamy.json",
+  "uk": "/posluhy/videoreklama/",
+  "slug": "videoreklama",
+  "title": "Відеореклама",
+  "seo_title": "Відеореклама та Reels, які справді дивляться | UPVISION",
+  "seo_desc": "Відеореклама та Reels від сценарію до кампанії. Загальне охоплення 12 відео: 1 136 834. Знімемо, змонтуємо й запустимо рекламу.",
+  "focuskw": "відеореклама"
+ },
+ {
+  "sk": "/sluzby/seo",
+  "file": "page-sluzby-seo.json",
+  "uk": "/posluhy/seo/",
+  "slug": "seo",
+  "title": "SEO",
+  "seo_title": "SEO та пошук зі штучним інтелектом (GEO) | UPVISION",
+  "seo_desc": "SEO сайту й підготовка до рекомендацій у ChatGPT та Gemini. Технічне й контентне SEO, лінкбілдинг і локальне SEO від UPVISION.",
+  "focuskw": "SEO-просування"
+ },
+ {
+  "sk": "/sluzby/socialne-siete",
+  "file": "page-sluzby-socialne-siete.json",
+  "uk": "/posluhy/sotsmerezhi/",
+  "slug": "sotsmerezhi",
+  "title": "Соцмережі",
+  "seo_title": "Ведення соцмереж і відеореклама | UPVISION",
+  "seo_desc": "Ведення соцмереж, Reels і відеореклама, яку ми самі знімаємо й запускаємо. Контент, що приносить заявки.",
+  "focuskw": "ведення соцмереж"
+ },
+ {
+  "sk": "/sluzby/weby-a-eshopy",
+  "file": "page-sluzby-weby-a-eshopy.json",
+  "uk": "/posluhy/saity-ta-internet-mahazyny/",
+  "slug": "saity-ta-internet-mahazyny",
+  "title": "Сайти та інтернет-магазини",
+  "seo_title": "Розробка сайтів та інтернет-магазинів | UPVISION",
+  "seo_desc": "Сайти та інтернет-магазини, інтегровані з вашими системами. Сайти для Deutsche Telekom, LUGERA і Komparz.tv. Готові до реклами й аналітики.",
+  "focuskw": "розробка сайтів"
+ },
+ {
+  "sk": "/sluzby/branding",
+  "file": "page-sluzby-branding.json",
+  "uk": "/posluhy/brendynh/",
+  "slug": "brendynh",
+  "title": "Брендинг",
+  "seo_title": "Брендинг, логотип і рекламні кампанії | UPVISION",
+  "seo_desc": "Стратегія бренду, логотип, візуальна айдентика та креативні кампанії. Брендинг, який продає, від агенції інтернет-маркетингу UPVISION.",
+  "focuskw": "брендинг"
+ },
+ {
+  "sk": "/sluzby/ai-riesenia",
+  "file": "page-sluzby-ai-riesenia.json",
+  "uk": "/posluhy/ai-rishennia/",
+  "slug": "ai-rishennia",
+  "title": "AI-рішення",
+  "seo_title": "AI-рішення та автоматизація для бізнесу | UPVISION",
+  "seo_desc": "AI-асистенти, автоматизація маркетингу та AI-навчання для команд. Проаналізуємо ваші процеси й упровадимо AI там, де він економить час.",
+  "focuskw": "AI-рішення для бізнесу"
+ },
+ {
+  "sk": "/sluzby/analytika",
+  "file": "page-sluzby-analytika.json",
+  "uk": "/posluhy/analityka/",
+  "slug": "analityka",
+  "title": "Аналітика",
+  "seo_title": "Аналітика, GA4 і вимірювання конверсій | UPVISION",
+  "seo_desc": "Налаштування GA4, server-side вимірювання та звіти про виручку, яким довіряє керівництво. Вимірювання замовлень і заявок від UPVISION.",
+  "focuskw": "вимірювання конверсій"
+ },
+ {
+  "sk": "/riesenia/viac-predajov-z-eshopu",
+  "file": "page-riesenia-viac-predajov-z-eshopu.json",
+  "uk": "/rishennia/bilshe-prodazhiv-internet-mahazynu/",
+  "slug": "bilshe-prodazhiv-internet-mahazynu",
+  "title": "Більше продажів інтернет-магазину",
+  "seo_title": "Більше продажів інтернет-магазину | UPVISION",
+  "seo_desc": "Допоможемо вашому інтернет-магазину отримати більше замовлень і вищу виручку. Реклама в Google і соцмережах там, де продається найбільше.",
+  "focuskw": "більше продажів інтернет-магазину"
+ },
+ {
+  "sk": "/riesenia/viac-dopytov",
+  "file": "page-riesenia-viac-dopytov.json",
+  "uk": "/rishennia/bilshe-zaiavok/",
+  "slug": "bilshe-zaiavok",
+  "title": "Більше заявок",
+  "seo_title": "Більше заявок від клієнтів | UPVISION",
+  "seo_desc": "Регулярні заявки з Google, соцмереж і сайту. Реклама, сайт і аналітика в одній команді.",
+  "focuskw": "більше заявок"
+ },
+ {
+  "sk": "/riesenia/prva-strana-na-googli",
+  "file": "page-riesenia-prva-strana-na-googli.json",
+  "uk": "/rishennia/persha-storinka-google/",
+  "slug": "persha-storinka-google",
+  "title": "Перша сторінка Google",
+  "seo_title": "Перша сторінка Google | UPVISION",
+  "seo_desc": "Піднімемо вас вище в Google і в пошуку зі штучним інтелектом. SEO, контент і реклама в одній команді.",
+  "focuskw": "перша сторінка Google"
+ },
+ {
+  "sk": "/riesenia/silna-znacka",
+  "file": "page-riesenia-silna-znacka.json",
+  "uk": "/rishennia/sylnyi-brend/",
+  "slug": "sylnyi-brend",
+  "title": "Сильний бренд",
+  "seo_title": "Сильний і впізнаваний бренд | UPVISION",
+  "seo_desc": "Стратегія, брендинг і креатив для бренду, який вирізняється серед конкурентів.",
+  "focuskw": "сильний бренд"
+ },
+ {
+  "sk": "/riesenia/novy-web-alebo-eshop",
+  "file": "page-riesenia-novy-web-alebo-eshop.json",
+  "uk": "/rishennia/novyi-sait-abo-internet-mahazyn/",
+  "slug": "novyi-sait-abo-internet-mahazyn",
+  "title": "Новий сайт або інтернет-магазин",
+  "seo_title": "Новий сайт або інтернет-магазин | UPVISION",
+  "seo_desc": "Сайти та інтернет-магазини, що поєднують сучасний дизайн, швидкість і маркетинг. Від дизайну до запуску.",
+  "focuskw": "новий сайт або інтернет-магазин"
+ },
+ {
+  "sk": "/riesenia/firma-s-ai",
+  "file": "page-riesenia-firma-s-ai.json",
+  "uk": "/rishennia/kompaniia-z-ai/",
+  "slug": "kompaniia-z-ai",
+  "title": "Компанія з AI",
+  "seo_title": "Компанія з AI | UPVISION",
+  "seo_desc": "AI та автоматизація, які заощадять час вашій команді й зменшать ручну роботу.",
+  "focuskw": "компанія з AI"
+ },
+ {
+  "sk": "/riesenia/kompletny-marketing-na-kluc",
+  "file": "page-riesenia-kompletny-marketing-na-kluc.json",
+  "uk": "/rishennia/marketynh-pid-kliuch/",
+  "slug": "marketynh-pid-kliuch",
+  "title": "Маркетинг під ключ",
+  "seo_title": "Комплексний маркетинг під ключ для власників бізнесу | UPVISION",
+  "seo_desc": "UPVISION бере на себе весь маркетинг вашої компанії: стратегію, канали, процеси, продакшн і рекламу. Безкоштовний аудит, відповідь за 24 години.",
+  "focuskw": "маркетинг під ключ"
+ },
+ {
+  "sk": "/spolupraca-pre-korporacie",
+  "file": "page-spolupraca-pre-korporacie.json",
+  "uk": "/dlia-korporatsii/",
+  "slug": "dlia-korporatsii",
+  "title": "Співпраця для корпорацій",
+  "seo_title": "Маркетинг під ключ для корпорацій | UPVISION",
+  "seo_desc": "Повний маркетинг для корпорацій і представництв міжнародних груп: стратегія, бюджет, креатив, відео, реклама, звіти, AI та IT. Англійською.",
+  "focuskw": "маркетинг для корпорацій"
+ },
+ {
+  "sk": "/skolenie-tvorba-webu",
+  "file": "page-skolenie-tvorba-webu.json",
+  "uk": "/navchannia-stvorennia-saitu/",
+  "slug": "navchannia-stvorennia-saitu",
+  "title": "Навчання зі створення сайту",
+  "seo_title": "Навчання зі створення сайту з AI | UPVISION",
+  "seo_desc": "Навчання 21.01.2027 у Сениці (Словаччина): створіть власний сайт на WordPress з AI. Без програмування, з SEO, GEO і захистом від спаму. 690 € без ПДВ.",
+  "focuskw": "навчання створення сайту"
+ }
+]
