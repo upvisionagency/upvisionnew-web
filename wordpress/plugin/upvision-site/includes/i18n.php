@@ -120,8 +120,17 @@ add_filter('language_attributes', function ($out) {
 function upv_lang_dir(string $lang): string { return $lang === 'uk' ? 'ua' : $lang; }
 function upv_ua_out(string $s): string {
     if (strpos($s, 'uk') === false) return $s;
-    $s = preg_replace('~(upvision\.(?:sk|site|digital)(?::\d+)?\\\\?/)uk(?=\\\\?/|["\'?#<\s&]|$)~', '$1ua', $s);
-    $s = preg_replace('~((?:href|action|content|src)=["\']|["\'(]|\\\\")(\\\\?/)uk(?=\\\\?/|["\'?#])~', '$1$2ua', $s);
+    static $map = null;
+    if ($map === null) {
+        $map = [];
+        foreach (['upvision.sk', 'upvision.site', 'upvision.digital'] as $h) foreach (['/', '"', "'", '?', '#', '<', ' '] as $end) {
+            $map[$h . '/uk' . $end] = $h . '/ua' . $end;
+            $map[$h . '\/uk' . ($end === '/' ? '\/' : $end)] = $h . '\/ua' . ($end === '/' ? '\/' : $end);
+        }
+        foreach (['"', "'", '(', '='] as $pre) { $map[$pre . '/uk/'] = $pre . '/ua/'; $map[$pre . '/uk"'] = $pre . '/ua"'; $map[$pre . '\/uk\/'] = $pre . '\/ua\/'; }
+    }
+    $s = strtr($s, $map);
+    if (substr($s, -14) === 'upvision.sk/uk') $s = substr($s, 0, -2) . 'ua';
     return $s;
 }
 add_filter('wp_redirect', fn($l) => is_string($l) ? upv_ua_out($l) : $l, 99);
