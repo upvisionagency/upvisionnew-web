@@ -172,10 +172,10 @@ def strip(r):
     return con([IMG(asset(img),f"Referencia {client}",cls="upv-strip-img"),
                 H(client,tag="p",size=16,m=16,weight="500",lh=1.3,color=FG_D,cls="upv-strip-name"),
                 detail],bg=DARK,cls="upv-strip")
-def refs_section(title="Výsledky, ktoré vieme ukázať aj s menom klienta",lead="Každé číslo na tomto webe pochádza z kampane, ktorú sme sami nastavili a riadime. Žiadne priemery za celú agentúru.",cta="Všetky prípadové štúdie"):
+def refs_section(title="Výsledky, ktoré vieme ukázať aj s menom klienta",lead="Každé číslo na tomto webe pochádza z kampane, ktorú sme sami nastavili a riadime. Žiadne priemery za celú agentúru.",cta="Všetky prípadové štúdie",items=None):
     return section([
     header("Referencie",title,lead,B(cta,"/referencie",style="outline",tone="dark"),tone="dark"),
-    con([strip(r) for r in refs],cls="upv-showcase",g=8),
+    con([strip(r) for r in (items or refs)],cls="upv-showcase",g=8),
 ],"dark",title="Referencie",cls="upv-page")
 
 # ---------- shared subpage components (mirror src/components/site) ----------

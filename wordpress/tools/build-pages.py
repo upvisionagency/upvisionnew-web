@@ -74,11 +74,11 @@ def corporations():
                   "Pre veľké firmy a pobočky medzinárodných skupín prevezmeme kompletný marketing: stratégiu, rozpočet, kreatívu, video, reklamy, vyhodnocovanie, AI automatizáciu aj IT podporu. S centrálou komunikujeme v angličtine.",
                   actions=[B("Dohodnúť stretnutie","#stretnutie",lg=True),T("<p>Ozveme sa do 24 hodín.</p>",color=MFG_D,size=14,extra={"_element_width":"initial","_element_custom_width":px(100,"%")})]),
         logo_marquee(),
+        refs_section(cta="Všetky referencie",items=refs+[("LUGERA","Webstránka a HR systém","Pre medzinárodnú personálnu agentúru LUGERA v Chorvátsku sme vytvorili webstránku, ktorá prepojila HR systém s moderným job portálom a automatizovala nábor.","53 295","reakcií od kandidátov","refs/ref-7eb0e48d39-wide.webp","tvorba-webstranky-pre-lugera-chorvatsko-efektivny-job-portal")]),
         section([sheader("Pre koho je táto spolupráca","Pre koho to je"),T('<ul class="upv-aud">'+"".join(f"<li>{x}</li>" for x in aud)+'</ul>',extra={"_title":"Pre koho"})],"white",title="Pre koho to je",cls="upv-page"),
         section([sheader("Čo všetko prevezmeme","Kompletný marketingový balík"),T(f'<ul class="upv-tks">{tk}</ul>',extra={"_title":"Čo prevezmeme"})],"surface",title="Čo prevezmeme",cls="upv-page"),
         section([sheader("Ako začneme",tone="dark"),process_steps(steps,tone="dark")],"dark",title="Ako začneme",cls="upv-page"),
         section([sheader("Ako spolupracujeme s vami aj s centrálou"),checklist(hq,tone="light",size=18)],"white",title="Spolupráca s centrálou",cls="upv-page"),
-        refs_section(cta="Všetky referencie"),
         contact_section("Hľadáte partnera na celý marketing?","Napíšte nám, akú firmu zastupujete a čo potrebujete. Do 24 hodín sa ozveme a dohodneme si stretnutie s vaším tímom.",
                         anchor="stretnutie",submit="Dohodnúť stretnutie"),
     ]
