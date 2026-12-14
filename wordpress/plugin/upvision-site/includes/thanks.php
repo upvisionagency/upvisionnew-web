@@ -164,7 +164,6 @@ function upv_thanks_html(string $lang, string $subject, string $greet, string $m
         // welcome from Jan
         . '<tr><td class="upx" style="' . $pad . 'padding-top:44px;">'
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
-        . ($photo ? '<td width="64" style="vertical-align:top;padding-right:18px;"><img src="' . esc_url($photo) . '" width="64" height="64" alt="Ján Májek" style="display:block;border:0;width:64px;height:64px;"></td>' : '')
         . '<td style="vertical-align:top;border-left:3px solid #EC1B35;padding-left:18px;"><p style="margin:0;' . $F . 'font-size:17px;line-height:1.6;color:#161616;font-weight:500;">' . $e($X['welcome']) . '</p></td>'
         . '</tr></table></td></tr>'
         // summary
