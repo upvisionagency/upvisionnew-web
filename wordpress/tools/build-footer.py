@@ -42,7 +42,7 @@ def col(t,items): return f'<div><p class="upvf-h">{t}</p><ul>'+"".join(f'<li><a 
 cols=(col("Služby",[(f'/sluzby/{a["slug"]}',a["name"]) for a in areas])
      +col("Riešenia",[(f'/riesenia/{s["slug"]}',s["short"]) for s in D["solutions"]])
      +col("Odvetvia",[("/kontakt?odvetvie="+e(i["name"]).replace(" ","+"),i["name"]) for i in D["industries"]])
-     +col("Agentúra",[("/o-nas","O nás"),("/pre-marketingovych-riaditelov","Pre marketingových riaditeľov"),("/o-nas#tim","Tím"),("/referencie","Referencie"),("/reklamy","Portfólio video reklám"),("/o-nas#kariera","Kariéra"),("/tipy","Tipy"),("/tipy/caste-otazky","Časté otázky"),("/kontakt","Kontakt")]))
+     +col("Agentúra",[("/o-nas","O nás"),("/pre-marketingovych-riaditelov","Pre marketingových riaditeľov"),("/spolupraca-pre-korporacie","Spolupráca pre korporácie"),("/o-nas#tim","Tím"),("/referencie","Referencie"),("/reklamy","Portfólio video reklám"),("/o-nas#kariera","Kariéra"),("/tipy","Tipy"),("/tipy/caste-otazky","Časté otázky"),("/kontakt","Kontakt")]))
 SOC=[(s["name"],s["href"]) for s in c["socials"] if s["name"] in ("Instagram","Facebook")]+[("LinkedIn","https://www.linkedin.com/in/majekjan/")]
 ICON_KEY={"LinkedIn":"Linkedin"}
 soc="".join(f'<a href="{h}" target="_blank" rel="noopener noreferrer" aria-label="{n}" title="{n}">{I[ICON_KEY.get(n,n)]}</a>' for n,h in SOC)

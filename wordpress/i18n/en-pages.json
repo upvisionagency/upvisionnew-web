@@ -308,5 +308,15 @@
   "seo_title": "Full-Service Marketing for Business Owners | UPVISION",
   "seo_desc": "UPVISION takes over your company's entire marketing: strategy, channels, processes, production and ads. Free audit, reply within 24 hours.",
   "focuskw": "full-service marketing"
+ },
+ {
+  "sk": "/spolupraca-pre-korporacie",
+  "file": "page-spolupraca-pre-korporacie.json",
+  "en": "/for-corporations/",
+  "slug": "for-corporations",
+  "title": "Partnership for corporations",
+  "seo_title": "Full-Service Marketing for Corporations | UPVISION",
+  "seo_desc": "Full-service marketing for corporations and subsidiaries of international groups: strategy, budget, creative, video, ads, reporting, AI and IT.",
+  "focuskw": "marketing for corporations"
  }
 ]
