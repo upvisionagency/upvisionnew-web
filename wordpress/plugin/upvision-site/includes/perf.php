@@ -266,6 +266,27 @@ function upv_img_tune(string $html): string {
                 return $webp($bits[0]) . (isset($bits[1]) ? ' ' . $bits[1] : '');
             }, explode(',', $a[1]))) . '"';
         }, $tag);
+        // Translated layouts carry bare URLs (no attachment id), so WordPress adds no srcset: add it here.
+        if (stripos($tag, ' srcset=') === false && preg_match('#\bsrc="([^"]+)"#', $tag, $s) && strpos($s[1], '/wp-content/uploads/') !== false) {
+            $url = preg_replace('#\.(png|jpe?g)\.webp$#i', '.$1', $s[1]);
+            $id = upv_attachment_id($url);
+            $meta = $id ? wp_get_attachment_metadata($id) : null;
+            if ($id && !empty($meta['width'])) {
+                $set = wp_calculate_image_srcset([(int) $meta['width'], (int) $meta['height']], $url, $meta, $id);
+                if ($set) {
+                    $w = (int) $meta['width'];
+                    $sz = $w >= 1600 ? '(max-width: 1023px) 100vw, 50vw' : '(max-width: ' . $w . 'px) 100vw, ' . $w . 'px';
+                    if (preg_match('#\bwidth="(\d+)"#', $tag, $wa) && (int) $wa[1] < $w) $sz = '(max-width: ' . (int) $wa[1] . 'px) 100vw, ' . (int) $wa[1] . 'px';
+                    $tag = preg_replace('#<img\b#i', '<img srcset="' . esc_attr($set) . '" sizes="' . $sz . '"', $tag, 1);
+                    $tag = preg_replace_callback('#\bsrcset="([^"]+)"#', function ($a) use ($webp) {
+                        return 'srcset="' . implode(', ', array_map(function ($part) use ($webp) {
+                            $bits = preg_split('/\s+/', trim($part), 2);
+                            return $webp($bits[0]) . (isset($bits[1]) ? ' ' . $bits[1] : '');
+                        }, explode(',', $a[1]))) . '"';
+                    }, $tag, 1);
+                }
+            }
+        }
         foreach (['21a8b6e8364658e249407cd83bd0d521' => '128px', 'google-partner-dark' => '200px'] as $needle => $sz) {
             if (strpos($tag, $needle) !== false) $tag = preg_replace('#\bsizes="[^"]*"#', 'sizes="' . $sz . '"', $tag);
         }
@@ -299,6 +320,15 @@ add_action('rest_api_init', function () {
         return ['ids' => count($ids), 'made' => $made, 'skipped' => $skip, 'saved_kb' => (int) round($saved / 1024), 'errors' => array_slice($err, 0, 10), 'next' => count($ids) < $lim ? null : $off + $lim];
     }]);
 });
+function upv_attachment_id(string $url): int {
+    static $map = [];
+    if (!isset($map[$url])) {
+        $id = (int) attachment_url_to_postid($url);
+        if (!$id && preg_match('#^(.+)-\d+x\d+(\.\w+)$#', $url, $m)) $id = (int) attachment_url_to_postid($m[1] . $m[2]);
+        $map[$url] = $id;
+    }
+    return $map[$url];
+}
 function upv_url_to_path(string $url): string {
     $u = strtok(html_entity_decode($url), '?');
     $base = content_url();
