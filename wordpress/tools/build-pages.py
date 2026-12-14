@@ -178,7 +178,6 @@ def training():
         section([sheader("Cena a termín","Kedy a za koľko"),con([price,prep],d="row",d_t="column",g=24)],"surface",title="Cena a termín",cls="upv-page"),
         section([sheader("Časté otázky","Otázky"),T(faq_list(faqs),extra={"_title":"Otázky (accordion)"}),faq_schema(faqs)],"light",title="Časté otázky",cls="upv-page"),
         form,
-        sticky,
     ]
 
 DATA=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..")
