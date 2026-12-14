@@ -444,3 +444,17 @@ add_action('rest_api_init', function () {
         return $out;
     }]);
 });
+
+/* Admin-only: list or switch off must-use plugins left over from an older site on the same hosting (renamed to .off, reversible). */
+add_action('rest_api_init', function () {
+    register_rest_route('upv/v1', '/mu-plugins', ['methods' => ['GET', 'POST'], 'permission_callback' => fn() => current_user_can('manage_options'), 'callback' => function (WP_REST_Request $r) {
+        $dir = WPMU_PLUGIN_DIR; $done = [];
+        if ($r->get_method() === 'POST') {
+            foreach ((array) $r->get_param('off') as $f) {
+                $f = basename((string) $f);
+                if (substr($f, -4) === '.php' && is_file("$dir/$f")) $done[$f] = @rename("$dir/$f", "$dir/$f.off");
+            }
+        }
+        return ['dir' => $dir, 'files' => array_values(array_map('basename', (array) glob($dir . '/*'))), 'switched_off' => $done];
+    }]);
+});
