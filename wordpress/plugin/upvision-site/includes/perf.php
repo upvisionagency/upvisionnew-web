@@ -240,6 +240,9 @@ function upv_optimize_html(string $html): string {
     $html = upv_delay_js($html);
     // Videos with a cover image download nothing until someone presses play.
     $html = preg_replace('#(<video class="elementor-video"[^>]*?)preload="metadata"#', '$1preload="none"', $html);
+    // Older saved layouts have the spam-trap field without a name for screen readers (accessibility audit).
+    $hp = esc_attr(function_exists('upv_t') ? upv_t('Toto pole nevypĺňajte') : 'Toto pole nevypĺňajte');
+    $html = preg_replace('#<input(?![^>]*aria-label)([^>]*name="fax"[^>]*?)(/?)>#', '<input aria-label="' . $hp . '"$1$2>', $html);
     return $html;
 }
 function upv_url_to_path(string $url): string {
