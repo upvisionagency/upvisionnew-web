@@ -5,8 +5,9 @@
  */
 if (!defined('ABSPATH')) exit;
 
-/** Default address for enquiries and the site's sender (Jan 14 Dec 2026). */
-const UPV_FORM_MAILBOX = 'hello@upvision.sk';
+/** Jan 14 Dec 2026: hello@upvision.sk only sends; enquiries and replies go to jan.majek@upvision.sk. */
+const UPV_FORM_SENDER = 'hello@upvision.sk';
+const UPV_FORM_TO = 'jan.majek@upvision.sk';
 
 function upv_thanks_texts(): array {
     $sk = [
@@ -86,18 +87,16 @@ function upv_send_thanks(string $type, string $lang, string $email, string $name
     return wp_mail($email, $subject, $body, ['Reply-To: UPVISION <' . $box . '>']);
 }
 
-/** Copy of every enquiry (Jan 14 Dec 2026: jan.majek@upvision.sk). */
+/** Optional copies of every enquiry (Nastavenia > UPVISION), comma separated. */
 function upv_form_cc(): array {
     $v = trim((string) get_option('upv_form_cc', ''));
-    if ($v === '-') return [];
-    if ($v === '') $v = 'jan.majek@upvision.sk';
     return array_values(array_filter(array_map('sanitize_email', explode(',', $v))));
 }
 
 function upv_form_mailbox(): string {
-    return sanitize_email((string) get_option('upv_form_to', '')) ?: UPV_FORM_MAILBOX;
+    return sanitize_email((string) get_option('upv_form_to', '')) ?: UPV_FORM_TO;
 }
 
 /* Site sender: hello@upvision.sk as "UPVISION" unless an SMTP plugin forces its own. */
-add_filter('wp_mail_from', fn($from) => (str_starts_with((string) $from, 'wordpress@') || $from === '') ? UPV_FORM_MAILBOX : $from, 5);
+add_filter('wp_mail_from', fn($from) => (str_starts_with((string) $from, 'wordpress@') || $from === '') ? UPV_FORM_SENDER : $from, 5);
 add_filter('wp_mail_from_name', fn($n) => ($n === 'WordPress' || $n === '') ? 'UPVISION' : $n, 5);
