@@ -100,7 +100,8 @@ add_action('rest_api_init', function () {
         update_post_meta($id, '_upv_form_type', $type);
         update_post_meta($id, '_upv_email', $email);
 
-        $sent = wp_mail(upv_form_mailbox(), '[UPVISION web] ' . $types[$type] . ': ' . $who, $body, array_merge(['Reply-To: ' . $email], array_map(fn($c) => 'Cc: ' . $c, upv_form_cc())));
+        $lang_tag = ['sk' => 'SK', 'en' => 'EN', 'cs' => 'CZ', 'uk' => 'UA', 'de' => 'DE'][$fl] ?? 'SK';
+        $sent = wp_mail(upv_form_mailbox(), '[UPVISION web ' . $lang_tag . '] ' . $types[$type] . ': ' . $who, $body, array_merge(['Reply-To: ' . $email], array_map(fn($c) => 'Cc: ' . $c, upv_form_cc())));
         update_post_meta($id, '_upv_mailed', $sent ? '1' : '0');
         $thanked = upv_send_thanks($type, $s('lang', 5) ?: upv_lang(), $email, $s('name'), $rows);
         update_post_meta($id, '_upv_thanked', $thanked ? '1' : '0');
