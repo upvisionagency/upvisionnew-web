@@ -162,7 +162,7 @@ def training():
                    T('<img src="'+U+'skolenie-postup.webp" width="1040" height="349" loading="lazy" alt="Postup: nápad, štruktúra a dizajn, živý web. Žiadny kód." style="display:block;width:100%;max-width:1040px;height:auto">'),
                    con([B("Chcem vlastný web","#prihlaska",lg=True)],d="row",extra={"margin":mt(40)})],
                   "dark",title="Ukážka webu",cls="upv-page")
-    sticky=T(STICKY,extra={"_title":"Lišta s prihláškou (sticky)"})
+    sticky=con([T(STICKY,extra={"_title":"Lišta s prihláškou (sticky)"})],pad=box(0),pad_m=box(0),extra={"_title":"Lišta s prihláškou"}); sticky["isInner"]=False
     return [
         page_hero([("Školenie: tvorba webu",None)],["Prídete bez webu,"],"odídete s vlastným.",
                   "Profi web si postavíte sami, krok za krokom. Bez programovania a bez IT vzdelania. Od štruktúry a dizajnu až po SEO a ochranu proti spamu, s pomocou AI.",
