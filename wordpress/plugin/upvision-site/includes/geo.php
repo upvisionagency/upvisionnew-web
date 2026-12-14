@@ -256,3 +256,32 @@ add_filter('wpseo_schema_graph', function ($graph) {
     }
     return array_map(fn($n) => is_array($n) ? array_filter($n, fn($v) => $v !== null) : $n, $graph);
 }, 20);
+
+/* Case studies: a CreativeWork made by UPVISION for the named client, so AI assistants can cite "UPVISION did X for Y". */
+add_filter('wpseo_schema_graph', function ($graph) {
+    if (!is_singular('upv_referencia')) return $graph;
+    $id = get_the_ID();
+    $url = get_permalink($id);
+    $client = trim((string) get_post_meta($id, 'upv_client', true));
+    $desc = trim((string) get_post_meta($id, '_yoast_wpseo_metadesc', true));
+    $stat = trim((string) get_post_meta($id, 'upv_stat', true));
+    $statL = trim((string) get_post_meta($id, 'upv_stat_label', true));
+    $graph[] = array_filter([
+        '@type' => 'CreativeWork',
+        '@id' => $url . '#case-study',
+        'name' => wp_strip_all_tags(get_the_title($id)),
+        'headline' => wp_strip_all_tags(get_the_title($id)),
+        'description' => $desc ?: null,
+        'url' => $url,
+        'genre' => upv_t('Prípadová štúdia'),
+        'about' => trim((string) get_post_meta($id, 'upv_service', true)) ?: null,
+        'abstract' => ($stat && $statL) ? $stat . ' ' . $statL : null,
+        'sourceOrganization' => $client ? ['@type' => 'Organization', 'name' => $client] : null,
+        'creator' => ['@id' => trailingslashit(home_url()) . '#organization'],
+        'datePublished' => get_the_date('c', $id),
+        'dateModified' => get_the_modified_date('c', $id),
+        'inLanguage' => upv_hreflang(upv_lang()),
+        'mainEntityOfPage' => ['@id' => $url],
+    ], fn($v) => $v !== null && $v !== '');
+    return $graph;
+}, 21);

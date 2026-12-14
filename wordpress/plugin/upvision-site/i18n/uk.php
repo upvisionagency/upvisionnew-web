@@ -114,6 +114,7 @@ return [
         'Toto pole je povinné.' => 'Це поле обов\'язкове.',
         'Zakladateľ a konateľ' => 'Засновник і директор',
         'Ján Májek založil UPVISION v roku 2015 a osobne vedie stratégiu online marketingu pre klientov.' => 'Ян Маєк заснував UPVISION у 2015 році й особисто веде стратегію онлайн-маркетингу для клієнтів.',
+        'Prípadová štúdia' => 'Кейс',
     ],
     'js' => [
         'Analytika, poskytuje Google' => 'Аналітика, надає Google',
