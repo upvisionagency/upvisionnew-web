@@ -29,5 +29,9 @@ function upv_bind_html(string $html): string {
 add_action('template_redirect', function () {
     if (is_admin() || is_feed() || (defined('REST_REQUEST') && REST_REQUEST) || isset($_GET['upv_raw'])) return;
     if (function_exists('upv_is_editor') && upv_is_editor()) return;
-    ob_start(fn($html) => (is_string($html) && stripos($html, '<html') !== false) ? upv_bind_html($html) : $html);
+    ob_start(function ($html) {
+        if (!is_string($html) || stripos($html, '<html') === false) return $html;
+        $out = upv_bind_html($html);
+        return $out . '<!-- upv-typo ' . strlen($html) . ' ' . (int) ($out !== $html) . ' ' . preg_last_error() . ' -->';
+    });
 }, 1);
