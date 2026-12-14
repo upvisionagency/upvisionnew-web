@@ -259,9 +259,9 @@ add_filter('the_content', function ($html) {
 /* Small 301 list kept in the database (old or duplicate addresses -> the right page). Set with POST /upv/v1/redirects {"map":{"/old/":"/new/"}}. */
 add_action('template_redirect', function () {
     $map = (array) get_option('upv_redirects', []);
-    if (!$map) return;
     $path = '/' . trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/') . '/';
     if (isset($map[$path])) { wp_safe_redirect(home_url($map[$path]), 301, 'UPVISION'); exit; }
+    if (strpos($path, '/kategoria/') === 0 && is_404()) { wp_safe_redirect(home_url('/tipy/'), 301, 'UPVISION'); exit; } // old blog category pages
 }, 1);
 add_action('rest_api_init', function () {
     register_rest_route('upv/v1', '/redirects', ['methods' => 'POST', 'permission_callback' => fn() => current_user_can('manage_options'), 'callback' => function (WP_REST_Request $r) {
