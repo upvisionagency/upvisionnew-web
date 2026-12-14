@@ -35,9 +35,9 @@ function upv_tr_local_media(string $s): string {
     $plain = str_replace('\\/', '/', $s);
     preg_match_all('#https://upvisionnew\.lovable\.app/__l5e/[^"\'\s)\\\\<>]+#', $plain, $m);
     foreach (array_unique($m[0]) as $u) {
-        $ids = get_posts(['post_type' => 'attachment', 'post_status' => 'any', 'fields' => 'ids', 'numberposts' => 1, 'meta_key' => '_upv_source', 'meta_value' => $u]);
-        if (!$ids) continue;
-        $new = wp_get_attachment_url($ids[0]);
+        $id = function_exists('upv_media_by_source') ? upv_media_by_source($u) : 0;
+        if (!$id) continue;
+        $new = wp_get_attachment_url($id);
         $s = str_replace([$u, str_replace('/', '\\/', $u)], [$new, str_replace('/', '\\/', $new)], $s);
     }
     return $s;

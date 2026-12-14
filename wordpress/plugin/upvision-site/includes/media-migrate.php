@@ -19,6 +19,14 @@ function upv_lovable_urls(): array {
     }
     return array_keys($urls);
 }
+/* An attachment already made from this source URL (by the migration or by the content import). */
+function upv_media_by_source(string $url): int {
+    foreach (['_upv_source', 'upv_source_url'] as $k) {
+        $ids = get_posts(['post_type' => 'attachment', 'post_status' => 'any', 'fields' => 'ids', 'numberposts' => 1, 'meta_key' => $k, 'meta_value' => $url]);
+        if ($ids) return (int) $ids[0];
+    }
+    return 0;
+}
 function upv_replace_everywhere(string $from, string $to): int {
     global $wpdb;
     $n = 0;
@@ -50,8 +58,8 @@ add_action('rest_api_init', function () {
         require_once ABSPATH . 'wp-admin/includes/image.php';
         @set_time_limit(300);
         $name = basename((string) parse_url($url, PHP_URL_PATH));
-        $existing = get_posts(['post_type' => 'attachment', 'meta_key' => '_upv_source', 'meta_value' => $url, 'numberposts' => 1, 'fields' => 'ids']);
-        if ($existing) { $id = $existing[0]; }
+        $existing = upv_media_by_source($url);
+        if ($existing) { $id = $existing; }
         else {
             $tmp = download_url($url, 280);
             if (is_wp_error($tmp)) return $tmp;
