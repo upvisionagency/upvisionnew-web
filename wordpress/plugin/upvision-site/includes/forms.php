@@ -56,6 +56,9 @@ add_action('rest_api_init', function () {
         $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
         $key = 'upv_form_' . md5($ip);
         $n = (int) get_transient($key);
+        // Logged-in editors testing forms are never rate limited (REST calls here carry no nonce, so read the login cookie).
+        $uid = defined('LOGGED_IN_COOKIE') && !empty($_COOKIE[LOGGED_IN_COOKIE]) ? (int) wp_validate_auth_cookie($_COOKIE[LOGGED_IN_COOKIE], 'logged_in') : 0;
+        if ($uid && user_can($uid, 'edit_posts')) $n = 0;
         if ($n >= 5) return new WP_Error('upv_rate', upv_t('Priveľa pokusov. Skúste to prosím o chvíľu.'), ['status' => 429]);
 
         $email = sanitize_email((string) ($p['email'] ?? ''));
