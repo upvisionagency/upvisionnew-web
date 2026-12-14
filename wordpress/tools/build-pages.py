@@ -40,6 +40,50 @@ def marketing_directors():
                         anchor="hovor",submit="Dohodnúť hovor so špecialistom"),
     ]
 
+@page("spolupraca-pre-korporacie","Spolupráca pre korporácie")
+def corporations():
+    aud=["Slovenské a české pobočky medzinárodných skupín, ktoré reportujú centrále.",
+         "Veľké firmy bez vlastného marketingového oddelenia alebo s malým tímom.",
+         "Firmy, ktoré chcú namiesto piatich dodávateľov jeden tím a jednu zodpovednosť.",
+         "Vedenie, ktoré potrebuje vedieť, kam ide rozpočet a čo prináša."]
+    take=[("Stratégia a plánovanie","Ciele, cieľové skupiny, posolstvo a ročný plán kampaní naviazaný na obchodné ciele.",None),
+          ("Rozpočet marketingu","Rozdelíme rozpočet medzi kanály a priebežne ho presúvame tam, kde prináša výsledky.",None),
+          ("Marketingový mix a kanály","Google Ads, Meta Ads, SEO, sociálne siete, video aj offline. Vyberieme kanály, ktoré sa vám oplatia.","ppc-reklama"),
+          ("Kreatíva a texty","Kampaňové koncepty, claimy, texty na web, do reklám aj na sociálne siete.","copywriting"),
+          ("Grafika","Vizuály kampaní, bannery, prezentácie a tlačoviny podľa brand manuálu skupiny.","graficky-dizajn"),
+          ("Video produkcia","Scenár, natáčanie, strih a Reels vlastným tímom, bez ďalších dodávateľov.","foto-a-video"),
+          ("Nastavenie a správa reklám","Kampane vo vyhľadávaní, na sociálnych sieťach aj vo videu, s denným dohľadom nad rozpočtom.","ppc-reklama"),
+          ("Vyhodnocovanie a reporting","Meranie v GA4, dashboardy a mesačné reporty s tržbami, dopytmi a nákladmi.","reporting"),
+          ("AI automatizácia procesov","Automatizujeme opakovanú prácu v marketingu aj v obchode a nasadzujeme AI asistentov.","ai-riesenia"),
+          ("IT podpora","Weby, e-shopy, integrácie na CRM a interné systémy a ich bezpečná správa.","weby-a-eshopy"),
+          ("Komunikácia s centrálou v angličtine","Reporty, prezentácie aj pravidelné hovory s centrálou vedieme v angličtine.",None)]
+    tk=""
+    for i,(t,d,a) in enumerate(take):
+        body=f'<span class="upv-tk-top"><span class="upv-tk-n" aria-hidden="true">{i+1:02d}</span>{icon("ArrowUpRight") if a else ""}</span><h3>{t}</h3><p>{d}</p>'
+        tk+=f'<li><a class="upv-tk" href="{svc_href(a)}">{body}</a></li>' if a else f'<li><div class="upv-tk">{body}</div></li>'
+    steps=[("Audit a stretnutie","Prejdeme súčasný marketing, rozpočty, dáta a požiadavky centrály."),
+           ("Plán a rozpočet","Navrhneme stratégiu, marketingový mix a rozdelenie rozpočtu na rok aj po mesiacoch."),
+           ("Nasadenie","Pripravíme kreatívu, spustíme kampane a nastavíme meranie a reporting."),
+           ("Vyhodnotenie každý mesiac","Report, odporúčania a úpravy plánu. Pre centrálu v angličtine.")]
+    hq=["Jeden senior kontakt pre vás aj pre centrálu.",
+        "Reporty a prezentácie v angličtine, vo formáte, ktorý centrála používa.",
+        "Pracujeme podľa brand manuálov a schvaľovacích procesov skupiny.",
+        "Reklamné účty, dáta a podklady patria vám od prvého dňa.",
+        "Marketing aj IT robí jeden tím, takže reklama, web a dáta fungujú ako jeden systém."]
+    return [
+        page_hero([("Spolupráca pre korporácie",None)],["Celý marketing pod jednou strechou."],"Od stratégie po report pre centrálu.",
+                  "Pre veľké firmy a pobočky medzinárodných skupín prevezmeme kompletný marketing: stratégiu, rozpočet, kreatívu, video, reklamy, vyhodnocovanie, AI automatizáciu aj IT podporu. S centrálou komunikujeme v angličtine.",
+                  actions=[B("Dohodnúť stretnutie","#stretnutie",lg=True),T("<p>Ozveme sa do 24 hodín.</p>",color=MFG_D,size=14,extra={"_element_width":"initial","_element_custom_width":px(100,"%")})]),
+        logo_marquee(),
+        section([sheader("Pre koho je táto spolupráca","Pre koho to je"),T('<ul class="upv-aud">'+"".join(f"<li>{x}</li>" for x in aud)+'</ul>',extra={"_title":"Pre koho"})],"white",title="Pre koho to je",cls="upv-page"),
+        section([sheader("Čo všetko prevezmeme","Kompletný marketingový balík"),T(f'<ul class="upv-tks">{tk}</ul>',extra={"_title":"Čo prevezmeme"})],"surface",title="Čo prevezmeme",cls="upv-page"),
+        section([sheader("Ako začneme",tone="dark"),process_steps(steps,tone="dark")],"dark",title="Ako začneme",cls="upv-page"),
+        section([sheader("Ako spolupracujeme s vami aj s centrálou"),checklist(hq,tone="light",size=18)],"white",title="Spolupráca s centrálou",cls="upv-page"),
+        refs_section(cta="Všetky referencie"),
+        contact_section("Hľadáte partnera na celý marketing?","Napíšte nám, akú firmu zastupujete a čo potrebujete. Do 24 hodín sa ozveme a dohodneme si stretnutie s vaším tímom.",
+                        anchor="stretnutie",submit="Dohodnúť stretnutie"),
+    ]
+
 DATA=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..")
 @page("informacna-povinnost-gdpr","Zásady ochrany osobných údajov")
 def gdpr():
