@@ -2,14 +2,14 @@
 /**
  * Plugin Name: UPVISION web
  * Description: Obsahové sekcie (Články, Referencie, Videá, Kariéra), šablóny článkov a referencií, štýly a skripty webu, import obsahu z pôvodného webu.
- * Version: 0.9.8
+ * Version: 0.9.9
  * Author: upvision.s.r.o.
  * Text Domain: upvision
  * Requires PHP: 8.0
  */
 if (!defined('ABSPATH')) exit;
 
-define('UPV_VER', '0.9.8');
+define('UPV_VER', '0.9.9');
 define('UPV_DIR', plugin_dir_path(__FILE__));
 define('UPV_URL', plugin_dir_url(__FILE__));
 
@@ -44,7 +44,7 @@ add_action('wp_enqueue_scripts', function () {
     $deps = array_values(array_filter(['elementor-frontend', 'hello-elementor', 'hello-elementor-theme-style'], fn($h) => wp_style_is($h, 'registered')));
     wp_enqueue_style('upv', UPV_URL . 'assets/upv.css', $deps, (string) filemtime(UPV_DIR . 'assets/upv.css'));
     wp_enqueue_style('upv-templates', UPV_URL . 'assets/templates.css', ['upv'], (string) filemtime(UPV_DIR . 'assets/templates.css'));
-    wp_enqueue_script('upv', UPV_URL . 'assets/upv.js', [], (string) filemtime(UPV_DIR . 'assets/upv.js'), ['in_footer' => true, 'strategy' => 'defer']);
+    wp_enqueue_script('upv', UPV_URL . upv_asset_js('upv'), [], (string) filemtime(UPV_DIR . upv_asset_js('upv')), ['in_footer' => true, 'strategy' => 'defer']);
 }, 999);
 
 /* Templates for articles and references; header and footer still come from the site templates. */
@@ -82,3 +82,15 @@ add_filter('xmlrpc_enabled', '__return_false');
 add_action('init', function () {
     if (get_option('upv_rewrite_ver') !== UPV_VER) { flush_rewrite_rules(); update_option('upv_rewrite_ver', UPV_VER); }
 }, 99);
+
+/* Minified copy (assets/<name>.min.js, built with terser) when it is at least as new as the source; otherwise the source. */
+function upv_asset_js(string $name): string {
+    $src = UPV_DIR . "assets/$name.js"; $min = UPV_DIR . "assets/$name.min.js";
+    return (is_file($min) && filemtime($min) >= filemtime($src)) ? "assets/$name.min.js" : "assets/$name.js";
+}
+/* WPML's language cookie script is not needed on the front end (languages live in the URL). */
+add_action('wp_enqueue_scripts', function () {
+    if (is_admin()) return;
+    global $wp_scripts;
+    foreach ((array) ($wp_scripts->registered ?? []) as $h => $d) if (!empty($d->src) && strpos((string) $d->src, 'language-cookie.js') !== false) { wp_dequeue_script($h); }
+}, 100);

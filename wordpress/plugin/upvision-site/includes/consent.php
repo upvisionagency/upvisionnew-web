@@ -27,7 +27,7 @@ function upv_gtm_id(): string {
 }
 add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style('upv-cookie', UPV_URL . 'assets/cookie.css', [], (string) filemtime(UPV_DIR . 'assets/cookie.css'));
-    wp_enqueue_script('upv-cookie', UPV_URL . 'assets/cookie.js', [], (string) filemtime(UPV_DIR . 'assets/cookie.js'), ['in_footer' => true, 'strategy' => 'defer']);
+    wp_enqueue_script('upv-cookie', UPV_URL . upv_asset_js('cookie'), [], (string) filemtime(UPV_DIR . upv_asset_js('cookie')), ['in_footer' => true, 'strategy' => 'defer']);
 }, 999);
 
 /* Nastavenia > UPVISION: IDs the owner fills in without touching code. */
