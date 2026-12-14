@@ -2,14 +2,14 @@
 /**
  * Plugin Name: UPVISION web
  * Description: Obsahové sekcie (Články, Referencie, Videá, Kariéra), šablóny článkov a referencií, štýly a skripty webu, import obsahu z pôvodného webu.
- * Version: 1.0.3
+ * Version: 1.0.4
  * Author: upvision.s.r.o.
  * Text Domain: upvision
  * Requires PHP: 8.0
  */
 if (!defined('ABSPATH')) exit;
 
-define('UPV_VER', '1.0.3');
+define('UPV_VER', '1.0.4');
 define('UPV_DIR', plugin_dir_path(__FILE__));
 define('UPV_URL', plugin_dir_url(__FILE__));
 
@@ -95,3 +95,7 @@ add_action('wp_enqueue_scripts', function () {
     global $wp_scripts;
     foreach ((array) ($wp_scripts->registered ?? []) as $h => $d) if (!empty($d->src) && (strpos((string) $d->src, 'language-cookie.js') !== false || strpos((string) $d->src, 'hello-frontend.js') !== false)) { wp_dequeue_script($h); }
 }, 100);
+/* Same script, removed at print time too (the theme can enqueue it after our dequeue runs). */
+add_filter('script_loader_tag', function ($tag, $handle, $src) {
+    return (!is_admin() && strpos((string) $src, 'hello-frontend') !== false) ? '' : $tag;
+}, 10, 3);
