@@ -7,7 +7,7 @@ add_action('wp_head', function () {
     ?>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
-(function(){var s={analytics:['analytics_storage'],advertising:['ad_storage','ad_user_data','ad_personalization']};for(var p in s){var c=null;try{var v=JSON.parse(localStorage.getItem('cookie_consent_'+p)||'null');if(v&&(v.choice==='denied'||(v.choice==='granted'&&Date.now()-v.at<365*864e5)))c=v.choice;}catch(e){}if(navigator.globalPrivacyControl===true)c='denied';if(!c)continue;var u={};s[p].forEach(function(k){u[k]=c;});gtag('consent','update',u);}})();</script>
+(function(){var any=0,s={analytics:['analytics_storage'],advertising:['ad_storage','ad_user_data','ad_personalization']};for(var p in s){var c=null;try{var v=JSON.parse(localStorage.getItem('cookie_consent_'+p)||'null');if(v&&(v.choice==='denied'||(v.choice==='granted'&&Date.now()-v.at<365*864e5)))c=v.choice;}catch(e){}if(navigator.globalPrivacyControl===true)c='denied';if(!c)continue;var u={};s[p].forEach(function(k){u[k]=c;});gtag('consent','update',u);any=1;}if(any)dataLayer.push({event:'cookie_consent_update'});})();</script>
 <?php
     $gtm = upv_gtm_id();
     if ($gtm) : ?>
