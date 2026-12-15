@@ -234,8 +234,18 @@ add_action('rest_api_init', function () {
 
 /* Visitors' HTML: one combined stylesheet instead of ~20, and theme/Elementor/jQuery scripts start on the first interaction
    (scroll, touch, mouse, key). Our own small scripts (upv.js, cookie.js) still run right away. */
+/* The site runs on https. When the server hands PHP a request without the HTTPS flag, WordPress prints its own addresses
+   with http:// and phones then block every stylesheet (mixed content). Always send our own addresses as https. */
+function upv_force_https(string $html): string {
+    $home = (string) get_option('home');
+    if (stripos($home, 'https://') !== 0) return $html;
+    $host = (string) parse_url($home, PHP_URL_HOST);
+    if ($host === '') return $html;
+    return str_replace(['http://' . $host . '/', 'http:\\/\\/' . $host . '\\/'], ['https://' . $host . '/', 'https:\\/\\/' . $host . '\\/'], $html);
+}
 function upv_optimize_html(string $html): string {
     if (strlen($html) < 2000 || stripos($html, '</head>') === false) return $html;
+    $html = upv_force_https($html);
     $html = upv_combine_css($html);
     $html = upv_delay_js($html);
     $html = upv_img_tune($html);
