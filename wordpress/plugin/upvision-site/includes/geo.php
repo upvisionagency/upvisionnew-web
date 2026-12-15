@@ -285,3 +285,46 @@ add_filter('wpseo_schema_graph', function ($graph) {
     ], fn($v) => $v !== null && $v !== '');
     return $graph;
 }, 21);
+
+/* Breadcrumb schema: localized "Domov" instead of Yoast's "Home", and articles sit under the Tipy listing
+   (Home > Tipy > article), matching the visible breadcrumb. */
+add_filter('wpseo_breadcrumb_links', function ($links) {
+    if (!is_array($links) || !$links) return $links;
+    $links[0]['text'] = upv_t('Domov');
+    if (is_singular('post') && count($links) >= 2) {
+        $last = array_pop($links);
+        $links = [$links[0], ['url' => trailingslashit(upv_url('/tipy')), 'text' => upv_t('Tipy')], $last];
+    }
+    return $links;
+}, 20);
+
+/* The agency is also a ProfessionalService (a LocalBusiness subtype) with a map link, so local and AI search
+   treat it as a company with a physical office, not only as a publisher. */
+add_filter('wpseo_schema_organization', function ($data) {
+    $data['@type'] = ['Organization', 'ProfessionalService'];
+    $data['hasMap'] = 'https://maps.google.com/?q=Hurbanova+40,+905+01+Senica';
+    return $data;
+}, 30);
+
+/* WebSite node: Yoast leaves the description empty when the WordPress tagline is empty. */
+add_filter('wpseo_schema_website', function ($data) {
+    if (empty($data['description'])) $data['description'] = upv_t(UPV_ORG_DESC);
+    return $data;
+});
+
+/* Article author: connect the person to the agency (name alone gives AI nothing to attribute expertise to). */
+add_filter('wpseo_schema_person', function ($data) {
+    if (!is_singular('post')) return $data;
+    $data['worksFor'] = ['@id' => trailingslashit(home_url()) . '#organization'];
+    return $data;
+}, 20);
+
+/* robots.txt: say explicitly that AI crawlers are welcome and where the AI-readable summary lives. */
+add_filter('robots_txt', function ($out, $public) {
+    if (!$public) return $out;
+    $bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'meta-externalagent', 'MistralAI-User', 'Bingbot'];
+    $out = rtrim($out) . "\n\n# AI crawlers and assistants are welcome\n";
+    foreach ($bots as $b) $out .= "User-agent: $b\n";
+    $out .= "Allow: /\n\n# Summary for AI assistants: " . home_url('/llms.txt') . "\n";
+    return $out;
+}, 99999, 2);
