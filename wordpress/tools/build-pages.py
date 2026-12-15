@@ -14,7 +14,7 @@ def marketing_directors():
     pains=["Mám plán kampaní, ale nemám kto ho spraviť.","Vedenie chce čísla, ja mám impresie a kliky.",
            "Produkcia videa trvá týždne a cez tri dodávateľov.","Agentúra má na nás junior account manažéra."]
     rows=[("Výkon v PPC","Správa Google Ads a Meta Ads podľa vašich KPI","+440 % nákupov pre X-BIONIC","ppc-reklamy-pre-x-bionic"),
-          ("Rýchlu produkciu","Foto, video a Reels vlastným tímom","Celkový dosah 12 videí: 1 136 834",None),
+          ("Rýchlu produkciu","Foto, video a Reels vlastným tímom","Celkový dosah 9 videí: 826 425",None),
           ("Spoľahlivý web a integrácie","Weby a API prepojenia na CRM a HR systémy","Kariérny web s API na Datacruit pre DTSE","webova-platforma-s-integraciou-hr-systemu-pre-dtse"),
           ("Čísla pre vedenie","Meranie v GA4 a dashboard v Looker Studio s ROAS, PNO a tržbami","Dashboard pre X-BIONIC","ppc-reklamy-pre-x-bionic"),
           ("Obsah a sociálne siete","Obsahový plán, správa a reklama","6,5 mil.+ impresií ročne pre Syngentu","sprava-socials-pre-svetoveho-producenta-pripravkov-na-ochranu-rastlin")]
@@ -462,7 +462,7 @@ def google_ads():
                con([checklist(checks,tone="light",size=18)],bg=WHITE,pad=box(40),pad_m=box(24),w=None,extra={"_flex_size":"grow","width":px(52.4,"%"),"width_tablet":px(100,"%"),"width_mobile":px(100,"%")})],
               d="row",d_t="column",g=64,g_t=40,g_m=40,align="center",extra={"flex_align_items_tablet":"stretch"})
     practice=T('<div class="upv-gpr"><div><p class="upv-gpr-eb">Z praxe</p><p class="upv-gpr-v">1 166 %</p><p class="upv-gpr-l">priemerná mesačná návratnosť reklamy</p></div>'
-               '<p class="upv-gpr-t">E-shop Annemarie Börlind s prírodnou kozmetikou zvýšil ročné výnosy až o 42 % vďaka vyladeným PPC kampaniam.</p>'
+               '<p class="upv-gpr-t">E-shop Annemarie Börlind s prírodnou kozmetikou dosahuje vďaka vyladeným PPC kampaniam dlhodobo vysokú návratnosť reklamy.</p>'
                '<a href="/referencia/ppc-kampane-pre-eshop-s-prirodnou-kozmetikou/">Celá referencia →</a></div>',extra={"_title":"Z praxe"})
     return [
         page_hero([("Služby","/sluzby/"),("PPC reklama","/sluzby/ppc-reklama/"),("Google Ads",None)],["Google Ads: buďte prví,"],"keď vás zákazníci hľadajú",
@@ -518,7 +518,7 @@ def chatgpt_ads():
     ]
 
 REELS="reklama-okmont-vyska,reklama-solo-spirits,reklama-akupiercing,reklama-okmont-morava,reklama-henima"
-MORE="reklama-annemarie-borlind-makeup,reklama-ns-pro,reklama-ziza,reklama-annemarie-borlind-telove-maslo,reklama-markizy"
+MORE="reklama-ns-pro,reklama-ziza,reklama-annemarie-borlind-telove-maslo,reklama-markizy"
 @page("sluzby-video-reklamy","Video reklamy")
 def video_reklamy():
     reasons=[("Natáčame tam, kde sa deje váš biznis.","Pre Markízy sú to zábery priamo z montáže."),("Video vzniká pre reklamu, nie pre archív.","Formát, dĺžku a prvé sekundy prispôsobíme Reels a Stories."),("Meriame dosah aj dopyty.","Každé video má v reporte svoj výsledok.")]
@@ -526,7 +526,7 @@ def video_reklamy():
         page_hero([("Služby","/sluzby/"),("Video reklamy",None)],["Video reklamy,"],"ktoré si ľudia naozaj pozrú",
                   "Video reklamy a Reels robíme od začiatku do konca: nápad, scenár, natáčanie, strih a reklamná kampaň. Jeden tím, takže video vzniká rovno pre reklamu a meriame, čo prinieslo.",
                   actions=audit_actions("Chcem návrh videa pre moju firmu"),eyebrow_text="Video reklamy a Reels",
-                  children=[stats_row([("1 136 834","celkový dosah 12 videí"),("214 624","ľudí jedno video pre OKMONT"),("409 873","impresií jedného Reels pre Akupiercing")])]),
+                  children=[stats_row([("826 425","celkový dosah 9 videí"),("214 624","ľudí jedno video pre OKMONT"),("409 873","impresií jedného Reels pre Akupiercing")])]),
         section([sheader("Reels, ktoré zaujali","Reels",action=B("Všetky video reklamy","/reklamy",style="outline",tone="dark"),tone="dark"),SC(f'[upv_videos slugs="{REELS}"]',"Reels"),
                  H("Ďalšie kampane",tag="h3",size=24,m=24,weight="600",lh=1.333,color=FG_D,extra={"_margin":{"unit":"px","top":"80","right":"0","bottom":"32","left":"0","isLinked":False}}),
                  SC(f'[upv_videos slugs="{MORE}"]',"Ďalšie kampane")],"deep",title="Reels",cls="upv-page"),
@@ -541,7 +541,7 @@ def video_reklamy():
 def reklamy():
     return [
         page_hero([("Video reklamy a Reels",None)],["Video reklamy a Reels,"],"ktoré si ľudia pozrú",
-                  "Celkový dosah 12 videí, ktoré sme natočili a spustili ako reklamu: 1 136 834. Pri každom vidíte skutočný dosah a počet impresií z reklamného účtu."),
+                  "Celkový dosah 9 videí, ktoré sme natočili a spustili ako reklamu: 826 425. Pri každom vidíte skutočný dosah a počet impresií z reklamného účtu."),
         section([SC(f'[upv_videos slugs="{REELS},{MORE}" layout="grid" dense="1"]',"Video kampane")],"deep",title="Video kampane",cls="upv-page"),
         cta_band("Chcete video, ktoré predáva?","Napíšte nám, čo chcete predať. Do 24 hodín sa ozveme a navrhneme scenár, natáčanie aj kampaň.",
                  aside='<a href="/sluzby/video-reklamy/" class="upv-cta-link">Video reklamy a Reels</a>'),
