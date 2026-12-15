@@ -51,7 +51,8 @@ add_action('parse_request', function () {
     if ($full) {
         $out[] = upv_geo_t('Plný text hlavných stránok webu pre AI asistentov.'); $out[] = '';
         $ids = [];
-        foreach (['', 'o-nas', 'sluzby', 'riesenia', 'cennik', 'pre-marketingovych-riaditelov', 'spolupraca-pre-korporacie', 'skolenie-tvorba-webu', 'tipy/caste-otazky', 'kontakt'] as $slug) {
+        foreach (['', 'o-nas', 'sluzby', 'riesenia', 'cennik', 'marketingova-agentura-bratislava', 'marketingova-agentura-senica', 'pre-marketingovych-riaditelov', 'spolupraca-pre-korporacie', 'skolenie-tvorba-webu', 'tipy/caste-otazky', 'kontakt'] as $slug) {
+            if ($lang !== 'sk' && str_starts_with($slug, 'marketingova-agentura-')) continue;  // city pages exist in Slovak only
             $p = $slug === '' ? get_post(upv_tr_id((int) get_option('page_on_front'))) : upv_page($slug);
             if (!$p) continue;
             $ids[] = $p->ID;
@@ -73,7 +74,7 @@ add_action('parse_request', function () {
             $out[] = '';
         }
         $out[] = '## ' . upv_t('Agentúra'); $out[] = '';
-        foreach (['o-nas', 'referencie', 'cennik', 'kontakt', 'tipy', 'tipy/caste-otazky', 'kariera', 'pre-marketingovych-riaditelov', 'spolupraca-pre-korporacie', 'skolenie-tvorba-webu'] as $slug) { $p = upv_page($slug); if ($p) $out[] = $line($p->ID); }
+        foreach (['o-nas', 'referencie', 'cennik', 'kontakt', 'tipy', 'tipy/caste-otazky', 'kariera', 'marketingova-agentura-bratislava', 'marketingova-agentura-senica', 'pre-marketingovych-riaditelov', 'spolupraca-pre-korporacie', 'skolenie-tvorba-webu'] as $slug) { if ($lang !== 'sk' && str_starts_with($slug, 'marketingova-agentura-')) continue; $p = upv_page($slug); if ($p) $out[] = $line($p->ID); }
         $out[] = ''; $out[] = '## ' . upv_t('Referencie'); $out[] = '';
         foreach (get_posts(['post_type' => 'upv_referencia', 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC', 'fields' => 'ids', 'suppress_filters' => false]) as $id) $out[] = $line($id);
         $out[] = ''; $out[] = '## ' . upv_t('Najnovšie články'); $out[] = '';
