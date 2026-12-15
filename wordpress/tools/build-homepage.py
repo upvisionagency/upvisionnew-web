@@ -106,8 +106,8 @@ content.append(section([
 
 # ---------- TESTIMONIALS ----------
 quotes=[("PPC kampaň bola veľmi úspešná. Počet dopytov stúpol o 400 %. Kvalita dopytov je tiež veľmi dobrá.","Barbora Kalčoková","Head of Marketing, Gepard Finance"),
-        ("Dopyt nám stúpol o 50 %. Spolupráca bola rýchla a transparentná.","Matej Kratochvíl","CEO, Fashion Sound"),
-        ("Vždy splnili, čo sľúbili, a vďaka tomu sme si vybudovali úprimný pracovný vzťah.","Peter Drinka","riaditeľ, Maslen")]
+        ("UPVISION zvládol všetky úlohy bezchybne a vždy ochotne vyšiel v ústrety potrebám a požiadavkám klienta, vďaka čomu bola spolupráca bezproblémová. Rýchlo reagovali, riešili problémy a po celý čas poskytovali špičkovú podporu.","Adecco Croatia","Marketing &amp; Communications Specialist"),
+        ("Team ľudí v Upvision je zložený zo skutočných profesionálov vo svojom obore, čo dokazovali svojím proklientským prístupom počas celej realizácie nášho projektu a naviac máme promptný support aj po odovzdaní a spustení diela.","Mgr. Martina Gojdič","marketingová riaditeľka")]
 qc=[con([T(f"<p>„{q}“</p>",color=FG_D,size=18,weight="500",lh=1.625),
          con([H(n,tag="p",size=16,m=16,weight="600",lh=1.375,color=FG_D),T(f"<p>{r}</p>",color=MFG_D,size=14,extra={"_margin":mt(4)}),
               T("<p>Overená recenzia na Clutch</p>",color=MFG_D,size=12,extra={"_margin":mt(8)})],extra={"margin":mt(24)})],

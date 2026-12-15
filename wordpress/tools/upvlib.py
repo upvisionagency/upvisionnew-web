@@ -352,8 +352,8 @@ def cta_band(title,lead=None,cta="Bezplatný marketingový audit",url="/kontakt"
     e=con([inner],bg=RED,boxed=True,pad=box(80,32),pad_m=box(64,20),cls="upv-page upv-tone-red",extra={"html_tag":"section","_title":"Výzva (CTA)"})
     e["isInner"]=False; return e
 CLUTCH_Q={"leads":("PPC kampaň bola veľmi úspešná. Počet dopytov stúpol o 400 %. Kvalita dopytov je tiež veľmi dobrá.","Barbora Kalčoková","Head of Marketing, Gepard Finance"),
- "demand":("Dopyt nám stúpol o 50 %. Spolupráca bola rýchla a transparentná.","Matej Kratochvíl","CEO, Fashion Sound"),
- "promises":("Vždy splnili, čo sľúbili, a vďaka tomu sme si vybudovali úprimný pracovný vzťah.","Peter Drinka","riaditeľ, Maslen"),
+ "demand":("UPVISION zvládol všetky úlohy bezchybne a vždy ochotne vyšiel v ústrety potrebám a požiadavkám klienta, vďaka čomu bola spolupráca bezproblémová. Rýchlo reagovali, riešili problémy a po celý čas poskytovali špičkovú podporu.","Adecco Croatia","Marketing &amp; Communications Specialist"),
+ "promises":("Team ľudí v Upvision je zložený zo skutočných profesionálov vo svojom obore, čo dokazovali svojím proklientským prístupom počas celej realizácie nášho projektu a naviac máme promptný support aj po odovzdaní a spustení diela.","Mgr. Martina Gojdič","marketingová riaditeľka"),
  "design":("Zákazníkom sa dizajn veľmi páči a dostali sme veľa pozitívnych reakcií.","Lenka Macova","majiteľka, Pralinkovo s.r.o."),
  "tasks":("Všetky úlohy zvládli výborne, vždy pomôžu a problémy riešia rýchlo.",None,"Marketing & Communications Specialist, Adecco Croatia"),
  "communication":("V porovnaní s inými dodávateľmi, s ktorými sme pracovali, UPVISION vynikal v komunikácii.",None,"Konateľ, predajca strešných krytín")}
