@@ -945,6 +945,7 @@ IND_PAGES={
 }
 def ind_links(current):
     ls=", ".join(f'<a href="/{k}/">{v["title"]}</a>' for k,v in IND_PAGES.items() if k!=current)
+    ls+=', <a href="/spolupraca-pre-korporacie/">Marketing pre korporácie</a>'
     return f'<p class="upv-cities" style="margin:32px 0 0;font-size:16px;line-height:1.6;color:#5B5B5B">Ďalšie odvetvia, ktorým rozumieme: {ls}.</p>'
 def ind_schema(c,url):
     data={"@context":"https://schema.org","@type":"Service","name":c["title"],"serviceType":"Online marketing","url":url,"description":c["seo"][1],
