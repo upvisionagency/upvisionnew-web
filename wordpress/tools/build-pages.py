@@ -670,7 +670,7 @@ def city_schema(name,url,city,area,place=None):
 CITY_ALL=[("bratislava","Bratislava"),("senica","Senica"),("trnava","Trnava"),("nitra","Nitra"),("topolcany","Topoľčany")]
 def city_links(current=None,label="Marketingová agentúra UPVISION aj pre ďalšie mestá",top=32):
     """Cross-links between the city pages (the footer lists only Bratislava and Senica); also used on Kontakt as „Kde pôsobíme“."""
-    ls=", ".join(f'<a href="/marketingova-agentura-{k}/">{n}</a>' for k,n in CITY_ALL if n!=current)
+    ls=", ".join(f'<a style="color:#161616;font-weight:500;text-decoration:underline;text-underline-offset:3px" href="/marketingova-agentura-{k}/">{n}</a>' for k,n in CITY_ALL if n!=current)
     return f'<p class="upv-cities" style="margin:{top}px 0 0;font-size:16px;line-height:1.6;color:#5B5B5B">{label}: {ls}.</p>'
 def city_page(c):
     tk=""
