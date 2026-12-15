@@ -21,13 +21,13 @@
  },
  {
   "path": "/kariera",
-  "title": "Kariéra: voľné pracovné pozície | UPVISION",
-  "desc": "Pracovné ponuky v online marketingovej agentúre UPVISION v Senici. Pozrite si otvorené pozície alebo nám pošlite životopis."
+  "title": "Kariéra v marketingovej agentúre | UPVISION",
+  "desc": "Objavte príležitosti pre prácu v digitálnej agentúre. Pozrite si aktuálne ponuky práce a možnosti kariérneho rastu v tíme UPVISION."
  },
  {
   "path": "/kontakt",
   "title": "Kontakt: bezplatný marketingový audit | UPVISION",
-  "desc": "Kontakt na marketingovú agentúru UPVISION v Senici. Dohodnite si bezplatný marketingový audit, ozveme sa do 24 hodín. Tel. +421 918 995 516."
+  "desc": "Kontaktujte online marketingovú agentúru UPVISION. Kancelária v Senici, klienti na celom Slovensku. Bezplatný audit, ozveme sa do 24 hodín."
  },
  {
   "path": "/pre-marketingovych-riaditelov",
@@ -36,23 +36,23 @@
  },
  {
   "path": "/reklamy",
-  "title": "Video reklamy a Reels pre sociálne siete – portfólio | UPVISION",
-  "desc": "Portfólio video reklám a Instagram Reels od UPVISION: celkový dosah 12 videí: 1 136 834. Scenár, natáčanie, strih aj reklama v jednom tíme."
+  "title": "Video reklamy a Reels: ukážky našej práce | UPVISION",
+  "desc": "Portfólio video reklám a Instagram Reels od UPVISION: celkový dosah 9 videí: 826 425. Scenár, natáčanie, strih aj reklama v jednom tíme."
  },
  {
   "path": "/sluzby",
-  "title": "Marketingové služby od stratégie po reklamu | UPVISION",
-  "desc": "Marketingové služby v jednom tíme: stratégia, PPC reklama, video, weby, SEO a meranie. Ku každej službe výsledok konkrétneho klienta. Bezplatný audit."
+  "title": "Online marketingové služby pre firmy | UPVISION",
+  "desc": "Online marketingové služby od jedného tímu: PPC reklama, SEO, sociálne siete, video, weby a e-shopy, AI a analytika. Začnite bezplatným auditom."
  },
  {
   "path": "/sluzby/ppc-reklama",
-  "title": "PPC reklama, ktorá sa vám vráti | UPVISION",
-  "desc": "PPC reklama na Googli, Facebooku a Instagrame riadená podľa ROAS a reálnych objednávok. 1 166 % ROAS pre Annemarie Börlind. Bezplatný audit účtu."
+  "title": "PPC reklama a správa PPC kampaní | UPVISION",
+  "desc": "PPC reklama na Googli, Facebooku, Instagrame aj v ChatGPT. Google Partner. Kampane meriame v objednávkach a dopytoch. Bezplatný audit PPC účtu."
  },
  {
   "path": "/sluzby/google-ads",
-  "title": "Google Ads správa kampaní s výsledkami | UPVISION",
-  "desc": "Správa Google Ads: vyhľadávanie, Shopping, Performance Max a YouTube. Google Partner. Bezplatný audit Google Ads a merania, ozveme sa do 24 hodín."
+  "title": "Google Ads: správa Google reklamy | UPVISION",
+  "desc": "Google reklamy, ktoré prinášajú dopyty a predaje. UPVISION vytvorí, spravuje a optimalizuje vaše kampane vo vyhľadávaní, Shoppingu aj YouTube."
  },
  {
   "path": "/sluzby/chatgpt-ads",
@@ -61,8 +61,8 @@
  },
  {
   "path": "/sluzby/video-reklamy",
-  "title": "Video reklamy a Reels, ktoré si ľudia pozrú | UPVISION",
-  "desc": "Video reklamy a Reels od scenára po kampaň. Celkový dosah 12 videí: 1 136 834. Natáčame, strihame aj spustíme reklamu."
+  "title": "Video reklamy a Reels na sociálne siete | UPVISION",
+  "desc": "Video reklamy a Reels od scenára po kampaň. Celkový dosah 9 videí: 826 425. Natáčame, strihame aj spustíme reklamu."
  },
  {
   "path": "/riesenia",
@@ -76,8 +76,8 @@
  },
  {
   "path": "/tipy",
-  "title": "Tipy na online marketing | UPVISION",
-  "desc": "Praktické rady a novinky z online marketingu: PPC reklama, SEO, sociálne siete aj weby."
+  "title": "Blog o online marketingu: tipy z praxe | UPVISION",
+  "desc": "Tipy na online marketing z praxe agentúry: PPC reklama, SEO, sociálne siete, weby a AI. Praktické návody pre majiteľov firiem a marketérov."
  },
  {
   "path": "/tipy/caste-otazky",
@@ -86,23 +86,23 @@
  },
  {
   "path": "/referencie",
-  "title": "Referencie a výsledky klientov | UPVISION",
-  "desc": "Referencie marketingovej agentúry UPVISION: prípadové štúdie s číslami. Deutsche Telekom, Syngenta, Schweppes, X-BIONIC, Annemarie Börlind."
+  "title": "Referencie a prípadové štúdie | UPVISION",
+  "desc": "Prípadové štúdie klientov UPVISION: Deutsche Telekom, Syngenta, Schweppes a ďalší. Pozrite si, aké výsledky priniesli kampane, weby a sociálne siete."
  },
  {
   "path": "/sluzby/seo",
-  "title": "SEO a AI vyhľadávanie (GEO) | UPVISION",
-  "desc": "SEO optimalizácia webu a príprava na odporúčania ChatGPT a Gemini. Technické a obsahové SEO, linkbuilding a lokálne SEO od online marketingovej agentúry UPVISION."
+  "title": "SEO optimalizácia webu a AI vyhľadávanie (GEO) | UPVISION",
+  "desc": "Zlepšite viditeľnosť webu vo vyhľadávačoch aj v AI odpovediach. UPVISION robí technické a obsahové SEO, linkbuilding aj lokálne SEO."
  },
  {
   "path": "/sluzby/socialne-siete",
-  "title": "Správa sociálnych sietí a video reklamy | UPVISION",
-  "desc": "Správa sociálnych sietí, Reels a video reklamy, ktoré natočíme aj spustíme. Obsah, ktorý prináša dopyty, od online marketingovej agentúry UPVISION."
+  "title": "Správa sociálnych sietí pre firmy | UPVISION",
+  "desc": "Oslovte zákazníkov cez sociálne siete. UPVISION spravuje Facebook, Instagram aj LinkedIn, tvorí obsah a videá, ktoré budujú značku a prinášajú dopyty."
  },
  {
   "path": "/sluzby/branding",
-  "title": "Branding, logo a reklamné kampane | UPVISION",
-  "desc": "Stratégia značky, logo, vizuálna identita a kreatívne kampane. Branding, ktorý predáva, od online marketingovej agentúry UPVISION."
+  "title": "Branding, logo a kreatíva pre firmy | UPVISION",
+  "desc": "Posilnite svoju značku silným brandingom. Ponúkame kreatívne a efektívne stratégie, ktoré vytvárajú silný dojem celého pôsobenia značky."
  },
  {
   "path": "/sluzby/ai-riesenia",
@@ -111,18 +111,18 @@
  },
  {
   "path": "/sluzby/analytika",
-  "title": "Analytika, GA4 a meranie konverzií | UPVISION",
-  "desc": "Nastavenie GA4, server-side tracking a reporty v eurách, ktorým uverí aj vedenie. Meranie objednávok a dopytov od online marketingovej agentúry UPVISION."
+  "title": "Webová analytika a meranie konverzií (GA4) | UPVISION",
+  "desc": "Webová analytika a meranie v GA4 a Google Tag Manageri. Nastavíme konverzie a reporty, podľa ktorých viete, ktorá reklama zarába."
  },
  {
   "path": "/sluzby/meta-ads",
-  "title": "Reklama na Facebooku a Instagrame | UPVISION",
-  "desc": "Reklama na Facebooku a Instagrame, ktorá prináša dopyty a predaje. 160+ dopytov mesačne pre SLNCO. Bezplatný audit Meta Ads."
+  "title": "Facebook a Instagram reklama (Meta Ads) | UPVISION",
+  "desc": "Reklamy na Facebooku a Instagrame, ktoré prinášajú dopyty a predaje. UPVISION vytvorí, spravuje a optimalizuje vaše kampane na sociálnych sieťach."
  },
  {
   "path": "/sluzby/weby-a-eshopy",
-  "title": "Tvorba webových stránok a e-shopov | UPVISION",
-  "desc": "Tvorba webových stránok a e-shopov napojených na vaše systémy. Weby pre Deutsche Telekom, LUGERA a Komparz.tv. Pripravené na reklamu a meranie."
+  "title": "Tvorba web stránok a e-shopov na mieru | UPVISION",
+  "desc": "Tvorba web stránok a e-shopov, ktoré z návštevy spravia objednávku. Weby pre Deutsche Telekom či LUGERA. Rýchle, merateľné a pripravené na reklamu."
  },
  {
   "path": "/riesenia/viac-predajov-z-eshopu",

@@ -36,6 +36,13 @@ add_action('template_redirect', function () {
     if (function_exists('upv_is_editor') && upv_is_editor()) return;
     ob_start(function ($html) {
         if (!is_string($html) || stripos($html, '<html') === false) return $html;
-        return upv_bind_html($html);
+        $html = upv_ua_out(upv_bind_html($html));
+        // The logo and other links to "/" lead to the home page of the language being viewed.
+        $l = upv_lang();
+        if ($l !== 'sk') $html = preg_replace_callback('~<a\b[^>]*\bhref=(["\'])/\1[^>]*>~i', function ($m) use ($l) {
+            if (preg_match('~hreflang|data-lang|upv-lang|wpml-ls~i', $m[0])) return $m[0]; // language switcher keeps its SK link
+            return str_replace('href=' . $m[1] . '/' . $m[1], 'href=' . $m[1] . '/' . upv_lang_dir($l) . '/' . $m[1], $m[0]);
+        }, $html);
+        return $html;
     });
 }, 1);

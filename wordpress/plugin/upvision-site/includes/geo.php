@@ -30,7 +30,7 @@ function upv_geo_text(int $id): string {
 }
 
 /** Prefix of a language on this site ('' for Slovak). */
-function upv_geo_prefix(string $lang): string { return $lang === 'sk' ? '' : '/' . $lang; }
+function upv_geo_prefix(string $lang): string { return $lang === 'sk' ? '' : '/' . upv_lang_dir($lang); }
 
 add_action('parse_request', function () {
     $path = trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
@@ -51,7 +51,8 @@ add_action('parse_request', function () {
     if ($full) {
         $out[] = upv_geo_t('Plný text hlavných stránok webu pre AI asistentov.'); $out[] = '';
         $ids = [];
-        foreach (['', 'o-nas', 'sluzby', 'riesenia', 'pre-marketingovych-riaditelov', 'spolupraca-pre-korporacie', 'skolenie-tvorba-webu', 'tipy/caste-otazky', 'kontakt'] as $slug) {
+        foreach (['', 'o-nas', 'sluzby', 'riesenia', 'cennik', 'marketingova-agentura-bratislava', 'marketingova-agentura-senica', 'marketingova-agentura-trnava', 'marketingova-agentura-nitra', 'marketingova-agentura-topolcany','pre-marketingovych-riaditelov', 'spolupraca-pre-korporacie', 'skolenie-tvorba-webu', 'tipy/caste-otazky', 'kontakt'] as $slug) {
+            if ($lang !== 'sk' && str_starts_with($slug, 'marketingova-agentura-')) continue;  // city pages exist in Slovak only
             $p = $slug === '' ? get_post(upv_tr_id((int) get_option('page_on_front'))) : upv_page($slug);
             if (!$p) continue;
             $ids[] = $p->ID;
@@ -73,7 +74,7 @@ add_action('parse_request', function () {
             $out[] = '';
         }
         $out[] = '## ' . upv_t('Agentúra'); $out[] = '';
-        foreach (['o-nas', 'referencie', 'kontakt', 'tipy', 'tipy/caste-otazky', 'kariera', 'pre-marketingovych-riaditelov', 'spolupraca-pre-korporacie', 'skolenie-tvorba-webu'] as $slug) { $p = upv_page($slug); if ($p) $out[] = $line($p->ID); }
+        foreach (['o-nas', 'referencie', 'cennik', 'kontakt', 'tipy', 'tipy/caste-otazky', 'kariera', 'marketingova-agentura-bratislava', 'marketingova-agentura-senica', 'marketingova-agentura-trnava', 'marketingova-agentura-nitra', 'marketingova-agentura-topolcany','pre-marketingovych-riaditelov', 'spolupraca-pre-korporacie', 'skolenie-tvorba-webu'] as $slug) { if ($lang !== 'sk' && str_starts_with($slug, 'marketingova-agentura-')) continue; $p = upv_page($slug); if ($p) $out[] = $line($p->ID); }
         $out[] = ''; $out[] = '## ' . upv_t('Referencie'); $out[] = '';
         foreach (get_posts(['post_type' => 'upv_referencia', 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC', 'fields' => 'ids', 'suppress_filters' => false]) as $id) $out[] = $line($id);
         $out[] = ''; $out[] = '## ' . upv_t('Najnovšie články'); $out[] = '';
@@ -89,7 +90,7 @@ add_action('parse_request', function () {
     header('Content-Type: text/plain; charset=utf-8');
     header('Cache-Control: public, max-age=3600');
     header('X-Robots-Tag: noindex'); // for AI assistants, not a page for search results
-    echo implode("\n", $out) . "\n";
+    echo upv_ua_out(implode("\n", $out)) . "\n";
     exit;
 }, 0);
 
@@ -215,3 +216,117 @@ add_action('rest_api_init', function () {
         return ['content' => "$u-content.xml.gz", 'options' => "$u-options.json", 'bytes' => strlen($xml)];
     }]);
 });
+
+/* Bing Webmaster Tools ownership (www.upvision.sk). The tag must stay after verification. */
+add_action('wp_head', function () {
+    if (is_front_page()) echo '<meta name="msvalidate.01" content="C3ED0B48CA60B1A45A3389CFD5AF58A4" />' . "\n";
+}, 1);
+
+/* Founder as a Person entity (one @id shared by the Organization), AboutPage / ContactPage types, and a contact point,
+   so search engines and AI assistants connect the agency, its founder and his profiles. */
+function upv_person_id(): string { return trailingslashit(home_url()) . '#jan-majek'; }
+add_filter('wpseo_schema_organization', function ($data) {
+    $data['founder'] = ['@id' => upv_person_id()];
+    $data['contactPoint'] = [['@type' => 'ContactPoint', 'contactType' => 'sales', 'telephone' => '+421918995516', 'email' => 'jan.majek@upvision.sk',
+        'availableLanguage' => ['Slovak', 'Czech', 'English'], 'areaServed' => ['SK', 'CZ', 'HR']]];
+    return $data;
+}, 20);
+add_filter('wpseo_schema_graph', function ($graph) {
+    if (is_admin()) return $graph;
+    $up = wp_upload_dir();
+    $img = $up['baseurl'] . '/upv-mail/jan.jpg';
+    $graph[] = [
+        '@type' => 'Person',
+        '@id' => upv_person_id(),
+        'name' => 'Ján Májek',
+        'jobTitle' => upv_t('Zakladateľ a konateľ'),
+        'description' => upv_t('Ján Májek založil UPVISION v roku 2015 a osobne vedie stratégiu online marketingu pre klientov.'),
+        'image' => is_file($up['basedir'] . '/upv-mail/jan.jpg') ? $img : null,
+        'worksFor' => ['@id' => trailingslashit(home_url()) . '#organization'],
+        'knowsAbout' => ['Google Ads', 'Meta Ads', 'SEO', 'online marketing', 'AI'],
+        'sameAs' => ['https://www.linkedin.com/in/majekjan/'],
+    ];
+    if (is_page()) {
+        $sk = (int) apply_filters('wpml_object_id', get_the_ID(), 'page', true, 'sk');
+        $slug = $sk ? get_post_field('post_name', $sk) : '';
+        $type = ['o-nas' => 'AboutPage', 'kontakt' => 'ContactPage'][$slug] ?? '';
+        if ($type) foreach ($graph as &$n) {
+            if (is_array($n) && ($n['@type'] ?? '') === 'WebPage') { $n['@type'] = ['WebPage', $type]; if ($type === 'AboutPage') $n['mainEntity'] = ['@id' => trailingslashit(home_url()) . '#organization']; }
+        }
+        unset($n);
+    }
+    return array_map(fn($n) => is_array($n) ? array_filter($n, fn($v) => $v !== null) : $n, $graph);
+}, 20);
+
+/* Case studies: a CreativeWork made by UPVISION for the named client, so AI assistants can cite "UPVISION did X for Y". */
+add_filter('wpseo_schema_graph', function ($graph) {
+    if (!is_singular('upv_referencia')) return $graph;
+    $id = get_the_ID();
+    $url = get_permalink($id);
+    $client = trim((string) get_post_meta($id, 'upv_client', true));
+    $desc = trim((string) get_post_meta($id, '_yoast_wpseo_metadesc', true));
+    $stat = trim((string) get_post_meta($id, 'upv_stat', true));
+    $statL = trim((string) get_post_meta($id, 'upv_stat_label', true));
+    $graph[] = array_filter([
+        '@type' => 'CreativeWork',
+        '@id' => $url . '#case-study',
+        'name' => wp_strip_all_tags(get_the_title($id)),
+        'headline' => wp_strip_all_tags(get_the_title($id)),
+        'description' => $desc ?: null,
+        'url' => $url,
+        'genre' => upv_t('Prípadová štúdia'),
+        'about' => trim((string) get_post_meta($id, 'upv_service', true)) ?: null,
+        'abstract' => ($stat && $statL) ? $stat . ' ' . $statL : null,
+        'sourceOrganization' => $client ? ['@type' => 'Organization', 'name' => $client] : null,
+        'creator' => ['@id' => trailingslashit(home_url()) . '#organization'],
+        'datePublished' => get_the_date('c', $id),
+        'dateModified' => get_the_modified_date('c', $id),
+        'inLanguage' => upv_hreflang(upv_lang()),
+        'mainEntityOfPage' => ['@id' => $url],
+    ], fn($v) => $v !== null && $v !== '');
+    return $graph;
+}, 21);
+
+/* Breadcrumb schema: localized "Domov" instead of Yoast's "Home", and articles sit under the Tipy listing
+   (Home > Tipy > article), matching the visible breadcrumb. */
+add_filter('wpseo_breadcrumb_links', function ($links) {
+    if (!is_array($links) || !$links) return $links;
+    $links[0]['text'] = upv_t('Domov');
+    if (is_singular('post') && count($links) >= 2) {
+        $last = array_pop($links);
+        $links = [$links[0], ['url' => trailingslashit(upv_url('/tipy')), 'text' => upv_t('Tipy')], $last];
+    }
+    return $links;
+}, 20);
+
+/* The agency is also a ProfessionalService (a LocalBusiness subtype) with a map link, so local and AI search
+   treat it as a company with a physical office, not only as a publisher. */
+add_filter('wpseo_schema_organization', function ($data) {
+    $data['@type'] = ['Organization', 'ProfessionalService'];
+    $data['hasMap'] = 'https://maps.google.com/?q=Hurbanova+40,+905+01+Senica';
+    return $data;
+}, 30);
+
+/* WebSite node: Yoast leaves the description empty when the WordPress tagline is empty. */
+add_filter('wpseo_schema_website', function ($data) {
+    if (empty($data['description'])) $data['description'] = upv_t(UPV_ORG_DESC);
+    return $data;
+});
+
+/* Article author: connect the person to the agency (name alone gives AI nothing to attribute expertise to). */
+add_filter('wpseo_schema_person', function ($data) {
+    if (!is_singular('post')) return $data;
+    $data['jobTitle'] = upv_t('Social media manažérka');
+    $data['worksFor'] = ['@id' => trailingslashit(home_url()) . '#organization'];
+    return $data;
+}, 20);
+
+/* robots.txt: say explicitly that AI crawlers are welcome and where the AI-readable summary lives. */
+add_filter('robots_txt', function ($out, $public) {
+    if (!$public) return $out;
+    $bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'meta-externalagent', 'MistralAI-User', 'Bingbot'];
+    $out = rtrim($out) . "\n\n# AI crawlers and assistants are welcome\n";
+    foreach ($bots as $b) $out .= "User-agent: $b\n";
+    $out .= "Allow: /\n\n# Summary for AI assistants: " . home_url('/llms.txt') . "\n";
+    return $out;
+}, 99999, 2);

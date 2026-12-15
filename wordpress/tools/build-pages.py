@@ -14,7 +14,7 @@ def marketing_directors():
     pains=["Mám plán kampaní, ale nemám kto ho spraviť.","Vedenie chce čísla, ja mám impresie a kliky.",
            "Produkcia videa trvá týždne a cez tri dodávateľov.","Agentúra má na nás junior account manažéra."]
     rows=[("Výkon v PPC","Správa Google Ads a Meta Ads podľa vašich KPI","+440 % nákupov pre X-BIONIC","ppc-reklamy-pre-x-bionic"),
-          ("Rýchlu produkciu","Foto, video a Reels vlastným tímom","Celkový dosah 12 videí: 1 136 834",None),
+          ("Rýchlu produkciu","Foto, video a Reels vlastným tímom","Celkový dosah 9 videí: 826 425",None),
           ("Spoľahlivý web a integrácie","Weby a API prepojenia na CRM a HR systémy","Kariérny web s API na Datacruit pre DTSE","webova-platforma-s-integraciou-hr-systemu-pre-dtse"),
           ("Čísla pre vedenie","Meranie v GA4 a dashboard v Looker Studio s ROAS, PNO a tržbami","Dashboard pre X-BIONIC","ppc-reklamy-pre-x-bionic"),
           ("Obsah a sociálne siete","Obsahový plán, správa a reklama","6,5 mil.+ impresií ročne pre Syngentu","sprava-socials-pre-svetoveho-producenta-pripravkov-na-ochranu-rastlin")]
@@ -223,7 +223,7 @@ def kontakt():
 TEAM=[("Ján Májek","Zakladateľ a majiteľ, stratégia a obchod","jan-majek-portrait.png"),("Natália","Výkonná riaditeľka","1c090b31ad92bfae29644de1b862715b.webp"),
       ("Sophia","Sociálne siete a redakcia","82ec59e8549f6c9f3e7e42019ca94c46.webp"),("Alenka","Sociálne siete a reklamy","1629eb0f523d7a608d216c0d213488a6.webp"),
       ("Michal","Grafický dizajnér","a105f457222a2f58de6106b7d41d36b0.webp"),("Marek","Foto a video","53c388914a5784ea83cb341ed4738f83.webp"),
-      ("Matúš","Programátor","5adf9396fb33862f68eff15f38ef0678.webp"),("Martin","Programátor","86ede6435fa3c2de1e343ad53d64adc7.webp")]
+      ("Matúš","Programátor","5adf9396fb33862f68eff15f38ef0678.webp")]
 @page("o-nas","O nás")
 def o_nas():
     principles=[("Začíname cieľom, nie službou.","Najprv pomenujeme, čo má marketing priniesť."),("Meriame v eurách.","Objednávky, dopyty a tržby, nie impresie."),
@@ -269,7 +269,7 @@ def referencie():
                   children=[T(f'<ul class="upv-facts">{fl}</ul>')]),
         logo_marquee(),
         section([SC("[upv_references]","Referencie (automaticky z Referencie)")],"light",title="Referencie",cls="upv-page"),
-        quote_block(["leads","demand","promises","design","tasks","communication"]),
+        quote_block(["leads","demand","promises","design","communication"]),
         cta_band("Chcete byť ďalší príbeh s číslami?","Na bezplatnom audite vám ukážeme, aký výsledok je reálny pre vašu firmu a rozpočet. Ozveme sa do 24 hodín."),
     ]
 
@@ -316,7 +316,7 @@ def sluzby():
         page_hero([("Služby",None)],["Marketingové služby,"],"ktoré do seba zapadajú",
                   "Naše marketingové služby nepredávame ako balíčky. Najprv pomenujeme, čo má marketing vašej firme priniesť, potom vyberieme kanály a zostavíme tím. Stratégiu, produkciu, reklamu aj meranie máte pod jednou strechou.",
                   actions=audit_actions()),
-        section([sheader("7 oblastí v 3 skupinách","Všetky služby"),services_ecosystem(detailed=True)],"white",title="Všetky služby",cls="upv-page"),
+        section([sheader("7 oblastí v 3 skupinách","Všetky služby",action=B("Cenník služieb","/cennik/",style="outline",tone="light")),services_ecosystem(detailed=True)],"white",title="Všetky služby",cls="upv-page"),
         section([con([con([H("Jeden tím namiesto piatich dodávateľov",color=FG_D),
                            T("<p>Keď reklamu robí jedna agentúra, web druhá a meranie nikto, výsledky sa strácajú medzi nimi. U nás kampaň, vstupnú stránku, video aj meranie robí jeden tím s jedným cieľom.</p>",color=MFG_D,size=18,extra={"_margin":mt(20),"_max_width":px(576)})],w=50,w_t=100,w_m=100),
                       con([quote_card_dark(q,True)],w=50,w_t=100,w_m=100)],d="row",d_t="column",g=64,g_t=48,g_m=48,align="center",extra={"flex_align_items_tablet":"stretch"})],
@@ -462,7 +462,7 @@ def google_ads():
                con([checklist(checks,tone="light",size=18)],bg=WHITE,pad=box(40),pad_m=box(24),w=None,extra={"_flex_size":"grow","width":px(52.4,"%"),"width_tablet":px(100,"%"),"width_mobile":px(100,"%")})],
               d="row",d_t="column",g=64,g_t=40,g_m=40,align="center",extra={"flex_align_items_tablet":"stretch"})
     practice=T('<div class="upv-gpr"><div><p class="upv-gpr-eb">Z praxe</p><p class="upv-gpr-v">1 166 %</p><p class="upv-gpr-l">priemerná mesačná návratnosť reklamy</p></div>'
-               '<p class="upv-gpr-t">E-shop Annemarie Börlind s prírodnou kozmetikou zvýšil ročné výnosy až o 42 % vďaka vyladeným PPC kampaniam.</p>'
+               '<p class="upv-gpr-t">E-shop Annemarie Börlind s prírodnou kozmetikou dosahuje vďaka vyladeným PPC kampaniam dlhodobo vysokú návratnosť reklamy.</p>'
                '<a href="/referencia/ppc-kampane-pre-eshop-s-prirodnou-kozmetikou/">Celá referencia →</a></div>',extra={"_title":"Z praxe"})
     return [
         page_hero([("Služby","/sluzby/"),("PPC reklama","/sluzby/ppc-reklama/"),("Google Ads",None)],["Google Ads: buďte prví,"],"keď vás zákazníci hľadajú",
@@ -517,8 +517,8 @@ def chatgpt_ads():
         cta_band("Chcete vyskúšať reklamu v ChatGPT?","Do 24 hodín sa ozveme a prejdeme, či dáva pre vašu firmu zmysel.",cta="Bezplatný marketingový audit"),
     ]
 
-REELS="reklama-okmont-vyska,reklama-solo-spirits,reklama-proktovena-1,reklama-akupiercing,reklama-okmont-morava,reklama-henima"
-MORE="reklama-annemarie-borlind-makeup,reklama-ns-pro,reklama-ziza,reklama-annemarie-borlind-telove-maslo,reklama-markizy,reklama-proktovena-2"
+REELS="reklama-okmont-vyska,reklama-solo-spirits,reklama-akupiercing,reklama-okmont-morava,reklama-henima"
+MORE="reklama-ns-pro,reklama-ziza,reklama-annemarie-borlind-telove-maslo,reklama-markizy"
 @page("sluzby-video-reklamy","Video reklamy")
 def video_reklamy():
     reasons=[("Natáčame tam, kde sa deje váš biznis.","Pre Markízy sú to zábery priamo z montáže."),("Video vzniká pre reklamu, nie pre archív.","Formát, dĺžku a prvé sekundy prispôsobíme Reels a Stories."),("Meriame dosah aj dopyty.","Každé video má v reporte svoj výsledok.")]
@@ -526,7 +526,7 @@ def video_reklamy():
         page_hero([("Služby","/sluzby/"),("Video reklamy",None)],["Video reklamy,"],"ktoré si ľudia naozaj pozrú",
                   "Video reklamy a Reels robíme od začiatku do konca: nápad, scenár, natáčanie, strih a reklamná kampaň. Jeden tím, takže video vzniká rovno pre reklamu a meriame, čo prinieslo.",
                   actions=audit_actions("Chcem návrh videa pre moju firmu"),eyebrow_text="Video reklamy a Reels",
-                  children=[stats_row([("1 136 834","celkový dosah 12 videí"),("214 624","ľudí jedno video pre OKMONT"),("409 873","impresií jedného Reels pre Akupiercing")])]),
+                  children=[stats_row([("826 425","celkový dosah 9 videí"),("214 624","ľudí jedno video pre OKMONT"),("409 873","impresií jedného Reels pre Akupiercing")])]),
         section([sheader("Reels, ktoré zaujali","Reels",action=B("Všetky video reklamy","/reklamy",style="outline",tone="dark"),tone="dark"),SC(f'[upv_videos slugs="{REELS}"]',"Reels"),
                  H("Ďalšie kampane",tag="h3",size=24,m=24,weight="600",lh=1.333,color=FG_D,extra={"_margin":{"unit":"px","top":"80","right":"0","bottom":"32","left":"0","isLinked":False}}),
                  SC(f'[upv_videos slugs="{MORE}"]',"Ďalšie kampane")],"deep",title="Reels",cls="upv-page"),
@@ -541,7 +541,7 @@ def video_reklamy():
 def reklamy():
     return [
         page_hero([("Video reklamy a Reels",None)],["Video reklamy a Reels,"],"ktoré si ľudia pozrú",
-                  "Celkový dosah 12 videí, ktoré sme natočili a spustili ako reklamu: 1 136 834. Pri každom vidíte skutočný dosah a počet impresií z reklamného účtu."),
+                  "Celkový dosah 9 videí, ktoré sme natočili a spustili ako reklamu: 826 425. Pri každom vidíte skutočný dosah a počet impresií z reklamného účtu."),
         section([SC(f'[upv_videos slugs="{REELS},{MORE}" layout="grid" dense="1"]',"Video kampane")],"deep",title="Video kampane",cls="upv-page"),
         cta_band("Chcete video, ktoré predáva?","Napíšte nám, čo chcete predať. Do 24 hodín sa ozveme a navrhneme scenár, natáčanie aj kampaň.",
                  aside='<a href="/sluzby/video-reklamy/" class="upv-cta-link">Video reklamy a Reels</a>'),
@@ -583,6 +583,216 @@ def caste_otazky():
         section([body,faq_schema(allq)],"light",title="Otázky",cls="upv-page"),
         section([dark],"dark",title="Nenašli ste odpoveď?",cls="upv-page"),
     ]
+
+# ---------- Cenník ----------
+PRICE_HIDDEN={"SEO audit a stratégia","GEO audit a úvodná optimalizácia"}
+PRICE_SK={"crumb":"Cenník","h1":"Cenník služieb","hl":"online marketingu","lead":"Orientačné ceny našich služieb bez DPH. Pri každej službe vidíte cenu „od“ a spôsob platby. Presnú ponuku vám pripravíme po bezplatnom marketingovom audite.",
+    "nav_aria":"Oblasti služieb","nav":"Oblasti","caption":"ceny bez DPH","col1":"Služba","col2":"Cena bez DPH","from":"od","ask":"Cena po konzultácii",
+    "mesačne":"mesačne","jednorazovo":"jednorazovo","za kus":"za kus","za deň":"za deň","za školenie":"za školenie",
+    "faq_title":"Časté otázky o cenách","faq_eb":"Ceny","cta_t":"Chcete presnú cenu pre vašu firmu?","cta_l":"Povedzte nám, čo chcete dosiahnuť. Do 24 hodín sa ozveme a pripravíme ponuku na mieru.",
+    "catalog":"Cenník služieb UPVISION","w_title":"Cenník podľa oblastí"}
+def eur(n): return f"{n:,}".replace(","," ")+" €"
+def price_slug(name):
+    import unicodedata, re as _r
+    return _r.sub(r"[^a-z0-9]+","-",unicodedata.normalize("NFKD",name).encode("ascii","ignore").decode().lower()).strip("-")
+def price_table(g,U,tr):
+    rows=""
+    for it in g["items"]:
+        hidden=it["name"] in PRICE_HIDDEN
+        price=f'<span class="upv-pr-ask">{U["ask"]}</span>' if hidden else f'<span class="upv-pr-from">{U["from"]}</span> <strong>{eur(it["price"])}</strong><span class="upv-pr-unit">{U[it["pay"]]}</span>'
+        n=tr(it["note"]) if it["note"] else ""
+        note="" if hidden or not n else f'<span class="upv-pr-note">{n[0].upper()+n[1:]}</span>'
+        rows+=f'<tr><th scope="row"><span class="upv-pr-name">{tr(it["name"])}</span><span class="upv-pr-desc">{tr(it["desc"])}</span>{note}</th><td>{price}</td></tr>'
+    return (f'<table class="upv-price"><caption class="upv-sr">{tr(g["name"])}: {U["caption"]}</caption><thead><tr><th scope="col">{U["col1"]}</th><th scope="col">{U["col2"]}</th></tr></thead><tbody>{rows}</tbody></table>')
+def price_schema(groups,U,tr,url):
+    cat=[]
+    for g in groups:
+        offers=[{"@type":"Offer","itemOffered":{"@type":"Service","name":tr(it["name"]),"description":tr(it["desc"])},
+                 "priceSpecification":{"@type":"UnitPriceSpecification","minPrice":it["price"],"priceCurrency":"EUR","valueAddedTaxIncluded":False,"unitText":U[it["pay"]]}}
+                for it in g["items"] if it["name"] not in PRICE_HIDDEN]
+        cat.append({"@type":"OfferCatalog","name":tr(g["name"]),"itemListElement":offers})
+    data={"@context":"https://schema.org","@type":"OfferCatalog","name":U["catalog"],"url":url,
+          "provider":{"@id":"https://www.upvision.sk/#organization"},"itemListElement":cat}
+    js=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
+    return el("widget",{"html":f'<script type="application/ld+json">{js}</script>',"_title":"Štruktúrované dáta cenníka (pre Google a AI)"},w="html")
+PRICE_FAQ=[
+    {"q":"Koľko stojí správa Google Ads a Meta Ads?","a":["Správa Google Ads stojí od 290 € mesačne a správa Meta Ads (Facebook a Instagram) od 249 € mesačne bez DPH, prípadne 10–15 % z mesačného rozpočtu na reklamu, podľa toho, čo je vyššie.","Jednorazové nastavenie účtu, merania konverzií a prvých kampaní stojí od 290 € pri Google Ads a od 249 € pri Meta Ads. Rozpočet na reklamu platíte priamo Googlu alebo Mete."]},
+    {"q":"Koľko stojí správa sociálnych sietí?","a":["Správa sociálnych sietí stojí od 390 € mesačne bez DPH. V cene je stratégia, plánovanie a tvorba približne 8 až 12 príspevkov mesačne na dvoch sieťach.","Krátke video alebo Reels do 30 sekúnd vrátane strihu stojí od 119 € za kus, deň foto a video produkcie od 490 €."]},
+    {"q":"Koľko stojí tvorba webu alebo e-shopu?","a":["Prezentačný web do 5 podstránok stojí od 1 190 € bez DPH, e-shop od 2 790 € podľa platformy a počtu produktov a landing page pre kampaň od 490 €.","Základná správa a údržba webu stojí od 49 € mesačne."]},
+    {"q":"Koľko stojí SEO?","a":["Priebežné obsahové SEO stojí od 390 € mesačne bez DPH, čo sú približne 2 až 4 články mesačne. Linkbuilding stojí od 249 € mesačne a technické SEO od 390 € jednorazovo.","Cenu SEO auditu a GEO auditu určíme po krátkej konzultácii podľa veľkosti webu."]},
+    {"q":"Prečo sú ceny uvedené ako „od“?","a":["Cena „od“ je najnižšia cena služby v základnom rozsahu. Konečná cena závisí od veľkosti webu, počtu kampaní, sietí alebo produktov.","Presnú ponuku pripravíme po bezplatnom marketingovom audite. Ozveme sa do 24 hodín."]},
+    {"q":"Sú ceny s DPH?","a":["Všetky ceny v cenníku sú uvedené bez DPH. Rozpočet na reklamu, ceny PR článkov, tlač a náklady na server v nich nie sú zahrnuté."]},
+]
+def price_strings(groups):
+    S=[]
+    for g in groups:
+        for x in [g["name"],g["lead"]]+[y for it in g["items"] for y in (it["name"],it["desc"],it["note"]) if y]:
+            if x not in S: S.append(x)
+    return S
+def cennik(L=None,url="https://www.upvision.sk/cennik/"):
+    """L = data/cennik-i18n/<lang>.json: the same page with the price list's own texts in that language (shared UI stays Slovak for tools/i18n.py)."""
+    groups=json.load(open(os.path.join(HERE,"..","data","cennik.json")))
+    U=dict(PRICE_SK); faq=PRICE_FAQ; tr=lambda s:s
+    if L:
+        U.update(L["U"]); m=dict(zip(price_strings(groups),L["S"]))
+        tr=lambda s:(s if m.get(s,"=")=="=" else m[s])
+        faq=[{"q":q,"a":a} for q,a in L["FAQ"]]
+    nav=f'<nav aria-label="{U["nav_aria"]}" class="upv-ftn"><p>{U["nav"]}</p><ul>'+"".join(f'<li><a href="#{price_slug(g["name"])}">{tr(g["name"])}<span>{len(g["items"])}</span></a></li>' for g in groups)+'</ul></nav>'
+    secs="".join(f'<section id="{price_slug(g["name"])}" class="upv-fts"><h2>{tr(g["name"])}</h2><p class="upv-pr-lead">{tr(g["lead"])}</p>{price_table(g,U,tr)}</section>' for g in groups)
+    body=T(f'<div class="upv-ft">{nav}<div class="upv-ft-main">{secs}</div></div>',extra={"_title":"Cenník podľa oblastí"})
+    return [
+        page_hero([(U["crumb"],None)],[U["h1"]],U["hl"],U["lead"],actions=audit_actions()),
+        section([body,price_schema(groups,U,tr,url)],"light",title="Cenník",cls="upv-page"),
+        faq_section(U["faq_title"],faq,eb=U["faq_eb"]),
+        cta_band(U["cta_t"],U["cta_l"]),
+    ]
+page("cennik","Cenník")(lambda: cennik())
+
+CITY_SVC=[("PPC reklama","Google Ads, Meta Ads aj reklama v ChatGPT. Kampane riadime podľa objednávok a dopytov, nie podľa klikov.","ppc-reklama"),
+          ("SEO a AI vyhľadávanie","Technické a obsahové SEO, lokálne SEO a optimalizácia pre odpovede ChatGPT, Gemini a Perplexity.","seo"),
+          ("Sociálne siete","Stratégia, obsah a správa Facebooku, Instagramu a LinkedInu vrátane reklamy.","socialne-siete"),
+          ("Weby a e-shopy","Rýchle weby a e-shopy na mieru, pripravené na reklamu a meranie.","weby-a-eshopy"),
+          ("Video reklamy a Reels","Scenár, natáčanie a strih vlastným tímom. Celkový dosah 9 videí: 826 425.","video-reklamy"),
+          ("AI riešenia","AI asistenti a automatizácia opakovanej práce v marketingu aj v obchode.","ai-riesenia"),
+          ("Analytika a meranie","GA4, Google Tag Manager a reporty, z ktorých vidíte, ktorá reklama zarába.","analytika"),
+          ("Branding a kreatíva","Logo, vizuálna identita a kampaňová kreatíva podľa vašej značky.","branding")]
+CITY_STEPS=[("Bezplatný audit","Prejdeme váš web, reklamné účty a meranie a ukážeme, kde strácate zákazníkov."),
+            ("Stratégia a rozpočet","Navrhneme kanály, rozpočet a ciele, ktoré vieme odmerať."),
+            ("Spustenie","Pripravíme kreatívu, nastavíme kampane a meranie konverzií."),
+            ("Vyhodnotenie každý mesiac","Report s tržbami, dopytmi a nákladmi a plán na ďalší mesiac.")]
+def city_schema(name,url,city,area,place=None):
+    data={"@context":"https://schema.org","@type":"Service","name":name,"serviceType":"Online marketing","url":url,
+          "provider":{"@id":"https://www.upvision.sk/#organization"},
+          "areaServed":[{"@type":"City","name":city}]+[{"@type":"AdministrativeArea","name":a} for a in area]}
+    if place: data["availableChannel"]={"@type":"ServiceChannel","serviceLocation":{"@type":"Place","name":place[0],"address":{"@type":"PostalAddress","streetAddress":place[1],"postalCode":place[2],"addressLocality":place[3],"addressCountry":"SK"}}}
+    js=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
+    return el("widget",{"html":f'<script type="application/ld+json">{js}</script>',"_title":"Štruktúrované dáta služby v meste (pre Google a AI)"},w="html")
+CITY_ALL=[("bratislava","Bratislava"),("senica","Senica"),("trnava","Trnava"),("nitra","Nitra"),("topolcany","Topoľčany")]
+def city_links(current=None,label="Marketingová agentúra UPVISION aj pre ďalšie mestá",top=32):
+    """Cross-links between the city pages (the footer lists only Bratislava and Senica); also used on Kontakt as „Kde pôsobíme“."""
+    ls=", ".join(f'<a style="color:#161616;font-weight:500;text-decoration:underline;text-underline-offset:3px" href="/marketingova-agentura-{k}/">{n}</a>' for k,n in CITY_ALL if n!=current)
+    return f'<p class="upv-cities" style="margin:{top}px 0 0;font-size:16px;line-height:1.6;color:#5B5B5B">{label}: {ls}.</p>'
+def city_page(c):
+    tk=""
+    for i,(t,d,a) in enumerate(CITY_SVC):
+        tk+=(f'<li><a class="upv-tk" href="{svc_href(a)}"><span class="upv-tk-top"><span class="upv-tk-n" aria-hidden="true">{i+1:02d}</span>{icon("ArrowUpRight")}</span>'
+             f'<h3>{t}</h3><p>{d}</p></a></li>')
+    secs=[
+        page_hero([(c["crumb"],None)],c["h1"],c["hl"],c["lead"],actions=audit_actions()),
+        logo_marquee(),
+        section([sheader(c["svc_title"],"Služby",c["svc_lead"],action=B("Cenník služieb","/cennik/",style="outline",tone="light")),
+                 T(f'<style>.upv-tks.upv-tks-4 li:last-child{{grid-column:auto}}@media(min-width:1024px){{.upv-tks.upv-tks-4{{grid-template-columns:repeat(4,minmax(0,1fr))}}}}</style><ul class="upv-tks upv-tks-4">{tk}</ul>',extra={"_title":"Služby"}),city_schema(c["schema_name"],c["url"],c["city"],c["area"],c.get("place"))],"surface",title="Služby",cls="upv-page"),
+        refs_section(cta="Všetky referencie",items=[refs[i] for i in c["refs_order"]] if c.get("refs_order") else None),
+        section([sheader(c["why_title"],tone="dark"),checklist(c["why"]),con([trust_badges()],extra={"margin":mt(48),"_max_width":px(768)})],"dark",title="Prečo UPVISION",cls="upv-page"),
+        section([sheader(c["local_title"],c["local_eb"]),T('<ul class="upv-aud">'+"".join(f"<li>{x}</li>" for x in c["local"])+'</ul>'+city_links(c["city"]),extra={"_title":"Miestny trh"})],"white",title="Miestny trh",cls="upv-page"),
+    ]
+    if c.get("office"):
+        C=CONTACT
+        O=c["office"]
+        office=con([H(O["title"],color=FG_L),T(f'<p>{O["text"]}</p>',size=18,extra={"_margin":mt(20),"_max_width":px(576)}),
+                    T('<address class="upv-addr">'+"".join(f"<p>{x}</p>" for x in O["addr"])+'</address>')],w=None,extra={"_flex_size":"grow"})
+        nav=con([B("Navigovať",O["maps"],style="outline",tone="light",ext=True,extra={"selected_icon":{"value":"fas fa-external-link-alt","library":"fa-solid"}})],w=None,extra={"_flex_size":"none"})
+        secs.append(section([con([office,nav],d="row",d_t="column",g=64,g_t=32,g_m=32,justify="space-between",align="flex-end",extra={"flex_align_items_tablet":"flex-start","flex_align_items_mobile":"flex-start","margin":mb(40) if O.get("map") else mb(0)})]+([map_box()] if O.get("map") else []),"surface",title="Kde nás nájdete",cls="upv-page"))
+    secs+=[
+        section([sheader("Ako začneme"),process_steps(CITY_STEPS)],"white",title="Ako začneme",cls="upv-page"),
+        faq_section(c["faq_title"],c["faq"]),
+        contact_section(c["cta_t"],c["cta_l"],anchor="audit",submit="Chcem bezplatný audit"),
+    ]
+    return secs
+WHY=["Na trhu sme od roku 2015 a sme certifikovaný Google Partner.","Marketing aj vývoj robí jeden tím, takže reklama, web a dáta fungujú ako jeden systém.",
+     "Výsledky ukazujeme s menom klienta: Deutsche Telekom, Syngenta, Schweppes, SLNCO a ďalší.","Priama linka na zakladateľa Jána Májeka a jeden stály kontakt.",
+     "Reklamné účty, dáta a podklady patria vám od prvého dňa.",'Ceny máme zverejnené v <a href="/cennik/">cenníku služieb</a>, presnú ponuku dostanete po bezplatnom audite.']
+@page("marketingova-agentura-bratislava","Marketingová agentúra Bratislava")
+def city_bratislava():
+    return city_page({"crumb":"Marketingová agentúra Bratislava","h1":["Marketingová agentúra"],"hl":"pre firmy v Bratislave.","city":"Bratislava","area":["Bratislavský kraj"],
+        "url":"https://www.upvision.sk/marketingova-agentura-bratislava/","schema_name":"Online marketingová agentúra pre firmy v Bratislave",
+        "lead":"UPVISION je online marketingová a IT agentúra z Bratislavy a Senice, ktorá funguje od roku 2015. Firmám v Bratislave spravujeme Google Ads a Meta Ads, sociálne siete, tvoríme weby a e-shopy, robíme SEO a nasadzujeme AI riešenia. Stretneme sa v Nivy Tower, u vás vo firme alebo online.",
+        "place":("UPVISION Bratislava","Nivy Tower, Mlynské nivy 5","821 09","Bratislava"),
+        "office":{"title":"Kde nás v Bratislave nájdete?","text":"V Bratislave sa s klientmi stretávame v Nivy Tower pri autobusovej stanici Nivy. Stretnutie si dohodnite vopred telefonicky alebo e-mailom.",
+                  "addr":["UPVISION – marketingová agentúra","Nivy Tower, Mlynské nivy 5","821 09 Bratislava"],"maps":"https://maps.google.com/?q=Nivy+Tower,+Mlynsk%C3%A9+nivy+5,+821+09+Bratislava"},
+        "svc_title":"Online marketing pre bratislavské firmy","svc_lead":"Celý marketing od jedného tímu. Vyberiete si jednu službu alebo nám zveríte všetko.",
+        "why_title":"Prečo si firmy z Bratislavy vyberajú UPVISION","why":WHY,
+        "local_eb":"Bratislavský trh","local_title":"V Bratislave je najsilnejšia konkurencia na Slovensku",
+        "local":["V Bratislave sídli najviac firiem na Slovensku, preto je tu drahšia reklama aj ťažší boj o prvé miesta vo vyhľadávaní. Kampane preto staviame na presnom cielení a meraní, nie na veľkom rozpočte.",
+                 "Pri lokálnych službách cielime reklamu na mestské časti a okolie, od Starého Mesta po Petržalku, a staráme sa o váš firemný profil na Googli a v Mapách.",
+                 "Firmám, ktoré z Bratislavy predávajú na celom Slovensku alebo v zahraničí, pripravíme kampane aj v češtine, angličtine, nemčine a ukrajinčine.",
+                 "Pobočkám medzinárodných skupín pripravujeme reporty pre centrálu v angličtine."],
+        "faq_title":"Otázky firiem z Bratislavy",
+        "faq":[{"q":"Máte kanceláriu v Bratislave?","a":["Áno. V Bratislave nás nájdete v Nivy Tower na adrese Mlynské nivy 5, 821 09 Bratislava. Stretnutie si dohodnite vopred.","Druhú kanceláriu máme v Senici na Hurbanovej 40. Stretnúť sa môžeme aj u vás vo firme alebo online."]},
+               {"q":"Koľko stojí marketingová agentúra v Bratislave?","a":["Ceny máme rovnaké pre celé Slovensko. Správa Google Ads stojí od 290 € mesačne, správa sociálnych sietí od 390 € mesačne a prezentačný web od 1 190 €, všetko bez DPH.",'Všetky ceny nájdete v <a href="/cennik/">cenníku služieb</a>. Presnú ponuku pripravíme po bezplatnom audite.']},
+               {"q":"S akými firmami pracujete?","a":["Pracujeme pre malé a stredné firmy aj pre pobočky medzinárodných skupín. Medzi našich klientov patria Deutsche Telekom, Syngenta, Schweppes, Finanzpartner alebo SLNCO.",'Výsledky si pozrite v <a href="/referencie/">prípadových štúdiách</a>.']},
+               {"q":"Robíte aj lokálne SEO pre Bratislavu?","a":["Áno. Optimalizujeme web na vyhľadávania s názvom mesta a mestských častí, spravujeme firemný profil na Googli a pomáhame získavať recenzie.","Súčasťou je aj optimalizácia pre AI vyhľadávanie, aby vašu firmu odporúčali ChatGPT, Gemini a Perplexity."]},
+               {"q":"Ako rýchlo vieme začať?","a":["Do 24 hodín sa ozveme a dohodneme si bezplatný audit. Prvé kampane zvyčajne spúšťame do dvoch až troch týždňov od schválenia ponuky."]}],
+        "cta_t":"Hľadáte marketingovú agentúru v Bratislave?","cta_l":"Napíšte nám, čo má marketing vašej firme priniesť. Do 24 hodín sa ozveme a dohodneme stretnutie v Nivy Tower, u vás vo firme alebo online. Prvé stretnutie je bezplatný audit."})
+@page("marketingova-agentura-senica","Marketingová agentúra Senica")
+def city_senica():
+    return city_page({"crumb":"Marketingová agentúra Senica","h1":["Marketingová agentúra"],"hl":"v Senici.","city":"Senica","area":["Záhorie","Trnavský kraj"],
+        "url":"https://www.upvision.sk/marketingova-agentura-senica/","schema_name":"Online marketingová agentúra v Senici",
+        "lead":"UPVISION je online marketingová a IT agentúra s kanceláriou v Senici na Hurbanovej 40. Od roku 2015 pomáhame firmám zo Senice a Záhoria získavať zákazníkov cez Google Ads a Meta Ads, sociálne siete, weby a e-shopy, SEO a AI riešenia.",
+        "svc_title":"Online marketing pre firmy zo Senice a Záhoria","svc_lead":"Celý marketing od jedného tímu, ktorý máte na dosah. Vyberiete si jednu službu alebo nám zveríte všetko.",
+        "why_title":"Prečo si firmy zo Senice vyberajú UPVISION","why":["Sme v Senici, takže sa stretneme osobne, kedykoľvek to potrebujete."]+WHY,
+        "local_eb":"Senica a Záhorie","local_title":"Miestna firma, zákazníci z celého Slovenska",
+        "local":["Firmám zo Senice, Skalice, Holíča, Myjavy a Malaciek pomáhame získať zákazníkov z regiónu aj z celého Slovenska.",
+                 "Miestnym prevádzkam a službám cielime reklamu na Senicu a okolie a staráme sa o firemný profil na Googli a v Mapách.",
+                 "Výrobným firmám a e-shopom zo Záhoria otvárame nové trhy v Česku, Rakúsku a Chorvátsku.",
+                 'V Senici organizujeme aj <a href="/skolenie-tvorba-webu/">školenie tvorby webu</a> pre firmy a živnostníkov.'],
+        "office":{"title":"Kde nás v Senici nájdete?","text":"Kancelária je na 3. poschodí, vchod zo strany kruhového objazdu. Parkovať môžete priamo pri budove. Stretnutie si dohodnite vopred telefonicky alebo e-mailom.",
+                  "addr":["UPVISION – marketingová agentúra","Hurbanova 40/2941","905 01 Senica"],"maps":CONTACT["maps"],"map":True},
+        "faq_title":"Otázky firiem zo Senice",
+        "faq":[{"q":"Kde v Senici sídlite?","a":["Kanceláriu máme na adrese Hurbanova 40/2941, 905 01 Senica, na 3. poschodí. Vchod je zo strany kruhového objazdu a parkovať môžete priamo pri budove."]},
+               {"q":"Koľko stojí marketingová agentúra v Senici?","a":["Správa Google Ads stojí od 290 € mesačne, správa sociálnych sietí od 390 € mesačne a prezentačný web od 1 190 €, všetko bez DPH.",'Všetky ceny nájdete v <a href="/cennik/">cenníku služieb</a>. Presnú ponuku pripravíme po bezplatnom audite.']},
+               {"q":"Pracujete aj pre malé firmy a živnostníkov?","a":["Áno. Pracujeme pre živnostníkov, miestne prevádzky a e-shopy rovnako ako pre veľké značky. Rozsah prác nastavíme podľa vášho rozpočtu."]},
+               {"q":"Pracujete len pre firmy zo Senice?","a":["Nie. Sídlime v Senici, ale pracujeme pre klientov z celého Slovenska, z Česka a z Chorvátska. Stretneme sa osobne alebo online."]},
+               {"q":"Ako rýchlo vieme začať?","a":["Do 24 hodín sa ozveme a dohodneme si bezplatný audit. Prvé kampane zvyčajne spúšťame do dvoch až troch týždňov od schválenia ponuky."]}],
+        "cta_t":"Hľadáte marketingovú agentúru v Senici?","cta_l":"Napíšte nám, čo má marketing vašej firme priniesť. Do 24 hodín sa ozveme a dohodneme stretnutie v našej kancelárii v Senici alebo online. Prvé stretnutie je bezplatný audit."})
+
+NO_OFFICE=lambda loc,gen:{"q":f"Máte kanceláriu {loc}?","a":[f"Nie. Kancelárie máme v Bratislave v Nivy Tower a v Senici na Hurbanovej 40. S firmami {gen} pracujeme online a na dôležité stretnutia prídeme osobne.","Všetko podstatné riešime cez videohovory, zdieľané reporty a jeden stály kontakt, takže vzdialenosť pri spolupráci nepocítite."]}
+PRICE_Q=lambda loc:{"q":f"Koľko stojí marketingová agentúra {loc}?","a":["Ceny máme rovnaké pre celé Slovensko. Správa Google Ads stojí od 290 € mesačne, správa sociálnych sietí od 390 € mesačne a prezentačný web od 1 190 €, všetko bez DPH.",'Všetky ceny nájdete v <a href="/cennik/">cenníku služieb</a>. Presnú ponuku pripravíme po bezplatnom audite.']}
+START_Q={"q":"Ako rýchlo vieme začať?","a":["Do 24 hodín sa ozveme a dohodneme si bezplatný audit. Prvé kampane zvyčajne spúšťame do dvoch až troch týždňov od schválenia ponuky."]}
+CITIES={
+ "nitra":dict(name="Nitra",loc="v Nitre",gen="z Nitry",adj="nitrianske",area=["Nitriansky kraj"],refs_order=[3,2,0,1,4],
+  lead="UPVISION je online marketingová a IT agentúra, ktorá funguje od roku 2015. Firmám v Nitre a v Nitrianskom kraji spravujeme Google Ads a Meta Ads, sociálne siete, tvoríme weby a e-shopy, robíme SEO a nasadzujeme AI riešenia. Stretneme sa online, u vás alebo v našej kancelárii v Bratislave.",
+  why0="Poľnohospodárstvo poznáme z praxe: pre Syngentu spravujeme sociálne siete s dosahom 6,5 mil.+ impresií ročne.",
+  local_eb="Nitra a okolie",local_title="Mesto poľnohospodárstva, výstav a priemyslu",
+  local=["Nitra je centrom slovenského poľnohospodárstva. Agro firmám, predajcom techniky a potravinárom pripravujeme obsah a kampane, ktoré hovoria jazykom pestovateľov, rovnako ako pre Syngentu.",
+         "Vystavovateľom pomáhame vyťažiť z veľtrhov viac: kampaň pred výstavou, obsah počas nej a zber kontaktov po nej.",
+         "Výrobným firmám a ich dodávateľom staviame weby a kampane na získavanie dopytov a zamestnancov.",
+         "Miestnym službám cielime reklamu na Nitru, Zlaté Moravce, Šaľu a okolie."],
+  faq=[{"q":"Máte skúsenosti s marketingom pre poľnohospodárstvo?","a":["Áno. Pre Syngentu, svetového producenta prípravkov na ochranu rastlín a osív, spravujeme sociálne siete na slovenskom a českom trhu a staráme sa aj o obsah webu."]},
+       {"q":"Vieme sa stretnúť osobne?","a":["Áno. Z Nitry je to do našej kancelárie v Bratislave približne hodina cesty. Radi prídeme aj za vami alebo sa spojíme online."]}]),
+ "trnava":dict(name="Trnava",loc="v Trnave",gen="z Trnavy",adj="trnavské",area=["Trnavský kraj"],refs_order=[2,1,0,3,4],
+  lead="UPVISION je online marketingová a IT agentúra z Trnavského kraja s kanceláriami v Senici a v Bratislave. Od roku 2015 spravujeme firmám z Trnavy a okolia Google Ads a Meta Ads, sociálne siete, tvoríme weby a e-shopy, robíme SEO a nasadzujeme AI riešenia.",
+  why0="Sme z Trnavského kraja. Kanceláriu máme v Senici aj v Bratislave, do Trnavy to máme z oboch blízko.",
+  local_eb="Trnava a Trnavský kraj",local_title="Agentúra z vášho kraja",
+  local=["Naša kancelária v Senici je v Trnavskom kraji, takže za klientmi z Trnavy, Piešťan, Hlohovca či Galanty prídeme osobne bez dlhého plánovania.",
+         "Trnava leží medzi Bratislavou a Nitrou a konkurencia z oboch miest sa tu stretáva. Pomôžeme vám byť viditeľní v meste aj v celom kraji.",
+         "Výrobným firmám a dodávateľom automobilového priemyslu staviame weby a B2B kampane na dopyty a nábor.",
+         "Kúpeľom, hotelom a službám v Piešťanoch a okolí plánujeme kampane pre slovenských aj zahraničných hostí."],
+  faq=[{"q":"Máte kanceláriu v Trnave?","a":["Priamo v Trnave nie. Kanceláriu máme v Senici v Trnavskom kraji a v Bratislave v Nivy Tower. Do Trnavy prídeme z oboch do hodiny."]},
+       {"q":"Robíte aj kampane pre zahraničných zákazníkov?","a":["Áno. Náš web aj kampane pripravujeme v slovenčine, češtine, angličtine, nemčine a ukrajinčine a klientov máme aj v Česku a Chorvátsku."]}],no_office=False),
+ "topolcany":dict(name="Topoľčany",loc="v Topoľčanoch",gen="z Topoľčian",adj="topoľčianske",area=["Nitriansky kraj","Ponitrie"],refs_order=[2,3,1,0,4],
+  lead="UPVISION je online marketingová a IT agentúra, ktorá funguje od roku 2015. Firmám v Topoľčanoch a na Ponitrí spravujeme Google Ads a Meta Ads, sociálne siete, tvoríme weby a e-shopy, robíme SEO a nasadzujeme AI riešenia. Stretneme sa online, u vás alebo v našej kancelárii v Bratislave či v Senici.",
+  why0="Miestnej firme vieme priniesť zákazníkov z celého Slovenska: reklamu, web aj meranie robí jeden tím.",
+  local_eb="Topoľčany a Ponitrie",local_title="Menšie mesto, zákazníci z celého Slovenska",
+  local=["V okresnom meste je miestny trh rýchlo vyčerpaný. Výrobcom, predajcom a e-shopom z Topoľčian pomáhame predávať po celom Slovensku, aby rast nezávisel len od okolia.",
+         "Nábytkárom, stolárom a výrobným firmám z regiónu staviame weby a kampane, ktoré prinášajú dopyty od koncových zákazníkov aj od odberateľov.",
+         "Miestnym službám, ambulanciám a prevádzkam cielime reklamu na Topoľčany, Partizánske, Bánovce nad Bebravou a okolie a staráme sa o firemný profil na Googli.",
+         "Firmám, ktoré hľadajú ľudí, pripravujeme náborové kampane a kariérne stránky."],
+  faq=[{"q":"Oplatí sa online marketing aj firme z menšieho mesta?","a":["Áno. Reklamu cielime presne na okolie alebo naopak na celé Slovensko, takže platíte len za ľudí, ktorí môžu byť vašimi zákazníkmi. Začať sa dá jednou službou a menším rozpočtom."]},
+       {"q":"Vieme sa stretnúť osobne?","a":["Áno. Radi prídeme za vami do Topoľčian, prípadne sa stretneme v našej kancelárii v Bratislave alebo v Senici. Bežnú spoluprácu vedieme online."]}]),
+
+}
+def _city(key):
+    C=CITIES[key]; slug="marketingova-agentura-"+key
+    faq=([NO_OFFICE(C["loc"],C["gen"])] if C.get("no_office",True) else [])+C["faq"]+[PRICE_Q(C["loc"]),{"q":"S akými firmami pracujete?","a":["Pracujeme pre malé a stredné firmy aj pre veľké značky. Medzi našich klientov patria Deutsche Telekom, Syngenta, Schweppes, Finanzpartner alebo SLNCO.",'Výsledky si pozrite v <a href="/referencie/">prípadových štúdiách</a>.']},START_Q]
+    return city_page({"crumb":"Marketingová agentúra "+C["name"],"h1":["Marketingová agentúra"],"hl":f'pre firmy {C["loc"]}.',"city":C["name"],"area":C["area"],
+        "url":f"https://www.upvision.sk/{slug}/","schema_name":f'Online marketingová agentúra pre firmy {C["loc"]}',"lead":C["lead"],"refs_order":C["refs_order"],
+        "svc_title":f'Online marketing pre {C["adj"]} firmy',"svc_lead":"Celý marketing od jedného tímu. Vyberiete si jednu službu alebo nám zveríte všetko.",
+        "why_title":f'Prečo si firmy {C["gen"]} vyberajú UPVISION',"why":[C["why0"]]+WHY,
+        "local_eb":C["local_eb"],"local_title":C["local_title"],"local":C["local"],
+        "faq_title":f'Otázky firiem {C["gen"]}',"faq":faq,
+        "cta_t":f'Hľadáte marketingovú agentúru {C["loc"]}?',"cta_l":"Napíšte nám, čo má marketing vašej firme priniesť. Do 24 hodín sa ozveme a dohodneme stretnutie online alebo osobne. Prvé stretnutie je bezplatný audit."})
+for _k in CITIES: page("marketingova-agentura-"+_k,"Marketingová agentúra "+CITIES[_k]["name"])((lambda k:(lambda:_city(k)))(_k))
 
 if __name__=="__main__":
     out=sys.argv[1]; want=sys.argv[2:] or list(PAGES)

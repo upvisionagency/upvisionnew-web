@@ -5,10 +5,19 @@
  * Anonymous GET requests get a stored copy of the page; logged-in users, forms, REST and admin are never cached.
  */
 if (!defined('ABSPATH') || PHP_SAPI === 'cli') return;
+/* Ukrainian lives at /ua/ (country code) while WPML's language directory stays "uk": old /uk/ addresses get a 301,
+   /ua/ requests are handed to WordPress as /uk/. The cache below still keys on the visitor's /ua/ address. */
+$GLOBALS['upv_req_uri'] = $_SERVER['REQUEST_URI'] ?? '/';
+if (preg_match('#^/uk(?=/|\?|$)#', $GLOBALS['upv_req_uri']) && in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
+    header('Location: https://' . preg_replace('/[^a-z0-9.\-:]/i', '', $_SERVER['HTTP_HOST'] ?? 'www.upvision.sk') . '/ua' . substr($GLOBALS['upv_req_uri'], 3), true, 301);
+    header('Cache-Control: public, max-age=86400');
+    exit;
+}
+if (preg_match('#^/ua(?=/|\?|$)#', $GLOBALS['upv_req_uri'])) { $_SERVER['REQUEST_URI'] = '/uk' . substr($GLOBALS['upv_req_uri'], 3); $GLOBALS['upv_ua'] = true; }
 (function () {
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
     if ($method !== 'GET' && $method !== 'HEAD') return;
-    $uri = $_SERVER['REQUEST_URI'] ?? '/';
+    $uri = $GLOBALS['upv_req_uri'] ?? ($_SERVER['REQUEST_URI'] ?? '/');
     $path = (string) parse_url($uri, PHP_URL_PATH);
     if ($path === '' || preg_match('#^/(wp-admin|wp-json|wp-login|wp-cron|xmlrpc|wp-content|wp-includes)|\.(php|xml|xsl|txt)$|/feed/?$#', $path)) return;
     $anon = false;
@@ -35,9 +44,11 @@ if (!defined('ABSPATH') || PHP_SAPI === 'cli') return;
         exit;
     }
     header('X-Upv-Cache: MISS');
-    ob_start(function ($html) use ($dir, $file) {
+    ob_start(function ($html) use ($dir, $file, $host) {
         if (defined('DONOTCACHEPAGE') || http_response_code() !== 200 || strlen($html) < 2000 || stripos($html, '</html>') === false) return $html;
         if (function_exists('is_user_logged_in') && is_user_logged_in()) return $html;
+        // Never keep a copy that links the site's own files over plain http: browsers on https block them.
+        if ($host !== '' && function_exists('get_option') && stripos((string) get_option('home'), 'https://') === 0 && strpos($html, 'http://' . $host . '/wp-') !== false) return $html;
         foreach (headers_list() as $h) {
             if (stripos($h, 'Content-Type:') === 0 && stripos($h, 'text/html') === false) return $html;
             if (stripos($h, 'Set-Cookie:') === 0) return $html;

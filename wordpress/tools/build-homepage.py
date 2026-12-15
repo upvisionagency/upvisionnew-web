@@ -26,7 +26,7 @@ google=glow_panel([IMG(asset("partners/google-partner-dark.png"),"Google Partner
                   pad=box(16),pad_m=box(12),extra={"flex_justify_content":"center","flex_align_items":"center","min_height":px(144)})
 trust=con([grid([clutch,google],2,2,1)],w=None,extra={"_flex_size":"grow","flex_justify_content":"flex-end","align_self":"flex-end"},cls="upv-rise upv-rise-2")
 stats=[("fas fa-chart-line","1 166 %","priemerný mesačný ROAS pre e-shop Annemarie Börlind"),("fas fa-inbox","190+","dopytov mesačne pre Markízy"),
-       ("fas fa-shopping-cart","440 %","nárast nákupov z PPC pre X-BIONIC"),("fas fa-users","1 136 834","celkový dosah 12 videí")]
+       ("fas fa-shopping-cart","440 %","nárast nákupov z PPC pre X-BIONIC"),("fas fa-users","826 425","celkový dosah 9 videí")]
 stat_cards=[glow_panel([IB(i,v,l,"dark",ts=36,tw="700",stacked=True,isz=20,cls="upv-count upv-stat",tm=36,
                             extra={"title_size":"div","icon_space":px(24),"title_bottom_space":px(8),"title_typography_font_size_tablet":px(48),"title_typography_line_height":px(1.1,"em")})],
                        pad=box(32),pad_m=box(24)) for i,v,l in stats]
@@ -62,7 +62,7 @@ content.append(refs_section())
 
 # ---------- WHY ----------
 reasons=[("fas fa-chart-line","Výsledky v objednávkach, nie v klikoch","Kampane riadime podľa ROAS, PNO a počtu dopytov. V reporte vidíte, čo vám priniesla každá investovaná suma."),
- ("fas fa-film","Video, ktoré si ľudia pozrú","Reels a video reklamy natáčame a strihame sami. Celkový dosah 12 videí: 1 136 834."),
+ ("fas fa-film","Video, ktoré si ľudia pozrú","Reels a video reklamy natáčame a strihame sami. Celkový dosah 9 videí: 826 425."),
  ("fas fa-handshake","Korporátna skúsenosť, priamy kontakt","Robili sme pre Deutsche Telekom aj Syngentu, no s vaším projektom hovoríte priamo so zakladateľom Jánom Májekom."),
  ("fas fa-layer-group","Marketing aj vývoj v jednom tíme","Reklamu, web aj meranie robí ten istý tím, takže reklama, web a dáta fungujú ako jeden systém.")]
 owner=con([eyebrow("Majitelia a konatelia firiem",{"_margin":mb(20)}),
@@ -106,8 +106,8 @@ content.append(section([
 
 # ---------- TESTIMONIALS ----------
 quotes=[("PPC kampaň bola veľmi úspešná. Počet dopytov stúpol o 400 %. Kvalita dopytov je tiež veľmi dobrá.","Barbora Kalčoková","Head of Marketing, Gepard Finance"),
-        ("Dopyt nám stúpol o 50 %. Spolupráca bola rýchla a transparentná.","Matej Kratochvíl","CEO, Fashion Sound"),
-        ("Vždy splnili, čo sľúbili, a vďaka tomu sme si vybudovali úprimný pracovný vzťah.","Peter Drinka","riaditeľ, Maslen")]
+        ("UPVISION zvládol všetky úlohy bezchybne a vždy ochotne vyšiel v ústrety potrebám a požiadavkám klienta, vďaka čomu bola spolupráca bezproblémová. Rýchlo reagovali, riešili problémy a po celý čas poskytovali špičkovú podporu.","Adecco Croatia","Marketing &amp; Communications Specialist"),
+        ("Team ľudí v Upvision je zložený zo skutočných profesionálov vo svojom obore, čo dokazovali svojím proklientským prístupom počas celej realizácie nášho projektu a naviac máme promptný support aj po odovzdaní a spustení diela.","Mgr. Martina Gojdič","marketingová riaditeľka")]
 qc=[con([T(f"<p>„{q}“</p>",color=FG_D,size=18,weight="500",lh=1.625),
          con([H(n,tag="p",size=16,m=16,weight="600",lh=1.375,color=FG_D),T(f"<p>{r}</p>",color=MFG_D,size=14,extra={"_margin":mt(4)}),
               T("<p>Overená recenzia na Clutch</p>",color=MFG_D,size=12,extra={"_margin":mt(8)})],extra={"margin":mt(24)})],
@@ -126,10 +126,8 @@ content.append(section([header("Ako spolupracujeme","Od prvého telefonátu k sp
 
 # ---------- VIDEOS ----------
 vids=[("OKMONT","214 624","333 293","wf/2197531189f6f451c9fff2c0542d15e3.jpg","reklama-okmont-vyska"),
-      ("Annemarie Börlind","102 400","306 402","wf/8cf9cbf9338cd1ee9943236fd5756a34.jpg","reklama-annemarie-borlind-makeup"),
       ("Akupiercing","187 122","409 873","wf/a1b7ae87b54e2b3135ef5b39cb99fffe.jpg","reklama-akupiercing"),
-      ("ZIZA","51 879","93 456","wf/0faad2027fe040bbfd035c44a45f6054.jpg","reklama-ziza"),
-      ("Proktovena","112 689","232 986","wf/612e9b984c8ea37b33d97aca81e5c152.jpg","reklama-proktovena-1")]
+      ("ZIZA","51 879","93 456","wf/0faad2027fe040bbfd035c44a45f6054.jpg","reklama-ziza")]
 reels=[con([
     el("widget",{"video_type":"hosted","insert_url":"yes","external_url":{"url":asset(f"videos/{v}.mp4"),"is_external":"","nofollow":""},
                  "aspect_ratio":"916","controls":"yes","show_image_overlay":"yes","image_overlay":{"url":asset(cover),"id":"","alt":f"Video reklama {c}","source":"library"},
@@ -139,7 +137,7 @@ reels=[con([
                T(f'<p><span class="upv-k">Impresie</span><span class="upv-v">{im}</span></p>',color=MFG_D,size=14,cls="upv-count")],2,2,2,g=12,extra={"margin":mt(16)})],
         bg="#1F1F1F",pad=box(24),pad_m=box(20),cls="upv-reel-cap",extra={"border_border":"solid","border_width":{"unit":"px","top":"1","right":"0","bottom":"0","left":"0","isLinked":False},"border_color":BORDER_D})
 ],cls="upv-reel") for c,r,im,cover,v in vids]
-content.append(section([header("Video reklamy a Reels",'Videá, ktoré si ľudia naozaj pozrú. Celkový dosah 12 videí: <span class="upv-nowrap" style="font-weight:700">1 136 834</span>',
+content.append(section([header("Video reklamy a Reels",'Videá, ktoré si ľudia naozaj pozrú. Celkový dosah 9 videí: <span class="upv-nowrap" style="font-weight:700">826 425</span>',
         action=B("Všetky video reklamy","/reklamy",style="outline",tone="dark"),tone="dark"),
     con(reels,d="row",d_t="row",d_m="row",g=20,cls="upv-reels")],"deep",title="Video reklamy",cls="upv-page"))
 
