@@ -348,6 +348,13 @@ add_action('rest_api_init', function () {
         $json = wp_json_encode($el, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         update_post_meta($id, '_elementor_data', wp_slash($json));
         if ($own) update_post_meta($id, '_upv_el_data', wp_slash($json));
+        if (get_post_meta($id, '_elementor_edit_mode', true) !== 'builder') { // a page created through REST becomes an Elementor page
+            update_post_meta($id, '_elementor_edit_mode', 'builder');
+            update_post_meta($id, '_elementor_template_type', 'wp-page');
+            update_post_meta($id, '_wp_page_template', 'elementor_header_footer');
+            update_post_meta($id, '_elementor_page_settings', ['hide_title' => 'yes', 'background_background' => 'classic', 'background_color' => '#F9F9F9']);
+            if (defined('ELEMENTOR_VERSION')) update_post_meta($id, '_elementor_version', ELEMENTOR_VERSION);
+        }
         delete_post_meta($id, '_elementor_css');
         delete_post_meta($id, '_elementor_element_cache');
         if (class_exists('\Elementor\Plugin')) \Elementor\Plugin::$instance->files_manager->clear_cache();
