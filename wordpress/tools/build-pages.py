@@ -660,10 +660,11 @@ CITY_STEPS=[("Bezplatný audit","Prejdeme váš web, reklamné účty a meranie 
             ("Stratégia a rozpočet","Navrhneme kanály, rozpočet a ciele, ktoré vieme odmerať."),
             ("Spustenie","Pripravíme kreatívu, nastavíme kampane a meranie konverzií."),
             ("Vyhodnotenie každý mesiac","Report s tržbami, dopytmi a nákladmi a plán na ďalší mesiac.")]
-def city_schema(name,url,city,area):
+def city_schema(name,url,city,area,place=None):
     data={"@context":"https://schema.org","@type":"Service","name":name,"serviceType":"Online marketing","url":url,
           "provider":{"@id":"https://www.upvision.sk/#organization"},
           "areaServed":[{"@type":"City","name":city}]+[{"@type":"AdministrativeArea","name":a} for a in area]}
+    if place: data["availableChannel"]={"@type":"ServiceChannel","serviceLocation":{"@type":"Place","name":place[0],"address":{"@type":"PostalAddress","streetAddress":place[1],"postalCode":place[2],"addressLocality":place[3],"addressCountry":"SK"}}}
     js=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
     return el("widget",{"html":f'<script type="application/ld+json">{js}</script>',"_title":"Štruktúrované dáta služby v meste (pre Google a AI)"},w="html")
 def city_page(c):
@@ -675,17 +676,18 @@ def city_page(c):
         page_hero([(c["crumb"],None)],c["h1"],c["hl"],c["lead"],actions=audit_actions()),
         logo_marquee(),
         section([sheader(c["svc_title"],"Služby",c["svc_lead"],action=B("Cenník služieb","/cennik/",style="outline",tone="light")),
-                 T(f'<style>.upv-tks.upv-tks-4 li:last-child{{grid-column:auto}}@media(min-width:1024px){{.upv-tks.upv-tks-4{{grid-template-columns:repeat(4,minmax(0,1fr))}}}}</style><ul class="upv-tks upv-tks-4">{tk}</ul>',extra={"_title":"Služby"}),city_schema(c["schema_name"],c["url"],c["city"],c["area"])],"surface",title="Služby",cls="upv-page"),
+                 T(f'<style>.upv-tks.upv-tks-4 li:last-child{{grid-column:auto}}@media(min-width:1024px){{.upv-tks.upv-tks-4{{grid-template-columns:repeat(4,minmax(0,1fr))}}}}</style><ul class="upv-tks upv-tks-4">{tk}</ul>',extra={"_title":"Služby"}),city_schema(c["schema_name"],c["url"],c["city"],c["area"],c.get("place"))],"surface",title="Služby",cls="upv-page"),
         refs_section(cta="Všetky referencie"),
         section([sheader(c["why_title"],tone="dark"),checklist(c["why"]),con([trust_badges()],extra={"margin":mt(48),"_max_width":px(768)})],"dark",title="Prečo UPVISION",cls="upv-page"),
         section([sheader(c["local_title"],c["local_eb"]),T('<ul class="upv-aud">'+"".join(f"<li>{x}</li>" for x in c["local"])+'</ul>',extra={"_title":"Miestny trh"})],"white",title="Miestny trh",cls="upv-page"),
     ]
     if c.get("office"):
         C=CONTACT
-        office=con([H("Kde nás v Senici nájdete?",color=FG_L),T(f'<p>{c["office"]}</p>',size=18,extra={"_margin":mt(20),"_max_width":px(576)}),
-                    T('<address class="upv-addr"><p>UPVISION – marketingová agentúra</p><p>Hurbanova 40/2941</p><p>905 01 Senica</p></address>')],w=None,extra={"_flex_size":"grow"})
-        nav=con([B("Navigovať",C["maps"],style="outline",tone="light",ext=True,extra={"selected_icon":{"value":"fas fa-external-link-alt","library":"fa-solid"}})],w=None,extra={"_flex_size":"none"})
-        secs.append(section([con([office,nav],d="row",d_t="column",g=64,g_t=32,g_m=32,justify="space-between",align="flex-end",extra={"flex_align_items_tablet":"flex-start","flex_align_items_mobile":"flex-start","margin":mb(40)}),map_box()],"surface",title="Kde nás nájdete",cls="upv-page"))
+        O=c["office"]
+        office=con([H(O["title"],color=FG_L),T(f'<p>{O["text"]}</p>',size=18,extra={"_margin":mt(20),"_max_width":px(576)}),
+                    T('<address class="upv-addr">'+"".join(f"<p>{x}</p>" for x in O["addr"])+'</address>')],w=None,extra={"_flex_size":"grow"})
+        nav=con([B("Navigovať",O["maps"],style="outline",tone="light",ext=True,extra={"selected_icon":{"value":"fas fa-external-link-alt","library":"fa-solid"}})],w=None,extra={"_flex_size":"none"})
+        secs.append(section([con([office,nav],d="row",d_t="column",g=64,g_t=32,g_m=32,justify="space-between",align="flex-end",extra={"flex_align_items_tablet":"flex-start","flex_align_items_mobile":"flex-start","margin":mb(40) if O.get("map") else mb(0)})]+([map_box()] if O.get("map") else []),"surface",title="Kde nás nájdete",cls="upv-page"))
     secs+=[
         section([sheader("Ako začneme"),process_steps(CITY_STEPS)],"white",title="Ako začneme",cls="upv-page"),
         faq_section(c["faq_title"],c["faq"]),
@@ -699,7 +701,10 @@ WHY=["Na trhu sme od roku 2015 a sme certifikovaný Google Partner.","Marketing 
 def city_bratislava():
     return city_page({"crumb":"Marketingová agentúra Bratislava","h1":["Marketingová agentúra"],"hl":"pre firmy v Bratislave.","city":"Bratislava","area":["Bratislavský kraj"],
         "url":"https://www.upvision.sk/marketingova-agentura-bratislava/","schema_name":"Online marketingová agentúra pre firmy v Bratislave",
-        "lead":"UPVISION je online marketingová a IT agentúra z Bratislavy a Senice, ktorá funguje od roku 2015. Firmám v Bratislave spravujeme Google Ads a Meta Ads, sociálne siete, tvoríme weby a e-shopy, robíme SEO a nasadzujeme AI riešenia. Stretneme sa u vás v Bratislave alebo online.",
+        "lead":"UPVISION je online marketingová a IT agentúra z Bratislavy a Senice, ktorá funguje od roku 2015. Firmám v Bratislave spravujeme Google Ads a Meta Ads, sociálne siete, tvoríme weby a e-shopy, robíme SEO a nasadzujeme AI riešenia. Stretneme sa v Nivy Tower, u vás vo firme alebo online.",
+        "place":("UPVISION Bratislava","Nivy Tower, Mlynské nivy 5","821 09","Bratislava"),
+        "office":{"title":"Kde nás v Bratislave nájdete?","text":"V Bratislave sa s klientmi stretávame v Nivy Tower pri autobusovej stanici Nivy. Stretnutie si dohodnite vopred telefonicky alebo e-mailom.",
+                  "addr":["UPVISION – marketingová agentúra","Nivy Tower, Mlynské nivy 5","821 09 Bratislava"],"maps":"https://maps.google.com/?q=Nivy+Tower,+Mlynsk%C3%A9+nivy+5,+821+09+Bratislava"},
         "svc_title":"Online marketing pre bratislavské firmy","svc_lead":"Celý marketing od jedného tímu. Vyberiete si jednu službu alebo nám zveríte všetko.",
         "why_title":"Prečo si firmy z Bratislavy vyberajú UPVISION","why":WHY,
         "local_eb":"Bratislavský trh","local_title":"V Bratislave je najsilnejšia konkurencia na Slovensku",
@@ -708,12 +713,12 @@ def city_bratislava():
                  "Firmám, ktoré z Bratislavy predávajú na celom Slovensku alebo v zahraničí, pripravíme kampane aj v češtine, angličtine, nemčine a ukrajinčine.",
                  "Pobočkám medzinárodných skupín pripravujeme reporty pre centrálu v angličtine."],
         "faq_title":"Otázky firiem z Bratislavy",
-        "faq":[{"q":"Máte kanceláriu v Bratislave?","a":["Náš tím pôsobí v Bratislave a v Senici. Kanceláriu máme v Senici na Hurbanovej 40, s klientmi z Bratislavy sa stretávame osobne u nich alebo online.","Z Bratislavy je to do Senice približne hodina cesty autom."]},
+        "faq":[{"q":"Máte kanceláriu v Bratislave?","a":["Áno. V Bratislave nás nájdete v Nivy Tower na adrese Mlynské nivy 5, 821 09 Bratislava. Stretnutie si dohodnite vopred.","Druhú kanceláriu máme v Senici na Hurbanovej 40. Stretnúť sa môžeme aj u vás vo firme alebo online."]},
                {"q":"Koľko stojí marketingová agentúra v Bratislave?","a":["Ceny máme rovnaké pre celé Slovensko. Správa Google Ads stojí od 290 € mesačne, správa sociálnych sietí od 390 € mesačne a prezentačný web od 1 190 €, všetko bez DPH.",'Všetky ceny nájdete v <a href="/cennik/">cenníku služieb</a>. Presnú ponuku pripravíme po bezplatnom audite.']},
                {"q":"S akými firmami pracujete?","a":["Pracujeme pre malé a stredné firmy aj pre pobočky medzinárodných skupín. Medzi našich klientov patria Deutsche Telekom, Syngenta, Schweppes, Finanzpartner alebo SLNCO.",'Výsledky si pozrite v <a href="/referencie/">prípadových štúdiách</a>.']},
                {"q":"Robíte aj lokálne SEO pre Bratislavu?","a":["Áno. Optimalizujeme web na vyhľadávania s názvom mesta a mestských častí, spravujeme firemný profil na Googli a pomáhame získavať recenzie.","Súčasťou je aj optimalizácia pre AI vyhľadávanie, aby vašu firmu odporúčali ChatGPT, Gemini a Perplexity."]},
                {"q":"Ako rýchlo vieme začať?","a":["Do 24 hodín sa ozveme a dohodneme si bezplatný audit. Prvé kampane zvyčajne spúšťame do dvoch až troch týždňov od schválenia ponuky."]}],
-        "cta_t":"Hľadáte marketingovú agentúru v Bratislave?","cta_l":"Napíšte nám, čo má marketing vašej firme priniesť. Do 24 hodín sa ozveme a dohodneme stretnutie u vás v Bratislave alebo online. Prvé stretnutie je bezplatný audit."})
+        "cta_t":"Hľadáte marketingovú agentúru v Bratislave?","cta_l":"Napíšte nám, čo má marketing vašej firme priniesť. Do 24 hodín sa ozveme a dohodneme stretnutie v Nivy Tower, u vás vo firme alebo online. Prvé stretnutie je bezplatný audit."})
 @page("marketingova-agentura-senica","Marketingová agentúra Senica")
 def city_senica():
     return city_page({"crumb":"Marketingová agentúra Senica","h1":["Marketingová agentúra"],"hl":"v Senici.","city":"Senica","area":["Záhorie","Trnavský kraj"],
@@ -726,7 +731,8 @@ def city_senica():
                  "Miestnym prevádzkam a službám cielime reklamu na Senicu a okolie a staráme sa o firemný profil na Googli a v Mapách.",
                  "Výrobným firmám a e-shopom zo Záhoria otvárame nové trhy v Česku, Rakúsku a Chorvátsku.",
                  'V Senici organizujeme aj <a href="/skolenie-tvorba-webu/">školenie tvorby webu</a> pre firmy a živnostníkov.'],
-        "office":"Kancelária je na 3. poschodí, vchod zo strany kruhového objazdu. Parkovať môžete priamo pri budove. Stretnutie si dohodnite vopred telefonicky alebo e-mailom.",
+        "office":{"title":"Kde nás v Senici nájdete?","text":"Kancelária je na 3. poschodí, vchod zo strany kruhového objazdu. Parkovať môžete priamo pri budove. Stretnutie si dohodnite vopred telefonicky alebo e-mailom.",
+                  "addr":["UPVISION – marketingová agentúra","Hurbanova 40/2941","905 01 Senica"],"maps":CONTACT["maps"],"map":True},
         "faq_title":"Otázky firiem zo Senice",
         "faq":[{"q":"Kde v Senici sídlite?","a":["Kanceláriu máme na adrese Hurbanova 40/2941, 905 01 Senica, na 3. poschodí. Vchod je zo strany kruhového objazdu a parkovať môžete priamo pri budove."]},
                {"q":"Koľko stojí marketingová agentúra v Senici?","a":["Správa Google Ads stojí od 290 € mesačne, správa sociálnych sietí od 390 € mesačne a prezentačný web od 1 190 €, všetko bez DPH.",'Všetky ceny nájdete v <a href="/cennik/">cenníku služieb</a>. Presnú ponuku pripravíme po bezplatnom audite.']},
