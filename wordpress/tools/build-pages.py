@@ -316,7 +316,7 @@ def sluzby():
         page_hero([("Služby",None)],["Marketingové služby,"],"ktoré do seba zapadajú",
                   "Naše marketingové služby nepredávame ako balíčky. Najprv pomenujeme, čo má marketing vašej firme priniesť, potom vyberieme kanály a zostavíme tím. Stratégiu, produkciu, reklamu aj meranie máte pod jednou strechou.",
                   actions=audit_actions()),
-        section([sheader("7 oblastí v 3 skupinách","Všetky služby"),services_ecosystem(detailed=True)],"white",title="Všetky služby",cls="upv-page"),
+        section([sheader("7 oblastí v 3 skupinách","Všetky služby",action=B("Cenník služieb","/cennik/",style="outline",tone="light")),services_ecosystem(detailed=True)],"white",title="Všetky služby",cls="upv-page"),
         section([con([con([H("Jeden tím namiesto piatich dodávateľov",color=FG_D),
                            T("<p>Keď reklamu robí jedna agentúra, web druhá a meranie nikto, výsledky sa strácajú medzi nimi. U nás kampaň, vstupnú stránku, video aj meranie robí jeden tím s jedným cieľom.</p>",color=MFG_D,size=18,extra={"_margin":mt(20),"_max_width":px(576)})],w=50,w_t=100,w_m=100),
                       con([quote_card_dark(q,True)],w=50,w_t=100,w_m=100)],d="row",d_t="column",g=64,g_t=48,g_m=48,align="center",extra={"flex_align_items_tablet":"stretch"})],
@@ -586,27 +586,32 @@ def caste_otazky():
 
 # ---------- Cenník ----------
 PRICE_HIDDEN={"SEO audit a stratégia","GEO audit a úvodná optimalizácia"}
-PAY_UNIT={"mesačne":"mesačne","jednorazovo":"jednorazovo","za kus":"za kus","za deň":"za deň","za školenie":"za školenie"}
+PRICE_SK={"crumb":"Cenník","h1":"Cenník služieb","hl":"online marketingu","lead":"Orientačné ceny našich služieb bez DPH. Pri každej službe vidíte cenu „od“ a spôsob platby. Presnú ponuku vám pripravíme po bezplatnom marketingovom audite.",
+    "nav_aria":"Oblasti služieb","nav":"Oblasti","caption":"ceny bez DPH","col1":"Služba","col2":"Cena bez DPH","from":"od","ask":"Cena po konzultácii",
+    "mesačne":"mesačne","jednorazovo":"jednorazovo","za kus":"za kus","za deň":"za deň","za školenie":"za školenie",
+    "faq_title":"Časté otázky o cenách","faq_eb":"Ceny","cta_t":"Chcete presnú cenu pre vašu firmu?","cta_l":"Povedzte nám, čo chcete dosiahnuť. Do 24 hodín sa ozveme a pripravíme ponuku na mieru.",
+    "catalog":"Cenník služieb UPVISION","w_title":"Cenník podľa oblastí"}
 def eur(n): return f"{n:,}".replace(","," ")+" €"
 def price_slug(name):
     import unicodedata, re as _r
     return _r.sub(r"[^a-z0-9]+","-",unicodedata.normalize("NFKD",name).encode("ascii","ignore").decode().lower()).strip("-")
-def price_table(g):
+def price_table(g,U,tr):
     rows=""
     for it in g["items"]:
         hidden=it["name"] in PRICE_HIDDEN
-        price='<span class="upv-pr-ask">Cena po konzultácii</span>' if hidden else f'<span class="upv-pr-from">od</span> <strong>{eur(it["price"])}</strong><span class="upv-pr-unit">{PAY_UNIT[it["pay"]]}</span>'
-        note="" if hidden or not it["note"] else f'<span class="upv-pr-note">{it["note"][0].upper()+it["note"][1:]}</span>'
-        rows+=f'<tr><th scope="row"><span class="upv-pr-name">{it["name"]}</span><span class="upv-pr-desc">{it["desc"]}</span>{note}</th><td>{price}</td></tr>'
-    return (f'<table class="upv-price"><caption class="upv-sr">{g["name"]}: ceny bez DPH</caption><thead><tr><th scope="col">Služba</th><th scope="col">Cena bez DPH</th></tr></thead><tbody>{rows}</tbody></table>')
-def price_schema(groups):
+        price=f'<span class="upv-pr-ask">{U["ask"]}</span>' if hidden else f'<span class="upv-pr-from">{U["from"]}</span> <strong>{eur(it["price"])}</strong><span class="upv-pr-unit">{U[it["pay"]]}</span>'
+        n=tr(it["note"]) if it["note"] else ""
+        note="" if hidden or not n else f'<span class="upv-pr-note">{n[0].upper()+n[1:]}</span>'
+        rows+=f'<tr><th scope="row"><span class="upv-pr-name">{tr(it["name"])}</span><span class="upv-pr-desc">{tr(it["desc"])}</span>{note}</th><td>{price}</td></tr>'
+    return (f'<table class="upv-price"><caption class="upv-sr">{tr(g["name"])}: {U["caption"]}</caption><thead><tr><th scope="col">{U["col1"]}</th><th scope="col">{U["col2"]}</th></tr></thead><tbody>{rows}</tbody></table>')
+def price_schema(groups,U,tr,url):
     cat=[]
     for g in groups:
-        offers=[{"@type":"Offer","itemOffered":{"@type":"Service","name":it["name"],"description":it["desc"]},
-                 "priceSpecification":{"@type":"UnitPriceSpecification","minPrice":it["price"],"priceCurrency":"EUR","valueAddedTaxIncluded":False,"unitText":it["pay"]}}
+        offers=[{"@type":"Offer","itemOffered":{"@type":"Service","name":tr(it["name"]),"description":tr(it["desc"])},
+                 "priceSpecification":{"@type":"UnitPriceSpecification","minPrice":it["price"],"priceCurrency":"EUR","valueAddedTaxIncluded":False,"unitText":U[it["pay"]]}}
                 for it in g["items"] if it["name"] not in PRICE_HIDDEN]
-        cat.append({"@type":"OfferCatalog","name":g["name"],"itemListElement":offers})
-    data={"@context":"https://schema.org","@type":"OfferCatalog","name":"Cenník služieb UPVISION","url":"https://www.upvision.sk/cennik/",
+        cat.append({"@type":"OfferCatalog","name":tr(g["name"]),"itemListElement":offers})
+    data={"@context":"https://schema.org","@type":"OfferCatalog","name":U["catalog"],"url":url,
           "provider":{"@id":"https://www.upvision.sk/#organization"},"itemListElement":cat}
     js=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
     return el("widget",{"html":f'<script type="application/ld+json">{js}</script>',"_title":"Štruktúrované dáta cenníka (pre Google a AI)"},w="html")
@@ -618,18 +623,30 @@ PRICE_FAQ=[
     {"q":"Prečo sú ceny uvedené ako „od“?","a":["Cena „od“ je najnižšia cena služby v základnom rozsahu. Konečná cena závisí od veľkosti webu, počtu kampaní, sietí alebo produktov.","Presnú ponuku pripravíme po bezplatnom marketingovom audite. Ozveme sa do 24 hodín."]},
     {"q":"Sú ceny s DPH?","a":["Všetky ceny v cenníku sú uvedené bez DPH. Rozpočet na reklamu, ceny PR článkov, tlač a náklady na server v nich nie sú zahrnuté."]},
 ]
-@page("cennik","Cenník")
-def cennik():
+def price_strings(groups):
+    S=[]
+    for g in groups:
+        for x in [g["name"],g["lead"]]+[y for it in g["items"] for y in (it["name"],it["desc"],it["note"]) if y]:
+            if x not in S: S.append(x)
+    return S
+def cennik(L=None,url="https://www.upvision.sk/cennik/"):
+    """L = data/cennik-i18n/<lang>.json: the same page with the price list's own texts in that language (shared UI stays Slovak for tools/i18n.py)."""
     groups=json.load(open(os.path.join(HERE,"..","data","cennik.json")))
-    nav='<nav aria-label="Oblasti služieb" class="upv-ftn"><p>Oblasti</p><ul>'+"".join(f'<li><a href="#{price_slug(g["name"])}">{g["name"]}<span>{len(g["items"])}</span></a></li>' for g in groups)+'</ul></nav>'
-    secs="".join(f'<section id="{price_slug(g["name"])}" class="upv-fts"><h2>{g["name"]}</h2><p class="upv-pr-lead">{g["lead"]}</p>{price_table(g)}</section>' for g in groups)
+    U=dict(PRICE_SK); faq=PRICE_FAQ; tr=lambda s:s
+    if L:
+        U.update(L["U"]); m=dict(zip(price_strings(groups),L["S"]))
+        tr=lambda s:(s if m.get(s,"=")=="=" else m[s])
+        faq=[{"q":q,"a":a} for q,a in L["FAQ"]]
+    nav=f'<nav aria-label="{U["nav_aria"]}" class="upv-ftn"><p>{U["nav"]}</p><ul>'+"".join(f'<li><a href="#{price_slug(g["name"])}">{tr(g["name"])}<span>{len(g["items"])}</span></a></li>' for g in groups)+'</ul></nav>'
+    secs="".join(f'<section id="{price_slug(g["name"])}" class="upv-fts"><h2>{tr(g["name"])}</h2><p class="upv-pr-lead">{tr(g["lead"])}</p>{price_table(g,U,tr)}</section>' for g in groups)
     body=T(f'<div class="upv-ft">{nav}<div class="upv-ft-main">{secs}</div></div>',extra={"_title":"Cenník podľa oblastí"})
     return [
-        page_hero([("Cenník",None)],["Cenník služieb"],"online marketingu","Orientačné ceny našich služieb bez DPH. Pri každej službe vidíte cenu „od“ a spôsob platby. Presnú ponuku vám pripravíme po bezplatnom marketingovom audite.",actions=audit_actions()),
-        section([body,price_schema(groups)],"light",title="Cenník",cls="upv-page"),
-        faq_section("Časté otázky o cenách",PRICE_FAQ,eb="Ceny"),
-        cta_band("Chcete presnú cenu pre vašu firmu?","Povedzte nám, čo chcete dosiahnuť. Do 24 hodín sa ozveme a pripravíme ponuku na mieru."),
+        page_hero([(U["crumb"],None)],[U["h1"]],U["hl"],U["lead"],actions=audit_actions()),
+        section([body,price_schema(groups,U,tr,url)],"light",title="Cenník",cls="upv-page"),
+        faq_section(U["faq_title"],faq,eb=U["faq_eb"]),
+        cta_band(U["cta_t"],U["cta_l"]),
     ]
+page("cennik","Cenník")(lambda: cennik())
 
 if __name__=="__main__":
     out=sys.argv[1]; want=sys.argv[2:] or list(PAGES)

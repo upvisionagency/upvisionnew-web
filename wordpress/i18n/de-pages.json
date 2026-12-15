@@ -328,5 +328,15 @@
   "seo_title": "Website-Schulung mit KI in Senica | UPVISION",
   "seo_desc": "Schulung am 21. Jänner 2027 in Senica: Bauen Sie Ihre eigene WordPress-Website mit KI. Ohne Programmieren, inkl. SEO, GEO und Spamschutz. 690 € exkl. USt.",
   "focuskw": "Website Schulung"
+ },
+ {
+  "sk": "/cennik",
+  "file": "page-cennik.json",
+  "de": "/preise/",
+  "slug": "preise",
+  "title": "Preise",
+  "seo_title": "Online-Marketing Preise: Leistungen ab | UPVISION",
+  "seo_desc": "Preisliste der Online-Marketing-Agentur UPVISION: Google-Ads-Betreuung ab 290 € pro Monat, Social Media ab 390 €, Website ab 1.190 €. Preise exkl. USt.",
+  "focuskw": "Online-Marketing Preise"
  }
 ]

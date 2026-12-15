@@ -328,5 +328,15 @@
   "seo_title": "Web Design Training with AI in Slovakia | UPVISION",
   "seo_desc": "Hands-on training on 21 Jan 2027 in Senica, Slovakia: build your own WordPress website with AI. No coding, incl. SEO, GEO and spam protection. €690 excl. VAT.",
   "focuskw": "web design training"
+ },
+ {
+  "sk": "/cennik",
+  "file": "page-cennik.json",
+  "en": "/pricing/",
+  "slug": "pricing",
+  "title": "Pricing",
+  "seo_title": "Online Marketing Pricing: Service Prices From | UPVISION",
+  "seo_desc": "UPVISION online marketing agency pricing: Google Ads management from 290 € a month, social media from 390 €, websites from 1,190 €. Prices excl. VAT.",
+  "focuskw": "online marketing pricing"
  }
 ]
