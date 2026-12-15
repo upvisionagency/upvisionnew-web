@@ -223,7 +223,7 @@ def kontakt():
 TEAM=[("Ján Májek","Zakladateľ a majiteľ, stratégia a obchod","jan-majek-portrait.png"),("Natália","Výkonná riaditeľka","1c090b31ad92bfae29644de1b862715b.webp"),
       ("Sophia","Sociálne siete a redakcia","82ec59e8549f6c9f3e7e42019ca94c46.webp"),("Alenka","Sociálne siete a reklamy","1629eb0f523d7a608d216c0d213488a6.webp"),
       ("Michal","Grafický dizajnér","a105f457222a2f58de6106b7d41d36b0.webp"),("Marek","Foto a video","53c388914a5784ea83cb341ed4738f83.webp"),
-      ("Matúš","Programátor","5adf9396fb33862f68eff15f38ef0678.webp"),("Martin","Programátor","86ede6435fa3c2de1e343ad53d64adc7.webp")]
+      ("Matúš","Programátor","5adf9396fb33862f68eff15f38ef0678.webp")]
 @page("o-nas","O nás")
 def o_nas():
     principles=[("Začíname cieľom, nie službou.","Najprv pomenujeme, čo má marketing priniesť."),("Meriame v eurách.","Objednávky, dopyty a tržby, nie impresie."),
