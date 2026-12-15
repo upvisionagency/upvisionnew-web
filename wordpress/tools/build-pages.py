@@ -584,6 +584,53 @@ def caste_otazky():
         section([dark],"dark",title="Nenašli ste odpoveď?",cls="upv-page"),
     ]
 
+# ---------- Cenník ----------
+PRICE_HIDDEN={"SEO audit a stratégia","GEO audit a úvodná optimalizácia"}
+PAY_UNIT={"mesačne":"mesačne","jednorazovo":"jednorazovo","za kus":"za kus","za deň":"za deň","za školenie":"za školenie"}
+def eur(n): return f"{n:,}".replace(","," ")+" €"
+def price_slug(name):
+    import unicodedata, re as _r
+    return _r.sub(r"[^a-z0-9]+","-",unicodedata.normalize("NFKD",name).encode("ascii","ignore").decode().lower()).strip("-")
+def price_table(g):
+    rows=""
+    for it in g["items"]:
+        hidden=it["name"] in PRICE_HIDDEN
+        price='<span class="upv-pr-ask">Cena po konzultácii</span>' if hidden else f'<span class="upv-pr-from">od</span> <strong>{eur(it["price"])}</strong><span class="upv-pr-unit">{PAY_UNIT[it["pay"]]}</span>'
+        note="" if hidden or not it["note"] else f'<span class="upv-pr-note">{it["note"][0].upper()+it["note"][1:]}</span>'
+        rows+=f'<tr><th scope="row"><span class="upv-pr-name">{it["name"]}</span><span class="upv-pr-desc">{it["desc"]}</span>{note}</th><td>{price}</td></tr>'
+    return (f'<table class="upv-price"><caption class="upv-sr">{g["name"]}: ceny bez DPH</caption><thead><tr><th scope="col">Služba</th><th scope="col">Cena bez DPH</th></tr></thead><tbody>{rows}</tbody></table>')
+def price_schema(groups):
+    cat=[]
+    for g in groups:
+        offers=[{"@type":"Offer","itemOffered":{"@type":"Service","name":it["name"],"description":it["desc"]},
+                 "priceSpecification":{"@type":"UnitPriceSpecification","minPrice":it["price"],"priceCurrency":"EUR","valueAddedTaxIncluded":False,"unitText":it["pay"]}}
+                for it in g["items"] if it["name"] not in PRICE_HIDDEN]
+        cat.append({"@type":"OfferCatalog","name":g["name"],"itemListElement":offers})
+    data={"@context":"https://schema.org","@type":"OfferCatalog","name":"Cenník služieb UPVISION","url":"https://www.upvision.sk/cennik/",
+          "provider":{"@id":"https://www.upvision.sk/#organization"},"itemListElement":cat}
+    js=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
+    return el("widget",{"html":f'<script type="application/ld+json">{js}</script>',"_title":"Štruktúrované dáta cenníka (pre Google a AI)"},w="html")
+PRICE_FAQ=[
+    {"q":"Koľko stojí správa Google Ads a Meta Ads?","a":["Správa Google Ads stojí od 290 € mesačne a správa Meta Ads (Facebook a Instagram) od 249 € mesačne bez DPH, prípadne 10–15 % z mesačného rozpočtu na reklamu, podľa toho, čo je vyššie.","Jednorazové nastavenie účtu, merania konverzií a prvých kampaní stojí od 290 € pri Google Ads a od 249 € pri Meta Ads. Rozpočet na reklamu platíte priamo Googlu alebo Mete."]},
+    {"q":"Koľko stojí správa sociálnych sietí?","a":["Správa sociálnych sietí stojí od 390 € mesačne bez DPH. V cene je stratégia, plánovanie a tvorba približne 8 až 12 príspevkov mesačne na dvoch sieťach.","Krátke video alebo Reels do 30 sekúnd vrátane strihu stojí od 119 € za kus, deň foto a video produkcie od 490 €."]},
+    {"q":"Koľko stojí tvorba webu alebo e-shopu?","a":["Prezentačný web do 5 podstránok stojí od 1 190 € bez DPH, e-shop od 2 790 € podľa platformy a počtu produktov a landing page pre kampaň od 490 €.","Základná správa a údržba webu stojí od 49 € mesačne."]},
+    {"q":"Koľko stojí SEO?","a":["Priebežné obsahové SEO stojí od 390 € mesačne bez DPH, čo sú približne 2 až 4 články mesačne. Linkbuilding stojí od 249 € mesačne a technické SEO od 390 € jednorazovo.","Cenu SEO auditu a GEO auditu určíme po krátkej konzultácii podľa veľkosti webu."]},
+    {"q":"Prečo sú ceny uvedené ako „od“?","a":["Cena „od“ je najnižšia cena služby v základnom rozsahu. Konečná cena závisí od veľkosti webu, počtu kampaní, sietí alebo produktov.","Presnú ponuku pripravíme po bezplatnom marketingovom audite. Ozveme sa do 24 hodín."]},
+    {"q":"Sú ceny s DPH?","a":["Všetky ceny v cenníku sú uvedené bez DPH. Rozpočet na reklamu, ceny PR článkov, tlač a náklady na server v nich nie sú zahrnuté."]},
+]
+@page("cennik","Cenník")
+def cennik():
+    groups=json.load(open(os.path.join(HERE,"..","data","cennik.json")))
+    nav='<nav aria-label="Oblasti služieb" class="upv-ftn"><p>Oblasti</p><ul>'+"".join(f'<li><a href="#{price_slug(g["name"])}">{g["name"]}<span>{len(g["items"])}</span></a></li>' for g in groups)+'</ul></nav>'
+    secs="".join(f'<section id="{price_slug(g["name"])}" class="upv-fts"><h2>{g["name"]}</h2><p class="upv-pr-lead">{g["lead"]}</p>{price_table(g)}</section>' for g in groups)
+    body=T(f'<div class="upv-ft">{nav}<div class="upv-ft-main">{secs}</div></div>',extra={"_title":"Cenník podľa oblastí"})
+    return [
+        page_hero([("Cenník",None)],["Cenník služieb"],"online marketingu","Orientačné ceny našich služieb bez DPH. Pri každej službe vidíte cenu „od“ a spôsob platby. Presnú ponuku vám pripravíme po bezplatnom marketingovom audite.",actions=audit_actions()),
+        section([body,price_schema(groups)],"light",title="Cenník",cls="upv-page"),
+        faq_section("Časté otázky o cenách",PRICE_FAQ,eb="Ceny"),
+        cta_band("Chcete presnú cenu pre vašu firmu?","Povedzte nám, čo chcete dosiahnuť. Do 24 hodín sa ozveme a pripravíme ponuku na mieru."),
+    ]
+
 if __name__=="__main__":
     out=sys.argv[1]; want=sys.argv[2:] or list(PAGES)
     os.makedirs(out,exist_ok=True)

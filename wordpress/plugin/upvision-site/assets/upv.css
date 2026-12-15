@@ -480,3 +480,19 @@ a.upv-dproof:hover{text-decoration-color:#EC1B35}a.upv-dproof svg{flex:none;widt
 .upvf-bot div a,.upvf-bot .upvf-cookie{display:inline-flex;align-items:center;min-height:24px}
 .wpml-ls-statics-footer,.wpml-ls-statics-shortcode_actions{display:none!important}
 .upv-showcase>.upv-strip[data-open]{cursor:pointer}
+.upv-pr-lead{margin:0 0 24px!important;font-size:18px;line-height:1.6;color:#5B5B5B}
+.upv-page table.upv-price{width:100%;margin:0;border-collapse:collapse;border:0;background:#fff;font-size:16px}
+.upv-page table.upv-price th,.upv-page table.upv-price td{border:0;border-bottom:1px solid #DEDEDE;padding:20px 24px;text-align:left;vertical-align:top;background:none;font-weight:400;line-height:1.5}
+.upv-page table.upv-price thead th{font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#5B5B5B;padding-top:16px;padding-bottom:16px}
+.upv-page table.upv-price tbody tr:last-child>*{border-bottom:0}
+.upv-page table.upv-price td,.upv-page table.upv-price thead th:last-child{width:210px;text-align:right;white-space:nowrap;color:#161616}
+.upv-pr-name{display:block;font-size:18px;font-weight:600;color:#161616}
+.upv-pr-desc{display:block;margin-top:4px;font-size:14px;color:#5B5B5B}
+.upv-pr-note{display:block;margin-top:6px;font-size:13px;color:#5B5B5B}
+.upv-pr-note:before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;background:#EC1B35;vertical-align:middle}
+.upv-price td strong{font-size:22px;font-weight:600}
+.upv-pr-from{font-size:14px;color:#5B5B5B}
+.upv-pr-unit{display:block;font-size:13px;color:#5B5B5B}
+.upv-pr-ask{font-size:15px;font-weight:500;white-space:normal}
+.upv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:639px){.upv-page table.upv-price thead{display:none}.upv-page table.upv-price tr{display:block;padding:20px;border-bottom:1px solid #DEDEDE}.upv-page table.upv-price tbody tr:last-child{border-bottom:0}.upv-page table.upv-price th,.upv-page table.upv-price td{display:block;width:auto;padding:0;border:0;text-align:left}.upv-page table.upv-price td{margin-top:12px}.upv-pr-unit{display:inline;margin-left:8px}}

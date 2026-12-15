@@ -1,0 +1,345 @@
+[
+ {
+  "name": "PPC reklama",
+  "lead": "Kampane riadené podľa ROAS, PNO a reálnej návratnosti.",
+  "items": [
+   {
+    "name": "Setup Google Ads",
+    "desc": "Založenie účtu, nastavenie konverzií a GA4, Merchant Center, štruktúra prvých kampaní.",
+    "pay": "jednorazovo",
+    "price": 290,
+    "note": "vrátane GA4 konverzií a Merchant Center"
+   },
+   {
+    "name": "Správa Google Ads",
+    "desc": "Vyhľadávanie, Shopping, Performance Max a YouTube kampane zamerané na predaj.",
+    "pay": "mesačne",
+    "price": 290,
+    "note": "alebo 10–15 % z mesačného rozpočtu, podľa toho, čo je vyššie"
+   },
+   {
+    "name": "Setup Meta Ads",
+    "desc": "Business Manager, pixel a Conversions API, publiká, štruktúra prvých kampaní.",
+    "pay": "jednorazovo",
+    "price": 249,
+    "note": "vrátane pixelu a Conversions API"
+   },
+   {
+    "name": "Správa Meta Ads",
+    "desc": "Reklama na Facebooku a Instagrame pre predaj aj lead generation.",
+    "pay": "mesačne",
+    "price": 249,
+    "note": "alebo 10–15 % z rozpočtu, podľa toho, čo je vyššie"
+   },
+   {
+    "name": "Setup ChatGPT Ads",
+    "desc": "Založenie účtu, nastavenie merania a prvých kampaní.",
+    "pay": "jednorazovo",
+    "price": 290,
+    "note": "nová platforma – vyššia náročnosť nastavenia"
+   },
+   {
+    "name": "Správa ChatGPT Ads",
+    "desc": "Reklama v odpovediach AI asistentov.",
+    "pay": "mesačne",
+    "price": 290,
+    "note": "alebo 15 % z rozpočtu"
+   },
+   {
+    "name": "Setup TikTok Ads",
+    "desc": "Založenie Business Center, TikTok pixel, nastavenie prvých kampaní.",
+    "pay": "jednorazovo",
+    "price": 249,
+    "note": ""
+   },
+   {
+    "name": "Správa TikTok Ads",
+    "desc": "Video reklamy s obrovským dosahom naprieč vekovými skupinami.",
+    "pay": "mesačne",
+    "price": 249,
+    "note": "alebo 10–15 % z rozpočtu; bez tvorby videí"
+   }
+  ]
+ },
+ {
+  "name": "SEO a AI vyhľadávanie",
+  "lead": "Buďte prví na Googli aj v odpovediach umelej inteligencie.",
+  "items": [
+   {
+    "name": "SEO audit a stratégia",
+    "desc": "Analýza webu, konkurencie a kľúčových slov s plánom krokov.",
+    "pay": "jednorazovo",
+    "price": 490,
+    "note": "cena podľa veľkosti webu"
+   },
+   {
+    "name": "Technické SEO",
+    "desc": "Rýchlosť webu, indexácia a štruktúrované dáta.",
+    "pay": "jednorazovo",
+    "price": 390,
+    "note": "podľa rozsahu zistení z auditu"
+   },
+   {
+    "name": "Obsahová stratégia a plán",
+    "desc": "Analýza kľúčových slov a obsahový plán.",
+    "pay": "jednorazovo",
+    "price": 390,
+    "note": ""
+   },
+   {
+    "name": "Obsahové SEO – priebežná tvorba",
+    "desc": "Články a landing pages, ktoré sa umiestňujú vo vyhľadávaní.",
+    "pay": "mesačne",
+    "price": 390,
+    "note": "cca 2–4 články mesačne"
+   },
+   {
+    "name": "Linkbuilding",
+    "desc": "Kvalitné spätné odkazy zo slovenských a českých médií.",
+    "pay": "mesačne",
+    "price": 249,
+    "note": "bez ceny samotných odkazov / PR článkov"
+   },
+   {
+    "name": "Setup lokálneho SEO",
+    "desc": "Založenie / optimalizácia Google Business Profilu, zápisy do katalógov.",
+    "pay": "jednorazovo",
+    "price": 149,
+    "note": "1 prevádzka"
+   },
+   {
+    "name": "Lokálne SEO – priebežná optimalizácia",
+    "desc": "Google Business Profil, mapy a recenzie pre miestne vyhľadávanie.",
+    "pay": "mesačne",
+    "price": 119,
+    "note": "1 prevádzka"
+   },
+   {
+    "name": "GEO audit a úvodná optimalizácia",
+    "desc": "Úvodný audit viditeľnosti v AI, úprava obsahu a štruktúrovaných dát.",
+    "pay": "jednorazovo",
+    "price": 549,
+    "note": ""
+   },
+   {
+    "name": "AI vyhľadávanie (GEO) – priebežná správa",
+    "desc": "Viditeľnosť značky v ChatGPT, Gemini a Perplexity.",
+    "pay": "mesačne",
+    "price": 290,
+    "note": "vrátane mesačného monitoringu viditeľnosti"
+   }
+  ]
+ },
+ {
+  "name": "Sociálne siete a video",
+  "lead": "Content, ktorý buduje komunitu a zároveň predáva.",
+  "items": [
+   {
+    "name": "Setup sociálnych sietí",
+    "desc": "Založenie / optimalizácia profilov, vizuálny štýl, komunikačná stratégia.",
+    "pay": "jednorazovo",
+    "price": 290,
+    "note": "FB + IG"
+   },
+   {
+    "name": "Správa sociálnych sietí",
+    "desc": "Stratégia, plánovanie a tvorba príspevkov.",
+    "pay": "mesačne",
+    "price": 390,
+    "note": "cca 8–12 príspevkov mesačne, 2 siete"
+   },
+   {
+    "name": "Video reklamy a Reels",
+    "desc": "Natáčanie a strih krátkych videí pre sociálne siete.",
+    "pay": "za kus",
+    "price": 119,
+    "note": "krátke video do 30 s, vrátane strihu"
+   },
+   {
+    "name": "Foto a video produkcia",
+    "desc": "Produktové a firemné zábery.",
+    "pay": "za deň",
+    "price": 490,
+    "note": "pol dňa od 290 €"
+   },
+   {
+    "name": "Copywriting",
+    "desc": "Texty pre príspevky, reklamy aj web.",
+    "pay": "za kus",
+    "price": 29,
+    "note": "1 príspevok / reklamný text; texty na web podľa rozsahu"
+   }
+  ]
+ },
+ {
+  "name": "Weby a e-shopy",
+  "lead": "Weby, ktoré majú drive a zarábajú.",
+  "items": [
+   {
+    "name": "Tvorba webových stránok",
+    "desc": "Firemné a prezentačné weby na mieru.",
+    "pay": "jednorazovo",
+    "price": 1190,
+    "note": "prezentačný web do 5 podstránok"
+   },
+   {
+    "name": "E-shopy",
+    "desc": "Predajné riešenia prepojené s marketingom.",
+    "pay": "jednorazovo",
+    "price": 2790,
+    "note": "podľa platformy a počtu produktov"
+   },
+   {
+    "name": "UX/UI dizajn",
+    "desc": "Štruktúra a rozhranie, ktoré konvertuje.",
+    "pay": "jednorazovo",
+    "price": 690,
+    "note": ""
+   },
+   {
+    "name": "Landing pages",
+    "desc": "Stránky pre kampane a zber leadov.",
+    "pay": "jednorazovo",
+    "price": 490,
+    "note": ""
+   },
+   {
+    "name": "Integrácie a API",
+    "desc": "Napojenie na CRM, HR a interné systémy.",
+    "pay": "jednorazovo",
+    "price": 390,
+    "note": "jednoduchá integrácia; zložitejšie individuálne"
+   },
+   {
+    "name": "Úvodný audit a nastavenie údržby",
+    "desc": "Úvodný technický audit, nastavenie záloh a monitoringu.",
+    "pay": "jednorazovo",
+    "price": 149,
+    "note": ""
+   },
+   {
+    "name": "Správa a údržba webu",
+    "desc": "Aktualizácie, bezpečnosť a technická podpora.",
+    "pay": "mesačne",
+    "price": 49,
+    "note": "základná údržba; podpora nad rámec hodinovo"
+   }
+  ]
+ },
+ {
+  "name": "Branding a kreatíva",
+  "lead": "Originálna značka, ktorú si ľudia zapamätajú.",
+  "items": [
+   {
+    "name": "Stratégia značky",
+    "desc": "Positioning, hodnoty a tón komunikácie.",
+    "pay": "jednorazovo",
+    "price": 790,
+    "note": ""
+   },
+   {
+    "name": "Logo a vizuálna identita",
+    "desc": "Logo, farby, písmo a brand manuál.",
+    "pay": "jednorazovo",
+    "price": 990,
+    "note": "logo + základný brand manuál"
+   },
+   {
+    "name": "Grafický dizajn",
+    "desc": "Vizuály pre online aj tlač.",
+    "pay": "za kus",
+    "price": 39,
+    "note": "jednoduchý vizuál / banner"
+   },
+   {
+    "name": "Reklamné kampane",
+    "desc": "Nadlinkové (TMA) a integrované kampane.",
+    "pay": "jednorazovo",
+    "price": 2390,
+    "note": "kreatívny koncept; produkcia a média zvlášť"
+   },
+   {
+    "name": "POS a tlačoviny",
+    "desc": "Materiály do predajní a na eventy.",
+    "pay": "za kus",
+    "price": 69,
+    "note": "návrh 1 materiálu, bez tlače"
+   }
+  ]
+ },
+ {
+  "name": "AI a automatizácia",
+  "lead": "Analyzujeme procesy, navrhneme AI architektúru a nasadíme ju do praxe.",
+  "items": [
+   {
+    "name": "Analýza procesov",
+    "desc": "Zistíme, kde AI ušetrí čas a peniaze.",
+    "pay": "jednorazovo",
+    "price": 549,
+    "note": ""
+   },
+   {
+    "name": "Tvorba a nasadenie AI asistenta / chatbota",
+    "desc": "Návrh, natrénovanie a nasadenie asistenta (prípadne + mesačná prevádzka).",
+    "pay": "jednorazovo",
+    "price": 1190,
+    "note": ""
+   },
+   {
+    "name": "Prevádzka a ladenie AI asistenta",
+    "desc": "Pre web, zákaznícku podporu aj interné použitie.",
+    "pay": "mesačne",
+    "price": 119,
+    "note": ""
+   },
+   {
+    "name": "Automatizácia marketingu",
+    "desc": "E-mailing, spracovanie leadov a reporting bez manuálnej práce.",
+    "pay": "jednorazovo",
+    "price": 649,
+    "note": ""
+   },
+   {
+    "name": "AI školenia pre tímy",
+    "desc": "Ako využívať AI v každodennej práci.",
+    "pay": "za školenie",
+    "price": 549,
+    "note": "polodenné školenie do 15 osôb"
+   }
+  ]
+ },
+ {
+  "name": "Analytika a meranie",
+  "lead": "Rozhodnutia podľa dát, nie podľa pocitu.",
+  "items": [
+   {
+    "name": "GA4 a meranie konverzií",
+    "desc": "Správne nastavené ciele a udalosti.",
+    "pay": "jednorazovo",
+    "price": 290,
+    "note": ""
+   },
+   {
+    "name": "Server-side tracking",
+    "desc": "Presné dáta aj pri obmedzení cookies.",
+    "pay": "jednorazovo",
+    "price": 549,
+    "note": "bez nákladov na server"
+   },
+   {
+    "name": "Tvorba dashboardu",
+    "desc": "Napojenie dátových zdrojov a návrh dashboardu.",
+    "pay": "jednorazovo",
+    "price": 390,
+    "note": "Looker Studio"
+   },
+   {
+    "name": "Pravidelný reporting",
+    "desc": "Zrozumiteľné reporty pre vedenie.",
+    "pay": "mesačne",
+    "price": 79,
+    "note": ""
+   }
+  ]
+ }
+]
