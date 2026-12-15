@@ -44,9 +44,11 @@ if (preg_match('#^/ua(?=/|\?|$)#', $GLOBALS['upv_req_uri'])) { $_SERVER['REQUEST
         exit;
     }
     header('X-Upv-Cache: MISS');
-    ob_start(function ($html) use ($dir, $file) {
+    ob_start(function ($html) use ($dir, $file, $host) {
         if (defined('DONOTCACHEPAGE') || http_response_code() !== 200 || strlen($html) < 2000 || stripos($html, '</html>') === false) return $html;
         if (function_exists('is_user_logged_in') && is_user_logged_in()) return $html;
+        // Never keep a copy that links the site's own files over plain http: browsers on https block them.
+        if ($host !== '' && function_exists('get_option') && stripos((string) get_option('home'), 'https://') === 0 && strpos($html, 'http://' . $host . '/wp-') !== false) return $html;
         foreach (headers_list() as $h) {
             if (stripos($h, 'Content-Type:') === 0 && stripos($h, 'text/html') === false) return $html;
             if (stripos($h, 'Set-Cookie:') === 0) return $html;

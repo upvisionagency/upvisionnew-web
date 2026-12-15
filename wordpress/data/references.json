@@ -245,8 +245,8 @@
  {
   "slug": "ppc-kampane-pre-eshop-s-prirodnou-kozmetikou",
   "title": "PPC kampane pre eshop s prírodnou kozmetikou",
-  "excerpt": "E-shop s prírodnou kozmetikou s priemernou mesačnou návratnosťou reklamy 1 166 % a ročným rastom výnosov o 42 %.",
-  "order": 3,
+  "excerpt": "E-shop s prírodnou kozmetikou s priemernou mesačnou návratnosťou reklamy 1 166 %.",
+  "order": 19,
   "areas": [
    "PPC reklama",
    "Sociálne siete",
@@ -287,7 +287,6 @@
    {
     "t": "ul",
     "items": [
-     "O 42% vyšší ročný výnos",
      "Až 33% nárast používateľov počas roka",
      "O 33% viac objednávok",
      "80% nových používateľov, avšak o 25% viac opakovaných nákupov"
@@ -335,8 +334,8 @@
    "upv_client": "Annemarie Börlind",
    "upv_service": "PPC pre e-shop",
    "upv_tag": "Kampane pre e-shopy",
-   "upv_stat": "+42 %",
-   "upv_stat_label": "ročné výnosy",
+   "upv_stat": "1 166 %",
+   "upv_stat_label": "priemerná mesačná návratnosť reklamy",
    "upv_filters": [
     "PPC reklama",
     "Sociálne siete",
@@ -364,7 +363,7 @@
   "slug": "webova-platforma-s-integraciou-hr-systemu-pre-dtse",
   "title": "Webová platforma s integráciou HR systému pre DTSE",
   "excerpt": "Komplexné online riešenie prepája vizuálne príťažlivý web s HR CRM systémom Datacruit – od štruktúry a dizajnu cez WordPress až po API integráciu.",
-  "order": 4,
+  "order": 3,
   "areas": [
    "Weby"
   ],
@@ -441,7 +440,7 @@
   "slug": "namiesali-sme-zazitok-pre-schweppes-behind-the-tma-campaign",
   "title": "Namiešali sme zážitok pre SCHWEPPES. Behind the TMA campaign.",
   "excerpt": "Sezónna TMA kampaň prepája nákup produktov Schweppes s letnou súťažou, hudobným zážitkom a gastro prevádzkami.",
-  "order": 5,
+  "order": 4,
   "areas": [
    "Kampane"
   ],
@@ -590,7 +589,7 @@
   "slug": "webstranka-pre-najvacsiu-castingovu-firmu-na-trhu",
   "title": "Webstránka pre najväčšiu castingovú firmu na trhu",
   "excerpt": "Najväčšia castingová platforma v Česko-slovenskom priestore prepája cez 100 000 registrovaných hercov, modelov a komparzistov.",
-  "order": 6,
+  "order": 5,
   "areas": [
    "Weby"
   ],
@@ -721,7 +720,7 @@
   "slug": "lead-generation-kampane-pre-ziza-sk",
   "title": "Lead generation kampane pre ZIZA.sk",
   "excerpt": "Ako systematický content a Meta Ads prinášajú stovky B2B leadov ročne.",
-  "order": 7,
+  "order": 6,
   "areas": [
    "PPC reklama",
    "Sociálne siete",
@@ -837,7 +836,7 @@
   "slug": "generovanie-leadov-pre-markizy-sk",
   "title": "Generovanie leadov pre Markízy",
   "excerpt": "Ako systematický marketing vytvára stabilný zdroj nových dopytov?",
-  "order": 8,
+  "order": 7,
   "areas": [
    "PPC reklama",
    "Sociálne siete",
@@ -929,7 +928,7 @@
   "slug": "ecommerce-strategia-pre-solo-spirits",
   "title": "Ecommerce stratégia pre SOLO SPIRITS",
   "excerpt": "Ecommerce vyžaduje jasnú stratégiu, silnú značku a prepojenie všetkých marketingových kanálov do jedného funkčného systému. Tento projekt sme zastrešili komplexne, od redizajnu loga a návrhu novej web stránky až po SEO obsah, správu sociálnych sietí, výkonnostné kampane a podporu eventov. Výsledkom je prepracovaný ecommerce ekosystém, ktorý systematicky zvyšuje predaj a dlhodobo buduje hodnotu značky.",
-  "order": 9,
+  "order": 8,
   "areas": [
    "Sociálne siete",
    "Weby",
@@ -1012,7 +1011,7 @@
   "slug": "webova-stranka-pre-personalnu-agenturu-talent-solutions",
   "title": "Webová stránka pre personálnu agentúru Talent Solutions",
   "excerpt": "Webová stránka pre personálnu agentúru Talent Solutions (bývalé Adecco) vznikla ako moderná platforma, ktorá spája prehľadný dizajn, automatizované HR procesy a intuitívne ovládanie pre uchádzačov aj náborové tímy.",
-  "order": 10,
+  "order": 9,
   "areas": [
    "Weby"
   ],
@@ -1093,7 +1092,7 @@
   "slug": "ppc-reklamy-pre-kozmeticky-salon",
   "title": "PPC reklamy pre kozmetický salón",
   "excerpt": "Pre salón Henima sme nastavili PPC reklamy na Meta a Google tak, aby systematicky generovali online rezervácie a budovali silnú značku v beauty segmente.",
-  "order": 11,
+  "order": 10,
   "areas": [
    "PPC reklama"
   ],
@@ -1219,7 +1218,7 @@
   "slug": "tma-campaign-pre-poctivu-limonadu",
   "title": "TMA campaign pre Poctivú limonádu",
   "excerpt": "TMA campaign pre Poctivú limonádu spojila chuť leta s možnosťou vyhrať. Cieľom bolo priblížiť limonádu zákazníkom v správny čas a premeniť bežný nákup na príjemný letný moment.",
-  "order": 12,
+  "order": 11,
   "areas": [
    "Kampane"
   ],
@@ -1290,7 +1289,7 @@
   "slug": "vytvorenie-webovej-stranky",
   "title": "Vytvorenie webovej stránky pre Windowglass",
   "excerpt": "Vytvorenie webovej stránky pre Windowglass prepojilo vizuálnu čistotu skla s funkčným dizajnom a technickým riešením na mieru. Moderný prezentačný web s vlastným grafickým vizuálom, jazykovými mutáciami a správou obsahu cez WordPress.",
-  "order": 13,
+  "order": 12,
   "areas": [
    "Weby"
   ],
@@ -1371,7 +1370,7 @@
   "slug": "tvorba-webstranky-pre-lugera-chorvatsko-efektivny-job-portal",
   "title": "Tvorba webstránky pre LUGERA Chorvátsko – efektívny job portál",
   "excerpt": "Pre medzinárodnú personálnu agentúru LUGERA sme realizovali tvorbu webstránky, ktorá prepojila HR systém s moderným job portálom. Cieľom bolo automatizovať náborové procesy a uľahčiť uchádzačom cestu k novému zamestnaniu.",
-  "order": 14,
+  "order": 13,
   "areas": [
    "Weby"
   ],
@@ -1440,7 +1439,7 @@
   "slug": "sprava-socials-pre-svetoveho-producenta-pripravkov-na-ochranu-rastlin",
   "title": "Social media marketing pre svetového producenta prípravkov na ochranu rastlín",
   "excerpt": "Social media marketing pre popredného svetového producenta prípravkov na ochranu rastlín a osív. Syngenta potrebovala posilniť svoju online komunikáciu na českom a slovenskom trhu. Cieľom bolo zvýšiť povedomie o značke, zlepšiť interakciu so zákazníkmi a efektívne propagovať dôležité kampane prostredníctvom Facebook reklám a optimalizovaného obsahu.",
-  "order": 15,
+  "order": 14,
   "areas": [
    "PPC reklama",
    "Sociálne siete"
@@ -1515,7 +1514,7 @@
   "slug": "digitalny-marketing-pre-realitnu-kancelariu-re-max-vista",
   "title": "Digitálny marketing pre realitnú kanceláriu RE/MAX Vista",
   "excerpt": "Ako systematická správa sociálnych sietí a Meta Ads kampane podporujú predaj nehnuteľností",
-  "order": 16,
+  "order": 15,
   "areas": [
    "PPC reklama",
    "Sociálne siete"
@@ -1604,7 +1603,7 @@
   "slug": "webova-stranka-pre-chirurgicke-centrum",
   "title": "Webová stránka pre chirurgické centrum proktovena",
   "excerpt": "Pre Proktovena by Dr.Ištok sme naprogramovali web podľa dodanej grafiky. Platforma je prehľadná, automatizovaná a intuitívna pre pacientov aj administrátorov.",
-  "order": 17,
+  "order": 16,
   "areas": [
    "Weby"
   ],
@@ -1722,7 +1721,7 @@
   "slug": "ppc-reklama-google-ads-pre-stylovy-akupiercing",
   "title": "PPC reklama Google Ads pre štýlový Akupiercing",
   "excerpt": "PPC reklama Google Ads priniesla vyššiu návštevnosť webu, lepšiu relevanciu používateľov a efektívnejšie konverzie.",
-  "order": 18,
+  "order": 17,
   "areas": [
    "PPC reklama",
    "Sociálne siete"
@@ -1797,7 +1796,7 @@
   "slug": "webova-stranka-pre-advokatsku-kancelariu-devens",
   "title": "Webová stránka pre advokátsku kanceláriu DEVENS",
   "excerpt": "Webová stránka pre advokátsku kanceláriu DEVENS vznikla ako výsledok našej komplexnej práce. Od návrhu dizajnu vo Figme, cez front-end a back-end programovanie, až po implementáciu jazykovej mutácie.",
-  "order": 19,
+  "order": 18,
   "areas": [
    "Weby"
   ],
