@@ -38,12 +38,32 @@ def blocks(body):
 
 lang = sys.argv[1] if len(sys.argv) > 1 else 'sk'
 root = pathlib.Path(__file__).resolve().parent.parent / 'articles-new'
+IDS = {'01': 13576, '02': 13577, '03': 13578, '04': 13579, '05': 13580, '06': 13581, '07': 13582, '08': 13583, '09': 13584, '10': 13585}
+HL = {'en': 'en', 'cs': 'cs-CZ', 'de': 'de-AT', 'uk': 'uk'}
+PREFIX = {'en': '/en/', 'cs': '/cs/', 'de': '/de/', 'uk': '/ua/'}
+
+def head_of(f):
+    return dict(l.split(': ', 1) for l in f.read_text(encoding='utf8').split('\n---\n', 1)[0].strip().split('\n'))
+
+def remap(body):
+    """Translations keep Slovak link paths in the source; map them to the language's own URLs."""
+    if lang == 'sk': return body
+    hl = json.loads((root / 'hreflang.json').read_text(encoding='utf8'))
+    own = {'/' + head_of(f)['slug'] + '/': PREFIX[lang] + head_of(root / lang / f.name)['slug'] + '/' for f in (root / 'sk').glob('*.md')}
+    def one(m):
+        u = m.group(2)
+        if not u.startswith('/'): return m.group(0)
+        t = own.get(u) or hl.get(u, {}).get(HL[lang])
+        if not t: raise SystemExit('no %s URL for %s' % (lang, u))
+        return '[%s](%s)' % (m.group(1), t)
+    return re.sub(r'\[([^\]]+)\]\(([^)]+)\)', one, body)
 res = []
 for f in sorted((root / lang).glob('*.md')):
     head, body = f.read_text(encoding='utf8').split('\n---\n', 1)
     m = dict(l.split(': ', 1) for l in head.strip().split('\n'))
+    body = remap(body)
     words = len(re.sub(r'[|#\-*]', ' ', body).split())
-    res.append({'n': f.stem, 'title': m['title'], 'slug': m['slug'], 'seotitle': m['seotitle'], 'desc': m['desc'],
+    res.append({'n': f.stem, 'source': IDS[f.stem], 'title': m['title'], 'slug': m['slug'], 'seotitle': m['seotitle'], 'desc': m['desc'],
                 'kw': m['kw'], 'cats': [int(c) for c in m['cats'].split(',')], 'minutes': max(2, round(words / 200)),
                 'excerpt': body.strip().split('\n')[0], 'content': blocks(body)})
     assert len(m['desc']) <= 158, (f.name, len(m['desc']))
