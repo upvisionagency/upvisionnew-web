@@ -269,7 +269,7 @@ def referencie():
                   children=[T(f'<ul class="upv-facts">{fl}</ul>')]),
         logo_marquee(),
         section([SC("[upv_references]","Referencie (automaticky z Referencie)")],"light",title="Referencie",cls="upv-page"),
-        quote_block(["leads","demand","promises","design","tasks","communication"]),
+        quote_block(["leads","demand","promises","design","communication"]),
         cta_band("Chcete byť ďalší príbeh s číslami?","Na bezplatnom audite vám ukážeme, aký výsledok je reálny pre vašu firmu a rozpočet. Ozveme sa do 24 hodín."),
     ]
 
