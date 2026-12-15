@@ -327,3 +327,31 @@ add_action('elementor/frontend/widget/before_render', function ($w) {
     }
     if ($changed) $w->set_settings('wp_gallery', $out);
 });
+
+/* Read or replace one page's Elementor layout without opening the editor (small content fixes across languages).
+   The previous layout is kept in _upv_el_backup so a change can be taken back. */
+add_action('rest_api_init', function () {
+    $perm = fn() => current_user_can('manage_options');
+    register_rest_route('upv/v1', '/layout', ['methods' => 'GET', 'permission_callback' => $perm, 'callback' => function (WP_REST_Request $r) {
+        $id = (int) $r->get_param('id');
+        if (!$id || !get_post($id)) return new WP_Error('upv_no_post', 'No such post', ['status' => 404]);
+        $raw = get_post_meta($id, '_elementor_data', true);
+        return ['id' => $id, 'own' => get_post_meta($id, '_upv_el_data', true) !== '', 'elementor' => is_array($raw) ? $raw : json_decode((string) $raw, true)];
+    }]);
+    register_rest_route('upv/v1', '/layout', ['methods' => 'POST', 'permission_callback' => $perm, 'callback' => function (WP_REST_Request $r) {
+        $id = (int) $r->get_param('id');
+        $el = $r->get_param('elementor');
+        if (!$id || !get_post($id) || !is_array($el) || !$el) return new WP_Error('upv_bad', 'id and elementor are required', ['status' => 400]);
+        $own = get_post_meta($id, '_upv_el_data', true) !== '';
+        $old = get_post_meta($id, '_elementor_data', true);
+        if (is_string($old) && $old !== '') update_post_meta($id, '_upv_el_backup', wp_slash($old));
+        $json = wp_json_encode($el, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        update_post_meta($id, '_elementor_data', wp_slash($json));
+        if ($own) update_post_meta($id, '_upv_el_data', wp_slash($json));
+        delete_post_meta($id, '_elementor_css');
+        delete_post_meta($id, '_elementor_element_cache');
+        if (class_exists('\Elementor\Plugin')) \Elementor\Plugin::$instance->files_manager->clear_cache();
+        if (function_exists('upv_cache_purge')) upv_cache_purge();
+        return ['id' => $id, 'own' => $own, 'bytes' => strlen($json)];
+    }]);
+});
