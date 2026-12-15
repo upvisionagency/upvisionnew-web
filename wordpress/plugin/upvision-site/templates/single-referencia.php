@@ -16,8 +16,7 @@ while (have_posts()) : the_post();
     // Descriptive H1 (service, client, result): the post's own upv_h1 field wins, else the shared list keyed by the Slovak slug.
     $h1 = trim((string) get_post_meta($id, 'upv_h1', true));
     if ($h1 === '') {
-        static $h1map = null;
-        if ($h1map === null) $h1map = (array) require UPV_DIR . 'includes/ref-h1-data.php';
+        $h1map = (array) require UPV_DIR . 'includes/ref-h1-data.php';
         $sk_id = (int) apply_filters('wpml_object_id', $id, 'upv_referencia', true, 'sk');
         $sk_slug = (string) get_post_field('post_name', $sk_id ?: $id);
         if (isset($h1map[$sk_slug])) $h1 = upv_t($h1map[$sk_slug]);
