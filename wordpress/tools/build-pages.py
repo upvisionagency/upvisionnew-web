@@ -667,6 +667,11 @@ def city_schema(name,url,city,area,place=None):
     if place: data["availableChannel"]={"@type":"ServiceChannel","serviceLocation":{"@type":"Place","name":place[0],"address":{"@type":"PostalAddress","streetAddress":place[1],"postalCode":place[2],"addressLocality":place[3],"addressCountry":"SK"}}}
     js=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
     return el("widget",{"html":f'<script type="application/ld+json">{js}</script>',"_title":"Štruktúrované dáta služby v meste (pre Google a AI)"},w="html")
+CITY_ALL=[("bratislava","Bratislava"),("senica","Senica"),("trnava","Trnava"),("nitra","Nitra"),("topolcany","Topoľčany")]
+def city_links(current=None,label="Marketingová agentúra UPVISION aj pre ďalšie mestá",top=32):
+    """Cross-links between the city pages (the footer lists only Bratislava and Senica); also used on Kontakt as „Kde pôsobíme“."""
+    ls=", ".join(f'<a href="/marketingova-agentura-{k}/">{n}</a>' for k,n in CITY_ALL if n!=current)
+    return f'<p class="upv-cities" style="margin:{top}px 0 0;font-size:16px;line-height:1.6;color:#5B5B5B">{label}: {ls}.</p>'
 def city_page(c):
     tk=""
     for i,(t,d,a) in enumerate(CITY_SVC):
@@ -679,7 +684,7 @@ def city_page(c):
                  T(f'<style>.upv-tks.upv-tks-4 li:last-child{{grid-column:auto}}@media(min-width:1024px){{.upv-tks.upv-tks-4{{grid-template-columns:repeat(4,minmax(0,1fr))}}}}</style><ul class="upv-tks upv-tks-4">{tk}</ul>',extra={"_title":"Služby"}),city_schema(c["schema_name"],c["url"],c["city"],c["area"],c.get("place"))],"surface",title="Služby",cls="upv-page"),
         refs_section(cta="Všetky referencie",items=[refs[i] for i in c["refs_order"]] if c.get("refs_order") else None),
         section([sheader(c["why_title"],tone="dark"),checklist(c["why"]),con([trust_badges()],extra={"margin":mt(48),"_max_width":px(768)})],"dark",title="Prečo UPVISION",cls="upv-page"),
-        section([sheader(c["local_title"],c["local_eb"]),T('<ul class="upv-aud">'+"".join(f"<li>{x}</li>" for x in c["local"])+'</ul>',extra={"_title":"Miestny trh"})],"white",title="Miestny trh",cls="upv-page"),
+        section([sheader(c["local_title"],c["local_eb"]),T('<ul class="upv-aud">'+"".join(f"<li>{x}</li>" for x in c["local"])+'</ul>'+city_links(c["city"]),extra={"_title":"Miestny trh"})],"white",title="Miestny trh",cls="upv-page"),
     ]
     if c.get("office"):
         C=CONTACT
