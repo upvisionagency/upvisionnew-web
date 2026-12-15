@@ -517,8 +517,8 @@ def chatgpt_ads():
         cta_band("Chcete vyskúšať reklamu v ChatGPT?","Do 24 hodín sa ozveme a prejdeme, či dáva pre vašu firmu zmysel.",cta="Bezplatný marketingový audit"),
     ]
 
-REELS="reklama-okmont-vyska,reklama-solo-spirits,reklama-proktovena-1,reklama-akupiercing,reklama-okmont-morava,reklama-henima"
-MORE="reklama-annemarie-borlind-makeup,reklama-ns-pro,reklama-ziza,reklama-annemarie-borlind-telove-maslo,reklama-markizy,reklama-proktovena-2"
+REELS="reklama-okmont-vyska,reklama-solo-spirits,reklama-akupiercing,reklama-okmont-morava,reklama-henima"
+MORE="reklama-annemarie-borlind-makeup,reklama-ns-pro,reklama-ziza,reklama-annemarie-borlind-telove-maslo,reklama-markizy"
 @page("sluzby-video-reklamy","Video reklamy")
 def video_reklamy():
     reasons=[("Natáčame tam, kde sa deje váš biznis.","Pre Markízy sú to zábery priamo z montáže."),("Video vzniká pre reklamu, nie pre archív.","Formát, dĺžku a prvé sekundy prispôsobíme Reels a Stories."),("Meriame dosah aj dopyty.","Každé video má v reporte svoj výsledok.")]

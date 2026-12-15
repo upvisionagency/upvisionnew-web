@@ -128,8 +128,7 @@ content.append(section([header("Ako spolupracujeme","Od prvého telefonátu k sp
 vids=[("OKMONT","214 624","333 293","wf/2197531189f6f451c9fff2c0542d15e3.jpg","reklama-okmont-vyska"),
       ("Annemarie Börlind","102 400","306 402","wf/8cf9cbf9338cd1ee9943236fd5756a34.jpg","reklama-annemarie-borlind-makeup"),
       ("Akupiercing","187 122","409 873","wf/a1b7ae87b54e2b3135ef5b39cb99fffe.jpg","reklama-akupiercing"),
-      ("ZIZA","51 879","93 456","wf/0faad2027fe040bbfd035c44a45f6054.jpg","reklama-ziza"),
-      ("Proktovena","112 689","232 986","wf/612e9b984c8ea37b33d97aca81e5c152.jpg","reklama-proktovena-1")]
+      ("ZIZA","51 879","93 456","wf/0faad2027fe040bbfd035c44a45f6054.jpg","reklama-ziza")]
 reels=[con([
     el("widget",{"video_type":"hosted","insert_url":"yes","external_url":{"url":asset(f"videos/{v}.mp4"),"is_external":"","nofollow":""},
                  "aspect_ratio":"916","controls":"yes","show_image_overlay":"yes","image_overlay":{"url":asset(cover),"id":"","alt":f"Video reklama {c}","source":"library"},
