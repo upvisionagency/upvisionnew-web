@@ -315,6 +315,7 @@ add_filter('wpseo_schema_website', function ($data) {
 /* Article author: connect the person to the agency (name alone gives AI nothing to attribute expertise to). */
 add_filter('wpseo_schema_person', function ($data) {
     if (!is_singular('post')) return $data;
+    $data['jobTitle'] = upv_t('Social media manažérka');
     $data['worksFor'] = ['@id' => trailingslashit(home_url()) . '#organization'];
     return $data;
 }, 20);

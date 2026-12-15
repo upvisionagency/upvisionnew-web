@@ -282,3 +282,7 @@
 .upv-legal .wp-block-table table{min-width:720px}
 .upv-legal .wp-block-table td:first-child{font-weight:500;word-break:break-word;min-width:150px}
 .upv-legal .wp-block-table td:nth-child(3){min-width:260px}
+.upvt-links{padding-top:0!important}
+.upvt-link-card .upvt-card-t{min-height:0}
+.upvt-link-cta{font-size:14px;font-weight:600;color:#161616}
+.upvt-link-card .upvt-arrow{opacity:1;margin-top:0}

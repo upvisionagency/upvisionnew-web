@@ -15,7 +15,7 @@ while (have_posts()) : the_post();
         <h1 class="upvt-display"><?php the_title(); ?></h1>
         <div class="upvt-art-meta">
           <span class="upvt-initials" aria-hidden="true">AŠ</span>
-          <div><p class="upvt-art-author"><?php echo esc_html(UPV_AUTHOR); ?></p><p><?php echo upv_t('Publikované'); ?> <?php echo esc_html(upv_date($id)); ?> · <?php echo upv_minutes($id); ?> <?php echo upv_t('min čítania'); ?></p></div>
+          <div><p class="upvt-art-author"><?php echo esc_html(UPV_AUTHOR); ?>, <?php echo esc_html(upv_t('Social media manažérka')); ?> UPVISION</p><p><?php echo upv_t('Publikované'); ?> <?php echo esc_html(upv_date($id)); ?> · <?php echo upv_minutes($id); ?> <?php echo upv_t('min čítania'); ?></p></div>
         </div>
       </div>
       <?php if (has_post_thumbnail()) : ?><div class="upvt-wrap upvt-wide"><?php the_post_thumbnail('full', ['class' => 'upvt-hero-img', 'alt' => '', 'fetchpriority' => 'high']); ?></div><?php endif; ?>
@@ -24,6 +24,7 @@ while (have_posts()) : the_post();
       <div class="upvt-wrap"><div class="upvt-art-col"><?php echo upv_article_body($content); ?></div></div>
     </section>
   </article>
+  <?php echo upv_article_links($id); ?>
   <?php $related = get_posts(['numberposts' => 3, 'post__not_in' => [$id], 'category__in' => wp_get_post_categories($id), 'fields' => 'ids']);
   if (count($related) < 3) $related = array_merge($related, get_posts(['numberposts' => 3 - count($related), 'post__not_in' => array_merge([$id], $related), 'fields' => 'ids']));
   if ($related) : ?>
