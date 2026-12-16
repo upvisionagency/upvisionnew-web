@@ -943,29 +943,42 @@ IND_PAGES={
   cta=("Potrebujete obsadiť pozície?","Napíšte nám, koho hľadáte a v ktorom regióne. Do 24 hodín sa ozveme a navrhneme náborovú kampaň alebo úpravy kariérneho webu."),
   seo=("Náborový marketing: kampane a kariérne weby | UPVISION","Náborový marketing pre firmy a personálne agentúry: kariérne weby napojené na HR systém a náborové kampane na sociálnych sieťach. Bezplatná konzultácia.","náborový marketing")),
 }
-def ind_links(current):
-    ls=", ".join(f'<a href="/{k}/">{v["title"]}</a>' for k,v in IND_PAGES.items() if k!=current)
-    ls+=', <a href="/spolupraca-pre-korporacie/">Marketing pre korporácie</a>'
-    return f'<p class="upv-cities" style="margin:32px 0 0;font-size:16px;line-height:1.6;color:#5B5B5B">Ďalšie odvetvia, ktorým rozumieme: {ls}.</p>'
-def ind_schema(c,url):
+IND_COMMON={"more":"Ďalšie odvetvia, ktorým rozumieme","corp":"Marketing pre korporácie","svc_title":"Služby, ktoré pre vaše odvetvie spájame","country":"Slovensko"}
+def ind_local(slug,L=None):
+    """Page data in the language L (data/odvetvia-i18n/<lang>.json); icons, service slugs and case studies come from the Slovak page."""
+    c=dict(IND_PAGES[slug])
+    if not L: return c,IND_COMMON,{k:v["title"] for k,v in IND_PAGES.items()}
+    t=L["pages"][slug]; K=L["common"]
+    fill=lambda x:x.replace("{PRICE}",K["price"])
+    c.update(title=t["title"],eyebrow=t["eyebrow"],h1=t["h1"],hl=t["hl"],lead=t["lead"],intro=tuple(t["intro"]),how=tuple(t["how"]),refs_title=t["refs_title"],faq_title=t["faq_title"],cta=tuple(t["cta"]),seo=tuple(t["seo"]),
+             stats=[(v,l) for v,l in zip(t.get("stat_values") or [x[0] for x in c["stats"]],t["stats"])],
+             bens=[(o[0],n[0],n[1]) for o,n in zip(c["bens"],t["bens"])],steps=[tuple(x) for x in t["steps"]],
+             svc=[(o[0],n[0],n[1]) for o,n in zip(c["svc"],t["svc"])],
+             faq=[{"q":f["q"],"a":[fill(x) for x in f["a"]]} for f in t["faq"]]+[{"q":K["start_q"],"a":[K["start_a"]]}])
+    return c,K,{k:v["title"] for k,v in L["pages"].items()}
+def ind_links(current,K,titles):
+    ls=", ".join(f'<a href="/{k}/">{titles[k]}</a>' for k in IND_PAGES if k!=current)
+    ls+=f', <a href="/spolupraca-pre-korporacie/">{K["corp"]}</a>'
+    return f'<p class="upv-cities" style="margin:32px 0 0;font-size:16px;line-height:1.6;color:#5B5B5B">{K["more"]}: {ls}.</p>'
+def ind_schema(c,url,K):
     data={"@context":"https://schema.org","@type":"Service","name":c["title"],"serviceType":"Online marketing","url":url,"description":c["seo"][1],
-          "provider":{"@id":"https://www.upvision.sk/#organization"},"areaServed":[{"@type":"Country","name":"Slovensko"}],
+          "provider":{"@id":"https://www.upvision.sk/#organization"},"areaServed":[{"@type":"Country","name":K["country"]}],
           "audience":{"@type":"BusinessAudience","name":c["eyebrow"].split(": ",1)[1]}}
     js=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
     return el("widget",{"html":f'<script type="application/ld+json">{js}</script>',"_title":"Štruktúrované dáta služby pre odvetvie (pre Google a AI)"},w="html")
-def industry_page(slug):
-    c=IND_PAGES[slug]; url=f"https://www.upvision.sk/{slug}/"
+def industry_page(slug,L=None,url=None):
+    c,K,titles=ind_local(slug,L); url=url or f"https://www.upvision.sk/{slug}/"
     t1,t2,il=c["intro"]
     bens="".join(f'<div class="upv-ben"><span class="upv-ic44">{icon(i)}</span><h3>{t}</h3><p>{d}</p></div>' for i,t,d in c["bens"])
     steps="".join(f'<li><div class="upv-fbar b{i}" style="--bar:{100-i*12}%"><h3>{t}</h3><span aria-hidden="true">{i+1:02d}</span></div><div class="upv-fdesc"><p>{d}</p><p>{tag}</p></div></li>' for i,(t,d,tag) in enumerate(c["steps"]))
     return [
         page_hero([(c["title"],None)],c["h1"],c["hl"],c["lead"],actions=audit_actions(),eyebrow_text=c["eyebrow"],children=[stats_row(c["stats"],count=False)]),
         logo_marquee(),
-        section([sheader(f'{t1} <span style="color:#EC1B35">{t2}</span>',"Čo pre vás urobíme?",il),T(f'<div class="upv-bens">{bens}</div>',extra={"_title":"Čo získate"}),ind_schema(c,url)],"surface",title="Čo pre vás urobíme",cls="upv-page"),
+        section([sheader(f'{t1} <span style="color:#EC1B35">{t2}</span>',"Čo pre vás urobíme?",il),T(f'<div class="upv-bens">{bens}</div>',extra={"_title":"Čo získate"}),ind_schema(c,url,K)],"surface",title="Čo pre vás urobíme",cls="upv-page"),
         section([sheader(c["how"][0],"Ako to riešime",c["how"][1],tone="dark"),T(f'<ol class="upv-funnel">{steps}</ol>',extra={"_title":"Kroky"})],"dark",title="Ako to riešime",cls="upv-page"),
         section([sheader(c["refs_title"],"Z praxe",action=B("Všetky referencie","/referencie",style="outline",tone="light")),SC(f'[upv_ref_cards slugs="{",".join(c["refs"])}"]',"Referencie")],"light",title="Z praxe",cls="upv-page"),
-        section([sheader("Služby, ktoré pre vaše odvetvie spájame","Prepojené služby",action=B("Cenník služieb","/cennik/",style="outline",tone="light")),
-                 T('<div class="upv-rel">'+"".join(f'<a href="{svc_href(s)}"><span class="upv-rel-t"><span>{n}</span>{icon("ArrowUpRight")}</span><span class="upv-rel-d">{d}</span></a>' for s,n,d in c["svc"])+'</div>'+ind_links(slug),extra={"_title":"Prepojené služby"})],"white",title="Prepojené služby",cls="upv-page"),
+        section([sheader(K["svc_title"],"Prepojené služby",action=B("Cenník služieb","/cennik/",style="outline",tone="light")),
+                 T('<div class="upv-rel">'+"".join(f'<a href="{svc_href(s)}"><span class="upv-rel-t"><span>{n}</span>{icon("ArrowUpRight")}</span><span class="upv-rel-d">{d}</span></a>' for s,n,d in c["svc"])+'</div>'+ind_links(slug,K,titles),extra={"_title":"Prepojené služby"})],"white",title="Prepojené služby",cls="upv-page"),
         faq_section(c["faq_title"],c["faq"]),
         contact_section(c["cta"][0],c["cta"][1],anchor="audit",submit="Chcem bezplatný audit"),
     ]

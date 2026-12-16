@@ -94,7 +94,15 @@ add_filter('wpseo_schema_person', function ($data) {
     unset($data['image'], $data['sameAs'], $data['url'], $data['description']);
     return $data;
 });
+/* The Article node repeats the author's name next to the reference to the Person node: keep the two identical. */
+add_filter('wpseo_schema_article', function ($data) {
+    if (is_singular('post') && isset($data['author']) && is_array($data['author'])) $data['author']['name'] = UPV_AUTHOR;
+    return $data;
+});
 add_filter('wpseo_meta_author', fn($a) => is_singular('post') ? UPV_AUTHOR : $a);
+/* Page not found: title in the visitor's language instead of Yoast's English default. */
+add_filter('wpseo_title', fn($t) => is_404() ? upv_t('Stránka sa nenašla') . ' | UPVISION' : $t, 99);
+add_filter('pre_get_document_title', fn($t) => is_404() ? upv_t('Stránka sa nenašla') . ' | UPVISION' : $t, 99);
 add_filter('wpseo_enhanced_slack_data', function ($d) { if (is_singular('post')) $d[__('Written by', 'wordpress-seo')] = UPV_AUTHOR; return $d; });
 add_filter('wpseo_opengraph_type', fn($t) => is_singular('upv_referencia') ? 'article' : $t);
 

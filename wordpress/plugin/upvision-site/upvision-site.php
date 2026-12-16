@@ -2,14 +2,14 @@
 /**
  * Plugin Name: UPVISION web
  * Description: Obsahové sekcie (Články, Referencie, Videá, Kariéra), šablóny článkov a referencií, štýly a skripty webu, import obsahu z pôvodného webu.
- * Version: 1.4.4
+ * Version: 1.4.7
  * Author: upvision.s.r.o.
  * Text Domain: upvision
  * Requires PHP: 8.0
  */
 if (!defined('ABSPATH')) exit;
 
-define('UPV_VER', '1.4.4');
+define('UPV_VER', '1.4.6');
 define('UPV_DIR', plugin_dir_path(__FILE__));
 define('UPV_URL', plugin_dir_url(__FILE__));
 
@@ -56,6 +56,7 @@ add_filter('template_include', function ($template) {
     if (is_singular('post')) return UPV_DIR . 'templates/single-post.php';
     if (is_singular('upv_referencia')) return UPV_DIR . 'templates/single-referencia.php';
     if (is_singular('upv_kariera')) return UPV_DIR . 'templates/single-kariera.php';
+    if (is_404()) return UPV_DIR . 'templates/404.php';
     return $template;
 }, 99);
 

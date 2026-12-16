@@ -338,5 +338,65 @@
   "seo_title": "Online-Marketing Preise: Leistungen ab | UPVISION",
   "seo_desc": "Preisliste der Online-Marketing-Agentur UPVISION: Google-Ads-Betreuung ab 290 € pro Monat, Social Media ab 390 €, Website ab 1.190 €. Preise exkl. USt.",
   "focuskw": "Online-Marketing Preise"
+ },
+ {
+  "sk": "/marketing-pre-fotovoltiku",
+  "file": "page-marketing-pre-fotovoltiku.json",
+  "de": "/marketing-fuer-photovoltaik/",
+  "slug": "marketing-fuer-photovoltaik",
+  "title": "Marketing für Photovoltaik",
+  "seo_title": "Marketing für Photovoltaik: Anfragen jeden Monat | UPVISION",
+  "seo_desc": "Marketing für Photovoltaik-Unternehmen: Meta Ads, Google Ads, Landingpage und Tracking. Für SLNCO bringen wir 160+ Anfragen pro Monat. Kostenloser Audit.",
+  "focuskw": "Marketing für Photovoltaik"
+ },
+ {
+  "sk": "/marketing-pre-zimne-zahrady-a-pergoly",
+  "file": "page-marketing-pre-zimne-zahrady-a-pergoly.json",
+  "de": "/marketing-fuer-wintergaerten-und-pergolen/",
+  "slug": "marketing-fuer-wintergaerten-und-pergolen",
+  "title": "Marketing für Wintergärten und Pergolen",
+  "seo_title": "Marketing für Wintergärten und Pergolen | UPVISION",
+  "seo_desc": "Marketing für Hersteller von Wintergärten, Pergolen und Beschattung. Für OKMONT bringen wir 150+ Anfragen pro Monat aus Meta Ads. Kostenloser Audit.",
+  "focuskw": "Marketing für Wintergärten und Pergolen"
+ },
+ {
+  "sk": "/marketing-pre-e-shopy",
+  "file": "page-marketing-pre-e-shopy.json",
+  "de": "/marketing-fuer-onlineshops/",
+  "slug": "marketing-fuer-onlineshops",
+  "title": "Marketing für Onlineshops",
+  "seo_title": "Marketing für Onlineshops: mehr Bestellungen | UPVISION",
+  "seo_desc": "Marketing für Onlineshops: Google Ads, Meta Ads, SEO und Shop-Optimierung, gesteuert nach Marge und ROAS. X-BIONIC: +440 % Käufe. Kostenloser Audit.",
+  "focuskw": "Marketing für Onlineshops"
+ },
+ {
+  "sk": "/marketing-pre-salony-a-kliniky",
+  "file": "page-marketing-pre-salony-a-kliniky.json",
+  "de": "/marketing-fuer-salons-und-kliniken/",
+  "slug": "marketing-fuer-salons-und-kliniken",
+  "title": "Marketing für Salons und Kliniken",
+  "seo_title": "Marketing für Salons und Kliniken: mehr Buchungen | UPVISION",
+  "seo_desc": "Marketing für Kosmetikstudios, Kliniken und Ordinationen: lokale Kampagnen auf Google und Instagram, Maps-Profil und Website mit Buchung. Kostenloser Audit.",
+  "focuskw": "Marketing für Salons und Kliniken"
+ },
+ {
+  "sk": "/marketing-pre-vyrobne-a-b2b-firmy",
+  "file": "page-marketing-pre-vyrobne-a-b2b-firmy.json",
+  "de": "/b2b-marketing-fuer-produktionsbetriebe/",
+  "slug": "b2b-marketing-fuer-produktionsbetriebe",
+  "title": "Marketing für Produktions- und B2B-Unternehmen",
+  "seo_title": "B2B-Marketing für Produktionsbetriebe | UPVISION",
+  "seo_desc": "B2B-Marketing für Hersteller und Lieferanten: Website, Content, Social Media und Werbung, die Entscheider im Einkauf erreichen. Kostenloser Audit.",
+  "focuskw": "B2B-Marketing"
+ },
+ {
+  "sk": "/naborovy-marketing",
+  "file": "page-naborovy-marketing.json",
+  "de": "/recruiting-marketing/",
+  "slug": "recruiting-marketing",
+  "title": "Recruiting-Marketing",
+  "seo_title": "Recruiting-Marketing: Kampagnen und Karriereseiten | UPVISION",
+  "seo_desc": "Recruiting-Marketing für Unternehmen und Personalagenturen: Karriere-Websites mit HR-System-Anbindung und Recruiting-Kampagnen in sozialen Netzwerken.",
+  "focuskw": "Recruiting-Marketing"
  }
 ]

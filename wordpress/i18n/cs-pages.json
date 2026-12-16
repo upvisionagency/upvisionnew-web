@@ -338,5 +338,65 @@
   "seo_title": "Ceník online marketingu: ceny služeb od | UPVISION",
   "seo_desc": "Ceník online marketingové agentury UPVISION: správa Google Ads od 290 € měsíčně, sociální sítě od 390 €, web od 1 190 €. Ceny bez DPH.",
   "focuskw": "ceník online marketingu"
+ },
+ {
+  "sk": "/marketing-pre-fotovoltiku",
+  "file": "page-marketing-pre-fotovoltiku.json",
+  "cs": "/marketing-pro-fotovoltaiku/",
+  "slug": "marketing-pro-fotovoltaiku",
+  "title": "Marketing pro fotovoltaiku",
+  "seo_title": "Marketing pro fotovoltaiku: poptávky každý měsíc | UPVISION",
+  "seo_desc": "Marketing pro fotovoltaické firmy: Meta Ads, Google Ads, landing page a měření. Pro SLNCO přinášíme 160+ poptávek měsíčně. Audit zdarma.",
+  "focuskw": "marketing pro fotovoltaiku"
+ },
+ {
+  "sk": "/marketing-pre-zimne-zahrady-a-pergoly",
+  "file": "page-marketing-pre-zimne-zahrady-a-pergoly.json",
+  "cs": "/marketing-pro-zimni-zahrady-a-pergoly/",
+  "slug": "marketing-pro-zimni-zahrady-a-pergoly",
+  "title": "Marketing pro zimní zahrady a pergoly",
+  "seo_title": "Marketing pro zimní zahrady a pergoly | UPVISION",
+  "seo_desc": "Marketing pro výrobce zimních zahrad, pergol a stínění. Pro OKMONT přinášíme 150+ poptávek měsíčně z Meta Ads. Bezplatný audit reklam a webu.",
+  "focuskw": "marketing pro zimní zahrady a pergoly"
+ },
+ {
+  "sk": "/marketing-pre-e-shopy",
+  "file": "page-marketing-pre-e-shopy.json",
+  "cs": "/marketing-pro-e-shopy/",
+  "slug": "marketing-pro-e-shopy",
+  "title": "Marketing pro e-shopy",
+  "seo_title": "Marketing pro e-shopy: více objednávek | UPVISION",
+  "seo_desc": "Marketing pro e-shopy: Google Ads, Meta Ads, SEO a vylepšení obchodu řízené podle marže a návratnosti. X-BIONIC: +440 % nákupů. Audit zdarma.",
+  "focuskw": "marketing pro e-shopy"
+ },
+ {
+  "sk": "/marketing-pre-salony-a-kliniky",
+  "file": "page-marketing-pre-salony-a-kliniky.json",
+  "cs": "/marketing-pro-salony-a-kliniky/",
+  "slug": "marketing-pro-salony-a-kliniky",
+  "title": "Marketing pro salony a kliniky",
+  "seo_title": "Marketing pro salony a kliniky: více rezervací | UPVISION",
+  "seo_desc": "Marketing pro kosmetické salony, kliniky a ordinace: lokální kampaně na Googlu a Instagramu, profil v Mapách a web s rezervací. Audit zdarma.",
+  "focuskw": "marketing pro salony a kliniky"
+ },
+ {
+  "sk": "/marketing-pre-vyrobne-a-b2b-firmy",
+  "file": "page-marketing-pre-vyrobne-a-b2b-firmy.json",
+  "cs": "/marketing-pro-vyrobni-a-b2b-firmy/",
+  "slug": "marketing-pro-vyrobni-a-b2b-firmy",
+  "title": "Marketing pro výrobní a B2B firmy",
+  "seo_title": "Marketing pro výrobní a B2B firmy: více poptávek | UPVISION",
+  "seo_desc": "B2B marketing pro výrobce a dodavatele: web, obsah, sociální sítě a reklama, které osloví lidi rozhodující o nákupu. Audit zdarma.",
+  "focuskw": "B2B marketing"
+ },
+ {
+  "sk": "/naborovy-marketing",
+  "file": "page-naborovy-marketing.json",
+  "cs": "/naborovy-marketing/",
+  "slug": "naborovy-marketing",
+  "title": "Náborový marketing",
+  "seo_title": "Náborový marketing: kampaně a kariérní weby | UPVISION",
+  "seo_desc": "Náborový marketing pro firmy a personální agentury: kariérní weby napojené na HR systém a náborové kampaně na sociálních sítích.",
+  "focuskw": "náborový marketing"
  }
 ]

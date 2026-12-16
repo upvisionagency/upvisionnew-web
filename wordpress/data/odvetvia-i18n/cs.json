@@ -1,0 +1,790 @@
+{
+ "common": {
+  "more": "Další odvětví, kterým rozumíme",
+  "corp": "Marketing pro korporace",
+  "svc_title": "Služby, které pro vaše odvětví propojujeme",
+  "country": "Slovensko",
+  "price": "Všechny ceny najdete v našem <a href=\"/cennik/\">ceníku</a>. Přesnou nabídku připravíme po bezplatném auditu.",
+  "start_q": "Jak rychle můžeme začít?",
+  "start_a": "Ozveme se vám do 24 hodin a domluvíme bezplatný audit. První kampaně obvykle spouštíme dva až tři týdny po schválení návrhu.",
+  "doc": "UPVISION – ",
+  "extra": {
+   "Cenník služieb": "Ceník služeb"
+  }
+ },
+ "pages": {
+  "marketing-pre-fotovoltiku": {
+   "slug": "marketing-pro-fotovoltaiku",
+   "title": "Marketing pro fotovoltaiku",
+   "eyebrow": "Odvětví: fotovoltaika a solární řešení",
+   "h1": [
+    "Marketing pro fotovoltaiku"
+   ],
+   "hl": "který přináší poptávky.",
+   "lead": "Firmám, které montují fotovoltaiku, baterie a tepelná čerpadla, přinášíme každý měsíc poptávky od lidí, kteří instalaci opravdu plánují. Reklamu, landing page i měření řeší jeden tým.",
+   "stats": [
+    "kvalifikovaných poptávek měsíčně pro SLNCO",
+    "poptávek od začátku spolupráce se SLNCO",
+    "dvojjazyčné kampaně pro jih Slovenska"
+   ],
+   "intro": [
+    "Poptávky na fotovoltaiku",
+    "nenecháváme náhodě.",
+    "Fotovoltaika je velký nákup a lidé se rozhodují týdny. Proto je oslovíme vícekrát, odpovíme na jejich otázky a změříme, ze které reklamy zakázka přišla."
+   ],
+   "bens": [
+    [
+     "Poptávky od lidí, kteří plánují instalaci",
+     "Cílíme na majitele rodinných domů a firem ve vašem regionu, ne na celou zemi."
+    ],
+    [
+     "Cena za poptávku pod kontrolou",
+     "Každý týden přesouváme rozpočet do kampaní, které přinášejí kvalitní zájemce."
+    ],
+    [
+     "Víte, co přináší zakázky",
+     "Poptávky propojíme s vaším e-mailem nebo CRM a v reportu vidíte, kolik která stála."
+    ]
+   ],
+   "how": [
+    "Od první reklamy po obhlídku",
+    "Čtyři kroky, na kterých stojí i kampaně pro SLNCO."
+   ],
+   "steps": [
+    [
+     "Oslovíme majitele domů a firem",
+     "Reklamy na Facebooku a Instagramu s formulářem, který se vyplní za pár sekund.",
+     "Meta Ads · Lead formuláře"
+    ],
+    [
+     "Zachytíme ty, kteří už hledají",
+     "Když někdo hledá fotovoltaiku ve vašem okolí, uvidí vás mezi prvními.",
+     "Google Ads · Vyhledávání"
+    ],
+    [
+     "Přesvědčíme na landing page",
+     "Reference, výpočet návratnosti a odpovědi na otázky o dotacích a zárukách.",
+     "Landing page · Kalkulačka"
+    ],
+    [
+     "Změříme každou poptávku",
+     "Víte, odkud poptávka přišla, kolik stála a zda z ní vznikla zakázka.",
+     "GA4 · CRM · Report"
+    ]
+   ],
+   "refs_title": "Výsledky z fotovoltaiky a stínění",
+   "svc": [
+    [
+     "Meta Ads",
+     "Kampaně s lead formuláři na Facebooku a Instagramu."
+    ],
+    [
+     "Google Ads",
+     "Reklamy pro lidi, kteří fotovoltaiku právě hledají."
+    ],
+    [
+     "Weby a landing pages",
+     "Stránka, která z návštěvy udělá poptávku."
+    ],
+    [
+     "Video reklamy a Reels",
+     "Realizace a zkušenosti zákazníků na videu."
+    ],
+    [
+     "Analytika a měření",
+     "Přehled o ceně a kvalitě každé poptávky."
+    ]
+   ],
+   "faq_title": "Otázky fotovoltaických firem",
+   "faq": [
+    {
+     "q": "Kolik poptávek na fotovoltaiku dokážeme získat?",
+     "a": [
+      "Záleží na regionu, rozpočtu a nabídce. Pro SLNCO přinášíme více než 160 kvalifikovaných poptávek měsíčně a od začátku spolupráce jich bylo více než 1 340.",
+      "Celý postup najdete v <a href=\"/referencia/generovanie-leadov-pre-slnco-sk/\">případové studii SLNCO</a>."
+     ]
+    },
+    {
+     "q": "Kolik stojí marketing pro fotovoltaickou firmu?",
+     "a": [
+      "Správa Meta Ads stojí od 249 € měsíčně, správa Google Ads od 290 € měsíčně a landing page od 490 €, vše bez DPH. Samotný rozpočet na reklamu platíte přímo Googlu a Metě.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Jak zajistíte, aby byly poptávky kvalitní?",
+     "a": [
+      "Do formuláře přidáme otázky na typ střechy, spotřebu a lokalitu, takže váš obchodník ví, komu volá. Kampaně pak optimalizujeme na poptávky, ze kterých vznikly obhlídky, ne na nejlevnější kontakt."
+     ]
+    },
+    {
+     "q": "Co když se změní dotace nebo ceny energií?",
+     "a": [
+      "Poptávka po fotovoltaice se mění s dotacemi a cenami energií. Proto kampaně, texty i landing page upravíme během několika dní a rozpočet přesuneme tam, kde je zájem."
+     ]
+    },
+    {
+     "q": "Děláte kampaně i pro více regionů nebo jazyků?",
+     "a": [
+      "Ano. Pro SLNCO vedeme kampaně ve slovenštině a maďarštině pro jih Slovenska. Kampaně připravujeme i pro Česko a Rakousko."
+     ]
+    }
+   ],
+   "cta": [
+    "Chcete více poptávek na fotovoltaiku?",
+    "Napište nám, ve kterém regionu montujete a kolik zakázek měsíčně zvládnete. Ozveme se do 24 hodin a připravíme bezplatný audit vašich reklam a webu."
+   ],
+   "seo": [
+    "Marketing pro fotovoltaiku: poptávky každý měsíc | UPVISION",
+    "Marketing pro fotovoltaické firmy: Meta Ads, Google Ads, landing page a měření. Pro SLNCO přinášíme 160+ poptávek měsíčně. Audit zdarma.",
+    "marketing pro fotovoltaiku"
+   ]
+  },
+  "marketing-pre-zimne-zahrady-a-pergoly": {
+   "slug": "marketing-pro-zimni-zahrady-a-pergoly",
+   "title": "Marketing pro zimní zahrady a pergoly",
+   "eyebrow": "Odvětví: zimní zahrady, pergoly a stínění",
+   "h1": [
+    "Marketing pro zimní zahrady a pergoly"
+   ],
+   "hl": "který naplní kalendář obhlídek.",
+   "lead": "Výrobcům a montážním firmám zimních zahrad, pergol, zasklení a stínění přinášíme poptávky po celou sezónu. Kampaně připravíme předem, abyste byli vidět přesně ve chvíli, kdy lidé vybírají.",
+   "stats": [
+    "kvalifikovaných poptávek měsíčně pro OKMONT",
+    "poptávek měsíčně pro Markízy",
+    "kontaktů měsíčně z Google Ads pro OKMONT"
+   ],
+   "intro": [
+    "Sezóna nezačíná na jaře,",
+    "začíná kampaní před ním.",
+    "Zimní zahradu nebo pergolu lidé plánují měsíce dopředu. Proto rozpočet posouváme podle sezóny a se zájemci zůstáváme v kontaktu, dokud se nerozhodnou."
+   ],
+   "bens": [
+    [
+     "Kampaně připravené před sezónou",
+     "Kreativa, texty i landing pages jsou hotové dříve, než začne hlavní poptávka."
+    ],
+    [
+     "Realizace, které prodávají",
+     "Fotky a videa hotových zakázek jsou nejsilnější argument. Natočí je náš vlastní tým."
+    ],
+    [
+     "Žádná poptávka se neztratí",
+     "Formuláře propojíme s e-mailem nebo CRM, aby obchodník odpověděl ještě týž den."
+    ]
+   ],
+   "how": [
+    "Od inspirace po cenovou nabídku",
+    "Postup, kterým získáváme poptávky výrobcům zasklení a stínění."
+   ],
+   "steps": [
+    [
+     "Ukážeme hotové realizace",
+     "Reklamy na Facebooku a Instagramu s fotkami a videi zakázek u zákazníků doma.",
+     "Meta Ads · Video"
+    ],
+    [
+     "Zachytíme aktivní hledání",
+     "Když někdo hledá zimní zahradu, pergolu nebo markýzu, najde vás na Googlu.",
+     "Google Ads · Vyhledávání"
+    ],
+    [
+     "Zůstaneme na očích",
+     "Lidem, kteří si prohlédli vaši nabídku, se připomínáme reklamou, zatímco se rozhodují.",
+     "Remarketing"
+    ],
+    [
+     "Vyhodnotíme sezónu",
+     "Vidíte, kolik poptávek přišlo, kolik stály a který produkt přinesl nejvíce zakázek.",
+     "GA4 · Report"
+    ]
+   ],
+   "refs_title": "Výsledky ze zasklení a stínění",
+   "svc": [
+    [
+     "Meta Ads",
+     "Vaše realizace před lidmi, kteří plánují stavět."
+    ],
+    [
+     "Google Ads",
+     "Reklamy pro lidi, kteří právě vybírají dodavatele."
+    ],
+    [
+     "Weby a landing pages",
+     "Web s portfoliem a formulářem na cenovou nabídku."
+    ],
+    [
+     "Video reklamy a Reels",
+     "Krátká videa z montáže a hotových zakázek."
+    ],
+    [
+     "SEO a AI vyhledávání",
+     "Přední pozice na dotazy s názvem produktu a města."
+    ]
+   ],
+   "faq_title": "Otázky výrobců zimních zahrad a pergol",
+   "faq": [
+    {
+     "q": "Kolik poptávek dokážeme získat?",
+     "a": [
+      "Pro OKMONT, výrobce zimních zahrad a hliníkových systémů, přinášejí kampaně na Facebooku a Instagramu více než 150 kvalifikovaných poptávek měsíčně a Google Ads dalších 30+ kontaktů měsíčně.",
+      "Podívejte se na <a href=\"/referencia/online-reklama-na-socialnych-sietach/\">případovou studii OKMONT</a>."
+     ]
+    },
+    {
+     "q": "Kdy začít s reklamou na pergoly a zimní zahrady?",
+     "a": [
+      "Ideálně několik týdnů před sezónou, kdy lidé sbírají inspiraci a nabídky. Mimo sezónu se vyplatí menší rozpočet na budování seznamu zájemců a na produkty, které se prodávají celý rok."
+     ]
+    },
+    {
+     "q": "Kolik stojí marketing pro firmu se zimními zahradami?",
+     "a": [
+      "Správa Meta Ads stojí od 249 € měsíčně, správa Google Ads od 290 € měsíčně a firemní web od 1 190 €, vše bez DPH. Samotný rozpočet na reklamu platíte přímo Googlu a Metě.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Pomůžete i s fotkami a videi z realizací?",
+     "a": [
+      "Ano. Scénář, natáčení i střih dělá náš vlastní tým. Krátké video stojí od 119 € za kus a den foto a video produkce od 490 €, bez DPH."
+     ]
+    },
+    {
+     "q": "Můžeme cílit jen na regiony, kde montujeme?",
+     "a": [
+      "Ano. Reklamy zobrazujeme jen v okresech a krajích, kam jezdíte, takže neplatíte za poptávky, které byste odmítli."
+     ]
+    }
+   ],
+   "cta": [
+    "Chcete plný kalendář obhlídek?",
+    "Napište nám, co vyrábíte a kde montujete. Ozveme se do 24 hodin a připravíme bezplatný audit vašich reklam a webu."
+   ],
+   "seo": [
+    "Marketing pro zimní zahrady a pergoly | UPVISION",
+    "Marketing pro výrobce zimních zahrad, pergol a stínění. Pro OKMONT přinášíme 150+ poptávek měsíčně z Meta Ads. Bezplatný audit reklam a webu.",
+    "marketing pro zimní zahrady a pergoly"
+   ]
+  },
+  "marketing-pre-e-shopy": {
+   "slug": "marketing-pro-e-shopy",
+   "title": "Marketing pro e-shopy",
+   "eyebrow": "Odvětví: e-shopy a online prodej",
+   "h1": [
+    "Marketing pro e-shopy"
+   ],
+   "hl": "který zvyšuje objednávky.",
+   "lead": "E-shopům spravujeme Google Ads a Meta Ads, produktové kampaně, SEO i samotný obchod. Kampaně řídíme podle marží a návratnosti, ne podle počtu kliknutí.",
+   "stats": [
+    "nárůst nákupů pro X-BIONIC",
+    "průměrná měsíční návratnost reklamy e-shopu s přírodní kozmetikou",
+    "objednávek zákazníků téhož e-shopu"
+   ],
+   "intro": [
+    "Reklama, která se počítá",
+    "v objednávkách.",
+    "Samotná návštěvnost nevydělává. Sledujeme tržby, marži a podíl nákladů na obratu a podle nich rozhodujeme, kam půjde rozpočet."
+   ],
+   "bens": [
+    [
+     "Produktové kampaně podle marže",
+     "Více rozpočtu dostanou produkty, které vydělávají, ne ty, na které se jen hodně kliká."
+    ],
+    [
+     "Obchod, který prodává lépe",
+     "Vylepšíme kategorie, produktové stránky i košík, aby nakoupilo více návštěvníků."
+    ],
+    [
+     "Čísla, kterým rozumíte",
+     "Report s tržbami, návratností reklamy a podílem nákladů na obratu každý měsíc."
+    ]
+   ],
+   "how": [
+    "Od prvního kliknutí po opakovaný nákup",
+    "Reklamu, obchod i měření řeší jeden tým, takže na sebe navazují."
+   ],
+   "steps": [
+    [
+     "Přivedeme kupující",
+     "Produktové kampaně na Googlu pro lidi, kteří hledají konkrétní zboží.",
+     "Google Ads · Nákupy · Performance Max"
+    ],
+    [
+     "Oslovíme nové zákazníky",
+     "Reklamy na Facebooku a Instagramu s katalogem vašich produktů.",
+     "Meta Ads · Katalog"
+    ],
+    [
+     "Dotáhneme nákup",
+     "Lidem, kteří opustili košík, připomeneme zboží reklamou a e-mailem.",
+     "Remarketing · E-mailing"
+    ],
+    [
+     "Změříme návratnost",
+     "Víte, která kampaň přinesla objednávky a kolik stála.",
+     "GA4 · Měření konverzí"
+    ]
+   ],
+   "refs_title": "Výsledky e-shopů",
+   "svc": [
+    [
+     "Google Ads",
+     "Kampaně Nákupy a Performance Max zaměřené na prodej."
+    ],
+    [
+     "Meta Ads",
+     "Katalogové kampaně na Facebooku a Instagramu."
+    ],
+    [
+     "Weby a e-shopy",
+     "Nový e-shop nebo vylepšení toho stávajícího."
+    ],
+    [
+     "SEO a AI vyhledávání",
+     "Kategorie a produkty na předních pozicích v Googlu."
+    ],
+    [
+     "Analytika a měření",
+     "Přesná data o tržbách i při omezeních cookies."
+    ]
+   ],
+   "faq_title": "Otázky majitelů e-shopů",
+   "faq": [
+    {
+     "q": "Jakých výsledků dosahujete u e-shopů?",
+     "a": [
+      "Pro X-BIONIC jsme zvýšili počet nákupů o 440 %. E-shop s přírodní kozmetikou dosahuje průměrné měsíční návratnosti reklamy 1 166 % a získal více než 21 500 objednávek.",
+      "Podrobnosti najdete v <a href=\"/referencia/ppc-reklamy-pre-x-bionic/\">případové studii X-BIONIC</a>."
+     ]
+    },
+    {
+     "q": "Kolik stojí marketing pro e-shop?",
+     "a": [
+      "Správa Google Ads stojí od 290 € měsíčně a správa Meta Ads od 249 € měsíčně, bez DPH. Samotný rozpočet na reklamu platíte přímo Googlu a Metě. Tvorba e-shopu stojí od 2 790 € bez DPH.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "S jakými platformami pracujete?",
+     "a": [
+      "Kampaně a měření nastavíme na jakékoli běžné platformě včetně Shoptetu, Shopify a WooCommerce. Nové e-shopy stavíme tak, aby byly od začátku propojené s reklamou a analytikou.",
+      "Srovnání platforem najdete v článku <a href=\"/kolko-stoji-e-shop/\">Kolik stojí e-shop</a>."
+     ]
+    },
+    {
+     "q": "Jak vyhodnocujete kampaně?",
+     "a": [
+      "Podle tržeb, návratnosti reklamy (ROAS) a podílu nákladů na obratu (PNO). Pokud nám sdělíte marže, optimalizujeme kampaně na zisk, ne jen na obrat."
+     ]
+    },
+    {
+     "q": "Pomůžete i s prodejem do zahraničí?",
+     "a": [
+      "Ano. Kampaně a texty připravujeme ve slovenštině, češtině, angličtině, němčině a ukrajinštině a klienty máme i v Česku a Chorvatsku."
+     ]
+    }
+   ],
+   "cta": [
+    "Chcete z e-shopu více objednávek?",
+    "Pošlete nám adresu obchodu a co chcete zlepšit. Ozveme se do 24 hodin a připravíme bezplatný audit kampaní, obchodu a měření."
+   ],
+   "seo": [
+    "Marketing pro e-shopy: více objednávek | UPVISION",
+    "Marketing pro e-shopy: Google Ads, Meta Ads, SEO a vylepšení obchodu řízené podle marže a návratnosti. X-BIONIC: +440 % nákupů. Audit zdarma.",
+    "marketing pro e-shopy"
+   ]
+  },
+  "marketing-pre-salony-a-kliniky": {
+   "slug": "marketing-pro-salony-a-kliniky",
+   "title": "Marketing pro salony a kliniky",
+   "eyebrow": "Odvětví: salony, kliniky a lokální služby",
+   "h1": [
+    "Marketing pro salony a kliniky"
+   ],
+   "hl": "který naplní rezervace.",
+   "lead": "Kosmetickým salonům, ordinacím, klinikám a lokálním službám přinášíme nové klienty z okolí. Lokální kampaně na Googlu a Instagramu, profil v Mapách i web s online rezervací řeší jeden tým.",
+   "stats": [
+    "nových uživatelů webu pro chirurgické centrum Proktovena",
+    "impresí měsíčně pro Akupiercing",
+    "spuštěných reklam pro kosmetický salon Henima"
+   ],
+   "intro": [
+    "Místní si vyberou toho,",
+    "koho najdou a komu věří.",
+    "U služeb rozhoduje vzdálenost, recenze a první dojem. Postaráme se, aby vás lidé ve vašem městě našli, viděli výsledky vaší práce a objednali se na pár kliknutí."
+   ],
+   "bens": [
+    [
+     "Reklama jen ve vašem okolí",
+     "Cílíme na město a čtvrti, ze kterých k vám klienti opravdu chodí."
+    ],
+    [
+     "Profil, který přesvědčí",
+     "Příspěvky, Reels a ukázky před a po, díky kterým si lidé vyberou vás."
+    ],
+    [
+     "Rezervace bez telefonování",
+     "Web s online rezervací a měřením, ze které reklamy klient přišel."
+    ]
+   ],
+   "how": [
+    "Od hledání po rezervaci",
+    "Postup, který používáme u salonů i poskytovatelů zdravotní péče."
+   ],
+   "steps": [
+    [
+     "Budete vidět na Googlu a v Mapách",
+     "Firemní profil na Googlu, recenze a reklamy na dotazy s názvem vašeho města.",
+     "Google Ads · Lokální SEO"
+    ],
+    [
+     "Oslovíme lidi z okolí",
+     "Reklamy na Instagramu a Facebooku pro lidi ve vašem městě.",
+     "Meta Ads · Reels"
+    ],
+    [
+     "Usnadníme objednání",
+     "Stránka služby s cenou, ukázkami a tlačítkem pro rezervaci.",
+     "Web · Rezervační systém"
+    ],
+    [
+     "Změříme rezervace",
+     "Víte, kolik rezervací a hovorů která kampaň přinesla.",
+     "GA4 · Měření konverzí"
+    ]
+   ],
+   "refs_title": "Výsledky salonů a klinik",
+   "svc": [
+    [
+     "Google Ads",
+     "Reklamy pro lidi, kteří hledají službu ve vašem městě."
+    ],
+    [
+     "Meta Ads",
+     "Kampaně na Instagramu a Facebooku pro vaše okolí."
+    ],
+    [
+     "Sociální sítě",
+     "Pravidelný obsah, který buduje důvěru."
+    ],
+    [
+     "SEO a AI vyhledávání",
+     "Lokální SEO, firemní profil na Googlu a recenze."
+    ],
+    [
+     "Weby a e-shopy",
+     "Web s online rezervací."
+    ]
+   ],
+   "faq_title": "Otázky salonů a klinik",
+   "faq": [
+    {
+     "q": "Jaké výsledky máte se salony a klinikami?",
+     "a": [
+      "Pro kosmetický salon Henima jsme spustili více než 500 reklam zaměřených na online rezervace. Chirurgické centrum Proktovena získalo meziročně o 50 % více nových uživatelů webu a Akupiercing dosahuje na Instagramu více než 500 000 impresí měsíčně.",
+      "Podívejte se na <a href=\"/referencia/ppc-reklamy-pre-kozmeticky-salon/\">případovou studii salonu Henima</a>."
+     ]
+    },
+    {
+     "q": "Kolik stojí marketing pro salon nebo kliniku?",
+     "a": [
+      "Správa Meta Ads stojí od 249 € měsíčně, správa Google Ads od 290 € měsíčně, správa sociálních sítí od 390 € měsíčně a průběžné lokální SEO od 119 € měsíčně, vše bez DPH. Samotný rozpočet na reklamu platíte přímo Googlu a Metě.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Staráte se i o firemní profil na Googlu a recenze?",
+     "a": [
+      "Ano. Profil vytvoříme nebo vylepšíme, pravidelně ho aktualizujeme a pomůžeme vám sbírat recenze od spokojených klientů. Nastavení lokálního SEO stojí od 149 € bez DPH."
+     ]
+    },
+    {
+     "q": "Umíte inzerovat zdravotní a estetické zákroky?",
+     "a": [
+      "Ano. Google a Meta mají pro zdravotní a estetické služby vlastní pravidla, například pro fotky před a po. Kampaně připravujeme tak, aby je splňovaly a reklamy nebyly zamítnuty."
+     ]
+    },
+    {
+     "q": "Vyplatí se reklama i malé provozovně?",
+     "a": [
+      "Ano. Reklamy zobrazujeme jen lidem ve vašem okolí, takže na stálý přísun nových klientů stačí i menší rozpočet. Začít můžete jedinou službou."
+     ]
+    }
+   ],
+   "cta": [
+    "Chcete více rezervací?",
+    "Napište nám, jakou provozovnu máte a ve kterém městě. Ozveme se do 24 hodin a připravíme bezplatný audit vašeho profilu, reklam a webu."
+   ],
+   "seo": [
+    "Marketing pro salony a kliniky: více rezervací | UPVISION",
+    "Marketing pro kosmetické salony, kliniky a ordinace: lokální kampaně na Googlu a Instagramu, profil v Mapách a web s rezervací. Audit zdarma.",
+    "marketing pro salony a kliniky"
+   ]
+  },
+  "marketing-pre-vyrobne-a-b2b-firmy": {
+   "slug": "marketing-pro-vyrobni-a-b2b-firmy",
+   "title": "Marketing pro výrobní a B2B firmy",
+   "eyebrow": "Odvětví: výrobní a B2B firmy",
+   "h1": [
+    "Marketing pro výrobní a B2B firmy"
+   ],
+   "hl": "který přináší poptávky.",
+   "lead": "Výrobcům, velkoobchodům a dodavatelům služeb pro firmy pomáháme oslovit lidi, kteří rozhodují o nákupu. Web, obsah, sociální sítě a reklama pracují společně, dokud se z kontaktu nestane poptávka.",
+   "stat_values": [
+    "764",
+    "6,5 mil.+",
+    "5 jazyků"
+   ],
+   "stats": [
+    "B2B poptávek z kampaní pro ZIZA.sk",
+    "impresí ročně na sociálních sítích Syngenty",
+    "weby a kampaně ve slovenštině, češtině, angličtině, němčině a ukrajinštině"
+   ],
+   "intro": [
+    "V B2B se nerozhoduje za jeden den,",
+    "proto budujeme důvěru krok za krokem.",
+    "Firemní nákup schvaluje více lidí a trvá týdny až měsíce. Oslovíme ty správné, ukážeme jim reference a odborný obsah a zůstaneme v kontaktu až do poptávky."
+   ],
+   "bens": [
+    [
+     "Oslovíme ty, kteří rozhodují",
+     "Cílíme podle odvětví, velikosti firmy a pozice, ne na širokou veřejnost."
+    ],
+    [
+     "Obsah, který buduje důvěru",
+     "Případové studie, odborné články a videa z výroby místo obecných sloganů."
+    ],
+    [
+     "Poptávky rovnou do obchodu",
+     "Formuláře propojíme s vaším CRM, aby obchod reagoval včas a žádný kontakt se neztratil."
+    ]
+   ],
+   "how": [
+    "Od prvního kontaktu po poptávku",
+    "Postup pro firmy s delším obchodním cyklem."
+   ],
+   "steps": [
+    [
+     "Najdeme ty, kteří rozhodují",
+     "Reklamy na Googlu a sociálních sítích cílené na firmy z vašeho odvětví.",
+     "Google Ads · Meta Ads"
+    ],
+    [
+     "Ukážeme, co umíte",
+     "Web a obsah, které srozumitelně vysvětlí vaše produkty a ukážou reference.",
+     "Web · Případové studie · SEO"
+    ],
+    [
+     "Zůstaneme v kontaktu",
+     "Remarketing a e-mailing připomínají vaši firmu po celou dobu rozhodování.",
+     "Remarketing · E-mailing"
+    ],
+    [
+     "Předáme poptávku obchodu",
+     "Poptávka dorazí do vašeho CRM s informací, ze které kampaně přišla.",
+     "CRM · Automatizace"
+    ]
+   ],
+   "refs_title": "Výsledky z B2B a výroby",
+   "svc": [
+    [
+     "Weby a e-shopy",
+     "Firemní web s jazykovými verzemi a napojením na CRM."
+    ],
+    [
+     "Sociální sítě",
+     "LinkedIn, Facebook a Instagram pro vaši firemní značku."
+    ],
+    [
+     "Google Ads",
+     "Reklamy pro firmy, které hledají dodavatele."
+    ],
+    [
+     "SEO a AI vyhledávání",
+     "Aby vás našli v Googlu i v odpovědích AI."
+    ],
+    [
+     "AI a automatizace",
+     "Zpracování poptávek bez ruční práce."
+    ]
+   ],
+   "faq_title": "Otázky výrobních a B2B firem",
+   "faq": [
+    {
+     "q": "Funguje online marketing i v B2B?",
+     "a": [
+      "Ano, jen se měří jinak než v e-shopu. Cílem je kvalitní poptávka od správné firmy, ne okamžitý nákup. Pro ZIZA.sk přinesly obsah a kampaně na Facebooku a Instagramu 764 B2B poptávek.",
+      "Podívejte se na <a href=\"/referencia/lead-generation-kampane-pre-ziza-sk/\">případovou studii ZIZA.sk</a>."
+     ]
+    },
+    {
+     "q": "Kolik stojí marketing pro výrobní nebo B2B firmu?",
+     "a": [
+      "Firemní web stojí od 1 190 €, správa sociálních sítí od 390 € měsíčně a správa Google Ads od 290 € měsíčně, vše bez DPH. Samotný rozpočet na reklamu platíte přímo reklamním platformám.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Pracujete i pro velké firmy a korporace?",
+     "a": [
+      "Ano. Mezi naše klienty patří Deutsche Telekom, Syngenta a Schweppes. Známe schvalovací procesy i spolupráci s centrálou.",
+      "Více na stránce <a href=\"/spolupraca-pre-korporacie/\">Spolupráce pro korporace</a>."
+     ]
+    },
+    {
+     "q": "Pomůžete nám prodávat do zahraničí?",
+     "a": [
+      "Ano. Weby a kampaně připravujeme ve slovenštině, češtině, angličtině, němčině a ukrajinštině a klienty máme i v Česku a Chorvatsku."
+     ]
+    },
+    {
+     "q": "Můžeme marketingem hledat i zaměstnance?",
+     "a": [
+      "Ano. Výrobním firmám připravujeme kariérní stránky a náborové kampaně.",
+      "Více na stránce <a href=\"/naborovy-marketing/\">Náborový marketing</a>."
+     ]
+    }
+   ],
+   "cta": [
+    "Chcete více poptávek od firem?",
+    "Napište nám, co vyrábíte nebo dodáváte a komu. Ozveme se do 24 hodin a připravíme bezplatný audit vašeho webu a marketingu."
+   ],
+   "seo": [
+    "Marketing pro výrobní a B2B firmy: více poptávek | UPVISION",
+    "B2B marketing pro výrobce a dodavatele: web, obsah, sociální sítě a reklama, které osloví lidi rozhodující o nákupu. Audit zdarma.",
+    "B2B marketing"
+   ]
+  },
+  "naborovy-marketing": {
+   "slug": "naborovy-marketing",
+   "title": "Náborový marketing",
+   "eyebrow": "Odvětví: velké firmy a nábor",
+   "h1": [
+    "Náborový marketing"
+   ],
+   "hl": "který přivádí uchazeče.",
+   "lead": "Firmám a personálním agenturám stavíme kariérní weby a vedeme náborové kampaně na sociálních sítích. Oslovíme i lidi, kteří práci aktivně nehledají, a reakce posíláme rovnou do vašeho HR systému.",
+   "stats": [
+    "reakcí kandidátů na job portálu LUGERA",
+    "pracovních nabídek zveřejněných na témže portálu",
+    "návštěv portálu ročně"
+   ],
+   "intro": [
+    "Dobří lidé inzeráty nečtou,",
+    "proto jdeme za nimi.",
+    "Většina vhodných kandidátů práci má a nabídky nehledá. Oslovíme je tam, kde tráví čas, ukážeme jim vaši firmu zevnitř a necháme je zareagovat během pár sekund."
+   ],
+   "bens": [
+    [
+     "Uchazeči, kteří práci nehledají",
+     "Kampaně na Facebooku, Instagramu a TikToku cílené podle regionu a profese."
+    ],
+    [
+     "Kariérní web, který přesvědčí",
+     "Volné pozice, benefity a lidé z firmy na jednom místě, s jednoduchou reakcí z mobilu."
+    ],
+    [
+     "Reakce rovnou ve vašem HR systému",
+     "Kariérní web propojíme s vaším náborovým systémem přes API, bez přepisování."
+    ]
+   ],
+   "how": [
+    "Od reklamy po pohovor",
+    "Stavíme na zkušenostech s kariérními weby pro DTSE ze skupiny Deutsche Telekom a pro LUGERA."
+   ],
+   "steps": [
+    [
+     "Oslovíme vhodné lidi",
+     "Reklamy na sociálních sítích pro lidi z regionu a oboru, který potřebujete.",
+     "Meta Ads · TikTok Ads"
+    ],
+    [
+     "Ukážeme firmu zevnitř",
+     "Krátká videa s lidmi z týmu a z pracoviště, která odpovídají na otázky uchazečů.",
+     "Video · Reels"
+    ],
+    [
+     "Usnadníme reakci",
+     "Formulář, který uchazeč vyplní z mobilu i bez životopisu.",
+     "Kariérní web · Formulář"
+    ],
+    [
+     "Pošleme kandidáta do HR systému",
+     "Každá reakce se uloží do vašeho systému a vidíte, ze které kampaně přišla.",
+     "API · Měření"
+    ]
+   ],
+   "refs_title": "Kariérní weby a job portály",
+   "svc": [
+    [
+     "Weby a e-shopy",
+     "Kariérní web nebo job portál napojený na váš HR systém."
+    ],
+    [
+     "Meta Ads",
+     "Náborové kampaně na Facebooku a Instagramu."
+    ],
+    [
+     "Video reklamy a Reels",
+     "Videa, která ukážou firmu očima zaměstnanců."
+    ],
+    [
+     "Sociální sítě",
+     "Značka zaměstnavatele budovaná dlouhodobě."
+    ],
+    [
+     "Analytika a měření",
+     "Cena za uchazeče podle kampaně a pozice."
+    ]
+   ],
+   "faq_title": "Otázky k náborovému marketingu",
+   "faq": [
+    {
+     "q": "Co je náborový marketing?",
+     "a": [
+      "Náborový marketing využívá reklamu, obsah a kariérní web k získávání uchazečů o práci pro firmu. Na rozdíl od inzerátu osloví i lidi, kteří práci aktivně nehledají."
+     ]
+    },
+    {
+     "q": "Jaké máte zkušenosti s náborem?",
+     "a": [
+      "Pro DTSE ze skupiny Deutsche Telekom jsme vytvořili kariérní web propojený s HR systémem Datacruit. Job portál pro personální agenturu LUGERA v Chorvatsku zaznamenal 53 295 reakcí kandidátů na 964 pracovních nabídek.",
+      "Podívejte se na <a href=\"/referencia/tvorba-webstranky-pre-lugera-chorvatsko-efektivny-job-portal/\">případovou studii LUGERA</a>."
+     ]
+    },
+    {
+     "q": "Kolik stojí náborová kampaň?",
+     "a": [
+      "Správa Meta Ads stojí od 249 € měsíčně a krátké náborové video od 119 € za kus, bez DPH. Samotný rozpočet na reklamu platíte přímo reklamním platformám. Kariérní web a napojení na HR systém naceňujeme podle rozsahu; integrace stojí od 390 € bez DPH.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Umíte propojit kariérní web s naším HR systémem?",
+     "a": [
+      "Ano. Kariérní weby napojujeme na náborové systémy přes API, takže se pozice na webu aktualizují samy a reakce uchazečů přicházejí rovnou do systému."
+     ]
+    },
+    {
+     "q": "Funguje to i pro dělnické a výrobní pozice?",
+     "a": [
+      "Ano. Právě u těchto pozic dobře fungují kampaně na Facebooku, Instagramu a TikToku s jednoduchým formulářem, protože uchazeči často nemají připravený životopis a reagují z mobilu."
+     ]
+    }
+   ],
+   "cta": [
+    "Potřebujete obsadit pozice?",
+    "Napište nám, koho hledáte a ve kterém regionu. Ozveme se do 24 hodin a navrhneme náborovou kampaň nebo vylepšení vašeho kariérního webu."
+   ],
+   "seo": [
+    "Náborový marketing: kampaně a kariérní weby | UPVISION",
+    "Náborový marketing pro firmy a personální agentury: kariérní weby napojené na HR systém a náborové kampaně na sociálních sítích.",
+    "náborový marketing"
+   ]
+  }
+ },
+ "urls": {
+  "/kolko-stoji-e-shop": "/kolik-stoji-e-shop/"
+ }
+}

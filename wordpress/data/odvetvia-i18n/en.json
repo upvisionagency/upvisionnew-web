@@ -1,0 +1,810 @@
+{
+ "common": {
+  "more": "Other industries we know well",
+  "corp": "Marketing for corporations",
+  "svc_title": "Services we combine for your industry",
+  "country": "Slovakia",
+  "price": "You will find all prices in our <a href=\"/cennik/\">price list</a>. We prepare an exact quote after the free audit.",
+  "start_q": "How quickly can we start?",
+  "start_a": "We get back to you within 24 hours and arrange a free audit. We usually launch the first campaigns two to three weeks after the proposal is approved.",
+  "doc": "UPVISION – ",
+  "extra": {
+   "Cenník služieb": "Price list"
+  }
+ },
+ "pages": {
+  "marketing-pre-fotovoltiku": {
+   "slug": "marketing-for-solar-companies",
+   "title": "Marketing for solar companies",
+   "eyebrow": "Industry: photovoltaics and solar solutions",
+   "h1": [
+    "Marketing for solar companies"
+   ],
+   "hl": "that brings enquiries.",
+   "lead": "For companies that install photovoltaics, batteries and heat pumps, we bring enquiries every month from people who really plan an installation. Ads, landing page and measurement are handled by one team.",
+   "stat_values": [
+    "160+",
+    "1,340+",
+    "SK + HU"
+   ],
+   "stats": [
+    "qualified enquiries a month for SLNCO",
+    "enquiries since we started working with SLNCO",
+    "bilingual campaigns for southern Slovakia"
+   ],
+   "intro": [
+    "Solar enquiries",
+    "are not left to chance.",
+    "Photovoltaics is a big purchase and people take weeks to decide. So we reach them several times, answer their questions and measure which ad the contract came from."
+   ],
+   "bens": [
+    [
+     "Enquiries from people planning an installation",
+     "We target owners of family houses and businesses in your region, not the whole country."
+    ],
+    [
+     "Cost per enquiry under control",
+     "Every week we move budget to the campaigns that bring quality prospects."
+    ],
+    [
+     "You know what brings contracts",
+     "We connect enquiries to your e-mail or CRM and the report shows what each of them cost."
+    ]
+   ],
+   "how": [
+    "From the first ad to the site visit",
+    "Four steps that the SLNCO campaigns are built on too."
+   ],
+   "steps": [
+    [
+     "We reach home and business owners",
+     "Ads on Facebook and Instagram with a form that takes a few seconds to fill in.",
+     "Meta Ads · Lead forms"
+    ],
+    [
+     "We catch those already searching",
+     "When someone searches for photovoltaics in your area, they see you among the first.",
+     "Google Ads · Search"
+    ],
+    [
+     "We convince on the landing page",
+     "References, a payback calculation and answers to questions about subsidies and warranties.",
+     "Landing page · Calculator"
+    ],
+    [
+     "We measure every enquiry",
+     "You know where the enquiry came from, what it cost and whether it became a contract.",
+     "GA4 · CRM · Report"
+    ]
+   ],
+   "refs_title": "Results from solar and shading",
+   "svc": [
+    [
+     "Meta Ads",
+     "Lead form campaigns on Facebook and Instagram."
+    ],
+    [
+     "Google Ads",
+     "Ads for people who are searching for photovoltaics right now."
+    ],
+    [
+     "Websites and landing pages",
+     "A page that turns a visit into an enquiry."
+    ],
+    [
+     "Video ads and Reels",
+     "Installations and customer experience on video."
+    ],
+    [
+     "Analytics and measurement",
+     "An overview of the cost and quality of every enquiry."
+    ]
+   ],
+   "faq_title": "Questions from solar companies",
+   "faq": [
+    {
+     "q": "How many solar enquiries can we get?",
+     "a": [
+      "It depends on the region, budget and offer. For SLNCO we bring more than 160 qualified enquiries a month, and more than 1,340 since the start of our cooperation.",
+      "You will find the whole process in the <a href=\"/referencia/generovanie-leadov-pre-slnco-sk/\">SLNCO case study</a>."
+     ]
+    },
+    {
+     "q": "How much does marketing for a solar company cost?",
+     "a": [
+      "Meta Ads management costs from 249 € a month, Google Ads management from 290 € a month and a landing page from 490 €, all excl. VAT. You pay the advertising budget itself directly to Google and Meta.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "How do you make sure the enquiries are good quality?",
+     "a": [
+      "We add questions about roof type, consumption and location to the form, so your salesperson knows who they are calling. We then optimise campaigns for enquiries that led to site visits, not for the cheapest contact."
+     ]
+    },
+    {
+     "q": "What if subsidies or energy prices change?",
+     "a": [
+      "Demand for photovoltaics changes with subsidies and energy prices. So we adjust campaigns, copy and the landing page within a few days and move the budget to where the interest is."
+     ]
+    },
+    {
+     "q": "Do you run campaigns for several regions or languages?",
+     "a": [
+      "Yes. For SLNCO we run campaigns in Slovak and Hungarian for southern Slovakia. We also prepare campaigns for the Czech Republic and Austria."
+     ]
+    }
+   ],
+   "cta": [
+    "Want more solar enquiries?",
+    "Tell us which region you install in and how many contracts a month you can handle. We get back to you within 24 hours and prepare a free audit of your ads and website."
+   ],
+   "seo": [
+    "Marketing for Solar Companies: Monthly Leads | UPVISION",
+    "Marketing for solar companies: Meta Ads, Google Ads, landing pages and measurement. We bring SLNCO 160+ enquiries a month. Free audit.",
+    "marketing for solar companies"
+   ]
+  },
+  "marketing-pre-zimne-zahrady-a-pergoly": {
+   "slug": "marketing-for-conservatories-and-pergolas",
+   "title": "Marketing for conservatories and pergolas",
+   "eyebrow": "Industry: conservatories, pergolas and shading",
+   "h1": [
+    "Marketing for conservatories and pergolas"
+   ],
+   "hl": "that fills your site-visit calendar.",
+   "lead": "For manufacturers and installers of conservatories, pergolas, glazing and shading, we bring enquiries throughout the season. We prepare campaigns in advance so that you are visible exactly when people are choosing.",
+   "stats": [
+    "qualified enquiries a month for OKMONT",
+    "enquiries a month for Markízy",
+    "contacts a month from Google Ads for OKMONT"
+   ],
+   "intro": [
+    "The season does not start in spring,",
+    "it starts with the campaign before it.",
+    "People plan a conservatory or pergola months ahead. So we shift the budget with the season and keep in touch with prospects until they decide."
+   ],
+   "bens": [
+    [
+     "Campaigns ready before the season",
+     "Creative, copy and landing pages are finished before the main demand begins."
+    ],
+    [
+     "Installations that sell",
+     "Photos and videos of finished projects are the strongest argument. Our own team shoots them."
+    ],
+    [
+     "No enquiry gets lost",
+     "We connect forms to e-mail or CRM so that your salesperson replies the same day."
+    ]
+   ],
+   "how": [
+    "From inspiration to a quote",
+    "The process we use to win enquiries for glazing and shading manufacturers."
+   ],
+   "steps": [
+    [
+     "We show finished installations",
+     "Ads on Facebook and Instagram with photos and videos of projects at customers' homes.",
+     "Meta Ads · Video"
+    ],
+    [
+     "We catch active searches",
+     "When someone searches for a conservatory, pergola or awning, they find you on Google.",
+     "Google Ads · Search"
+    ],
+    [
+     "We stay in sight",
+     "We remind people who viewed your offer with ads while they are deciding.",
+     "Remarketing"
+    ],
+    [
+     "We evaluate the season",
+     "You see how many enquiries came, what they cost and which product brought the most contracts.",
+     "GA4 · Report"
+    ]
+   ],
+   "refs_title": "Results from glazing and shading",
+   "svc": [
+    [
+     "Meta Ads",
+     "Your installations in front of people planning to build."
+    ],
+    [
+     "Google Ads",
+     "Ads for people who are choosing a supplier right now."
+    ],
+    [
+     "Websites and landing pages",
+     "A website with a portfolio and a quote request form."
+    ],
+    [
+     "Video ads and Reels",
+     "Short videos from installation and finished projects."
+    ],
+    [
+     "SEO and AI search",
+     "Top positions for searches with the product and city name."
+    ]
+   ],
+   "faq_title": "Questions from conservatory and pergola manufacturers",
+   "faq": [
+    {
+     "q": "How many enquiries can we get?",
+     "a": [
+      "For OKMONT, a manufacturer of conservatories and aluminium systems, campaigns on Facebook and Instagram bring more than 150 qualified enquiries a month and Google Ads another 30+ contacts a month.",
+      "See the <a href=\"/referencia/online-reklama-na-socialnych-sietach/\">OKMONT case study</a>."
+     ]
+    },
+    {
+     "q": "When should we start advertising pergolas and conservatories?",
+     "a": [
+      "Ideally a few weeks before the season, when people are collecting inspiration and quotes. Out of season, a smaller budget pays off for building a list of prospects and for products that sell all year round."
+     ]
+    },
+    {
+     "q": "How much does marketing for a conservatory company cost?",
+     "a": [
+      "Meta Ads management costs from 249 € a month, Google Ads management from 290 € a month and a company website from 1,190 €, all excl. VAT. You pay the advertising budget itself directly to Google and Meta.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Will you also help with photos and videos of our installations?",
+     "a": [
+      "Yes. Script, shooting and editing are done by our own team. A short video costs from 119 € each and a day of photo and video production from 490 €, excl. VAT."
+     ]
+    },
+    {
+     "q": "Can we target only the regions where we install?",
+     "a": [
+      "Yes. We show ads only in the districts and regions you travel to, so you do not pay for enquiries you would turn down."
+     ]
+    }
+   ],
+   "cta": [
+    "Want a full site-visit calendar?",
+    "Tell us what you make and where you install. We get back to you within 24 hours and prepare a free audit of your ads and website."
+   ],
+   "seo": [
+    "Marketing for Conservatories and Pergolas | UPVISION",
+    "Marketing for manufacturers of conservatories, pergolas and shading. We bring OKMONT 150+ enquiries a month from Meta Ads. Free audit of ads and website.",
+    "marketing for conservatories and pergolas"
+   ]
+  },
+  "marketing-pre-e-shopy": {
+   "slug": "ecommerce-marketing",
+   "title": "Marketing for online stores",
+   "eyebrow": "Industry: online stores and e-commerce",
+   "h1": [
+    "E-commerce marketing"
+   ],
+   "hl": "that increases orders.",
+   "lead": "For online stores we manage Google Ads and Meta Ads, product campaigns, SEO and the store itself. We steer campaigns by margins and return, not by the number of clicks.",
+   "stat_values": [
+    "440%",
+    "1,166%",
+    "21,500+"
+   ],
+   "stats": [
+    "increase in purchases for X-BIONIC",
+    "average monthly return on ad spend of a natural cosmetics online store",
+    "customer orders in the same online store"
+   ],
+   "intro": [
+    "Advertising that is counted",
+    "in orders.",
+    "Traffic alone earns nothing. We track revenue, margin and the cost-to-revenue ratio and decide by them where the budget goes."
+   ],
+   "bens": [
+    [
+     "Product campaigns by margin",
+     "More budget goes to products that earn, not to those that only get a lot of clicks."
+    ],
+    [
+     "A store that sells better",
+     "We improve categories, product pages and the cart so that more visitors buy."
+    ],
+    [
+     "Numbers you understand",
+     "A report with revenue, return on ad spend and the cost-to-revenue ratio every month."
+    ]
+   ],
+   "how": [
+    "From the first click to the repeat purchase",
+    "Ads, store and measurement are handled by one team, so they build on each other."
+   ],
+   "steps": [
+    [
+     "We bring buyers",
+     "Product campaigns on Google for people searching for specific goods.",
+     "Google Ads · Shopping · Performance Max"
+    ],
+    [
+     "We reach new customers",
+     "Ads on Facebook and Instagram with your product catalogue.",
+     "Meta Ads · Catalogue"
+    ],
+    [
+     "We close the purchase",
+     "We remind people who left the cart of the goods with ads and e-mail.",
+     "Remarketing · E-mailing"
+    ],
+    [
+     "We measure the return",
+     "You know which campaign brought orders and what it cost.",
+     "GA4 · Conversion tracking"
+    ]
+   ],
+   "refs_title": "Results of online stores",
+   "svc": [
+    [
+     "Google Ads",
+     "Shopping and Performance Max campaigns focused on sales."
+    ],
+    [
+     "Meta Ads",
+     "Catalogue campaigns on Facebook and Instagram."
+    ],
+    [
+     "Websites and online stores",
+     "A new online store or improvements to your current one."
+    ],
+    [
+     "SEO and AI search",
+     "Categories and products in top positions on Google."
+    ],
+    [
+     "Analytics and measurement",
+     "Accurate revenue data even with cookie restrictions."
+    ]
+   ],
+   "faq_title": "Questions from online store owners",
+   "faq": [
+    {
+     "q": "What results do you achieve for online stores?",
+     "a": [
+      "For X-BIONIC we increased the number of purchases by 440%. A natural cosmetics online store achieves an average monthly return on ad spend of 1,166% and has received more than 21,500 orders.",
+      "You will find details in the <a href=\"/referencia/ppc-reklamy-pre-x-bionic/\">X-BIONIC case study</a>."
+     ]
+    },
+    {
+     "q": "How much does e-commerce marketing cost?",
+     "a": [
+      "Google Ads management costs from 290 € a month and Meta Ads management from 249 € a month, excl. VAT. You pay the advertising budget itself directly to Google and Meta. Building an online store costs from 2,790 € excl. VAT.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Which platforms do you work with?",
+     "a": [
+      "We set up campaigns and measurement on any common platform including Shoptet, Shopify and WooCommerce. We build new stores so that they are connected to advertising and analytics from the start.",
+      "You will find a comparison of platforms in the article <a href=\"/kolko-stoji-e-shop/\">How much does an online store cost</a>."
+     ]
+    },
+    {
+     "q": "How do you evaluate campaigns?",
+     "a": [
+      "By revenue, return on ad spend (ROAS) and the cost-to-revenue ratio. If you share your margins, we optimise campaigns for profit, not just for turnover."
+     ]
+    },
+    {
+     "q": "Will you also help with selling abroad?",
+     "a": [
+      "Yes. We prepare campaigns and copy in Slovak, Czech, English, German and Ukrainian and have clients in the Czech Republic and Croatia as well."
+     ]
+    }
+   ],
+   "cta": [
+    "Want more orders from your online store?",
+    "Send us your store address and what you want to improve. We get back to you within 24 hours and prepare a free audit of your campaigns, store and measurement."
+   ],
+   "seo": [
+    "E-commerce Marketing: More Orders for Your Store | UPVISION",
+    "E-commerce marketing: Google Ads, Meta Ads, SEO and store improvements steered by margin and return. X-BIONIC: +440% purchases. Free audit.",
+    "e-commerce marketing"
+   ]
+  },
+  "marketing-pre-salony-a-kliniky": {
+   "slug": "marketing-for-salons-and-clinics",
+   "title": "Marketing for salons and clinics",
+   "eyebrow": "Industry: salons, clinics and local services",
+   "h1": [
+    "Marketing for salons and clinics"
+   ],
+   "hl": "that fills your bookings.",
+   "lead": "For beauty salons, medical practices, clinics and local services we bring new clients from the neighbourhood. Local campaigns on Google and Instagram, your Maps profile and a website with online booking are handled by one team.",
+   "stat_values": [
+    "+50%",
+    "500k+",
+    "500+"
+   ],
+   "stats": [
+    "new website users for the Proktovena surgical centre",
+    "impressions a month for Akupiercing",
+    "ads launched for the Henima beauty salon"
+   ],
+   "intro": [
+    "Locals choose the one",
+    "they find and trust.",
+    "With services, distance, reviews and first impression decide. We make sure people in your city find you, see the results of your work and book in a few clicks."
+   ],
+   "bens": [
+    [
+     "Ads only in your area",
+     "We target the city and districts your clients really come from."
+    ],
+    [
+     "A profile that convinces",
+     "Posts, Reels and before-and-after showcases that make people choose you."
+    ],
+    [
+     "Booking without phone calls",
+     "A website with online booking and tracking of which ad the client came from."
+    ]
+   ],
+   "how": [
+    "From search to booking",
+    "The process we use for salons and healthcare providers alike."
+   ],
+   "steps": [
+    [
+     "You will be visible on Google and Maps",
+     "Google Business Profile, reviews and ads for searches with your city name.",
+     "Google Ads · Local SEO"
+    ],
+    [
+     "We reach people nearby",
+     "Ads on Instagram and Facebook for people in your city.",
+     "Meta Ads · Reels"
+    ],
+    [
+     "We make booking easy",
+     "A service page with the price, examples and a booking button.",
+     "Website · Booking system"
+    ],
+    [
+     "We measure bookings",
+     "You know how many bookings and calls each campaign brought.",
+     "GA4 · Conversion tracking"
+    ]
+   ],
+   "refs_title": "Results of salons and clinics",
+   "svc": [
+    [
+     "Google Ads",
+     "Ads for people looking for a service in your city."
+    ],
+    [
+     "Meta Ads",
+     "Campaigns on Instagram and Facebook for your area."
+    ],
+    [
+     "Social media",
+     "Regular content that builds trust."
+    ],
+    [
+     "SEO and AI search",
+     "Local SEO, Google Business Profile and reviews."
+    ],
+    [
+     "Websites and online stores",
+     "A website with online booking."
+    ]
+   ],
+   "faq_title": "Questions from salons and clinics",
+   "faq": [
+    {
+     "q": "What results do you have with salons and clinics?",
+     "a": [
+      "For the Henima beauty salon we have launched more than 500 ads focused on online bookings. The Proktovena surgical centre gained 50% more new website users year on year and Akupiercing reaches more than 500,000 impressions a month on Instagram.",
+      "See the <a href=\"/referencia/ppc-reklamy-pre-kozmeticky-salon/\">Henima salon case study</a>."
+     ]
+    },
+    {
+     "q": "How much does marketing for a salon or clinic cost?",
+     "a": [
+      "Meta Ads management costs from 249 € a month, Google Ads management from 290 € a month, social media management from 390 € a month and ongoing local SEO from 119 € a month, all excl. VAT. You pay the advertising budget itself directly to Google and Meta.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Do you also look after the Google Business Profile and reviews?",
+     "a": [
+      "Yes. We create or improve the profile, update it regularly and help you collect reviews from satisfied clients. Local SEO setup costs from 149 € excl. VAT."
+     ]
+    },
+    {
+     "q": "Can you advertise medical and aesthetic treatments?",
+     "a": [
+      "Yes. Google and Meta have their own rules for medical and aesthetic services, for example for before-and-after photos. We prepare campaigns to comply with them so that the ads are not rejected."
+     ]
+    },
+    {
+     "q": "Is advertising worth it for a small business?",
+     "a": [
+      "Yes. We show ads only to people in your area, so even a smaller budget is enough for a steady flow of new clients. You can start with a single service."
+     ]
+    }
+   ],
+   "cta": [
+    "Want more bookings?",
+    "Tell us what kind of business you run and in which city. We get back to you within 24 hours and prepare a free audit of your profile, ads and website."
+   ],
+   "seo": [
+    "Marketing for Salons and Clinics: More Bookings | UPVISION",
+    "Marketing for beauty salons, clinics and medical practices: local campaigns on Google and Instagram, Maps profile and a booking website. Free audit.",
+    "marketing for salons and clinics"
+   ]
+  },
+  "marketing-pre-vyrobne-a-b2b-firmy": {
+   "slug": "b2b-marketing-for-manufacturers",
+   "title": "Marketing for manufacturers and B2B companies",
+   "eyebrow": "Industry: manufacturing and B2B companies",
+   "h1": [
+    "B2B marketing for manufacturers"
+   ],
+   "hl": "that brings enquiries.",
+   "lead": "We help manufacturers, wholesalers and business service providers reach the people who decide about purchases. Website, content, social media and advertising work together until a contact becomes an enquiry.",
+   "stat_values": [
+    "764",
+    "6.5 million+",
+    "5 languages"
+   ],
+   "stats": [
+    "B2B enquiries from campaigns for ZIZA.sk",
+    "impressions a year on Syngenta's social media",
+    "websites and campaigns in Slovak, Czech, English, German and Ukrainian"
+   ],
+   "intro": [
+    "B2B decisions are not made in a day,",
+    "so we build trust step by step.",
+    "A company purchase is approved by several people and takes weeks to months. We reach the right ones, show them references and expert content and stay in touch until the enquiry."
+   ],
+   "bens": [
+    [
+     "We reach the decision makers",
+     "We target by industry, company size and position, not the general public."
+    ],
+    [
+     "Content that builds trust",
+     "Case studies, expert articles and videos from production instead of generic slogans."
+    ],
+    [
+     "Enquiries straight to sales",
+     "We connect forms to your CRM so that sales responds in time and no contact is lost."
+    ]
+   ],
+   "how": [
+    "From first contact to enquiry",
+    "A process for companies with a longer sales cycle."
+   ],
+   "steps": [
+    [
+     "We find the decision makers",
+     "Ads on Google and social media targeted at companies in your industry.",
+     "Google Ads · Meta Ads"
+    ],
+    [
+     "We show what you can do",
+     "A website and content that explain your products clearly and show references.",
+     "Website · Case studies · SEO"
+    ],
+    [
+     "We stay in touch",
+     "Remarketing and e-mailing keep your company in mind throughout the decision.",
+     "Remarketing · E-mailing"
+    ],
+    [
+     "We hand the enquiry to sales",
+     "The enquiry arrives in your CRM with information on which campaign it came from.",
+     "CRM · Automation"
+    ]
+   ],
+   "refs_title": "Results from B2B and manufacturing",
+   "svc": [
+    [
+     "Websites and online stores",
+     "A company website with language versions and CRM integration."
+    ],
+    [
+     "Social media",
+     "LinkedIn, Facebook and Instagram for your company brand."
+    ],
+    [
+     "Google Ads",
+     "Ads for companies looking for a supplier."
+    ],
+    [
+     "SEO and AI search",
+     "So that you are found on Google and in AI answers."
+    ],
+    [
+     "AI and automation",
+     "Processing enquiries without manual work."
+    ]
+   ],
+   "faq_title": "Questions from manufacturers and B2B companies",
+   "faq": [
+    {
+     "q": "Does online marketing work in B2B too?",
+     "a": [
+      "Yes, it is just measured differently than in an online store. The goal is a quality enquiry from the right company, not an immediate purchase. For ZIZA.sk, content and campaigns on Facebook and Instagram brought 764 B2B enquiries.",
+      "See the <a href=\"/referencia/lead-generation-kampane-pre-ziza-sk/\">ZIZA.sk case study</a>."
+     ]
+    },
+    {
+     "q": "How much does marketing for a manufacturer or B2B company cost?",
+     "a": [
+      "A company website costs from 1,190 €, social media management from 390 € a month and Google Ads management from 290 € a month, all excl. VAT. You pay the advertising budget itself directly to the ad platforms.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Do you also work for large companies and corporations?",
+     "a": [
+      "Yes. Our clients include Deutsche Telekom, Syngenta and Schweppes. We know approval processes and how to work with headquarters.",
+      "More on the page <a href=\"/spolupraca-pre-korporacie/\">Cooperation for corporations</a>."
+     ]
+    },
+    {
+     "q": "Will you help us sell abroad?",
+     "a": [
+      "Yes. We prepare websites and campaigns in Slovak, Czech, English, German and Ukrainian and have clients in the Czech Republic and Croatia as well."
+     ]
+    },
+    {
+     "q": "Can we use marketing to find employees too?",
+     "a": [
+      "Yes. We prepare career pages and recruitment campaigns for manufacturers.",
+      "More on the page <a href=\"/naborovy-marketing/\">Recruitment marketing</a>."
+     ]
+    }
+   ],
+   "cta": [
+    "Want more enquiries from companies?",
+    "Tell us what you make or supply and to whom. We get back to you within 24 hours and prepare a free audit of your website and marketing."
+   ],
+   "seo": [
+    "B2B Marketing for Manufacturers: More Enquiries | UPVISION",
+    "B2B marketing for manufacturers and suppliers: website, content, social media and ads that reach the people who decide about purchases. Free audit.",
+    "B2B marketing"
+   ]
+  },
+  "naborovy-marketing": {
+   "slug": "recruitment-marketing",
+   "title": "Recruitment marketing",
+   "eyebrow": "Industry: large companies and recruitment",
+   "h1": [
+    "Recruitment marketing"
+   ],
+   "hl": "that brings applicants.",
+   "lead": "For companies and staffing agencies we build career websites and run recruitment campaigns on social media. We also reach people who are not actively looking for a job and send responses straight to your HR system.",
+   "stat_values": [
+    "53,295",
+    "964",
+    "100,000"
+   ],
+   "stats": [
+    "candidate responses on the LUGERA job portal",
+    "job offers published on the same portal",
+    "portal visits a year"
+   ],
+   "intro": [
+    "Good people do not read job ads,",
+    "so we go to them.",
+    "Most suitable candidates have a job and are not looking for offers. We reach them where they spend time, show them your company from the inside and let them respond in a few seconds."
+   ],
+   "bens": [
+    [
+     "Applicants who are not job hunting",
+     "Campaigns on Facebook, Instagram and TikTok targeted by region and profession."
+    ],
+    [
+     "A career site that convinces",
+     "Open positions, benefits and people from the company in one place, with an easy reply from a phone."
+    ],
+    [
+     "Responses straight in your HR system",
+     "We connect the career site to your recruitment system via API, with no retyping."
+    ]
+   ],
+   "how": [
+    "From ad to interview",
+    "We build on our experience with career websites for DTSE of the Deutsche Telekom group and for LUGERA."
+   ],
+   "steps": [
+    [
+     "We reach suitable people",
+     "Social media ads for people from the region and field you need.",
+     "Meta Ads · TikTok Ads"
+    ],
+    [
+     "We show the company from the inside",
+     "Short videos with team members and from the workplace that answer applicants' questions.",
+     "Video · Reels"
+    ],
+    [
+     "We make replying easy",
+     "A form the applicant can fill in from a phone even without a CV.",
+     "Career site · Form"
+    ],
+    [
+     "We send the candidate to your HR system",
+     "Every response is saved in your system and you see which campaign it came from.",
+     "API · Measurement"
+    ]
+   ],
+   "refs_title": "Career websites and job portals",
+   "svc": [
+    [
+     "Websites and online stores",
+     "A career website or job portal connected to your HR system."
+    ],
+    [
+     "Meta Ads",
+     "Recruitment campaigns on Facebook and Instagram."
+    ],
+    [
+     "Video ads and Reels",
+     "Videos that show the company through employees' eyes."
+    ],
+    [
+     "Social media",
+     "An employer brand built for the long term."
+    ],
+    [
+     "Analytics and measurement",
+     "Cost per applicant by campaign and position."
+    ]
+   ],
+   "faq_title": "Questions about recruitment marketing",
+   "faq": [
+    {
+     "q": "What is recruitment marketing?",
+     "a": [
+      "Recruitment marketing uses advertising, content and a career website to win job applicants for a company. Unlike a job ad, it also reaches people who are not actively looking for work."
+     ]
+    },
+    {
+     "q": "What experience do you have with recruitment?",
+     "a": [
+      "For DTSE of the Deutsche Telekom group we built a career website connected to the Datacruit HR system. The job portal for the LUGERA staffing agency in Croatia recorded 53,295 candidate responses to 964 job offers.",
+      "See the <a href=\"/referencia/tvorba-webstranky-pre-lugera-chorvatsko-efektivny-job-portal/\">LUGERA case study</a>."
+     ]
+    },
+    {
+     "q": "How much does a recruitment campaign cost?",
+     "a": [
+      "Meta Ads management costs from 249 € a month and a short recruitment video from 119 € each, excl. VAT. You pay the advertising budget itself directly to the ad platforms. We price a career website and HR system integration by scope; integrations cost from 390 € excl. VAT.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Can you connect a career site to our HR system?",
+     "a": [
+      "Yes. We connect career websites to recruitment systems via API, so positions on the site update themselves and applicants' responses arrive straight in the system."
+     ]
+    },
+    {
+     "q": "Does it work for blue-collar and production jobs too?",
+     "a": [
+      "Yes. For exactly these positions, campaigns on Facebook, Instagram and TikTok with a simple form work well, because applicants often have no CV ready and reply from a phone."
+     ]
+    }
+   ],
+   "cta": [
+    "Need to fill positions?",
+    "Tell us who you are looking for and in which region. We get back to you within 24 hours and propose a recruitment campaign or improvements to your career site."
+   ],
+   "seo": [
+    "Recruitment Marketing: Campaigns and Career Sites | UPVISION",
+    "Recruitment marketing for companies and staffing agencies: career websites connected to your HR system and recruitment campaigns on social media.",
+    "recruitment marketing"
+   ]
+  }
+ },
+ "urls": {
+  "/kolko-stoji-e-shop": "/how-much-does-an-online-shop-cost/"
+ }
+}
