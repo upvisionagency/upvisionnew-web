@@ -1096,7 +1096,8 @@ LP_CSS=('<style>.upv-lp-bens{display:grid;gap:12px}@media(min-width:640px){.upv-
         '.upv-lp-dark .upv-lp-v,.upv-lp-dark .upv-lp-u{color:#FAFAFA}.upv-lp-dark .upv-lp-t{color:#A4A4A4}.upv-lp-price a{color:inherit;text-decoration:underline}'
         '@media(max-width:640px){.upv-lp-price{padding:24px}.upv-lp-price .upv-lp-v{font-size:36px}}</style>')
 def lp_form(c):
-    f=['<form class="upv-form" method="post" novalidate>',f'<input type="hidden" name="formType" value="{c["ftype"]}"><input type="hidden" name="goal" value="Landing page: {c["title"]}">',
+    g,tt,td=c["thx"]
+    f=[f'<form class="upv-form" method="post" novalidate data-thx-t="{tt}" data-thx-d="{td} Ak to ponáhľa, zavolajte na">',f'<input type="hidden" name="formType" value="{c["ftype"]}"><input type="hidden" name="goal" value="{g}">',
        '<input type="text" name="fax" class="upv-hp" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Toto pole nevypĺňajte">',
        '<label><span class="upv-lbl">Meno</span><input required name="name" autocomplete="name" type="text"></label>',
        '<label><span class="upv-lbl">Firma</span><input data-x name="company" autocomplete="organization" type="text"></label>',
@@ -1129,6 +1130,8 @@ def landing_page(slug):
         rs,
         lp_form_section(c),
     ]
+LP_THX={'marketing-pre-montazne-firmy': ('Marketing pre montážne firmy', 'Ďakujeme, váš dopyt máme', 'Do 24 hodín v pracovný deň sa vám ozveme a prejdeme, ako vám privedieme viac zákaziek.'), 'bezplatny-audit-e-shopu': ('Bezplatný audit e-shopu', 'Ďakujeme, žiadosť o audit e-shopu máme', 'Do 24 hodín v pracovný deň sa vám ozveme a dohodneme termín auditu.'), 'marketingova-agentura-2027': ('Plán marketingu na rok 2027', 'Ďakujeme, žiadosť o plán na rok 2027 máme', 'Do 24 hodín v pracovný deň sa vám ozveme a prejdeme vaše ciele na rok 2027.'), 'webova-stranka-za-490-eur': ('Webová stránka za 490 €', 'Ďakujeme, váš záujem o web za 490 € máme', 'Do 24 hodín v pracovný deň sa vám ozveme a prejdeme, čo má web obsahovať.'), 'ai-procesy-konzultacia': ('AI procesy: 30-minútová konzultácia', 'Ďakujeme, žiadosť o konzultáciu máme', 'Do 24 hodín v pracovný deň sa vám ozveme a dohodneme termín 30-minútovej konzultácie.')}
+for _k in LP_PAGES: LP_PAGES[_k]["thx"]=LP_THX[_k]
 for _k in LP_PAGES: page(_k,LP_PAGES[_k]["title"])((lambda k:(lambda:landing_page(k)))(_k))
 
 if __name__=="__main__":
