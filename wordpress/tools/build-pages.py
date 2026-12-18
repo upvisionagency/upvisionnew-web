@@ -1088,6 +1088,23 @@ LP_PAGES={
   ph="napr. výroba, e-shop alebo www.vasafirma.sk",ftype="full",
   seo=("AI procesy vo firme: bezplatná konzultácia | UPVISION","AI procesy pre firmy: na bezplatnej 30-minútovej konzultácii ukážeme, ktoré opakované úlohy vie prevziať AI a koľko času ušetrí. Ozveme sa do 24 hodín.","AI procesy")),
 }
+R_HENIMA=lp_ref("ppc-reklamy-pre-kozmeticky-salon","Henima","PPC reklama pre kozmetický salón","Reklamy na Googli, Facebooku a Instagrame nastavené tak, aby salónu pravidelne prinášali online rezervácie.","500+","spustených reklám")
+R_AKU=lp_ref("instagram-reklama-a-sprava-social-media","Akupiercing","Instagram a sociálne siete","Edukatívne príspevky, Reels, súťaže a cielené kampane, ktoré zvyšujú povedomie o značke aj počet rezervácií.","500k+","impresií mesačne")
+LP_PAGES["marketing-pre-kozmeticke-firmy-a-salony"]=dict(title="Marketing pre kozmetické firmy a salóny",eyebrow="Pre kozmetické firmy a salóny",
+  h1=["Kozmetický salón alebo značka,"],hl="ktorú si klientky vyberú ako prvú.",
+  lead="Kozmetickým salónom plníme kalendár rezervácií a kozmetickým značkám zvyšujeme objednávky z e-shopu. Reklamu, Instagram, web aj meranie robí jeden tím.",
+  cta="Chcem viac klientok",note="Od 420 € mesačne. Nový web zadarmo pri ročnej spolupráci.",
+  stats=[("500+","spustených reklám pre kozmetický salón Henima"),("1 166 %","priemerná mesačná návratnosť reklamy e-shopu s prírodnou kozmetikou"),("500k+","impresií mesačne pre Akupiercing")],
+  bens_title=("Čo z toho bude mať","váš salón alebo značka."),
+  bens=[("MapPin","Nové klientky z vášho okolia","Reklamu na Instagrame a Googli zobrazujeme ľuďom vo vašom meste, ktorí hľadajú presne vaše služby."),
+        ("Instagram","Instagram, ktorý predáva","Príspevky, Reels a ukážky vašej práce, vďaka ktorým si vás klientky vyberú a objednajú sa."),
+        ("ShoppingCart","Viac objednávok z e-shopu","Kozmetickým značkám vedieme produktové kampane podľa návratnosti, nie podľa počtu klikov."),
+        ("BarChart3","Viete, čo sa vám oplatí","Zmeriame rezervácie aj objednávky. Každý mesiac vidíte, koľko ktorá reklama priniesla.")],
+  prices=[dict(label="Správa marketingu",value="od 420 €",unit="mesačne, bez DPH",text='Presný rozsah navrhneme podľa vašich cieľov. Rozpočet na samotnú reklamu platíte priamo Googlu a Mete. Ako pracujeme pre prevádzky, nájdete na stránke <a href="/marketing-pre-salony-a-kliniky/">Marketing pre salóny a kliniky</a>.'),LP_FREE_WEB],
+  refs=("Salóny a kozmetické značky, ktorým pomáhame rásť","Čísla pochádzajú z kampaní, ktoré sme sami nastavili a riadime.",[R_HENIMA,R_KOZM,R_AKU]),
+  form=("Chcete viac klientok a objednávok?","Nechajte nám kontakt. Do 24 hodín sa ozveme a bezplatne vám ukážeme, kde váš salón alebo značka stráca klientky a ako ich získať."),
+  ph="napr. kozmetický salón, kozmetická značka alebo www.vasafirma.sk",ftype="full",
+  seo=("Marketing pre kozmetické firmy a salóny | UPVISION","Marketing pre kozmetické salóny a značky: viac rezervácií a objednávok z e-shopu. Od 420 € mesačne, nový web zadarmo pri ročnej spolupráci.","marketing pre kozmetické salóny"))
 LP_CSS=('<style>.upv-lp-bens{display:grid;gap:12px}@media(min-width:640px){.upv-lp-bens{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1024px){.upv-lp-bens{grid-template-columns:repeat(4,minmax(0,1fr))}}'
         '.upv-lp-prices{display:grid;gap:12px}@media(min-width:768px){.upv-lp-prices{grid-template-columns:repeat(2,minmax(0,1fr))}}'
         '.upv-lp-price{padding:32px;background:#FAFAFA;border:1px solid #DEDEDE}.upv-lp-price.upv-lp-dark{background:#171717;border-color:#171717}'
@@ -1130,7 +1147,7 @@ def landing_page(slug):
         rs,
         lp_form_section(c),
     ]
-LP_THX={'marketing-pre-montazne-firmy': ('Marketing pre montážne firmy', 'Ďakujeme, váš dopyt máme', 'Do 24 hodín v pracovný deň sa vám ozveme a prejdeme, ako vám privedieme viac zákaziek.'), 'bezplatny-audit-e-shopu': ('Bezplatný audit e-shopu', 'Ďakujeme, žiadosť o audit e-shopu máme', 'Do 24 hodín v pracovný deň sa vám ozveme a dohodneme termín auditu.'), 'marketingova-agentura-2027': ('Plán marketingu na rok 2027', 'Ďakujeme, žiadosť o plán na rok 2027 máme', 'Do 24 hodín v pracovný deň sa vám ozveme a prejdeme vaše ciele na rok 2027.'), 'webova-stranka-za-490-eur': ('Webová stránka za 490 €', 'Ďakujeme, váš záujem o web za 490 € máme', 'Do 24 hodín v pracovný deň sa vám ozveme a prejdeme, čo má web obsahovať.'), 'ai-procesy-konzultacia': ('AI procesy: 30-minútová konzultácia', 'Ďakujeme, žiadosť o konzultáciu máme', 'Do 24 hodín v pracovný deň sa vám ozveme a dohodneme termín 30-minútovej konzultácie.')}
+LP_THX={'marketing-pre-kozmeticke-firmy-a-salony':('Marketing pre kozmetické firmy a salóny','Ďakujeme, váš dopyt máme','Do 24 hodín v pracovný deň sa vám ozveme a prejdeme, ako vám privedieme viac klientok.'),'marketing-pre-montazne-firmy': ('Marketing pre montážne firmy', 'Ďakujeme, váš dopyt máme', 'Do 24 hodín v pracovný deň sa vám ozveme a prejdeme, ako vám privedieme viac zákaziek.'), 'bezplatny-audit-e-shopu': ('Bezplatný audit e-shopu', 'Ďakujeme, žiadosť o audit e-shopu máme', 'Do 24 hodín v pracovný deň sa vám ozveme a dohodneme termín auditu.'), 'marketingova-agentura-2027': ('Plán marketingu na rok 2027', 'Ďakujeme, žiadosť o plán na rok 2027 máme', 'Do 24 hodín v pracovný deň sa vám ozveme a prejdeme vaše ciele na rok 2027.'), 'webova-stranka-za-490-eur': ('Webová stránka za 490 €', 'Ďakujeme, váš záujem o web za 490 € máme', 'Do 24 hodín v pracovný deň sa vám ozveme a prejdeme, čo má web obsahovať.'), 'ai-procesy-konzultacia': ('AI procesy: 30-minútová konzultácia', 'Ďakujeme, žiadosť o konzultáciu máme', 'Do 24 hodín v pracovný deň sa vám ozveme a dohodneme termín 30-minútovej konzultácie.')}
 for _k in LP_PAGES: LP_PAGES[_k]["thx"]=LP_THX[_k]
 for _k in LP_PAGES: page(_k,LP_PAGES[_k]["title"])((lambda k:(lambda:landing_page(k)))(_k))
 

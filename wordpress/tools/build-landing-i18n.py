@@ -2,7 +2,7 @@
 then tools/i18n.py writes pages-<lang>/page-<slug>.json.  Usage: python3 -I tools/build-landing-i18n.py [lang ...]"""
 import json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
-SLUGS = ['marketing-pre-montazne-firmy', 'bezplatny-audit-e-shopu', 'marketingova-agentura-2027', 'webova-stranka-za-490-eur', 'ai-procesy-konzultacia']
+SLUGS = ['marketing-pre-montazne-firmy', 'bezplatny-audit-e-shopu', 'marketingova-agentura-2027', 'webova-stranka-za-490-eur', 'ai-procesy-konzultacia', 'marketing-pre-kozmeticke-firmy-a-salony']
 REF = {'cs': 'Reference {}', 'en': '{} case study'}
 def tr_seg(m, T, lang):
     if m in T: return T[m]
