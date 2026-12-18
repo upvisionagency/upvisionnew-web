@@ -1006,7 +1006,7 @@ R_WEBS=[lp_ref("webova-stranka-pre-advokatsku-kancelariu-devens","DEVENS","Webov
         lp_ref("prezentacny-web-pre-fintech-platformu-digfin","DigFin","Prezentačný web","Prezentačný web pre fintech platformu z oblasti hypoték."),
         lp_ref("webova-stranka-pre-uctovnu-firmu-bps-group","BPS Group","Webová stránka","Web na mieru pre účtovnú firmu vrátane anglickej verzie."),
         lp_ref("rezervacny-system-webova-stranka-pre-storange-sk","Storange","Web a rezervačný systém","Web s rezerváciou skladov online pre samoobslužné skladovanie.")]
-LP_MKT_PRICE=dict(label="Cena",value="od 420 €",unit="mesačne, bez DPH",text="Správa marketingu pre vašu firmu. Presný rozsah navrhneme podľa vašich cieľov. Rozpočet na samotnú reklamu platíte priamo Googlu a Mete.")
+LP_MKT_PRICE=dict(label="Správa marketingu",value="od 420 €",unit="mesačne, bez DPH",text="Správa marketingu pre vašu firmu. Presný rozsah navrhneme podľa vašich cieľov. Rozpočet na samotnú reklamu platíte priamo Googlu a Mete.")
 LP_FREE_WEB=dict(label="Pre nových klientov",value="Nový web zadarmo",unit="pri ročnej spolupráci",text="Ak s nami začnete spolupracovať na celý rok, nový web vám pripravíme bez poplatku za tvorbu.")
 LP_PAGES={
  "marketing-pre-montazne-firmy":dict(title="Marketing pre montážne firmy",eyebrow="Pre montážne firmy",
@@ -1065,7 +1065,7 @@ LP_PAGES={
         ("PanelsTopLeft","Dobre vyzerá na mobile aj počítači","Väčšina ľudí vás uvidí na telefóne. Web preto navrhujeme najprv pre mobil."),
         ("Search","Pripravený pre Google aj reklamu","Rýchle načítanie a správna štruktúra, aby vás ľudia našli a aby sa na web dala hneď pustiť reklama."),
         ("ShieldCheck","Web patrí vám","Žiadny prenájom ani viazanosť. Doména, obsah aj prístupy sú vaše.")],
-  prices=[dict(label="Cena",value="490 €",unit="jednorazovo, bez DPH",text='Jednostránkový web. Väčší prezentačný web do 5 podstránok stojí od 1 190 € bez DPH. Všetky ceny nájdete v <a href="/cennik/">cenníku služieb</a>.'),
+  prices=[dict(label="Jednostránkový web",value="490 €",unit="jednorazovo, bez DPH",text='Väčší prezentačný web do 5 podstránok stojí od 1 190 € bez DPH. Všetky ceny nájdete v <a href="/cennik/">cenníku služieb</a>.'),
           dict(label="Pre nových klientov",value="Alebo web zadarmo",unit="pri ročnej spolupráci",text="Ak nám na rok zveríte aj marketing (od 420 € mesačne bez DPH), nový web vám pripravíme bez poplatku za tvorbu.")],
   refs=("Weby, ktoré sme postavili","Od webov pre menšie firmy až po riešenia pre Deutsche Telekom a Finanzpartner.",R_WEBS),
   form=("Chcete web za 490 €?","Nechajte nám kontakt. Do 24 hodín sa ozveme, prejdeme, čo má web obsahovať, a dohodneme termín."),
