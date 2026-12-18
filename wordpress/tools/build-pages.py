@@ -984,6 +984,153 @@ def industry_page(slug,L=None,url=None):
     ]
 for _k in IND_PAGES: page(_k,IND_PAGES[_k]["title"])((lambda k:(lambda:industry_page(k)))(_k))
 
+# ---------- Lead-generation landing pages (ads) ----------
+_REFS={r["slug"]:r for r in json.load(open(os.path.join(DATA,"wordpress/data/references.json")))}
+def lp_ref(slug,client,cat,summ=None,stat=None,statl=None):
+    """A strip for the references slider built from the case-study catalog (image is a full URL)."""
+    return (client,cat,summ or _REFS[slug]["excerpt"],stat,statl,_REFS[slug]["image"],slug)
+import upvlib as _lib
+def lp_refs(title,lead,items):
+    old=_lib.asset; _lib.asset=lambda x:x if x.startswith("http") else old(x)
+    try: return refs_section(title,lead,cta="Všetky referencie",items=items)
+    finally: _lib.asset=old
+R_OKMONT=lp_ref("online-reklama-na-socialnych-sietach","OKMONT","Reklama na sociálnych sieťach","Výrobca zimných záhrad a hliníkových systémov potreboval pravidelný prísun kontaktov na nových zákazníkov. Kampane na Facebooku a Instagrame ich prinášajú každý mesiac.","150+","dopytov mesačne")
+R_MARKIZY=lp_ref("generovanie-leadov-pre-markizy-sk","Markízy","Získavanie dopytov","Systematický marketing ako stabilný zdroj nových dopytov na markízy a tienenie.","190+","dopytov mesačne")
+R_SLNCO=refs[2]
+R_OKMONT_G=lp_ref("adwords-reklama","OKMONT","Google Ads","Reklama vo vyhľadávaní oslovuje ľudí, ktorí zimnú záhradu alebo hliníkový systém práve hľadajú.","30+","kontaktov mesačne")
+R_XBIONIC=lp_ref("ppc-reklamy-pre-x-bionic","X-BIONIC","PPC reklama pre e-shop",None,"440 %","nárast nákupov")
+R_KOZM=lp_ref("ppc-kampane-pre-eshop-s-prirodnou-kozmetikou","E-shop s prírodnou kozmetikou","PPC reklama a sociálne siete","Kampane na Googli a sociálnych sieťach riadime podľa návratnosti. E-shop prijal viac ako 21 500 objednávok.","1 166 %","priemerná mesačná návratnosť reklamy")
+R_SOLO=lp_ref("ecommerce-strategia-pre-solo-spirits","SOLO SPIRITS","E-shop a stratégia","Redizajn loga, nový e-shop, SEO obsah aj správa sociálnych sietí v jednom projekte.")
+R_WEBS=[lp_ref("webova-stranka-pre-advokatsku-kancelariu-devens","DEVENS","Webová stránka","Web pre advokátsku kanceláriu: od návrhu dizajnu cez programovanie až po jazykovú verziu."),
+        lp_ref("webova-stranka-pre-firmu-ok-mont","OKMONT","Webová stránka","Web s prehľadným portfóliom, ktorý zrozumiteľne predstavuje zasklenie a zimné záhrady."),
+        lp_ref("prezentacny-web-pre-fintech-platformu-digfin","DigFin","Prezentačný web","Prezentačný web pre fintech platformu z oblasti hypoték."),
+        lp_ref("webova-stranka-pre-uctovnu-firmu-bps-group","BPS Group","Webová stránka","Web na mieru pre účtovnú firmu vrátane anglickej verzie."),
+        lp_ref("rezervacny-system-webova-stranka-pre-storange-sk","Storange","Web a rezervačný systém","Web s rezerváciou skladov online pre samoobslužné skladovanie.")]
+LP_MKT_PRICE=dict(label="Cena",value="od 420 €",unit="mesačne, bez DPH",text="Správa marketingu pre vašu firmu. Presný rozsah navrhneme podľa vašich cieľov. Rozpočet na samotnú reklamu platíte priamo Googlu a Mete.")
+LP_FREE_WEB=dict(label="Pre nových klientov",value="Nový web zadarmo",unit="pri ročnej spolupráci",text="Ak s nami začnete spolupracovať na celý rok, nový web vám pripravíme bez poplatku za tvorbu.")
+LP_PAGES={
+ "marketing-pre-montazne-firmy":dict(title="Marketing pre montážne firmy",eyebrow="Pre montážne firmy",
+  h1=["Montážna firma,"],hl="ktorú zákazník nájde ako prvú.",
+  lead="Montážnym firmám prinášame každý mesiac dopyty od ľudí z regiónov, kde naozaj montujete. Reklamu, web aj meranie robí jeden tím.",
+  cta="Chcem viac zákaziek",note="Od 420 € mesačne. Nový web zadarmo pri ročnej spolupráci.",
+  stats=[("150+","dopytov mesačne pre OKMONT"),("190+","dopytov mesačne pre Markízy"),("160+","dopytov mesačne pre SLNCO")],
+  bens_title=("Čo z toho budete mať","vy a vaši montéri."),
+  bens=[("Search","Zákazník vás nájde ako prvú","Keď niekto vo vašom okolí hľadá montáž, uvidí vašu firmu v Googli aj v Mapách medzi prvými."),
+        ("MapPin","Dopyty len odtiaľ, kde montujete","Reklamu zobrazujeme iba v okresoch a krajoch, kam chodíte. Neplatíte za dopyty, ktoré by ste odmietli."),
+        ("Clock","Plný kalendár počas celého roka","Kampane pripravíme pred sezónou a mimo nej držíme záujemcov v kontakte, aby ste mali prácu naplánovanú vopred."),
+        ("Coins","Viete, koľko stojí jedna zákazka","Každý dopyt zmeriame. V reporte vidíte, odkiaľ prišiel, koľko stál a či z neho bola montáž.")],
+  prices=[LP_MKT_PRICE,LP_FREE_WEB],
+  refs=("Montážne firmy, ktorým plníme kalendár","Čísla pochádzajú z kampaní, ktoré sme sami nastavili a riadime.",[R_OKMONT,R_MARKIZY,R_SLNCO,R_OKMONT_G]),
+  form=("Chcete viac zákaziek?","Nechajte nám kontakt. Do 24 hodín sa ozveme a bezplatne vám ukážeme, kde vaša firma stráca dopyty a ako ich získať."),
+  ph="napr. fotovoltika, okná, klimatizácie alebo www.vasafirma.sk",ftype="full",
+  seo=("Marketing pre montážne firmy od 420 € mesačne | UPVISION","Marketing pre montážne firmy: dopyty z regiónov, kde montujete. Pre OKMONT prinášame 150+ dopytov mesačne. Nový web zadarmo pri ročnej spolupráci.","marketing pre montážne firmy")),
+ "bezplatny-audit-e-shopu":dict(title="Bezplatný audit e-shopu",eyebrow="Pre e-shopy",
+  h1=["Bezplatný audit e-shopu:"],hl="zistite, kde strácate objednávky.",
+  lead="Prejdeme váš e-shop, reklamu aj meranie a ukážeme vám, čo zmeniť, aby z rovnakej návštevnosti prišlo viac objednávok. Audit je zadarmo a nezaväzuje vás k spolupráci.",
+  cta="Chcem audit e-shopu",note="Audit je bezplatný. Ozveme sa do 24 hodín.",
+  stats=[("440 %","nárast nákupov pre X-BIONIC"),("1 166 %","priemerná mesačná návratnosť reklamy e-shopu s prírodnou kozmetikou"),("21 500+","objednávok zákazníkov toho istého e-shopu")],
+  bens_title=("Čo sa z auditu","dozviete."),
+  bens=[("ShoppingCart","Kde e-shop stráca objednávky","Pozrieme kategórie, produktové stránky aj košík a ukážeme miesta, kde zákazníci odchádzajú bez nákupu."),
+        ("Coins","Či reklama zarába","Skontrolujeme Google Ads a Meta Ads a zistíme, ktoré kampane prinášajú zisk a ktoré iba míňajú rozpočet."),
+        ("BarChart3","Či sa dá veriť vašim číslam","Overíme meranie objednávok a tržieb, aby ste sa rozhodovali podľa správnych dát."),
+        ("ClipboardCheck","Čo urobiť ako prvé","Dostanete zoznam krokov zoradený podľa toho, koľko vám môžu priniesť.")],
+  prices=[dict(label="Audit e-shopu",value="0 €",unit="bezplatne a nezáväzne",text="Výsledky auditu s vami prejdeme osobne alebo online a zostanú vám, aj keď sa pre spoluprácu nerozhodnete."),
+          dict(label="Ak budete chcieť pokračovať",value="od 420 €",unit="mesačne, bez DPH",text="Správa marketingu pre váš e-shop. Rozpočet na samotnú reklamu platíte priamo Googlu a Mete.")],
+  refs=("E-shopy, ktorým zvyšujeme objednávky","Čísla pochádzajú z kampaní, ktoré sme sami nastavili a riadime.",[R_XBIONIC,R_KOZM,R_SOLO]),
+  form=("Získajte bezplatný audit e-shopu","Nechajte nám kontakt a adresu e-shopu. Do 24 hodín sa ozveme a dohodneme si termín."),
+  ph="www.vas-eshop.sk",ftype="audit",
+  seo=("Bezplatný audit e-shopu: viac objednávok | UPVISION","Bezplatný audit e-shopu: prejdeme e-shop, reklamu aj meranie a ukážeme, kde strácate objednávky. X-BIONIC: +440 % nákupov. Ozveme sa do 24 hodín.","audit e-shopu")),
+ "marketingova-agentura-2027":dict(title="Marketingová agentúra pre vašu firmu na rok 2027",eyebrow="Marketing na rok 2027",
+  h1=["Marketingová agentúra"],hl="pre vašu firmu na rok 2027.",
+  lead="Pripravíme vám plán marketingu na celý rok a postaráme sa o jeho splnenie: reklamu, web, obsah aj video robí jeden tím. Vy sa venujete firme a každý mesiac vidíte, čo marketing priniesol.",
+  cta="Chcem plán na 2027",note="Od 420 € mesačne. Nový web zadarmo pri ročnej spolupráci.",
+  stats=[("2015","rok, odkedy robíme marketing a weby pre firmy"),("4,8 / 5","hodnotenie na Clutch z 8 overených recenzií"),("1 tím","marketing aj vývoj pod jednou strechou")],
+  bens_title=("Čo získate,","keď marketing zveríte nám."),
+  bens=[("Compass","Plán na celý rok 2027","Ciele, kanály a rozpočet rozdelený po mesiacoch. Viete vopred, čo sa bude diať a koľko to bude stáť."),
+        ("UsersRound","Jeden tím namiesto piatich dodávateľov","Reklamu, web, sociálne siete, texty aj video robia ľudia, ktorí spolu sedia a ťahajú za jeden výsledok."),
+        ("FileChartColumn","Každý mesiac viete, čo to prinieslo","Zrozumiteľný report s dopytmi, tržbami a nákladmi. Bez grafov, ktorým rozumie len marketér."),
+        ("ShieldCheck","Účty a dáta sú vaše","Reklamné účty, web aj všetky dáta patria od prvého dňa vám, nie agentúre.")],
+  prices=[LP_MKT_PRICE,LP_FREE_WEB],
+  refs=None,
+  form=("Získajte plán marketingu na rok 2027","Nechajte nám kontakt. Do 24 hodín sa ozveme, prejdeme vaše ciele a pripravíme návrh plánu aj s cenou."),
+  ph="napr. stavebníctvo, služby alebo www.vasafirma.sk",ftype="full",
+  seo=("Marketingová agentúra pre firmu na rok 2027 | UPVISION","Hľadáte marketingovú agentúru na rok 2027? Plán na celý rok, reklama, web aj obsah od jedného tímu. Od 420 € mesačne, nový web zadarmo pri ročnej spolupráci.","marketingová agentúra")),
+ "webova-stranka-za-490-eur":dict(title="Webová stránka za 490 €",eyebrow="Web pre firmy a živnostníkov",
+  h1=["Webová stránka za 490 €,"],hl="ktorá vám privedie zákazníkov.",
+  lead="Jednostránkový web pre firmu alebo živnostníka, postavený tak, aby z návštevníka urobil zákazníka. Prehľadný na mobile aj počítači a pripravený na Google aj reklamu.",
+  cta="Chcem web za 490 €",note="Jednorazovo 490 € bez DPH. Ozveme sa do 24 hodín.",
+  stats=[("490 €","jednostránkový web, jednorazovo bez DPH"),("2015","rok, odkedy tvoríme weby a e-shopy"),("5 jazykov","weby robíme v slovenčine, češtine, angličtine, nemčine a ukrajinčine")],
+  bens_title=("Čo budete mať","z nového webu."),
+  bens=[("MousePointerClick","Web, ktorý privádza dopyty","Celá stránka vedie k jednému cieľu: aby vám návštevník zavolal alebo poslal dopyt."),
+        ("PanelsTopLeft","Dobre vyzerá na mobile aj počítači","Väčšina ľudí vás uvidí na telefóne. Web preto navrhujeme najprv pre mobil."),
+        ("Search","Pripravený pre Google aj reklamu","Rýchle načítanie a správna štruktúra, aby vás ľudia našli a aby sa na web dala hneď pustiť reklama."),
+        ("ShieldCheck","Web patrí vám","Žiadny prenájom ani viazanosť. Doména, obsah aj prístupy sú vaše.")],
+  prices=[dict(label="Cena",value="490 €",unit="jednorazovo, bez DPH",text='Jednostránkový web. Väčší prezentačný web do 5 podstránok stojí od 1 190 € bez DPH. Všetky ceny nájdete v <a href="/cennik/">cenníku služieb</a>.'),
+          dict(label="Pre nových klientov",value="Alebo web zadarmo",unit="pri ročnej spolupráci",text="Ak nám na rok zveríte aj marketing (od 420 € mesačne bez DPH), nový web vám pripravíme bez poplatku za tvorbu.")],
+  refs=("Weby, ktoré sme postavili","Od webov pre menšie firmy až po riešenia pre Deutsche Telekom a Finanzpartner.",R_WEBS),
+  form=("Chcete web za 490 €?","Nechajte nám kontakt. Do 24 hodín sa ozveme, prejdeme, čo má web obsahovať, a dohodneme termín."),
+  ph="napr. kaderníctvo, účtovníctvo alebo súčasný web",ftype="full",
+  seo=("Webová stránka za 490 €: web pre firmu | UPVISION","Webová stránka za 490 € bez DPH: jednostránkový web pre firmu alebo živnostníka, prehľadný na mobile a pripravený na Google aj reklamu. Ozveme sa do 24 hodín.","webová stránka za 490 €")),
+ "ai-procesy-konzultacia":dict(title="AI procesy: 30-minútová konzultácia",eyebrow="AI vo firme",
+  h1=["AI procesy,"],hl="ktoré vášmu tímu ušetria hodiny práce.",
+  lead="Na 30-minútovej konzultácii prejdeme, ako dnes vo firme pracujete, a ukážeme vám, ktoré opakované úlohy vie prevziať AI. Bez technických rečí a bez záväzkov.",
+  cta="Chcem konzultáciu",note="30 minút online, bezplatne. Ozveme sa do 24 hodín.",
+  stats=[("30 min","online konzultácia"),("0 €","bezplatne a nezáväzne"),("24 h","dokedy sa vám ozveme s termínom")],
+  bens_title=("Čo vám AI vo firme","prinesie."),
+  bens=[("Timer","Menej ručnej práce","Prepisovanie dopytov, reporty či odpovede na opakované otázky prevezme AI. Ľudia majú čas na prácu, ktorá zarába."),
+        ("MessagesSquare","Rýchlejšia odpoveď zákazníkom","AI asistent odpovie na bežné otázky hneď a obchodník dostane dopyt už spracovaný."),
+        ("GraduationCap","Tím, ktorý vie s AI pracovať","Ukážeme vašim ľuďom, ako AI používať v každodennej práci bezpečne a s rozumom."),
+        ("ClipboardCheck","Jasný plán a cena vopred","Po konzultácii viete, čím začať, čo to bude stáť a čo vám to ušetrí.")],
+  prices=[dict(label="Konzultácia",value="0 €",unit="30 minút online",text="Prejdeme vaše procesy a ukážeme, kde AI ušetrí najviac času. K ničomu vás to nezaväzuje."),
+          dict(label="Ak budete chcieť pokračovať",value="od 549 €",unit="analýza procesov, bez DPH",text='Nasadenie AI asistenta stojí od 1 190 € a automatizácia marketingu od 649 €, bez DPH. Všetky ceny nájdete v <a href="/cennik/">cenníku služieb</a>.')],
+  refs=None,refs_title=("Firmy, ktoré nám zverili marketing aj vývoj","Marketing aj IT robí jeden tím, preto vieme AI napojiť na váš web, CRM aj reklamu."),
+  form=("Rezervujte si 30-minútovú konzultáciu","Nechajte nám kontakt. Do 24 hodín sa ozveme a dohodneme si termín online hovoru."),
+  ph="napr. výroba, e-shop alebo www.vasafirma.sk",ftype="full",
+  seo=("AI procesy vo firme: bezplatná konzultácia | UPVISION","AI procesy pre firmy: na bezplatnej 30-minútovej konzultácii ukážeme, ktoré opakované úlohy vie prevziať AI a koľko času ušetrí. Ozveme sa do 24 hodín.","AI procesy")),
+}
+LP_CSS=('<style>.upv-lp-bens{display:grid;gap:12px}@media(min-width:640px){.upv-lp-bens{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1024px){.upv-lp-bens{grid-template-columns:repeat(4,minmax(0,1fr))}}'
+        '.upv-lp-prices{display:grid;gap:12px}@media(min-width:768px){.upv-lp-prices{grid-template-columns:repeat(2,minmax(0,1fr))}}'
+        '.upv-lp-price{padding:32px;background:#FAFAFA;border:1px solid #DEDEDE}.upv-lp-price.upv-lp-dark{background:#171717;border-color:#171717}'
+        '.upv-lp-price .upv-lp-l{margin:0!important;font-size:14px;font-weight:600;color:#EC1B35}.upv-lp-price .upv-lp-v{margin:12px 0 0!important;font-size:48px;font-weight:700;line-height:1.1;color:#161616}'
+        '.upv-lp-price .upv-lp-u{margin:8px 0 0!important;font-size:16px;font-weight:600;color:#161616}.upv-lp-price .upv-lp-t{margin:20px 0 0!important;font-size:16px;line-height:1.625;color:#5B5B5B}'
+        '.upv-lp-dark .upv-lp-v,.upv-lp-dark .upv-lp-u{color:#FAFAFA}.upv-lp-dark .upv-lp-t{color:#A4A4A4}.upv-lp-price a{color:inherit;text-decoration:underline}'
+        '@media(max-width:640px){.upv-lp-price{padding:24px}.upv-lp-price .upv-lp-v{font-size:36px}}</style>')
+def lp_form(c):
+    f=['<form class="upv-form" method="post" novalidate>',f'<input type="hidden" name="formType" value="{c["ftype"]}"><input type="hidden" name="goal" value="Landing page: {c["title"]}">',
+       '<input type="text" name="fax" class="upv-hp" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Toto pole nevypĺňajte">',
+       '<label><span class="upv-lbl">Meno</span><input required name="name" autocomplete="name" type="text"></label>',
+       '<label><span class="upv-lbl">Firma</span><input data-x name="company" autocomplete="organization" type="text"></label>',
+       '<label><span class="upv-lbl">Telefón</span><input type="tel" name="phone" autocomplete="tel"></label>',
+       '<label><span class="upv-lbl">E-mail</span><input required type="email" name="email" autocomplete="email"></label>',
+       f'<label class="upv-span"><span class="upv-lbl">Odvetvie alebo web (nepovinné)</span><input type="text" name="industry" placeholder="{c["ph"]}"></label>',
+       '<label class="upv-consent upv-span"><input type="checkbox" required name="privacyConsent"><span><a href="/informacna-povinnost-gdpr" target="_blank">Súhlasím so spracovaním osobných údajov na účely odpovede na dopyt.</a></span></label>',
+       f'<div class="upv-span" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px"><button type="submit">{c["cta"]}</button><p class="upv-msg" role="status" style="margin:0"></p></div></form>']
+    return "".join(f)
+def lp_form_section(c):
+    rows=contact_row("Phone","Radšej zavoláte?",CONTACT["phone"],CONTACT["phoneHref"])+contact_row("Mail","Napíšte e-mail",CONTACT["email"],"mailto:"+CONTACT["email"])
+    left=con([eyebrow("Nezáväzne"),H(c["form"][0],color=FG_L),T(f'<p>{c["form"][1]}</p>',size=18,extra={"_margin":mt(20),"_max_width":px(448)}),
+              T(f'<div class="upv-crows">{rows}</div>',cls="upv-crows-w",extra={"_margin":mt(40)})],w=None,cls="upv-contact-l",extra={"_flex_size":"grow"})
+    right=con([T(f'<p class="upv-24">{icon("Clock")} Odpovedáme do 24 hodín</p>',size=14,extra={"_margin":mb(32)}),
+               el("widget",{"html":lp_form(c),"_title":"Formulár"},w="html")],
+              bg="#FAFAFA",pad=box(40),pad_m=box(24),w=55,w_t=100,w_m=100,cls="upv-form-light",extra={"_flex_size":"none","align_self":"flex-start"})
+    e=con([con([left,right],d="row",d_t="column",g=64,g_t=48,g_m=48)],bg=WHITE,pad=box(112,32),pad_m=box(80,20),boxed=True,cls="upv-page upv-tone-white",extra={"html_tag":"section","_title":"Formulár","_element_id":"formular"})
+    e["isInner"]=False; return e
+def landing_page(slug):
+    c=LP_PAGES[slug]; t1,t2=c["bens_title"]
+    bens="".join(f'<div class="upv-ben"><span class="upv-ic44">{icon(i)}</span><h3>{t}</h3><p>{d}</p></div>' for i,t,d in c["bens"])
+    prices="".join(f'<div class="upv-lp-price{" upv-lp-dark" if n else ""}"><p class="upv-lp-l">{p["label"]}</p><p class="upv-lp-v">{p["value"]}</p><p class="upv-lp-u">{p["unit"]}</p><p class="upv-lp-t">{p["text"]}</p></div>' for n,p in enumerate(c["prices"]))
+    if c["refs"]: rs=lp_refs(*c["refs"])
+    else: rs=refs_section(*(c.get("refs_title") or ()),cta="Všetky referencie") if c.get("refs_title") else refs_section(cta="Všetky referencie")
+    return [
+        page_hero([(c["title"],None)],c["h1"],c["hl"],c["lead"],actions=audit_actions(c["cta"],c["note"],"#formular"),eyebrow_text=c["eyebrow"],children=[stats_row(c["stats"],count=False)]),
+        logo_marquee(),
+        section([sheader(f'{t1} <span style="color:#EC1B35">{t2}</span>',"Prínosy"),T(LP_CSS+f'<div class="upv-lp-bens">{bens}</div>',extra={"_title":"Prínosy"})],"surface",title="Prínosy",cls="upv-page"),
+        section([sheader("Koľko to stojí","Cena"),T(f'<div class="upv-lp-prices">{prices}</div>',extra={"_title":"Cena"}),con([B(c["cta"],"#formular",lg=True)],d="row",extra={"margin":mt(40)})],"white",title="Cena",cls="upv-page"),
+        rs,
+        lp_form_section(c),
+    ]
+for _k in LP_PAGES: page(_k,LP_PAGES[_k]["title"])((lambda k:(lambda:landing_page(k)))(_k))
+
 if __name__=="__main__":
     out=sys.argv[1]; want=sys.argv[2:] or list(PAGES)
     os.makedirs(out,exist_ok=True)
