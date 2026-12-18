@@ -999,7 +999,7 @@ R_MARKIZY=lp_ref("generovanie-leadov-pre-markizy-sk","Markízy","Získavanie dop
 R_SLNCO=refs[2]
 R_OKMONT_G=lp_ref("adwords-reklama","OKMONT","Google Ads","Reklama vo vyhľadávaní oslovuje ľudí, ktorí zimnú záhradu alebo hliníkový systém práve hľadajú.","30+","kontaktov mesačne")
 R_XBIONIC=lp_ref("ppc-reklamy-pre-x-bionic","X-BIONIC","PPC reklama pre e-shop",None,"440 %","nárast nákupov")
-R_KOZM=lp_ref("ppc-kampane-pre-eshop-s-prirodnou-kozmetikou","E-shop s prírodnou kozmetikou","PPC reklama a sociálne siete","Kampane na Googli a sociálnych sieťach riadime podľa návratnosti. E-shop prijal viac ako 21 500 objednávok.","1 166 %","priemerná mesačná návratnosť reklamy")
+R_KOZM=lp_ref("ppc-kampane-pre-eshop-s-prirodnou-kozmetikou","Prírodná kozmetika","PPC reklama a sociálne siete","Kampane na Googli a sociálnych sieťach riadime podľa návratnosti. E-shop prijal viac ako 21 500 objednávok.","1 166 %","priemerná mesačná návratnosť reklamy")
 R_SOLO=lp_ref("ecommerce-strategia-pre-solo-spirits","SOLO SPIRITS","E-shop a stratégia","Redizajn loga, nový e-shop, SEO obsah aj správa sociálnych sietí v jednom projekte.")
 R_WEBS=[lp_ref("webova-stranka-pre-advokatsku-kancelariu-devens","DEVENS","Webová stránka","Web pre advokátsku kanceláriu: od návrhu dizajnu cez programovanie až po jazykovú verziu."),
         lp_ref("webova-stranka-pre-firmu-ok-mont","OKMONT","Webová stránka","Web s prehľadným portfóliom, ktorý zrozumiteľne predstavuje zasklenie a zimné záhrady."),
