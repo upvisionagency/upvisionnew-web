@@ -398,5 +398,55 @@
   "seo_title": "Náborový marketing: kampaně a kariérní weby | UPVISION",
   "seo_desc": "Náborový marketing pro firmy a personální agentury: kariérní weby napojené na HR systém a náborové kampaně na sociálních sítích.",
   "focuskw": "náborový marketing"
+ },
+ {
+  "sk": "/marketing-pre-montazne-firmy",
+  "file": "page-marketing-pre-montazne-firmy.json",
+  "cs": "/marketing-pro-montazni-firmy/",
+  "slug": "marketing-pro-montazni-firmy",
+  "title": "Marketing pro montážní firmy",
+  "seo_title": "Marketing pro montážní firmy od 10 500 Kč měsíčně | UPVISION",
+  "seo_desc": "Marketing pro montážní firmy: poptávky z regionů, kde montujete. Pro OKMONT přinášíme 150+ poptávek měsíčně. Nový web zdarma při roční spolupráci.",
+  "focuskw": "marketing pro montážní firmy"
+ },
+ {
+  "sk": "/bezplatny-audit-e-shopu",
+  "file": "page-bezplatny-audit-e-shopu.json",
+  "cs": "/audit-e-shopu-zdarma/",
+  "slug": "audit-e-shopu-zdarma",
+  "title": "Audit e-shopu zdarma",
+  "seo_title": "Audit e-shopu zdarma: více objednávek | UPVISION",
+  "seo_desc": "Audit e-shopu zdarma: projdeme e-shop, reklamu i měření a ukážeme, kde ztrácíte objednávky. X-BIONIC: +440 % nákupů. Ozveme se do 24 hodin.",
+  "focuskw": "audit e-shopu"
+ },
+ {
+  "sk": "/marketingova-agentura-2027",
+  "file": "page-marketingova-agentura-2027.json",
+  "cs": "/marketingova-agentura-2027/",
+  "slug": "marketingova-agentura-2027",
+  "title": "Marketingová agentura pro vaši firmu na rok 2027",
+  "seo_title": "Marketingová agentura pro firmu na rok 2027 | UPVISION",
+  "seo_desc": "Hledáte marketingovou agenturu na rok 2027? Plán na celý rok, reklama, web i obsah od jednoho týmu. Od 10 500 Kč měsíčně, nový web zdarma při roční spolupráci.",
+  "focuskw": "marketingová agentura"
+ },
+ {
+  "sk": "/webova-stranka-za-490-eur",
+  "file": "page-webova-stranka-za-490-eur.json",
+  "cs": "/webova-stranka-za-490-eur/",
+  "slug": "webova-stranka-za-490-eur",
+  "title": "Webová stránka za 490 €",
+  "seo_title": "Webová stránka za 490 €: web pro firmu | UPVISION",
+  "seo_desc": "Webová stránka za 490 € bez DPH: jednostránkový web pro firmu nebo živnostníka, přehledný na mobilu a připravený na Google i reklamu. Ozveme se do 24 hodin.",
+  "focuskw": "webová stránka za 490 €"
+ },
+ {
+  "sk": "/ai-procesy-konzultacia",
+  "file": "page-ai-procesy-konzultacia.json",
+  "cs": "/ai-procesy-konzultace/",
+  "slug": "ai-procesy-konzultace",
+  "title": "AI procesy: 30minutová konzultace",
+  "seo_title": "AI procesy ve firmě: konzultace zdarma | UPVISION",
+  "seo_desc": "AI procesy pro firmy: na bezplatné 30minutové konzultaci ukážeme, které opakované úkoly umí převzít AI a kolik času ušetří. Ozveme se do 24 hodin.",
+  "focuskw": "AI procesy"
  }
 ]

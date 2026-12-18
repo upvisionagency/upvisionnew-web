@@ -398,5 +398,55 @@
   "seo_title": "Recruitment Marketing: Campaigns and Career Sites | UPVISION",
   "seo_desc": "Recruitment marketing for companies and staffing agencies: career websites connected to your HR system and recruitment campaigns on social media.",
   "focuskw": "recruitment marketing"
+ },
+ {
+  "sk": "/marketing-pre-montazne-firmy",
+  "file": "page-marketing-pre-montazne-firmy.json",
+  "en": "/marketing-for-installation-companies/",
+  "slug": "marketing-for-installation-companies",
+  "title": "Marketing for installation companies",
+  "seo_title": "Marketing for Installation Companies from €420 | UPVISION",
+  "seo_desc": "Marketing for installation companies: leads from the regions where you work. 150+ leads a month for OKMONT. A new website for free with a one-year contract.",
+  "focuskw": "marketing for installation companies"
+ },
+ {
+  "sk": "/bezplatny-audit-e-shopu",
+  "file": "page-bezplatny-audit-e-shopu.json",
+  "en": "/free-e-shop-audit/",
+  "slug": "free-e-shop-audit",
+  "title": "Free e-shop audit",
+  "seo_title": "Free E-shop Audit: More Orders | UPVISION",
+  "seo_desc": "Free e-shop audit: we review your e-shop, ads and tracking and show where you lose orders. X-BIONIC: +440% purchases. We reply within 24 hours.",
+  "focuskw": "e-shop audit"
+ },
+ {
+  "sk": "/marketingova-agentura-2027",
+  "file": "page-marketingova-agentura-2027.json",
+  "en": "/marketing-agency-2027/",
+  "slug": "marketing-agency-2027",
+  "title": "A marketing agency for your company for 2027",
+  "seo_title": "A Marketing Agency for Your Company for 2027 | UPVISION",
+  "seo_desc": "Looking for a marketing agency for 2027? A plan for the whole year, ads, website and content from one team. From €420 per month, free website with a one-year contract.",
+  "focuskw": "marketing agency"
+ },
+ {
+  "sk": "/webova-stranka-za-490-eur",
+  "file": "page-webova-stranka-za-490-eur.json",
+  "en": "/website-for-490-eur/",
+  "slug": "website-for-490-eur",
+  "title": "A website for €490",
+  "seo_title": "A Website for €490: Business Website | UPVISION",
+  "seo_desc": "A website for €490 excl. VAT: a one-page website for a company or sole trader, clear on mobile and ready for Google and advertising. We reply within 24 hours.",
+  "focuskw": "website for €490"
+ },
+ {
+  "sk": "/ai-procesy-konzultacia",
+  "file": "page-ai-procesy-konzultacia.json",
+  "en": "/ai-processes-consultation/",
+  "slug": "ai-processes-consultation",
+  "title": "AI processes: 30-minute consultation",
+  "seo_title": "AI Processes in Your Company: Free Consultation | UPVISION",
+  "seo_desc": "AI processes for companies: in a free 30-minute consultation we show which repetitive tasks AI can take over and how much time it saves. We reply within 24 hours.",
+  "focuskw": "AI processes"
  }
 ]
