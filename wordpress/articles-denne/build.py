@@ -29,10 +29,21 @@ def blocks(body):
         else: out.append('<!-- wp:paragraph -->\n<p>%s</p>\n<!-- /wp:paragraph -->' % inline(l))
         i += 1
     return '\n\n'.join(out)
+MAP = {
+ 'en': ('/en', {'/cennik/':'/pricing/','/kontakt/':'/contact/','/pre-marketingovych-riaditelov/':'/for-marketing-directors/','/sluzby/analytika/':'/services/analytics/','/sluzby/google-ads/':'/services/google-ads/','/sluzby/meta-ads/':'/services/meta-ads/','/sluzby/ppc-reklama/':'/services/ppc-advertising/','/sluzby/seo/':'/services/seo/','/sluzby/video-reklamy/':'/services/video-ads/','/referencia/ppc-reklamy-pre-x-bionic/':'/reference/ppc-advertising-for-x-bionic/','/ako-vybrat-marketingovu-agenturu/':'/how-to-choose-a-marketing-agency/'}),
+ 'cs': ('/cs', {'/cennik/':'/cenik/','/kontakt/':'/kontakt/','/pre-marketingovych-riaditelov/':'/pro-marketingove-reditele/','/sluzby/analytika/':'/sluzby/analytika/','/sluzby/google-ads/':'/sluzby/google-ads/','/sluzby/meta-ads/':'/sluzby/meta-ads/','/sluzby/ppc-reklama/':'/sluzby/ppc-reklama/','/sluzby/seo/':'/sluzby/seo/','/sluzby/video-reklamy/':'/sluzby/video-reklamy/','/referencia/ppc-reklamy-pre-x-bionic/':'/reference/ppc-reklama-pro-x-bionic/','/ako-vybrat-marketingovu-agenturu/':'/jak-vybrat-marketingovou-agenturu/'}),
+ 'de': ('/de', {'/cennik/':'/preise/','/kontakt/':'/kontakt/','/pre-marketingovych-riaditelov/':'/fuer-marketingleiter/','/sluzby/analytika/':'/leistungen/analytics/','/sluzby/google-ads/':'/leistungen/google-ads/','/sluzby/meta-ads/':'/leistungen/meta-ads/','/sluzby/ppc-reklama/':'/leistungen/ppc-werbung/','/sluzby/seo/':'/leistungen/seo/','/sluzby/video-reklamy/':'/leistungen/videowerbung/','/referencia/ppc-reklamy-pre-x-bionic/':'/referenz/ppc-werbung-fuer-x-bionic/','/ako-vybrat-marketingovu-agenturu/':'/marketingagentur-auswaehlen/'}),
+ 'uk': ('/ua', {'/cennik/':'/tsiny/','/kontakt/':'/kontakty/','/pre-marketingovych-riaditelov/':'/dlia-marketynh-dyrektoriv/','/sluzby/analytika/':'/posluhy/analityka/','/sluzby/google-ads/':'/posluhy/google-ads/','/sluzby/meta-ads/':'/posluhy/meta-ads/','/sluzby/ppc-reklama/':'/posluhy/ppc-reklama/','/sluzby/seo/':'/posluhy/seo/','/sluzby/video-reklamy/':'/posluhy/videoreklama/','/referencia/ppc-reklamy-pre-x-bionic/':'/keis/ppc-reklama-dlia-x-bionic/','/ako-vybrat-marketingovu-agenturu/':'/yak-obraty-marketynhovu-ahentsiiu/'}),
+}
 lang = sys.argv[1] if len(sys.argv) > 1 else 'sk'
+def remap(body):
+    if lang not in MAP: return body
+    pre, mp = MAP[lang]
+    return re.sub(r'\]\((/[^)]*)\)', lambda m: '](%s%s)' % (pre, mp[m.group(1)]), body)
 root = pathlib.Path(__file__).resolve().parent; res = []
 for f in sorted((root / lang).glob('*.md')):
     head, body = f.read_text(encoding='utf8').split('\n---\n', 1)
+    body = remap(body)
     m = dict(l.split(': ', 1) for l in head.strip().split('\n'))
     words = len(re.sub(r'[|#\-*]', ' ', body).split())
     assert len(m['desc']) <= 158, (f.name, len(m['desc']))
