@@ -1131,6 +1131,74 @@ def landing_page(slug):
     ]
 for _k in LP_PAGES: page(_k,LP_PAGES[_k]["title"])((lambda k:(lambda:landing_page(k)))(_k))
 
+# ---------- Prečo UPVISION (what sets the agency apart: web, data and measurement next to ads) ----------
+WHY_CSS=('<style>.upv-why{display:grid;gap:12px;margin:0;padding:0;list-style:none}.upv-why li{display:grid;gap:0;background:#1F1F1F}'
+ '.upv-why h3{margin:0;padding:24px 24px 0;font-size:20px;font-weight:600;line-height:1.4;color:#FAFAFA}'
+ '.upv-why div{padding:16px 24px 24px}.upv-why div+div{border-top:1px solid rgba(255,255,255,.1);padding-top:20px}'
+ '.upv-why span{display:block;margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#A4A4A4}'
+ '.upv-why .upv-why-us span{color:#EC1B35}.upv-why p{margin:0!important;font-size:15px;line-height:1.6;color:#A4A4A4}.upv-why .upv-why-us p{color:#FAFAFA}'
+ '@media(min-width:900px){.upv-why li{grid-template-columns:260px 1fr 1fr;align-items:stretch}.upv-why h3{padding:28px}.upv-why div{padding:28px}'
+ '.upv-why div+div{border-top:0;border-left:1px solid rgba(255,255,255,.1);padding-top:28px}.upv-why div:first-of-type{border-left:1px solid rgba(255,255,255,.1)}}</style>')
+WHY=dict(
+ title="Prečo UPVISION",eyebrow="Prečo UPVISION",
+ h1=["Reklamu vie spustiť každá agentúra."],hl="My riešime aj web, dáta a meranie.",
+ lead="Keď firma rastie, kampane prestanú stačiť. Narazia na pomalý web, nepresné meranie a dáta, ktorým nikto neverí. V UPVISION robí marketing aj vývoj jeden tím, takže tieto limity odstránime sami a nečakáme na ďalšieho dodávateľa.",
+ stats=[("2015","Na trhu od roku 2015, s kanceláriami v Bratislave a Senici"),("4,8 / 5","Hodnotenie klientov na nezávislom portáli Clutch"),("1 tím","Marketing aj vývoj pod jednou strechou, pre firmy na Slovensku, v Česku a Chorvátsku")],
+ intro=("Šesť dôvodov,","prečo si firmy vyberajú UPVISION","Každý bod nižšie je služba, ktorú robíme vlastným tímom a ktorú nájdete aj v našom cenníku."),
+ bens=[("Gauge","Meranie, ktorému sa dá veriť","Nastavíme GA4, Google Tag Manager a režim súhlasu (Consent Mode). Kde to dáva zmysel, nasadíme server-side tracking, aby sa konverzie nestrácali ani pri blokovaní cookies a reklamné systémy dostali presnejšie signály."),
+       ("FileChartColumn","Reporty v eurách, nie v klikoch","Dáta z reklamných účtov a webu spojíme do jedného dashboardu v Looker Studio. Vidíte tržby, dopyty, ROAS a PNO, podľa ktorých sa dá rozhodovať o rozpočte."),
+       ("PanelsTopLeft","Web a e-shop upravíme sami","Weby a e-shopy programuje náš tím. Keď kampaň ukáže, že ľudia odchádzajú z košíka alebo že stránka načítava pomaly, upravíme dizajn aj kód bez čakania na externú firmu."),
+       ("Search","Technické SEO a AI vyhľadávanie","Riešime rýchlosť, indexáciu, štruktúru webu, presmerovania pri migrácii aj štruktúrované dáta. Web pripravíme tak, aby ho našiel Google a aby z neho vedeli citovať ChatGPT, Gemini a Perplexity."),
+       ("Bot","AI a prepojenie systémov","Nasadzujeme AI asistentov a automatizujeme opakovanú prácu. Formuláre, CRM, e-maily a reklamy prepájame cez API, aby sa údaje neprepisovali ručne."),
+       ("Handshake","Jeden tím a jedna zodpovednosť","Za reklamu, web aj dáta zodpovedá jeden dodávateľ, takže sa nemá kto na koho vyhovárať. Reklamné účty, dáta a podklady patria vám od prvého dňa.")],
+ cmp_title="Kde bežná agentúra končí a kde pokračujeme my",
+ cmp_lead="Správa kampaní je základ. Rozdiel vzniká v tom, čo sa deje okolo nich.",
+ cmp=[("Meranie konverzií","Základné nastavenie GA4. Časť objednávok a dopytov sa stratí pre cookies a blokovanie.","GA4, Tag Manager, režim súhlasu a server-side tracking. Pred spustením kampaní overíme, že čísla sedia."),
+      ("Web a rýchlosť","Odporúčanie v reporte, ktoré má zapracovať váš programátor.","Úpravu webu, vstupnej stránky alebo košíka urobí náš vývojár v rámci tej istej spolupráce."),
+      ("SEO","Kľúčové slová a texty.","Aj technická časť: indexácia, presmerovania, štruktúrované dáta a príprava na AI vyhľadávače."),
+      ("Reporting","Prehľad klikov, zobrazení a ceny za klik.","Dashboard s tržbami, dopytmi a návratnosťou, ktorému rozumie aj vedenie."),
+      ("AI a automatizácia","Texty a obrázky z AI nástrojov.","AI asistenti napojení na vaše dáta a automatizácia medzi webom, CRM a reklamou.")],
+ proofs_title="Ako to vyzerá v praxi",
+ proofs=[{"client":"X-BIONIC","text":"Dashboard a kampane riadené podľa ROAS a PNO","ref":"ppc-reklamy-pre-x-bionic","figures":[{"v":"+440 %","l":"nákupov"}]},
+         {"client":"Annemarie Börlind","text":"Kampane e-shopu riadené podľa návratnosti","ref":"ppc-kampane-pre-eshop-s-prirodnou-kozmetikou","figures":[{"v":"1 166 %","l":"priemerný mesačný ROAS"}]},
+         {"client":"Komparz.tv","text":"Web a meranie pre castingovú platformu","ref":"webstranka-pre-najvacsiu-castingovu-firmu-na-trhu","figures":[{"v":"1,5 mil.+","l":"meraných udalostí ročne"}]},
+         {"client":"Deutsche Telekom","text":"Web prepojený s HR systémom Datacruit cez API","ref":"webova-platforma-s-integraciou-hr-systemu-pre-dtse"}],
+ quote=("Zaujali nás ich skúsenosti z mnohých oblastí a široký rozsah služieb.","Barbora Kalčoková","Head of Marketing, Gepard Finance"),
+ svc=[("analytika","Analytika a meranie","GA4, server-side tracking a dashboardy."),
+      ("seo","SEO a AI vyhľadávanie","Technické a obsahové SEO, GEO."),
+      ("weby-a-eshopy","Weby a e-shopy","Vývoj, UX/UI dizajn a integrácie."),
+      ("ai-riesenia","AI riešenia","Asistenti, automatizácia a školenia."),
+      ("ppc-reklama","PPC reklama","Google Ads, Meta Ads, TikTok a ChatGPT Ads."),
+      ("socialne-siete","Sociálne siete a video","Správa profilov a vlastná video produkcia.")],
+ faq=[{"q":"Čím sa UPVISION líši od bežnej marketingovej agentúry?","a":["UPVISION je online marketingová a IT agentúra. Okrem správy reklamy v Google Ads a Meta Ads robíme vlastným tímom aj weby a e-shopy, technické SEO, meranie a AI riešenia. Keď kampaň narazí na limit webu alebo merania, vyriešime ho sami."]},
+      {"q":"Čo je server-side tracking a potrebujem ho?","a":["Je to meranie, pri ktorom dáta o konverziách posiela váš server, nie len prehliadač návštevníka. Menej udalostí sa tak stratí pre blokovanie cookies. Oplatí sa najmä e-shopom a firmám s vyšším rozpočtom na reklamu. Či sa oplatí vám, povieme po audite merania.",'Nastavenie stojí od 549 € bez DPH, bez nákladov na server. '+PRICE_NOTE]},
+      {"q":"Robíte aj technické SEO pri veľkom webe alebo e-shope?","a":["Áno. Riešime rýchlosť, indexáciu, štruktúru webu, štruktúrované dáta a presmerovania pri migrácii webu. Pri prechode na nový web pripravíme mapu presmerovaní, aby ste neprišli o pozície vo vyhľadávaní."]},
+      {"q":"Komu patria reklamné účty a dáta?","a":["Vám. Reklamné účty, analytika aj podklady sú od prvého dňa vo vašom vlastníctve a máte do nich plný prístup."]},
+      {"q":"Môžeme si u vás objednať len jednu službu?","a":["Áno. Môžete začať jednou službou, napríklad auditom merania alebo správou kampaní. Najväčší prínos má spolupráca vtedy, keď reklamu, web a dáta rieši jeden tím."]},
+      {"q":"Ako začať?","a":["Vyplňte formulár na bezplatný marketingový audit. Do 24 hodín sa ozveme, prejdeme váš web, kampane a meranie a navrhneme, čo zlepšiť ako prvé."]}],
+ cta=("Chcete vedieť, kde vám unikajú zákazníci?","Napíšte nám adresu webu a čo chcete dosiahnuť. Do 24 hodín sa ozveme a v bezplatnom audite prejdeme kampane, web aj meranie."),
+ seo=("Prečo UPVISION: marketing, web aj dáta v jednom tíme","Prečo si vybrať UPVISION: okrem reklamy riešime aj meranie, server-side tracking, technické SEO, vývoj webov a AI. Marketing aj vývoj robí jeden tím.","prečo UPVISION"))
+@page("preco-upvision","Prečo UPVISION")
+def why_upvision():
+    c=WHY; t1,t2,il=c["intro"]; q=c["quote"]
+    bens="".join(f'<div class="upv-ben"><span class="upv-ic44">{icon(i)}</span><h3>{t}</h3><p>{d}</p></div>' for i,t,d in c["bens"])
+    rows="".join(f'<li><h3>{t}</h3><div><span>Bežne</span><p>{a}</p></div><div class="upv-why-us"><span>V UPVISION</span><p>{b}</p></div></li>' for t,a,b in c["cmp"])
+    quote=(f'<figure class="upv-qcard"><blockquote>„{q[0]}“</blockquote><figcaption><p class="upv-qn" translate="no">{q[1]}</p><p class="upv-qr">{q[2]}</p><p class="upv-qv">Overená recenzia na Clutch</p></figcaption></figure>')
+    schema={"@context":"https://schema.org","@type":"AboutPage","name":c["seo"][0],"url":"https://www.upvision.sk/preco-upvision/","description":c["seo"][1],"about":{"@id":"https://www.upvision.sk/#organization"}}
+    js=json.dumps(schema,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
+    return [
+        page_hero([(c["title"],None)],c["h1"],c["hl"],c["lead"],actions=audit_actions(url="#audit"),eyebrow_text=c["eyebrow"],children=[stats_row(c["stats"],count=False)]),
+        logo_marquee(),
+        section([sheader(f'{t1} <span style="color:#EC1B35">{t2}</span>',"Výhody spolupráce",il),T(f'<div class="upv-bens">{bens}</div>',extra={"_title":"Výhody spolupráce"}),
+                 el("widget",{"html":f'<script type="application/ld+json">{js}</script>',"_title":"Štruktúrované dáta stránky (pre Google a AI)"},w="html")],"surface",title="Výhody spolupráce",cls="upv-page"),
+        section([sheader(c["cmp_title"],"Porovnanie",c["cmp_lead"],tone="dark"),T(WHY_CSS+f'<ul class="upv-why">{rows}</ul>',extra={"_title":"Porovnanie"})],"dark",title="Porovnanie",cls="upv-page"),
+        section([sheader(c["proofs_title"],"Z praxe",action=B("Všetky referencie","/referencie",style="outline",tone="light")),proof_cards(c["proofs"],bg="#fff"),T(quote.replace('class="upv-qcard"','class="upv-qcard" style="background:#fff"'),extra={"_title":"Recenzia","_margin":mt(12)})],"light",title="Z praxe",cls="upv-page"),
+        section([sheader("Služby, ktoré spájame do jedného systému","Prepojené služby",action=B("Cenník služieb","/cennik/",style="outline",tone="light")),
+                 T('<div class="upv-rel">'+"".join(f'<a href="{svc_href(s)}"><span class="upv-rel-t"><span>{n}</span>{icon("ArrowUpRight")}</span><span class="upv-rel-d">{d}</span></a>' for s,n,d in c["svc"])+'</div>',extra={"_title":"Prepojené služby"})],"white",title="Prepojené služby",cls="upv-page"),
+        faq_section("Časté otázky o spolupráci s UPVISION",c["faq"]),
+        contact_section(c["cta"][0],c["cta"][1],anchor="audit",submit="Chcem bezplatný audit"),
+    ]
+
 if __name__=="__main__":
     out=sys.argv[1]; want=sys.argv[2:] or list(PAGES)
     os.makedirs(out,exist_ok=True)
