@@ -32,7 +32,7 @@ while (have_posts()) : the_post();
       <?php else : ?><h1 class="upv-ref-h1 upv-dt"><span class="upv-line"><?php echo esc_html($full ? 'X-BIONIC:' : $client); ?></span><?php if ($full) : ?><span class="upv-line upv-hl-line"><span class="upv-hl"><?php echo upv_t('Výkon bez kompromisov'); ?></span></span><?php endif; ?></h1><?php endif; ?>
       <?php if ($lead) : ?><p class="upv-ref-lead"><?php echo esc_html($lead); ?></p><?php endif; ?>
       <div class="upv-ref-kids">
-        <div class="upv-ref-meta"><span><?php echo esc_html($category); ?></span><span><?php echo esc_html($tag); ?></span></div>
+        <div class="upv-ref-meta"><span><?php echo esc_html($category); ?></span><span><?php echo esc_html($tag); ?></span><?php if ($ind = upv_ref_industry($id)) : ?><span class="upv-ref-ind"><?php echo esc_html(upv_t('Odvetvie')); ?>: <a href="<?php echo esc_url(get_permalink($ind)); ?>"><?php echo esc_html(get_the_title($ind)); ?></a></span><?php endif; ?></div>
         <?php if (has_post_thumbnail()) the_post_thumbnail('full', ['class' => 'upv-ref-img', 'alt' => get_the_title(), 'fetchpriority' => 'high']); ?>
         <?php if ($stats) : ?><div class="upv-ref-stats<?php echo count($stats) >= 3 ? ' upv-ref-stats-3' : ''; ?>">
           <?php foreach ($stats as $s) : ?><div class="upv-ref-stat upv-glow"><span class="upv-ref-stat-ic"><?php echo upv_stat_icon((string) ($s['l'] ?? '')); ?></span>

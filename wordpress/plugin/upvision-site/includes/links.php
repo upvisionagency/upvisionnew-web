@@ -85,3 +85,48 @@ function upv_article_links(int $post_id): string {
     return '<section class="upvt-sec upvt-links upv-tone-light"><div class="upvt-wrap"><h2 class="upvt-h2 upvt-mb">' . upv_t('S týmto vám vieme pomôcť') . '</h2>'
         . '<div class="upvt-grid">' . $cards . '</div></div></section>';
 }
+
+/* ---------- Industry pages: linked from the case studies of that industry and from the services they combine ---------- */
+
+/** Slovak industry page path => [Slovak case-study slugs, service page slugs]. */
+const UPV_INDUSTRIES = [
+    'marketing-pre-fotovoltiku' => [['generovanie-leadov-pre-slnco-sk'], ['meta-ads', 'google-ads', 'weby-a-eshopy', 'video-reklamy', 'analytika']],
+    'marketing-pre-zimne-zahrady-a-pergoly' => [['online-reklama-na-socialnych-sietach', 'adwords-reklama', 'generovanie-leadov-pre-markizy-sk', 'webova-stranka-pre-firmu-ok-mont'], ['meta-ads', 'google-ads', 'weby-a-eshopy', 'video-reklamy', 'seo']],
+    'marketing-pre-e-shopy' => [['ppc-reklamy-pre-x-bionic', 'ppc-kampane-pre-eshop-s-prirodnou-kozmetikou', 'ecommerce-strategia-pre-solo-spirits'], ['google-ads', 'meta-ads', 'weby-a-eshopy', 'seo', 'analytika']],
+    'marketing-pre-salony-a-kliniky' => [['ppc-reklamy-pre-kozmeticky-salon', 'ppc-reklama-pre-chirurgicke-centrum', 'instagram-reklama-a-sprava-social-media', 'webova-stranka-pre-chirurgicke-centrum'], ['google-ads', 'meta-ads', 'socialne-siete', 'seo', 'weby-a-eshopy']],
+    'marketing-pre-vyrobne-a-b2b-firmy' => [['lead-generation-kampane-pre-ziza-sk', 'sprava-socials-pre-svetoveho-producenta-pripravkov-na-ochranu-rastlin', 'sprava-socialnych-sieti-facebook-a-instagram', 'vytvorenie-webovej-stranky'], ['weby-a-eshopy', 'socialne-siete', 'google-ads', 'seo', 'ai-riesenia']],
+    'naborovy-marketing' => [['webova-platforma-s-integraciou-hr-systemu-pre-dtse', 'tvorba-webstranky-pre-lugera-chorvatsko-efektivny-job-portal', 'webova-stranka-pre-personalnu-agenturu-talent-solutions', 'webova-stranka-pre-personalnu-agenturu-storadis-hr'], ['weby-a-eshopy', 'meta-ads', 'video-reklamy', 'socialne-siete', 'analytika']],
+];
+
+/** Slovak slug of a post or page, whatever language it is shown in. */
+function upv_sk_slug(int $id, string $type): string {
+    $sk = (int) apply_filters('wpml_object_id', $id, $type, true, 'sk') ?: $id;
+    return (string) get_post_field('post_name', $sk);
+}
+
+/** The industry page (current language) a case study belongs to, or null. */
+function upv_ref_industry(int $ref_id): ?WP_Post {
+    $slug = upv_sk_slug($ref_id, 'upv_referencia');
+    foreach (UPV_INDUSTRIES as $path => $def) {
+        if (!in_array($slug, $def[0], true)) continue;
+        $p = upv_page($path);
+        return ($p && $p->post_status === 'publish') ? $p : null;
+    }
+    return null;
+}
+
+/** [upv_industries]: on a service page, the industries that service is used for (all six when fewer than three match). */
+add_shortcode('upv_industries', function () {
+    $slug = is_page() ? upv_sk_slug((int) get_queried_object_id(), 'page') : '';
+    $match = array_keys(array_filter(UPV_INDUSTRIES, fn($def) => in_array($slug, $def[1], true)));
+    if (count($match) < 3) $match = array_keys(UPV_INDUSTRIES);
+    $items = '';
+    foreach ($match as $path) {
+        $p = upv_page($path);
+        if (!$p || $p->post_status !== 'publish') continue;
+        $items .= '<li><a href="' . esc_url(get_permalink($p)) . '">' . esc_html(get_the_title($p)) . upv_icon('arrow-up-right', 16) . '</a></li>';
+    }
+    if ($items === '') return '';
+    return '<div class="upv-indl"><div class="upv-indl-h"><p class="upv-indl-eb">' . esc_html(upv_t('Odvetvia')) . '</p><h2>' . esc_html(upv_t('Pre koho to robíme')) . '</h2>'
+        . '<p class="upv-indl-lead">' . esc_html(upv_t('Skúsenosti a merateľné výsledky máme najmä v týchto odvetviach.')) . '</p></div><ul class="upv-tiles">' . $items . '</ul></div>';
+});

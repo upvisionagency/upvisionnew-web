@@ -164,6 +164,10 @@ return [
         'Bezplatný audit' => 'Free audit',
         'Späť na úvodnú stránku' => 'Back to the homepage',
         'Možno hľadáte' => 'You may be looking for',
+        'Odvetvie' => 'Industry',
+        'Odvetvia' => 'Industries',
+        'Pre koho to robíme' => 'Who we do this for',
+        'Skúsenosti a merateľné výsledky máme najmä v týchto odvetviach.' => 'We have experience and measurable results mainly in these industries.',
     ],
     'js' => [
         'Analytika, poskytuje Google' => 'Analytics, provided by Google',

@@ -164,6 +164,10 @@ return [
         'Bezplatný audit' => 'Kostenloser Audit',
         'Späť na úvodnú stránku' => 'Zurück zur Startseite',
         'Možno hľadáte' => 'Vielleicht suchen Sie',
+        'Odvetvie' => 'Branche',
+        'Odvetvia' => 'Branchen',
+        'Pre koho to robíme' => 'Für wen wir das machen',
+        'Skúsenosti a merateľné výsledky máme najmä v týchto odvetviach.' => 'Erfahrung und messbare Ergebnisse haben wir vor allem in diesen Branchen.',
     ],
     'js' => [
         'Analytika, poskytuje Google' => 'Analytics, bereitgestellt von Google',

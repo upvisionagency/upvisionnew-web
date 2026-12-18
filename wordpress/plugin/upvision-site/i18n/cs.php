@@ -164,6 +164,10 @@ return [
         'Bezplatný audit' => 'Bezplatný audit',
         'Späť na úvodnú stránku' => 'Zpět na úvodní stránku',
         'Možno hľadáte' => 'Možná hledáte',
+        'Odvetvie' => 'Odvětví',
+        'Odvetvia' => 'Odvětví',
+        'Pre koho to robíme' => 'Pro koho to děláme',
+        'Skúsenosti a merateľné výsledky máme najmä v týchto odvetviach.' => 'Zkušenosti a měřitelné výsledky máme hlavně v těchto odvětvích.',
     ],
     'js' => [
         'Analytika, poskytuje Google' => 'Analytika, poskytuje Google',

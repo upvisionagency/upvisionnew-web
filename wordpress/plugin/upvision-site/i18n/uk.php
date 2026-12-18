@@ -164,6 +164,10 @@ return [
         'Bezplatný audit' => 'Безкоштовний аудит',
         'Späť na úvodnú stránku' => 'Назад на головну',
         'Možno hľadáte' => 'Можливо, ви шукаєте',
+        'Odvetvie' => 'Галузь',
+        'Odvetvia' => 'Галузі',
+        'Pre koho to robíme' => 'Для кого ми це робимо',
+        'Skúsenosti a merateľné výsledky máme najmä v týchto odvetviach.' => 'Досвід і вимірювані результати ми маємо насамперед у цих галузях.',
     ],
     'js' => [
         'Analytika, poskytuje Google' => 'Аналітика, надає Google',
