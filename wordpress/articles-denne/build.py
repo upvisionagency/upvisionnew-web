@@ -6,12 +6,15 @@ def inline(s):
     s = html.escape(s, quote=False)
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
     return re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2">\1</a>', s)
-def blocks(body):
-    out, lines, i = [], body.strip().split('\n'), 0
+IDS = 'roas pno conversion conversion-rate lead cpa-cpl cpc cpm ctr ga4 ppc google-ads meta-ads performance-max remarketing lead-form landing-page ad-budget seo geo ai-overviews keyword organic-traffic backlink local-seo structured-data reach-impressions engagement-rate reels ugc'.split()
+def blocks(body, ids=()):
+    out, lines, i, k = [], body.strip().split('\n'), 0, 0
     while i < len(lines):
         l = lines[i]
         if not l.strip(): i += 1; continue
-        if l.startswith('### '): out.append('<!-- wp:heading {"level":3} -->\n<h3 class="wp-block-heading">%s</h3>\n<!-- /wp:heading -->' % inline(l[4:]))
+        if l.startswith('### ') and k < len(ids):
+            out.append('<!-- wp:heading {"level":3,"anchor":"%s"} -->\n<h3 class="wp-block-heading" id="%s">%s</h3>\n<!-- /wp:heading -->' % (ids[k], ids[k], inline(l[4:]))); k += 1
+        elif l.startswith('### '): out.append('<!-- wp:heading {"level":3} -->\n<h3 class="wp-block-heading">%s</h3>\n<!-- /wp:heading -->' % inline(l[4:]))
         elif l.startswith('## '): out.append('<!-- wp:heading -->\n<h2 class="wp-block-heading">%s</h2>\n<!-- /wp:heading -->' % inline(l[3:]))
         elif l.startswith('- '):
             items = []
@@ -48,6 +51,6 @@ for f in sorted((root / lang).glob('*.md')):
     words = len(re.sub(r'[|#\-*]', ' ', body).split())
     assert len(m['desc']) <= 158, (f.name, len(m['desc']))
     res.append({'n': f.stem, 'title': m['title'], 'slug': m['slug'], 'seotitle': m['seotitle'], 'desc': m['desc'], 'kw': m['kw'], 'cats': [int(c) for c in m['cats'].split(',')],
-                'minutes': max(2, round(words / 200)), 'excerpt': body.strip().split('\n')[0], 'content': blocks(body), 'words': words})
+                'minutes': max(2, round(words / 200)), 'excerpt': body.strip().split('\n')[0], 'content': blocks(body, IDS if f.stem == '01' else ()), 'words': words})
     print(f.name, words, 'words', len(m['desc']), 'desc', len(m['seotitle']), 'title')
 (root / (lang + '.json')).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
