@@ -51,6 +51,6 @@ for f in sorted((root / lang).glob('*.md')):
     words = len(re.sub(r'[|#\-*]', ' ', body).split())
     assert len(m['desc']) <= 158, (f.name, len(m['desc']))
     res.append({'n': f.stem, 'title': m['title'], 'slug': m['slug'], 'seotitle': m['seotitle'], 'desc': m['desc'], 'kw': m['kw'], 'cats': [int(c) for c in m['cats'].split(',')],
-                'minutes': max(2, round(words / 200)), 'excerpt': body.strip().split('\n')[0], 'content': blocks(body, IDS if f.stem == '01' else ()), 'words': words})
+                'minutes': max(2, round(words / 200)), 'excerpt': body.strip().split('\n')[0], 'content': ('<!-- wp:html -->\n<style>h3.wp-block-heading[id]{scroll-margin-top:112px}</style>\n<!-- /wp:html -->\n\n' if f.stem == '01' else '') + blocks(body, IDS if f.stem == '01' else ()), 'words': words})
     print(f.name, words, 'words', len(m['desc']), 'desc', len(m['seotitle']), 'title')
 (root / (lang + '.json')).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
