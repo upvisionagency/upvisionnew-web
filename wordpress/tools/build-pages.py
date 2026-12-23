@@ -1198,53 +1198,62 @@ page("kalkulacka-roas-pno","Kalkulačka ROAS a PNO")(lambda:calc_roas_page())
 # ---------- Free tool: marketing health test ----------
 from quiz_health import quiz_html, SK as QUIZ_SK
 QUIZ_URL="https://www.upvision.sk/test-zdravia-marketingu/"
-QUIZ_SEO=("Test zdravia marketingu: 8 otázok, výsledok hneď | UPVISION","Bezplatný test marketingu pre majiteľov firiem. Odpovedzte na 8 otázok a za 2 minúty uvidíte skóre, slabé miesta a odporúčania, čo opraviť ako prvé.","test marketingu")
-QUIZ_AREAS=[
- ("Ciele a čísla","Či poznáte cenu za nového zákazníka. Bez nej sa rozpočet delí podľa pocitu, nie podľa výsledku."),
- ("Meranie","Či viete, z ktorého kanála prišiel dopyt alebo objednávka. Nastavujeme ho v službe <a href=\"/sluzby/analytika/\">Analytika a meranie</a>."),
- ("Web","Či web pravidelne prináša dopyty alebo objednávky. Súvisí s tým, ako sú postavené <a href=\"/sluzby/weby-a-eshopy/\">weby a e-shopy</a>."),
- ("Platená reklama","Či viete, že reklama zarába, a nielen koľko mala klikov. Pozrite si službu <a href=\"/sluzby/ppc-reklama/\">PPC reklama</a> alebo <a href=\"/kalkulacka-roas-pno/\">kalkulačku ROAS a PNO</a>."),
- ("Google a AI vyhľadávanie","Či vás ľudia nájdu, keď hľadajú službu, a nie názov firmy. Tomu sa venuje <a href=\"/sluzby/seo/\">SEO</a>."),
- ("Sociálne siete a obsah","Či obsah vzniká podľa plánu a s cieľom. Viac v službe <a href=\"/sluzby/socialne-siete/\">Sociálne siete</a>."),
- ("Existujúci zákazníci","Či pracujete s ľuďmi, ktorí už nakúpili: recenzie, e-maily, opakovaný predaj."),
- ("Stratégia a zodpovednosť","Či má marketing plán, rozpočet a človeka, ktorý zodpovedá za výsledok. Celé to rieši <a href=\"/riesenia/kompletny-marketing-na-kluc/\">Kompletný marketing na kľúč</a>."),
-]
-QUIZ_FAQ=[
- {"q":"Ako dlho test trvá?","a":["Približne 2 minúty. Test má 8 otázok a pri každej vyberáte jednu z troch odpovedí. Výsledok vidíte hneď po poslednej otázke."]},
- {"q":"Pre koho je test určený?","a":["Pre majiteľov a konateľov malých a stredných firiem, ktorí chcú rýchlo zistiť, kde ich marketing stráca výkon. Otázky sú napísané bez odborných pojmov a nepotrebujete k nim žiadne podklady."]},
- {"q":"Ako sa počíta skóre?","a":["Každá odpoveď má 0, 1 alebo 2 body. Body sa sčítajú a prepočítajú na stupnicu 0 až 100. Skóre do 39 znamená, že marketing stojí na náhode, 40 až 69 že funguje s rezervami, a od 70 že je v dobrej kondícii."]},
- {"q":"Čo dostanem e-mailom?","a":["Skóre, hodnotenie všetkých 8 oblastí a konkrétne odporúčanie k trom najslabším z nich. Do 24 hodín v pracovný deň sa ozveme aj s ponukou bezplatného auditu, pri ktorom sa pozrieme priamo na váš web, reklamu a meranie."]},
- {"q":"Je test zadarmo?","a":["Áno. Test aj výsledok sú zadarmo a bez registrácie. E-mail zadávate len vtedy, ak chcete výsledok s odporúčaniami dostať do schránky."]},
- {"q":"Ukladáte moje odpovede?","a":["Nie. Odpovede ostávajú vo vašom prehliadači. K nám sa dostanú len vtedy, keď si výsledok sami pošlete e-mailom cez formulár pod ním."]},
- {"q":"Nahradí test marketingový audit?","a":["Nie. Test vychádza z vašich odpovedí a ukáže, kde hľadať. Audit sa pozerá na skutočné dáta: návštevnosť, reklamné účty, meranie a web. Preto ho po teste ponúkame ako ďalší krok, <a href=\"/#audit\">bezplatne</a>."]},
-]
-def quiz_schema():
-    data={"@context":"https://schema.org","@type":"WebApplication","@id":QUIZ_URL+"#app","name":"Test zdravia marketingu","url":QUIZ_URL,"description":QUIZ_SEO[1],
-          "applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Vyžaduje JavaScript","inLanguage":"sk","isAccessibleForFree":True,
-          "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
-          "featureList":["8 otázok o marketingu firmy","Skóre 0 až 100","Hodnotenie 8 oblastí marketingu","Odporúčania k najslabším oblastiam e-mailom"],
-          "audience":{"@type":"BusinessAudience","name":"Majitelia a konatelia malých a stredných firiem"},
+# Texts of the page. A translation (tools/quiz_i18n.py) supplies the same keys; links are written as Slovak paths.
+QUIZ_P={
+ "title":"Test zdravia marketingu","eyebrow":"Bezplatný nástroj","h1":"Test zdravia marketingu.","hl":"Ako zdravý je váš marketing?",
+ "lead":"Odpovedzte na 8 otázok a za 2 minúty uvidíte skóre, slabé miesta a čo opraviť ako prvé. Zadarmo a bez registrácie.",
+ "seo":("Test zdravia marketingu: 8 otázok, výsledok hneď | UPVISION","Bezplatný test marketingu pre majiteľov firiem. Odpovedzte na 8 otázok a za 2 minúty uvidíte skóre, slabé miesta a odporúčania, čo opraviť ako prvé.","test marketingu"),
+ "a_eb":"8 oblastí","a_h":"Čo test hodnotí","a_lead":"Osem oblastí, ktoré rozhodujú o tom, či marketing prináša zákazníkov. Ku každej je v teste jedna otázka.",
+ "areas":[
+  ("Ciele a čísla","Či poznáte cenu za nového zákazníka. Bez nej sa rozpočet delí podľa pocitu, nie podľa výsledku."),
+  ("Meranie","Či viete, z ktorého kanála prišiel dopyt alebo objednávka. Nastavujeme ho v službe <a href=\"/sluzby/analytika/\">Analytika a meranie</a>."),
+  ("Web","Či web pravidelne prináša dopyty alebo objednávky. Súvisí s tým, ako sú postavené <a href=\"/sluzby/weby-a-eshopy/\">weby a e-shopy</a>."),
+  ("Platená reklama","Či viete, že reklama zarába, a nielen koľko mala klikov. Pozrite si službu <a href=\"/sluzby/ppc-reklama/\">PPC reklama</a> alebo <a href=\"/kalkulacka-roas-pno/\">kalkulačku ROAS a PNO</a>."),
+  ("Google a AI vyhľadávanie","Či vás ľudia nájdu, keď hľadajú službu, a nie názov firmy. Tomu sa venuje <a href=\"/sluzby/seo/\">SEO</a>."),
+  ("Sociálne siete a obsah","Či obsah vzniká podľa plánu a s cieľom. Viac v službe <a href=\"/sluzby/socialne-siete/\">Sociálne siete</a>."),
+  ("Existujúci zákazníci","Či pracujete s ľuďmi, ktorí už nakúpili: recenzie, e-maily, opakovaný predaj."),
+  ("Stratégia a zodpovednosť","Či má marketing plán, rozpočet a človeka, ktorý zodpovedá za výsledok. Celé to rieši <a href=\"/riesenia/kompletny-marketing-na-kluc/\">Kompletný marketing na kľúč</a>."),
+ ],
+ "r_eb":"Skóre","r_h":"Ako čítať výsledok","r_lead":"Skóre je súčet bodov prepočítaný na stupnicu 0 až 100. Dôležitejšie než číslo je, ktoré oblasti vyšli najslabšie.",
+ "levels":[("0 až 39: marketing stojí na náhode","Zákazníci prichádzajú hlavne z odporúčaní. Začnite meraním a webom, ktorý vie zachytiť dopyt. Až potom má zmysel platiť reklamu."),
+           ("40 až 69: funguje, ale peniaze unikajú","Základ máte. Najviac získate opravou dvoch až troch najslabších oblastí, nie pridávaním nových kanálov."),
+           ("70 až 100: dobrá kondícia","Dôležité veci máte pod kontrolou. Rast príde z doladenia detailov a z vyšších rozpočtov tam, kde reklama preukázateľne zarába.")],
+ "after":'Test vychádza z vašich odpovedí, nie z dát. Presný obraz dá až pohľad do Google Analytics, reklamných účtov a na web. Ak robíte platenú reklamu, jej návratnosť si hneď overíte v <a href="/kalkulacka-roas-pno/">kalkulačke ROAS a PNO</a>. Pojmy ako konverzia alebo PNO vysvetľuje <a href="/slovnik-online-marketingu/">slovník online marketingu</a> a ceny služieb nájdete v <a href="/cennik/">cenníku</a>.',
+ "faq_h":"Časté otázky o teste marketingu",
+ "faq":[("Ako dlho test trvá?","Približne 2 minúty. Test má 8 otázok a pri každej vyberáte jednu z troch odpovedí. Výsledok vidíte hneď po poslednej otázke."),
+        ("Pre koho je test určený?","Pre majiteľov a konateľov malých a stredných firiem, ktorí chcú rýchlo zistiť, kde ich marketing stráca výkon. Otázky sú napísané bez odborných pojmov a nepotrebujete k nim žiadne podklady."),
+        ("Ako sa počíta skóre?","Každá odpoveď má 0, 1 alebo 2 body. Body sa sčítajú a prepočítajú na stupnicu 0 až 100. Skóre do 39 znamená, že marketing stojí na náhode, 40 až 69 že funguje s rezervami, a od 70 že je v dobrej kondícii."),
+        ("Čo dostanem e-mailom?","Skóre, hodnotenie všetkých 8 oblastí a konkrétne odporúčanie k trom najslabším z nich. Do 24 hodín v pracovný deň sa ozveme aj s ponukou bezplatného auditu, pri ktorom sa pozrieme priamo na váš web, reklamu a meranie."),
+        ("Je test zadarmo?","Áno. Test aj výsledok sú zadarmo a bez registrácie. E-mail zadávate len vtedy, ak chcete výsledok s odporúčaniami dostať do schránky."),
+        ("Ukladáte moje odpovede?","Nie. Odpovede ostávajú vo vašom prehliadači. K nám sa dostanú len vtedy, keď si výsledok sami pošlete e-mailom cez formulár pod ním."),
+        ("Nahradí test marketingový audit?","Nie. Test vychádza z vašich odpovedí a ukáže, kde hľadať. Audit sa pozerá na skutočné dáta: návštevnosť, reklamné účty, meranie a web. Preto ho po teste ponúkame ako ďalší krok, <a href=\"#audit\">bezplatne</a>.")],
+ "cta_h":"Chcete vedieť, čo presne opraviť?","cta_p":"Pri bezplatnom audite prejdeme váš web, reklamu a meranie a povieme, kde marketing stráca výkon a čo má zmysel urobiť ako prvé. Ozveme sa do 24 hodín v pracovný deň.",
+ "features":["8 otázok o marketingu firmy","Skóre 0 až 100","Hodnotenie 8 oblastí marketingu","Odporúčania k najslabším oblastiam e-mailom"],"audience":"Majitelia a konatelia malých a stredných firiem","js_req":"Vyžaduje JavaScript","lang":"sk",
+}
+QUIZ_SEO=QUIZ_P["seo"]
+def quiz_schema(P=QUIZ_P,url=QUIZ_URL):
+    data={"@context":"https://schema.org","@type":"WebApplication","@id":url+"#app","name":P["title"],"url":url,"description":P["seo"][1],
+          "applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":P["js_req"],"inLanguage":P["lang"],"isAccessibleForFree":True,
+          "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"featureList":P["features"],
+          "audience":{"@type":"BusinessAudience","name":P["audience"]},
           "provider":{"@id":"https://www.upvision.sk/#organization"},"publisher":{"@id":"https://www.upvision.sk/#organization"}}
     js=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
     return el("widget",{"html":f'<script type="application/ld+json">{js}</script>',"_title":"Štruktúrované dáta testu (pre Google a AI)"},w="html")
-@page("test-zdravia-marketingu","Test zdravia marketingu")
-def quiz_page():
-    ar='<div class="upv-qz-ar">'+"".join(f'<div><h3>{i}. {t}</h3><p>{d}</p></div>' for i,(t,d) in enumerate(QUIZ_AREAS,1))+'</div>'
-    lv=[("Target","0 až 39: marketing stojí na náhode","Zákazníci prichádzajú hlavne z odporúčaní. Začnite meraním a webom, ktorý vie zachytiť dopyt. Až potom má zmysel platiť reklamu."),
-        ("Gauge","40 až 69: funguje, ale peniaze unikajú","Základ máte. Najviac získate opravou dvoch až troch najslabších oblastí, nie pridávaním nových kanálov."),
-        ("TrendingUp","70 až 100: dobrá kondícia","Dôležité veci máte pod kontrolou. Rast príde z doladenia detailov a z vyšších rozpočtov tam, kde reklama preukázateľne zarába.")]
-    lh="".join(f'<div class="upv-ben"><span class="upv-ic44">{icon(i)}</span><h3>{t}</h3><p>{d}</p></div>' for i,t,d in lv)
-    after=('<div class="upv-qz-txt"><p>Test vychádza z vašich odpovedí, nie z dát. Presný obraz dá až pohľad do Google Analytics, reklamných účtov a na web. Ak robíte platenú reklamu, jej návratnosť si hneď overíte v <a href="/kalkulacka-roas-pno/">kalkulačke ROAS a PNO</a>. Pojmy ako konverzia alebo PNO vysvetľuje <a href="/slovnik-online-marketingu/">slovník online marketingu</a> a ceny služieb nájdete v <a href="/cennik/">cenníku</a>.</p></div>')
-    quiz=section([el("widget",{"html":quiz_html(QUIZ_SK),"_title":"Test zdravia marketingu"},w="html"),quiz_schema()],"surface",anchor="test",title="Test",cls="upv-page")
+def quiz_page(P=QUIZ_P,L=QUIZ_SK,url=QUIZ_URL):
+    ar='<div class="upv-qz-ar">'+"".join(f'<div><h3>{i}. {t}</h3><p>{d}</p></div>' for i,(t,d) in enumerate(P["areas"],1))+'</div>'
+    lh="".join(f'<div class="upv-ben"><span class="upv-ic44">{icon(i)}</span><h3>{t}</h3><p>{d}</p></div>' for i,(t,d) in zip(("Target","Gauge","TrendingUp"),P["levels"]))
+    after=f'<div class="upv-qz-txt"><p>{P["after"]}</p></div>'
+    quiz=section([el("widget",{"html":quiz_html(L),"_title":"Test zdravia marketingu"},w="html"),quiz_schema(P,url)],"surface",anchor="test",title="Test",cls="upv-page")
     quiz["settings"]["padding"]=box(56,32,112,32); quiz["settings"]["padding_mobile"]=box(32,20,80,20)  # the tool starts right under the hero
     return [
-        page_hero([("Test zdravia marketingu",None)],["Test zdravia marketingu."],"Ako zdravý je váš marketing?","Odpovedzte na 8 otázok a za 2 minúty uvidíte skóre, slabé miesta a čo opraviť ako prvé. Zadarmo a bez registrácie.",eyebrow_text="Bezplatný nástroj",compact=True),
+        page_hero([(P["title"],None)],[P["h1"]],P["hl"],P["lead"],eyebrow_text=P["eyebrow"],compact=True),
         quiz,
-        section([sheader("Čo test hodnotí","8 oblastí","Osem oblastí, ktoré rozhodujú o tom, či marketing prináša zákazníkov. Ku každej je v teste jedna otázka."),T(ar,extra={"_title":"Oblasti testu"})],"light",title="Oblasti",cls="upv-page"),
-        section([sheader("Ako čítať výsledok","Skóre","Skóre je súčet bodov prepočítaný na stupnicu 0 až 100. Dôležitejšie než číslo je, ktoré oblasti vyšli najslabšie."),T(f'<div class="upv-bens">{lh}</div>'+after,extra={"_title":"Ako čítať výsledok"})],"surface",title="Výsledok",cls="upv-page"),
-        faq_section("Časté otázky o teste marketingu",QUIZ_FAQ),
-        contact_section("Chcete vedieť, čo presne opraviť?","Pri bezplatnom audite prejdeme váš web, reklamu a meranie a povieme, kde marketing stráca výkon a čo má zmysel urobiť ako prvé. Ozveme sa do 24 hodín v pracovný deň.",anchor="audit",submit="Chcem bezplatný audit",variant="audit"),
+        section([sheader(P["a_h"],P["a_eb"],P["a_lead"]),T(ar,extra={"_title":"Oblasti testu"})],"light",title="Oblasti",cls="upv-page"),
+        section([sheader(P["r_h"],P["r_eb"],P["r_lead"]),T(f'<div class="upv-bens">{lh}</div>'+after,extra={"_title":"Ako čítať výsledok"})],"surface",title="Výsledok",cls="upv-page"),
+        faq_section(P["faq_h"],[{"q":q,"a":[a]} for q,a in P["faq"]]),
+        contact_section(P["cta_h"],P["cta_p"],anchor="audit",submit="Chcem bezplatný audit",variant="audit"),
     ]
+page("test-zdravia-marketingu","Test zdravia marketingu")(lambda:quiz_page())
 
 if __name__=="__main__":
     out=sys.argv[1]; want=sys.argv[2:] or list(PAGES)

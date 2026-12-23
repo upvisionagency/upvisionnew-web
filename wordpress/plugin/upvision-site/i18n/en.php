@@ -271,6 +271,7 @@ return [
         '/marketing-pre-polnohospodarstvo' => '/marketing-for-agriculture/',
         '/marketing-pre-hotely-a-gastro' => '/marketing-for-hotels-and-restaurants/',
         '/kalkulacka-roas-pno' => '/roas-acos-calculator/',
+        '/test-zdravia-marketingu' => '/marketing-health-check/',
     ],
     'refs' => [
         'generovanie-leadov-pre-slnco-sk' => 'lead-generation-for-slnco',

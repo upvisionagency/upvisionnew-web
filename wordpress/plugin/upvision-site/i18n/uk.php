@@ -271,6 +271,7 @@ return [
         '/marketing-pre-polnohospodarstvo' => '/marketynh-dlia-silskoho-hospodarstva/',
         '/marketing-pre-hotely-a-gastro' => '/marketynh-dlia-hoteliv-i-restoraniv/',
         '/kalkulacka-roas-pno' => '/kalkuliator-roas-drv/',
+        '/test-zdravia-marketingu' => '/test-zdorovia-marketynhu/',
     ],
     'refs' => [
         'generovanie-leadov-pre-slnco-sk' => 'lidoheneratsiia-dlia-slnco',

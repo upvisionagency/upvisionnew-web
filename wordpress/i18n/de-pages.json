@@ -448,5 +448,15 @@
   "seo_title": "ROAS- und KUR-Rechner: Bringt Werbung Gewinn? | UPVISION",
   "seo_desc": "Kostenloser ROAS- und KUR-Rechner. Werbeausgaben, Umsatz und Marge eingeben und sofort Rendite, Break-even-KUR und Gewinn der Werbung sehen.",
   "focuskw": "ROAS- und KUR-Rechner"
+ },
+ {
+  "sk": "/test-zdravia-marketingu",
+  "file": "page-test-zdravia-marketingu.json",
+  "de": "/marketing-check/",
+  "slug": "marketing-check",
+  "title": "Marketing-Check",
+  "seo_title": "Marketing-Check: 8 Fragen, Ergebnis sofort | UPVISION",
+  "seo_desc": "Kostenloser Marketing-Check für Unternehmer. Beantworten Sie 8 Fragen und sehen Sie in 2 Minuten Punktezahl, Schwachstellen und erste Schritte.",
+  "focuskw": "Marketing-Check"
  }
 ]

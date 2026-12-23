@@ -448,5 +448,15 @@
   "seo_title": "ROAS and ACoS Calculator: Do Your Ads Pay? | UPVISION",
   "seo_desc": "Free ROAS and ACoS calculator. Enter ad spend, revenue and margin and see your return, break-even ACoS and whether your ads make money.",
   "focuskw": "ROAS and ACoS calculator"
+ },
+ {
+  "sk": "/test-zdravia-marketingu",
+  "file": "page-test-zdravia-marketingu.json",
+  "en": "/marketing-health-check/",
+  "slug": "marketing-health-check",
+  "title": "Marketing health check",
+  "seo_title": "Marketing Health Check: 8 Questions, Instant Result | UPVISION",
+  "seo_desc": "Free marketing health check for business owners. Answer 8 questions and in 2 minutes see your score, weak spots and what to fix first.",
+  "focuskw": "marketing health check"
  }
 ]

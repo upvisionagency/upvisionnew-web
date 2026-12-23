@@ -448,5 +448,15 @@
   "seo_title": "Kalkulačka ROAS a PNO: vydělává vaše reklama? | UPVISION",
   "seo_desc": "Kalkulačka ROAS a PNO zdarma. Zadejte výdaje na reklamu, tržby a marži a hned uvidíte návratnost, hraniční PNO a jestli reklama vydělává.",
   "focuskw": "kalkulačka ROAS a PNO"
+ },
+ {
+  "sk": "/test-zdravia-marketingu",
+  "file": "page-test-zdravia-marketingu.json",
+  "cs": "/test-zdravi-marketingu/",
+  "slug": "test-zdravi-marketingu",
+  "title": "Test zdraví marketingu",
+  "seo_title": "Test zdraví marketingu: 8 otázek, výsledek hned | UPVISION",
+  "seo_desc": "Bezplatný test marketingu pro majitele firem. Odpovězte na 8 otázek a za 2 minuty uvidíte skóre, slabá místa a doporučení, co opravit jako první.",
+  "focuskw": "test marketingu"
  }
 ]
