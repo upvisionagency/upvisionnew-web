@@ -1022,9 +1022,11 @@ def calc_roas_page():
           ("Target","PNO je nad maržou","Reklama prerába. Najprv overte meranie hodnoty objednávok, potom vypnite stratové produkty a kľúčové slová. Výnimkou sú zákazníci, ktorí sa vracajú a zisk prinesú ďalšie nákupy.")]
     bh="".join(f'<div class="upv-ben"><span class="upv-ic44">{icon(i)}</span><h3>{t}</h3><p>{d}</p></div>' for i,t,d in bens)
     after=('<div class="upv-rp-txt"><p>Kalkulačka počíta s priemerom za celý účet. Či zarába každá kampaň, produkt a kľúčové slovo zvlášť, ukáže až pohľad do účtov. Kampane spravujeme v rámci služby <a href="/sluzby/ppc-reklama/">PPC reklama</a>, meranie hodnoty objednávok nastavujeme v službe <a href="/sluzby/analytika/">Analytika a meranie</a> a ceny nájdete v <a href="/cennik/">cenníku</a>.</p></div>')
+    calc=section([el("widget",{"html":calc_html(CALC_SK),"_title":"Kalkulačka ROAS a PNO"},w="html"),calc_schema()],"surface",anchor="kalkulacka",title="Kalkulačka",cls="upv-page")
+    calc["settings"]["padding"]=box(56,32,112,32); calc["settings"]["padding_mobile"]=box(32,20,80,20)  # the tool starts right under the hero
     return [
         page_hero([("Kalkulačka ROAS a PNO",None)],["Kalkulačka ROAS a PNO."],"Zarába vaša reklama?","Zadajte výdavky na reklamu, tržby a maržu. Kalkulačka hneď vypočíta ROAS, PNO a hranicu, od ktorej reklama zarába. Zadarmo a bez registrácie.",eyebrow_text="Bezplatný nástroj",compact=True),
-        section([el("widget",{"html":calc_html(CALC_SK),"_title":"Kalkulačka ROAS a PNO"},w="html"),calc_schema()],"surface",anchor="kalkulacka",title="Kalkulačka",cls="upv-page"),
+        calc,
         section([sheader("Ako kalkulačka počíta ROAS a PNO","Vzorce","Štyri vzorce, ktoré stačia na rozhodnutie, či reklama zarába. Všetky sumy sú bez DPH."),T(fx+tbl+txt,extra={"_title":"Vzorce a prepočet"})],"light",title="Vzorce",cls="upv-page"),
         section([sheader("Čo urobiť s výsledkom","Ďalší krok","Výsledok je len začiatok. Podľa toho, kde vaše PNO oproti marži leží, sa líši ďalší postup."),T(f'<div class="upv-bens">{bh}</div>'+after,extra={"_title":"Čo s výsledkom"})],"surface",title="Čo s výsledkom",cls="upv-page"),
         faq_section("Časté otázky o ROAS a PNO",CALC_FAQ),
