@@ -4,7 +4,7 @@ import json
 
 # Texts of the widget. A translation supplies the same keys.
 SK = {
-    "locale": "sk-SK",
+    "locale": "sk-SK", "pct": "\u00a0%", "thou": "", "d_spend": "2 000", "d_rev": "10 000", "u_orders": "ks",
     "in_h": "Vaše čísla",
     "in_note": "Všetky sumy zadajte bez DPH a za rovnaké obdobie, napríklad za posledný mesiac.",
     "spend": "Výdavky na reklamu", "spend_h": "Čo ste zaplatili Googlu, Mete a ďalším systémom.",
@@ -106,10 +106,10 @@ JS = r"""
 (function(){var root=document.currentScript.closest('.upv-rp-w').querySelector('.upv-rp');if(!root)return;
 var L=JSON.parse(root.getAttribute('data-l'));
 function q(s){return root.querySelector(s)}
-function num(n){var el=q('[name='+n+']');if(!el)return NaN;var s=String(el.value||'').replace(/[\s\u00a0\u202f€%]/g,'').replace(',','.');if(s==='')return NaN;var v=Number(s);return isFinite(v)&&v>=0?v:NaN}
+function num(n){var el=q('[name='+n+']');if(!el)return NaN;var s=String(el.value||'').replace(/[\s\u00a0\u202f€%]/g,'');if(L.thou)s=s.replace(new RegExp('\\'+L.thou+'(?=\\d{3}(\\D|$))','g'),'');s=s.replace(',','.');if(s==='')return NaN;var v=Number(s);return isFinite(v)&&v>=0?v:NaN}
 function nf(v,d){return new Intl.NumberFormat(L.locale,{minimumFractionDigits:d,maximumFractionDigits:d}).format(v)}
 function eur(v,d){var r=Math.abs(v)>=100&&d===undefined?0:(d===undefined?2:d);return (v<0?'\u2212':'')+nf(Math.abs(v),r)+'\u00a0€'}
-function pct(v){return nf(v,v>=100||Math.abs(v-Math.round(v))<0.05?0:1)+'\u00a0%'}
+function pct(v){return nf(v,v>=100||Math.abs(v-Math.round(v))<0.05?0:1)+L.pct}
 function set(k,t){var el=q('[data-o='+k+']');if(el)el.textContent=t}
 var out=[];function row(k,t){var el=q('[data-r='+k+']');if(!el)return;if(t===null){el.hidden=true}else{el.hidden=false;el.querySelector('b').textContent=t;out.push([el.querySelector('span').textContent,t])}}
 function clean(t){return String(t).replace(/\u00a0/g,' ')}
@@ -141,7 +141,7 @@ function calc(){
  }
  if(N>0){row('aov',eur(R/N,2));row('cpo',eur(S/N,2));if(hasM)row('cpo_max',eur(R/N*M/100,2))}
  var rows=[[L.spend,eur(S)],[L.rev,eur(R)]];if(hasM)rows.push([L.margin,pct(M)]);if(fee)rows.push([L.fee,eur(fee)]);rows=rows.concat(out).map(function(r){return[clean(r[0]),clean(r[1])]});
- X.value=JSON.stringify({roas:clean(pct(roas)),pno:clean(pct(pno)),lr:L.roas,lp:L.pno,state:v.getAttribute('data-s'),vt:hasM?q('[data-o=vt]').textContent:'',vd:hasM?clean(q('[data-o=vd]').textContent):'',rows:rows});
+ X.value=JSON.stringify({roas:clean(pct(roas)),pno:clean(pct(pno)),lr:L.roas,lp:L.pno_s||L.pno,state:v.getAttribute('data-s'),vt:hasM?q('[data-o=vt]').textContent:'',vd:hasM?clean(q('[data-o=vd]').textContent):'',rows:rows});
 }
 root.addEventListener('input',function(e){if(!e.target.closest('.upv-rp-in'))return;calc();if(!used){used=true;(window.dataLayer=window.dataLayer||[]).push({event:'calculator_use',calculator:'roas_pno',page_language:(document.documentElement.lang||'sk').slice(0,2)})}});
 var form=q('form');if(form)form.addEventListener('submit',function(){calc();q('[name=newsletter]').value=form.elements.tips.checked?'1':''},true);
@@ -172,12 +172,12 @@ def calc_html(L=SK):
             '</form>')
     return (f'<div class="upv-rp-w"><style>{CSS.strip()}</style><div class="upv-rp" data-l="{data}">'
             f'<div class="upv-rp-in"><h2>{L["in_h"]}</h2><p class="upv-rp-note">{L["in_note"]}</p>'
-            + _field(L, "spend", "2 000", "€") + _field(L, "rev", "10 000", "€") + _field(L, "margin", "35", "%")
-            + f'<details><summary>{L["more"]}</summary>' + _field(L, "orders", "", "ks", "numeric") + _field(L, "fee", "", "€") + _field(L, "keep", "", "%") + '</details>'
+            + _field(L, "spend", L["d_spend"], "€") + _field(L, "rev", L["d_rev"], "€") + _field(L, "margin", "35", "%")
+            + f'<details><summary>{L["more"]}</summary>' + _field(L, "orders", "", L["u_orders"], "numeric") + _field(L, "fee", "", "€") + _field(L, "keep", "", "%") + '</details>'
             + f'<p class="upv-rp-priv">{L["privacy"]}</p></div>'
             f'<div class="upv-rp-out" aria-live="polite"><h2>{L["out_h"]}</h2>'
-            f'<div class="upv-rp-big"><div><p class="upv-rp-k">{L["roas"]}</p><p class="upv-rp-n" data-o="roas">500 %</p><p class="upv-rp-d" data-o="roas_d"></p></div>'
-            f'<div><p class="upv-rp-k">{L["pno"]}</p><p class="upv-rp-n" data-o="pno">20 %</p><p class="upv-rp-d" data-o="pno_d"></p></div></div>'
+            f'<div class="upv-rp-big"><div><p class="upv-rp-k">{L["roas"]}</p><p class="upv-rp-n" data-o="roas"></p><p class="upv-rp-d" data-o="roas_d"></p></div>'
+            f'<div><p class="upv-rp-k">{L["pno"]}</p><p class="upv-rp-n" data-o="pno"></p><p class="upv-rp-d" data-o="pno_d"></p></div></div>'
             f'<div class="upv-rp-v" data-s="none"><p class="upv-rp-vt" data-o="vt"></p><p class="upv-rp-vd" data-o="vd"></p></div>'
             f'<ul class="upv-rp-rows">{rows}</ul></div>'
             f'<div class="upv-rp-mail upv-form-light"><h2>{L["f_h"]}</h2><p>{L["f_p"]}</p>{form}</div>'

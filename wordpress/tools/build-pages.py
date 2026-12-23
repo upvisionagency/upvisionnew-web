@@ -1138,51 +1138,62 @@ for _k in IND_PAGES: page(_k,IND_PAGES[_k]["title"])((lambda k:(lambda:industry_
 # ---------- Free tool: ROAS and PNO calculator ----------
 from calc_roas import calc_html, SK as CALC_SK
 CALC_URL="https://www.upvision.sk/kalkulacka-roas-pno/"
-CALC_SEO=("Kalkulačka ROAS a PNO: zarába vaša reklama? | UPVISION","Bezplatná kalkulačka ROAS a PNO. Zadajte výdavky na reklamu, tržby a maržu a hneď uvidíte návratnosť, hraničné PNO a či reklama zarába.","kalkulačka ROAS a PNO")
-CALC_FAQ=[
- {"q":"Ako sa počíta ROAS?","a":["ROAS = tržby z reklamy ÷ výdavky na reklamu × 100 %. Ak reklama stála 2 000 € a priniesla tržby 10 000 €, ROAS je 500 %. Z každého eura v reklame máte 5 € tržieb."]},
- {"q":"Ako sa počíta PNO?","a":["PNO (podiel nákladov na obrate) = výdavky na reklamu ÷ tržby z reklamy × 100 %. Pri výdavkoch 2 000 € a tržbách 10 000 € je PNO 20 %. Z každého eura tržieb ide 20 centov na reklamu."]},
- {"q":"Aké PNO je dobré?","a":["Také, ktoré je nižšie ako vaša hrubá marža. Univerzálne číslo neexistuje: obchod s maržou 60 % zarába aj pri PNO 30 %, obchod s maržou 15 % by pri rovnakom PNO prerábal. Cieľové PNO nastavte pod maržu tak, aby ostalo aj na mzdy, sklad a zisk."]},
- {"q":"Ako z marže zistím minimálny ROAS?","a":["Vydeľte 100 hrubou maržou v percentách a výsledok vynásobte 100. Pri marži 25 % je hraničný ROAS 400 %, pri marži 35 % je to 286 % a pri marži 50 % je to 200 %. Pod touto hodnotou reklama prerába."]},
- {"q":"Mám zadávať sumy s DPH alebo bez DPH?","a":["Bez DPH, a to tržby aj výdavky. Ak tržby zadáte s DPH a výdavky bez nej, vyjde ROAS lepší než v skutočnosti. Od tržieb odrátajte aj storná a vrátený tovar, pretože reklamný systém ich nevidí."]},
- {"q":"Dá sa kalkulačka použiť aj pre firmu, ktorá nepredáva online?","a":["Čiastočne. Firma, ktorá zbiera dopyty, nemá tržbu hneď pri konverzii. Do tržieb zadajte hodnotu zákaziek, ktoré z dopytov z reklamy naozaj vznikli. Bežnejšie sa pri dopytoch sleduje cena za dopyt a cena za zákazníka, ktoré vysvetľuje <a href=\"/slovnik-online-marketingu/#cpa-cpl\">slovník online marketingu</a>."]},
- {"q":"Ukladáte čísla, ktoré do kalkulačky zadám?","a":["Nie. Výpočet prebieha vo vašom prehliadači a čísla sa nikam neodosielajú. K nám sa dostanú len vtedy, keď si výsledok sami pošlete e-mailom cez formulár pod kalkulačkou."]},
-]
-def calc_schema():
-    data={"@context":"https://schema.org","@type":"WebApplication","@id":CALC_URL+"#app","name":"Kalkulačka ROAS a PNO","url":CALC_URL,"description":CALC_SEO[1],
-          "applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Vyžaduje JavaScript","inLanguage":"sk","isAccessibleForFree":True,
-          "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
-          "featureList":["Výpočet ROAS","Výpočet PNO","Hraničné PNO a hraničný ROAS podľa marže","Cieľové PNO a rozpočet na reklamu","Cena za objednávku a jej strop"],
+# Texts of the page. A translation (tools/calc_i18n.py) supplies the same keys; links are written as Slovak paths.
+CALC_P={
+ "title":"Kalkulačka ROAS a PNO","eyebrow":"Bezplatný nástroj","h1":"Kalkulačka ROAS a PNO.","hl":"Zarába vaša reklama?",
+ "lead":"Zadajte výdavky na reklamu, tržby a maržu. Kalkulačka hneď vypočíta ROAS, PNO a hranicu, od ktorej reklama zarába. Zadarmo a bez registrácie.",
+ "seo":("Kalkulačka ROAS a PNO: zarába vaša reklama? | UPVISION","Bezplatná kalkulačka ROAS a PNO. Zadajte výdavky na reklamu, tržby a maržu a hneď uvidíte návratnosť, hraničné PNO a či reklama zarába.","kalkulačka ROAS a PNO"),
+ "f_eb":"Vzorce","f_h":"Ako kalkulačka počíta ROAS a PNO","f_lead":"Štyri vzorce, ktoré stačia na rozhodnutie, či reklama zarába. Všetky sumy sú bez DPH.",
+ "fx":[("ROAS: návratnosť výdavkov na reklamu","ROAS = tržby z reklamy ÷ výdavky na reklamu × 100 %","Hovorí, koľko eur tržieb prinieslo jedno euro v reklame. Čím vyšší, tým lepšie. ROAS 100 % znamená, že tržby sa rovnajú výdavkom, čo je po odrátaní tovaru strata."),
+       ("PNO: podiel nákladov na obrate","PNO = výdavky na reklamu ÷ tržby z reklamy × 100 %","Hovorí, aký podiel z tržieb reklama stála. Čím nižšie, tým lepšie. PNO sa dá priamo porovnať s maržou, ktorá je tiež podielom z tržieb."),
+       ("Hranica ziskovosti","Hraničné PNO = hrubá marža<br>Hraničný ROAS = 100 ÷ hrubá marža × 100 %","Pri tejto hodnote reklama nezarába ani neprerába. Všetko, čo po odrátaní tovaru ostalo, išlo na reklamu."),
+       ("Cieľové PNO","Cieľové PNO = hrubá marža − podiel, ktorý si chcete ponechať","Pri marži 35 % a potrebe ponechať si 15 % z tržieb na mzdy, sklad a zisk je cieľové PNO 20 %, teda ROAS 500 %.")],
+ "tbl_cap":"Prepočet PNO na ROAS","th":["PNO","ROAS","Tržby z 1 € v reklame","Zarába pri marži nad"],"num":("{} %"," ",",","{} €"),
+ "txt":'PNO a ROAS sú prevrátené hodnoty toho istého čísla: PNO = 10 000 ÷ ROAS a ROAS = 10 000 ÷ PNO, ak obe píšete v percentách. Podrobný výklad s príkladmi a najčastejšími chybami nájdete v článku <a href="/pno-a-roas/">PNO a ROAS: ako ich vypočítať a aká hodnota je dobrá</a>. Ďalšie pojmy ako CPA, CPL alebo konverzný pomer vysvetľuje <a href="/slovnik-online-marketingu/">slovník online marketingu</a>.',
+ "n_eb":"Ďalší krok","n_h":"Čo urobiť s výsledkom","n_lead":"Výsledok je len začiatok. Podľa toho, kde vaše PNO oproti marži leží, sa líši ďalší postup.",
+ "bens":[("PNO je hlboko pod maržou","Reklama zarába a pravdepodobne znesie vyšší rozpočet. Pridávajte postupne a sledujte, či PNO rastie pomalšie ako tržby. Príliš prísny cieľ kampane priškrtí a tržby klesnú."),
+         ("PNO je tesne pod maržou","Na réžiu a zisk ostáva málo. Rozdeľte výsledok podľa kampaní a produktov: časť z nich býva hlboko v strate a kazí priemer. Tam uberte a rozpočet presuňte."),
+         ("PNO je nad maržou","Reklama prerába. Najprv overte meranie hodnoty objednávok, potom vypnite stratové produkty a kľúčové slová. Výnimkou sú zákazníci, ktorí sa vracajú a zisk prinesú ďalšie nákupy.")],
+ "after":'Kalkulačka počíta s priemerom za celý účet. Či zarába každá kampaň, produkt a kľúčové slovo zvlášť, ukáže až pohľad do účtov. Kampane spravujeme v rámci služby <a href="/sluzby/ppc-reklama/">PPC reklama</a>, meranie hodnoty objednávok nastavujeme v službe <a href="/sluzby/analytika/">Analytika a meranie</a> a ceny nájdete v <a href="/cennik/">cenníku</a>.',
+ "faq_h":"Časté otázky o ROAS a PNO",
+ "faq":[("Ako sa počíta ROAS?","ROAS = tržby z reklamy ÷ výdavky na reklamu × 100 %. Ak reklama stála 2 000 € a priniesla tržby 10 000 €, ROAS je 500 %. Z každého eura v reklame máte 5 € tržieb."),
+        ("Ako sa počíta PNO?","PNO (podiel nákladov na obrate) = výdavky na reklamu ÷ tržby z reklamy × 100 %. Pri výdavkoch 2 000 € a tržbách 10 000 € je PNO 20 %. Z každého eura tržieb ide 20 centov na reklamu."),
+        ("Aké PNO je dobré?","Také, ktoré je nižšie ako vaša hrubá marža. Univerzálne číslo neexistuje: obchod s maržou 60 % zarába aj pri PNO 30 %, obchod s maržou 15 % by pri rovnakom PNO prerábal. Cieľové PNO nastavte pod maržu tak, aby ostalo aj na mzdy, sklad a zisk."),
+        ("Ako z marže zistím minimálny ROAS?","Vydeľte 100 hrubou maržou v percentách a výsledok vynásobte 100. Pri marži 25 % je hraničný ROAS 400 %, pri marži 35 % je to 286 % a pri marži 50 % je to 200 %. Pod touto hodnotou reklama prerába."),
+        ("Mám zadávať sumy s DPH alebo bez DPH?","Bez DPH, a to tržby aj výdavky. Ak tržby zadáte s DPH a výdavky bez nej, vyjde ROAS lepší než v skutočnosti. Od tržieb odrátajte aj storná a vrátený tovar, pretože reklamný systém ich nevidí."),
+        ("Dá sa kalkulačka použiť aj pre firmu, ktorá nepredáva online?","Čiastočne. Firma, ktorá zbiera dopyty, nemá tržbu hneď pri konverzii. Do tržieb zadajte hodnotu zákaziek, ktoré z dopytov z reklamy naozaj vznikli. Bežnejšie sa pri dopytoch sleduje cena za dopyt a cena za zákazníka, ktoré vysvetľuje <a href=\"/slovnik-online-marketingu/#cpa-cpl\">slovník online marketingu</a>."),
+        ("Ukladáte čísla, ktoré do kalkulačky zadám?","Nie. Výpočet prebieha vo vašom prehliadači a čísla sa nikam neodosielajú. K nám sa dostanú len vtedy, keď si výsledok sami pošlete e-mailom cez formulár pod kalkulačkou.")],
+ "cta_h":"Chcete vedieť, kde vaša reklama stráca peniaze?","cta_p":"Pri bezplatnom audite prejdeme vaše kampane a meranie a ukážeme, ktoré časti účtu zarábajú a ktoré nie. Ozveme sa do 24 hodín v pracovný deň.",
+ "features":["Výpočet ROAS","Výpočet PNO","Hraničné PNO a hraničný ROAS podľa marže","Cieľové PNO a rozpočet na reklamu","Cena za objednávku a jej strop"],"js_req":"Vyžaduje JavaScript","lang":"sk",
+}
+CALC_SEO=CALC_P["seo"]
+def calc_schema(P=CALC_P,url=CALC_URL):
+    data={"@context":"https://schema.org","@type":"WebApplication","@id":url+"#app","name":P["title"],"url":url,"description":P["seo"][1],
+          "applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":P["js_req"],"inLanguage":P["lang"],"isAccessibleForFree":True,
+          "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"featureList":P["features"],
           "provider":{"@id":"https://www.upvision.sk/#organization"},"publisher":{"@id":"https://www.upvision.sk/#organization"}}
     js=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
     return el("widget",{"html":f'<script type="application/ld+json">{js}</script>',"_title":"Štruktúrované dáta kalkulačky (pre Google a AI)"},w="html")
-@page("kalkulacka-roas-pno","Kalkulačka ROAS a PNO")
-def calc_roas_page():
-    fx=('<div class="upv-rp-fx">'
-        '<div><h3>ROAS: návratnosť výdavkov na reklamu</h3><p class="upv-rp-eq">ROAS = tržby z reklamy ÷ výdavky na reklamu × 100 %</p><p>Hovorí, koľko eur tržieb prinieslo jedno euro v reklame. Čím vyšší, tým lepšie. ROAS 100 % znamená, že tržby sa rovnajú výdavkom, čo je po odrátaní tovaru strata.</p></div>'
-        '<div><h3>PNO: podiel nákladov na obrate</h3><p class="upv-rp-eq">PNO = výdavky na reklamu ÷ tržby z reklamy × 100 %</p><p>Hovorí, aký podiel z tržieb reklama stála. Čím nižšie, tým lepšie. PNO sa dá priamo porovnať s maržou, ktorá je tiež podielom z tržieb.</p></div>'
-        '<div><h3>Hranica ziskovosti</h3><p class="upv-rp-eq">Hraničné PNO = hrubá marža<br>Hraničný ROAS = 100 ÷ hrubá marža × 100 %</p><p>Pri tejto hodnote reklama nezarába ani neprerába. Všetko, čo po odrátaní tovaru ostalo, išlo na reklamu.</p></div>'
-        '<div><h3>Cieľové PNO</h3><p class="upv-rp-eq">Cieľové PNO = hrubá marža − podiel, ktorý si chcete ponechať</p><p>Pri marži 35 % a potrebe ponechať si 15 % z tržieb na mzdy, sklad a zisk je cieľové PNO 20 %, teda ROAS 500 %.</p></div>'
-        '</div>')
-    conv=[(10,"1 000","10,00"),(15,"667","6,67"),(20,"500","5,00"),(25,"400","4,00"),(30,"333","3,33"),(40,"250","2,50"),(50,"200","2,00")]
-    tbl=('<div class="upv-rp-tw"><table class="upv-rp-tbl"><caption class="upv-sr">Prepočet PNO na ROAS</caption><thead><tr><th scope="col">PNO</th><th scope="col">ROAS</th><th scope="col">Tržby z 1 € v reklame</th><th scope="col">Zarába pri marži nad</th></tr></thead><tbody>'
-         +"".join(f'<tr><td>{p} %</td><td>{r} %</td><td>{e} €</td><td>{p} %</td></tr>' for p,r,e in conv)+'</tbody></table></div>')
-    txt=('<div class="upv-rp-txt"><p>PNO a ROAS sú prevrátené hodnoty toho istého čísla: PNO = 10 000 ÷ ROAS a ROAS = 10 000 ÷ PNO, ak obe píšete v percentách. Podrobný výklad s príkladmi a najčastejšími chybami nájdete v článku <a href="/pno-a-roas/">PNO a ROAS: ako ich vypočítať a aká hodnota je dobrá</a>. Ďalšie pojmy ako CPA, CPL alebo konverzný pomer vysvetľuje <a href="/slovnik-online-marketingu/">slovník online marketingu</a>.</p></div>')
-    bens=[("TrendingUp","PNO je hlboko pod maržou","Reklama zarába a pravdepodobne znesie vyšší rozpočet. Pridávajte postupne a sledujte, či PNO rastie pomalšie ako tržby. Príliš prísny cieľ kampane priškrtí a tržby klesnú."),
-          ("Gauge","PNO je tesne pod maržou","Na réžiu a zisk ostáva málo. Rozdeľte výsledok podľa kampaní a produktov: časť z nich býva hlboko v strate a kazí priemer. Tam uberte a rozpočet presuňte."),
-          ("Target","PNO je nad maržou","Reklama prerába. Najprv overte meranie hodnoty objednávok, potom vypnite stratové produkty a kľúčové slová. Výnimkou sú zákazníci, ktorí sa vracajú a zisk prinesú ďalšie nákupy.")]
-    bh="".join(f'<div class="upv-ben"><span class="upv-ic44">{icon(i)}</span><h3>{t}</h3><p>{d}</p></div>' for i,t,d in bens)
-    after=('<div class="upv-rp-txt"><p>Kalkulačka počíta s priemerom za celý účet. Či zarába každá kampaň, produkt a kľúčové slovo zvlášť, ukáže až pohľad do účtov. Kampane spravujeme v rámci služby <a href="/sluzby/ppc-reklama/">PPC reklama</a>, meranie hodnoty objednávok nastavujeme v službe <a href="/sluzby/analytika/">Analytika a meranie</a> a ceny nájdete v <a href="/cennik/">cenníku</a>.</p></div>')
-    calc=section([el("widget",{"html":calc_html(CALC_SK),"_title":"Kalkulačka ROAS a PNO"},w="html"),calc_schema()],"surface",anchor="kalkulacka",title="Kalkulačka",cls="upv-page")
+def calc_roas_page(P=CALC_P,L=CALC_SK,url=CALC_URL):
+    fx='<div class="upv-rp-fx">'+"".join(f'<div><h3>{h}</h3><p class="upv-rp-eq">{eq}</p><p>{d}</p></div>' for h,eq,d in P["fx"])+'</div>'
+    pc,th,dc,eu=P["num"]
+    conv=[(10,"1"+th+"000","10"+dc+"00"),(15,"667","6"+dc+"67"),(20,"500","5"+dc+"00"),(25,"400","4"+dc+"00"),(30,"333","3"+dc+"33"),(40,"250","2"+dc+"50"),(50,"200","2"+dc+"00")]
+    tbl=(f'<div class="upv-rp-tw"><table class="upv-rp-tbl"><caption class="upv-sr">{P["tbl_cap"]}</caption><thead><tr>'+"".join(f'<th scope="col">{t}</th>' for t in P["th"])+'</tr></thead><tbody>'
+         +"".join(f'<tr><td>{pc.format(p)}</td><td>{pc.format(r)}</td><td>{eu.format(e)}</td><td>{pc.format(p)}</td></tr>' for p,r,e in conv)+'</tbody></table></div>')
+    txt=f'<div class="upv-rp-txt"><p>{P["txt"]}</p></div>'
+    bh="".join(f'<div class="upv-ben"><span class="upv-ic44">{icon(i)}</span><h3>{t}</h3><p>{d}</p></div>' for i,(t,d) in zip(("TrendingUp","Gauge","Target"),P["bens"]))
+    after=f'<div class="upv-rp-txt"><p>{P["after"]}</p></div>'
+    calc=section([el("widget",{"html":calc_html(L),"_title":"Kalkulačka ROAS a PNO"},w="html"),calc_schema(P,url)],"surface",anchor="kalkulacka",title="Kalkulačka",cls="upv-page")
     calc["settings"]["padding"]=box(56,32,112,32); calc["settings"]["padding_mobile"]=box(32,20,80,20)  # the tool starts right under the hero
     return [
-        page_hero([("Kalkulačka ROAS a PNO",None)],["Kalkulačka ROAS a PNO."],"Zarába vaša reklama?","Zadajte výdavky na reklamu, tržby a maržu. Kalkulačka hneď vypočíta ROAS, PNO a hranicu, od ktorej reklama zarába. Zadarmo a bez registrácie.",eyebrow_text="Bezplatný nástroj",compact=True),
+        page_hero([(P["title"],None)],[P["h1"]],P["hl"],P["lead"],eyebrow_text=P["eyebrow"],compact=True),
         calc,
-        section([sheader("Ako kalkulačka počíta ROAS a PNO","Vzorce","Štyri vzorce, ktoré stačia na rozhodnutie, či reklama zarába. Všetky sumy sú bez DPH."),T(fx+tbl+txt,extra={"_title":"Vzorce a prepočet"})],"light",title="Vzorce",cls="upv-page"),
-        section([sheader("Čo urobiť s výsledkom","Ďalší krok","Výsledok je len začiatok. Podľa toho, kde vaše PNO oproti marži leží, sa líši ďalší postup."),T(f'<div class="upv-bens">{bh}</div>'+after,extra={"_title":"Čo s výsledkom"})],"surface",title="Čo s výsledkom",cls="upv-page"),
-        faq_section("Časté otázky o ROAS a PNO",CALC_FAQ),
-        contact_section("Chcete vedieť, kde vaša reklama stráca peniaze?","Pri bezplatnom audite prejdeme vaše kampane a meranie a ukážeme, ktoré časti účtu zarábajú a ktoré nie. Ozveme sa do 24 hodín v pracovný deň.",anchor="audit",submit="Chcem bezplatný audit",variant="audit"),
+        section([sheader(P["f_h"],P["f_eb"],P["f_lead"]),T(fx+tbl+txt,extra={"_title":"Vzorce a prepočet"})],"light",title="Vzorce",cls="upv-page"),
+        section([sheader(P["n_h"],P["n_eb"],P["n_lead"]),T(f'<div class="upv-bens">{bh}</div>'+after,extra={"_title":"Čo s výsledkom"})],"surface",title="Čo s výsledkom",cls="upv-page"),
+        faq_section(P["faq_h"],[{"q":q,"a":[a]} for q,a in P["faq"]]),
+        contact_section(P["cta_h"],P["cta_p"],anchor="audit",submit="Chcem bezplatný audit",variant="audit"),
     ]
+page("kalkulacka-roas-pno","Kalkulačka ROAS a PNO")(lambda:calc_roas_page())
 
 # ---------- Free tool: marketing health test ----------
 from quiz_health import quiz_html, SK as QUIZ_SK
