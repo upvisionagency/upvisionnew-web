@@ -18,9 +18,9 @@ add_action('init', function () {
 });
 
 function upv_form_types(): array {
-    return ['contact' => 'Kontakt', 'audit' => 'Bezplatný audit', 'full' => 'Dopyt', 'short' => 'Krátky dopyt', 'newsletter' => 'Newsletter', 'career' => 'Kariéra', 'training' => 'Prihláška na školenie', 'calc' => 'Kalkulačka ROAS a PNO'];
+    return ['contact' => 'Kontakt', 'audit' => 'Bezplatný audit', 'full' => 'Dopyt', 'short' => 'Krátky dopyt', 'newsletter' => 'Newsletter', 'career' => 'Kariéra', 'training' => 'Prihláška na školenie', 'calc' => 'Kalkulačka ROAS a PNO', 'quiz' => 'Test zdravia marketingu'];
 }
-/** Result of the ROAS and PNO calculator as sent by its page (JSON in x.calc): two headline numbers, a verdict and detail rows. */
+/** Result of a free tool (ROAS and PNO calculator, marketing health test) as sent by its page (JSON in x.calc): two headline numbers, a verdict, detail rows and optional recommendations. */
 function upv_calc_result($raw): array {
     $j = is_string($raw) ? json_decode($raw, true) : null;
     if (!is_array($j)) return [];
@@ -32,11 +32,19 @@ function upv_calc_result($raw): array {
         [$k, $v] = [$c($r[0], 120), $c($r[1], 40)];
         if ($k !== '' && $v !== '') $out['rows'][] = [$k, $v];
     }
+    // The marketing health test adds recommendations (title, text). Links are dropped: this text is e-mailed to the address in the form.
+    $out['tips'] = [];
+    foreach (array_slice((array) ($j['tips'] ?? []), 0, 3) as $r) {
+        if (!is_array($r) || count($r) < 2) continue;
+        [$k, $v] = [$c($r[0], 160), $c($r[1], 500)];
+        if ($k !== '' && $v !== '' && !preg_match('#https?:|www\.|://#i', $k . ' ' . $v)) $out['tips'][] = [$k, $v];
+    }
     return $out['roas'] !== '' && $out['pno'] !== '' ? $out : [];
 }
 /** Mailchimp tag that says which form a contact came from. */
 function upv_form_source_tag(string $type, string $goal): string {
     if ($type === 'calc') return 'kalkulacka';
+    if ($type === 'quiz') return 'test-marketingu';
     if (str_contains($goal, 'exit popup')) return 'exit-popup';
     if (str_starts_with($goal, 'Krátky formulár')) return 'kratky-formular';
     if (str_starts_with($goal, 'Landing page')) return 'landing-page';
@@ -112,10 +120,10 @@ add_action('rest_api_init', function () {
         set_transient($key, $n + 1, 10 * MINUTE_IN_SECONDS);
 
         $message = mb_substr(trim(sanitize_textarea_field((string) ($p['message'] ?? ''))), 0, 5000);
-        $calc = $type === 'calc' ? upv_calc_result($x['calc'] ?? '') : [];
+        $calc = in_array($type, ['calc', 'quiz'], true) ? upv_calc_result($x['calc'] ?? '') : [];
         $calcText = '';
         if ($calc) {
-            $calcText = 'ROAS ' . $calc['roas'] . ', PNO ' . $calc['pno'];
+            $calcText = $calc['lr'] . ' ' . $calc['roas'] . ', ' . $calc['lp'] . ' ' . $calc['pno'];
             foreach ($calc['rows'] as [$k, $v]) $calcText .= '; ' . $k . ': ' . $v;
             $calcText .= '. ' . $calc['title'];
         }
@@ -123,7 +131,7 @@ add_action('rest_api_init', function () {
             'Formulár' => $types[$type], 'Meno' => $s('name'), 'E-mail' => $email, 'Telefón' => $s('phone', 40), 'Web' => $s('web'),
             'Odvetvie' => $s('industry'), 'Cieľ' => $s('goal'), 'Pozícia' => $s('position'),
             'Školenie' => $xs('training'), 'Firma' => $xs('company'), 'IČO' => $xs('ico', 20), 'DIČ' => $xs('dic', 20), 'IČ DPH' => $xs('icdph', 20), 'Fakturačná adresa' => $xs('address', 300), 'Počet účastníkov' => $xs('seats', 5),
-            'Výsledok kalkulačky' => $calcText, 'Odber tipov' => $xs('newsletter') === '1' ? 'áno, chce dostávať tipy e-mailom' : '',
+            'Výsledok kalkulačky' => $type === 'calc' ? $calcText : '', 'Výsledok testu' => $type === 'quiz' ? $calcText : '', 'Odber tipov' => $xs('newsletter') === '1' ? 'áno, chce dostávať tipy e-mailom' : '',
             'Správa' => $message,
             'Stránka' => $s('page', 300), 'Jazyk' => $s('lang', 5),
         ], fn($v) => $v !== '');

@@ -18,6 +18,7 @@ function upv_thanks_texts(): array {
         'pos' => ' na pozíciu %s',
         'newsletter' => ['Vitajte medzi odberateľmi tipov UPVISION', "ďakujeme za prihlásenie. Raz za čas vám pošleme praktické tipy z Google Ads, Meta, SEO a webov, ktoré používame u klientov.\n\nOdhlásiť sa môžete kedykoľvek, stačí odpovedať na tento e-mail."],
         'calc' => ['Váš výsledok z kalkulačky ROAS a PNO', "posielame výsledok, ktorý ste si vypočítali v našej kalkulačke.\n\nDo 24 hodín v pracovný deň sa vám ozveme s ponukou bezplatného auditu. Prejdeme pri ňom vaše kampane a meranie a ukážeme, kde reklama zarába a kde nie."], 'calc_eb' => 'Váš výsledok', 'calc_btn' => 'Otvoriť kalkulačku',
+            'quiz' => ['Váš výsledok z testu zdravia marketingu', "posielame výsledok testu a odporúčania k oblastiam, ktoré vyšli najslabšie.\n\nDo 24 hodín v pracovný deň sa vám ozveme s ponukou bezplatného auditu. Pozrieme sa pri ňom priamo na váš web, reklamu a meranie."], 'quiz_btn' => 'Otvoriť test', 'quiz_tips' => 'Čo urobiť ako prvé',
         'training' => ['Ďakujeme za prihlášku na školenie', "vašu prihlášku na školenie sme dostali. Do 24 hodín vám ju potvrdíme e-mailom spolu s ďalšími informáciami.\n\nAk máte otázku, zavolajte mi na +421 918 995 516."],
         'sent' => 'Čo ste nám poslali:', 'bye' => "S pozdravom\ntím UPVISION",
         'cta' => ['Pozrite si naše referencie', '/referencie/'], 'tag' => 'Online marketingová a IT agentúra',
@@ -34,6 +35,7 @@ function upv_thanks_texts(): array {
             'pos' => ' na pozici %s',
             'newsletter' => ['Vítejte mezi odběrateli tipů UPVISION', "děkujeme za přihlášení. Jednou za čas vám pošleme praktické tipy z Google Ads, Meta, SEO a webů, které používáme u klientů.\n\nOdhlásit se můžete kdykoli, stačí odpovědět na tento e-mail."],
             'calc' => ['Váš výsledek z kalkulačky ROAS a PNO', "posíláme výsledek, který jste si spočítali v naší kalkulačce.\n\nDo 24 hodin v pracovní den se vám ozveme s nabídkou auditu zdarma. Projdeme při něm vaše kampaně a měření a ukážeme, kde reklama vydělává a kde ne."], 'calc_eb' => 'Váš výsledek', 'calc_btn' => 'Otevřít kalkulačku',
+            'quiz' => ['Váš výsledek z testu zdraví marketingu', "posíláme výsledek testu a doporučení k oblastem, které vyšly nejslaběji.\n\nDo 24 hodin v pracovní den se vám ozveme s nabídkou auditu zdarma. Podíváme se při něm přímo na váš web, reklamu a měření."], 'quiz_btn' => 'Otevřít test', 'quiz_tips' => 'Co udělat jako první',
             'training' => ['Děkujeme za přihlášku na školení', "vaši přihlášku na školení jsme obdrželi. Do 24 hodin vám ji potvrdíme e-mailem spolu s dalšími informacemi.\n\nPokud máte dotaz, zavolejte mi na +421 918 995 516."],
             'sent' => 'Co jste nám poslali:', 'bye' => "S pozdravem\ntým UPVISION",
             'labels' => ['Meno' => 'Jméno', 'E-mail' => 'E-mail', 'Telefón' => 'Telefon', 'Web' => 'Web', 'Odvetvie' => 'Obor', 'Cieľ' => 'Cíl', 'Pozícia' => 'Pozice', 'Správa' => 'Zpráva'],
@@ -47,6 +49,7 @@ function upv_thanks_texts(): array {
             'pos' => ' for the %s position',
             'newsletter' => ['Welcome to UPVISION tips', "Thank you for subscribing. From time to time we will send you practical tips on Google Ads, Meta, SEO and websites that we use with our clients.\n\nYou can unsubscribe at any time by replying to this e-mail."],
             'calc' => ['Your result from the ROAS and ACoS calculator', "Here is the result you worked out in our calculator.\n\nWe will get back to you within 24 hours on business days with an offer of a free audit. We will go through your campaigns and tracking and show you where your advertising makes money and where it does not."], 'calc_eb' => 'Your result', 'calc_btn' => 'Open the calculator',
+            'quiz' => ['Your marketing health check result', "Here is your result and our recommendations for the areas that scored lowest.\n\nWe will get back to you within 24 hours on business days with an offer of a free audit. We will look directly at your website, advertising and tracking."], 'quiz_btn' => 'Open the health check', 'quiz_tips' => 'What to do first',
             'training' => ['Thank you for signing up for the training', "we have received your training registration. We will confirm it by e-mail within 24 hours, together with further details.\n\nIf you have a question, call me on +421 918 995 516."],
             'sent' => 'What you sent us:', 'bye' => "Kind regards\nThe UPVISION team",
             'labels' => ['Meno' => 'Name', 'E-mail' => 'E-mail', 'Telefón' => 'Phone', 'Web' => 'Website', 'Odvetvie' => 'Industry', 'Cieľ' => 'Goal', 'Pozícia' => 'Position', 'Správa' => 'Message'],
@@ -60,6 +63,7 @@ function upv_thanks_texts(): array {
             'pos' => ' на вакансію %s',
             'newsletter' => ['Вітаємо серед підписників порад UPVISION', "дякуємо за підписку. Час від часу ми надсилатимемо вам практичні поради щодо Google Ads, Meta, SEO та сайтів, які використовуємо в роботі з клієнтами.\n\nВідписатися можна будь-коли, просто відповівши на цей лист."],
             'calc' => ['Ваш результат із калькулятора ROAS', "надсилаємо результат, який ви розрахували в нашому калькуляторі.\n\nПротягом 24 годин у робочий день ми зв'яжемося з вами з пропозицією безкоштовного аудиту. Ми переглянемо ваші кампанії та вимірювання і покажемо, де реклама заробляє, а де ні."], 'calc_eb' => 'Ваш результат', 'calc_btn' => 'Відкрити калькулятор',
+            'quiz' => ['Ваш результат тесту здоров\'я маркетингу', "надсилаємо результат тесту та рекомендації щодо напрямів, які виявилися найслабшими.\n\nПротягом 24 годин у робочий день ми зв'яжемося з вами з пропозицією безкоштовного аудиту. Ми подивимося безпосередньо на ваш сайт, рекламу та вимірювання."], 'quiz_btn' => 'Відкрити тест', 'quiz_tips' => 'Що зробити насамперед',
             'training' => ['Дякуємо за заявку на навчання', "ми отримали вашу заявку на навчання. Протягом 24 годин підтвердимо її електронною поштою разом з іншою інформацією.\n\nЯкщо маєте питання, телефонуйте мені: +421 918 995 516."],
             'sent' => 'Що ви нам надіслали:', 'bye' => "З повагою\nкоманда UPVISION",
             'labels' => ['Meno' => "Ім'я", 'E-mail' => 'E-mail', 'Telefón' => 'Телефон', 'Web' => 'Сайт', 'Odvetvie' => 'Галузь', 'Cieľ' => 'Мета', 'Pozícia' => 'Вакансія', 'Správa' => 'Повідомлення'],
@@ -73,6 +77,7 @@ function upv_thanks_texts(): array {
             'pos' => ' als %s',
             'newsletter' => ['Willkommen bei den UPVISION-Tipps', "danke für Ihre Anmeldung. Von Zeit zu Zeit schicken wir Ihnen praktische Tipps zu Google Ads, Meta, SEO und Websites, die wir bei unseren Kunden einsetzen.\n\nSie können sich jederzeit abmelden, indem Sie auf diese E-Mail antworten."],
             'calc' => ['Ihr Ergebnis aus dem ROAS-Rechner', "hier ist das Ergebnis, das Sie in unserem Rechner ermittelt haben.\n\nInnerhalb von 24 Stunden an Werktagen melden wir uns mit dem Angebot eines kostenlosen Audits. Dabei sehen wir uns Ihre Kampagnen und Ihr Tracking an und zeigen, wo Werbung Geld verdient und wo nicht."], 'calc_eb' => 'Ihr Ergebnis', 'calc_btn' => 'Rechner öffnen',
+            'quiz' => ['Ihr Ergebnis aus dem Marketing-Check', "hier ist Ihr Ergebnis mit Empfehlungen zu den Bereichen, die am schwächsten abgeschnitten haben.\n\nInnerhalb von 24 Stunden an Werktagen melden wir uns mit dem Angebot eines kostenlosen Audits. Dabei sehen wir uns Ihre Website, Ihre Werbung und Ihr Tracking direkt an."], 'quiz_btn' => 'Check öffnen', 'quiz_tips' => 'Was Sie zuerst tun sollten',
             'training' => ['Danke für Ihre Anmeldung zur Schulung', "wir haben Ihre Anmeldung zur Schulung erhalten. Innerhalb von 24 Stunden bestätigen wir sie per E-Mail, zusammen mit weiteren Informationen.\n\nBei Fragen rufen Sie mich an: +421 918 995 516."],
             'sent' => 'Ihre Angaben:', 'bye' => "Freundliche Grüße\nIhr UPVISION-Team",
             'labels' => ['Meno' => 'Name', 'E-mail' => 'E-Mail', 'Telefón' => 'Telefon', 'Web' => 'Website', 'Odvetvie' => 'Branche', 'Cieľ' => 'Ziel', 'Pozícia' => 'Stelle', 'Správa' => 'Nachricht'],
@@ -115,7 +120,7 @@ function upv_send_thanks(string $type, string $lang, string $email, string $name
     $all = upv_thanks_texts();
     $lang = strtolower(substr($lang, 0, 2));
     $T = $all[$lang] ?? $all['sk'];
-    $kind = in_array($type, ['audit', 'career', 'newsletter', 'training'], true) ? $type : ($type === 'calc' ? ($calc ? 'calc' : 'audit') : 'contact');
+    $kind = in_array($type, ['audit', 'career', 'newsletter', 'training'], true) ? $type : (in_array($type, ['calc', 'quiz'], true) ? ($calc ? $type : 'audit') : 'contact');
     [$subject, $text] = $T[$kind];
     if ($kind === 'career') $text = sprintf($text, !empty($rows['Pozícia']) ? sprintf($T['pos'], $rows['Pozícia']) : '');
 
@@ -129,10 +134,10 @@ function upv_send_thanks(string $type, string $lang, string $email, string $name
     [$welcome, $role, $contactLbl, $intro, $about, $refs, $helpT, $svcs] = upv_thanks_more($L);
     $X = compact('welcome', 'role', 'contactLbl', 'intro', 'about', 'refs', 'helpT', 'svcs');
     $X['svc'] = !in_array($kind, ['career', 'training'], true);
-    if ($kind === 'calc') {
+    if ($kind === 'calc' || $kind === 'quiz') {
         $sum = [];
         $path = (string) ($rows['Stránka'] ?? '');
-        $X['calc'] = $calc + ['eyebrow' => $T['calc_eb'], 'btn' => $T['calc_btn'], 'url' => $home . (preg_match('#^/[A-Za-z0-9/_-]*$#', $path) ? $path : '/kalkulacka-roas-pno/')];
+        $X['calc'] = $calc + ['eyebrow' => $T['calc_eb'], 'btn' => $T[$kind . '_btn'], 'tipsT' => $T['quiz_tips'], 'url' => $home . (preg_match('#^/[A-Za-z0-9/_-]*$#', $path) ? $path : ($kind === 'quiz' ? '/test-zdravia-marketingu/' : '/kalkulacka-roas-pno/'))];
     }
     if ($kind === 'training') {
         $TI = upv_training_info($L);
@@ -144,7 +149,7 @@ function upv_send_thanks(string $type, string $lang, string $email, string $name
 
     $text = $greet . "\n\n" . $msg . "\n\n" . (empty($X['training']) ? $welcome . "\n" : '');
     if (!empty($X['training'])) { $text .= $X['training']['eyebrow'] . ":\n"; foreach ($sum as $k => $v) $text .= $k . ': ' . $v . "\n"; $text .= "\n" . $X['training']['bringT'] . ":\n- " . implode("\n- ", $X['training']['bring']) . "\n" . $X['training']['more'][0] . ': ' . $home . $X['training']['more'][1] . "\n"; }
-    if (!empty($X['calc'])) { $text .= "\n" . $X['calc']['eyebrow'] . ":\nROAS: " . $calc['roas'] . "\nPNO: " . $calc['pno'] . "\n" . $calc['title'] . ' ' . $calc['text'] . "\n"; foreach ($calc['rows'] as [$k, $v]) $text .= $k . ': ' . $v . "\n"; $text .= $X['calc']['btn'] . ': ' . $X['calc']['url'] . "\n"; }
+    if (!empty($X['calc'])) { $text .= "\n" . $X['calc']['eyebrow'] . ":\n" . $calc['lr'] . ': ' . $calc['roas'] . "\n" . $calc['lp'] . ': ' . $calc['pno'] . "\n" . $calc['title'] . ' ' . $calc['text'] . "\n"; foreach ($calc['rows'] as [$k, $v]) $text .= $k . ': ' . $v . "\n"; if (!empty($calc['tips'])) { $text .= "\n" . $X['calc']['tipsT'] . ":\n"; foreach ($calc['tips'] as [$k, $v]) $text .= '- ' . $k . '. ' . $v . "\n"; } $text .= $X['calc']['btn'] . ': ' . $X['calc']['url'] . "\n"; }
     if ($sum && empty($X['training'])) { $text .= "\n" . $T['sent'] . "\n"; foreach ($sum as $k => $v) $text .= $k . ': ' . $v . "\n"; }
     $text .= "\n" . $intro . "\n" . $about[0] . ': ' . $home . $about[1] . "\n" . $refs[0] . ': ' . $home . $refs[1] . "\n";
     if ($X['svc']) { $text .= "\n" . $helpT . ":\n"; foreach ($svcs as [$l, $u]) $text .= '- ' . $l . ': ' . $home . $u . "\n"; }
@@ -200,12 +205,17 @@ function upv_thanks_html(string $lang, string $subject, string $greet, string $m
         $bar = ['good' => '#2FB170', 'edge' => '#E8A317', 'bad' => '#EC1B35'][$C['state']] ?? '#5B5B5B';
         $cr = '';
         foreach ($C['rows'] as [$k, $v]) $cr .= '<tr><td style="padding:13px 12px 13px 0;border-top:1px solid #DEDEDE;' . $F . 'font-size:14px;line-height:1.5;color:#5B5B5B;">' . $e($k) . '</td><td align="right" style="padding:13px 0;border-top:1px solid #DEDEDE;' . $F . 'font-size:16px;font-weight:600;color:#161616;white-space:nowrap;">' . $e($v) . '</td></tr>';
+        $tips = '';
+        foreach ($C['tips'] ?? [] as $i => [$k, $v]) $tips .= '<tr><td width="44" style="padding:16px 0;border-top:1px solid #DEDEDE;vertical-align:top;"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="30" height="30" align="center" style="background:#EC1B35;' . $F . 'font-size:14px;font-weight:700;color:#FFFFFF;">' . ($i + 1) . '</td></tr></table></td>'
+            . '<td style="padding:16px 0;border-top:1px solid #DEDEDE;"><p style="margin:0;' . $F . 'font-size:16px;line-height:1.4;font-weight:700;color:#161616;">' . $e($k) . '</p><p style="margin:6px 0 0;' . $F . 'font-size:14px;line-height:1.6;color:#5B5B5B;">' . $e($v) . '</p></td></tr>';
+        if ($tips !== '') $tips = '<p style="margin:32px 0 12px;' . $F . 'font-size:19px;line-height:1.35;font-weight:700;color:#161616;">' . $e($C['tipsT']) . '</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid #DEDEDE;">' . $tips . '</table>';
         $calcBlock = '<tr><td class="upx" style="' . $pad . 'padding-top:40px;">' . $eyebrow($C['eyebrow'])
             . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' . $tile($C['lr'] ?? 'ROAS', $C['roas']) . '<td style="width:8px;font-size:0;">&nbsp;</td>' . $tile($C['lp'] ?? 'PNO', $C['pno']) . '</tr></table>'
             . ($C['title'] !== '' ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px;"><tr><td style="background:#F5F5F5;border-left:4px solid ' . $bar . ';padding:18px 20px;">'
                 . '<p style="margin:0;' . $F . 'font-size:19px;line-height:1.35;font-weight:700;color:#161616;">' . $e($C['title']) . '</p>'
                 . ($C['text'] !== '' ? '<p style="margin:6px 0 0;' . $F . 'font-size:14px;line-height:1.6;color:#5B5B5B;">' . $e($C['text']) . '</p>' : '') . '</td></tr></table>' : '')
             . ($cr !== '' ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:16px;border-bottom:1px solid #DEDEDE;">' . $cr . '</table>' : '')
+            . $tips
             . '<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:24px;"><tr><td style="border:1px solid #161616;"><a href="' . esc_url($C['url']) . '" style="display:inline-block;padding:11px 19px;' . $F . 'font-size:14px;font-weight:600;color:#161616;text-decoration:none;">' . $e($C['btn']) . '&nbsp;&nbsp;&rarr;</a></td></tr></table>'
             . '</td></tr>';
     }
@@ -285,7 +295,7 @@ add_action('rest_api_init', function () {
         $html = '';
         $cap = function ($null, $atts) use (&$html) { $html = $atts['message']; return true; };
         add_filter('pre_wp_mail', $cap, 10, 2);
-        upv_send_thanks((string) ($r->get_param('type') ?: 'contact'), (string) ($r->get_param('lang') ?: 'sk'), 'preview@example.com', 'Ján Novák', ['Meno' => 'Ján Novák', 'Telefón' => '+421 900 000 000', 'Web' => 'firma.sk', 'Pozícia' => 'Grafik', 'Firma' => 'Firma s.r.o.', 'Počet účastníkov' => '2', 'Správa' => 'Ukážková správa z formulára.', 'Stránka' => '/kalkulacka-roas-pno/'], ['roas' => '500 %', 'pno' => '20 %', 'lr' => 'ROAS', 'lp' => 'PNO', 'state' => 'good', 'title' => 'Reklama zarába.', 'text' => 'PNO 20 % je pod maržou 35 %. Po odrátaní tovaru a reklamy vám ostáva 1 500 € na ostatné náklady a zisk.', 'rows' => [['Hraničné PNO', '35 %'], ['Hraničný ROAS', '286 %'], ['Najvyššie výdavky na reklamu pri týchto tržbách', '3 500 €'], ['Ostáva po tovare a reklame', '1 500 €']]]);
+        upv_send_thanks((string) ($r->get_param('type') ?: 'contact'), (string) ($r->get_param('lang') ?: 'sk'), 'preview@example.com', 'Ján Novák', ['Meno' => 'Ján Novák', 'Telefón' => '+421 900 000 000', 'Web' => 'firma.sk', 'Pozícia' => 'Grafik', 'Firma' => 'Firma s.r.o.', 'Počet účastníkov' => '2', 'Správa' => 'Ukážková správa z formulára.', 'Stránka' => $r->get_param('type') === 'quiz' ? '/test-zdravia-marketingu/' : '/kalkulacka-roas-pno/'], $r->get_param('type') === 'quiz' ? ['roas' => '44 / 100', 'pno' => '2 z 8', 'lr' => 'Skóre', 'lp' => 'V poriadku', 'state' => 'edge', 'title' => 'Marketing funguje, ale peniaze unikajú.', 'text' => 'Základ máte, no niektoré oblasti ťahajú výsledok dole. Ich opravou získate viac z rozpočtu, ktorý už míňate.', 'rows' => [['Ciele a čísla', 'Slabé miesto'], ['Meranie', 'Rezerva'], ['Web', 'V poriadku'], ['Platená reklama', 'Slabé miesto'], ['Google a AI vyhľadávanie', 'Rezerva'], ['Sociálne siete a obsah', 'V poriadku'], ['Existujúci zákazníci', 'Slabé miesto'], ['Stratégia a zodpovednosť', 'Rezerva']], 'tips' => [['Ciele a čísla: Spočítajte si cenu za zákazníka', 'Sčítajte mesačné výdavky na marketing a vydeľte ich počtom nových zákazníkov. Bez tohto čísla sa nedá rozhodnúť, ktorý kanál si zaslúži viac peňazí.'], ['Platená reklama: Vyhodnocujte reklamu podľa zisku', 'Kliky a dosah nestačia. Sledujte cenu za dopyt alebo podiel nákladov na obrate oproti marži a vypínajte kampane, ktoré prerábajú.'], ['Existujúci zákazníci: Vráťte sa k zákazníkom, ktorých už máte', 'Po každej zákazke si vypýtajte recenziu a zákazníkom posielajte pravidelný e-mail s radou alebo ponukou. Opakovaný predaj nestojí nič na reklame.']]] : ['roas' => '500 %', 'pno' => '20 %', 'lr' => 'ROAS', 'lp' => 'PNO', 'state' => 'good', 'title' => 'Reklama zarába.', 'text' => 'PNO 20 % je pod maržou 35 %. Po odrátaní tovaru a reklamy vám ostáva 1 500 € na ostatné náklady a zisk.', 'rows' => [['Hraničné PNO', '35 %'], ['Hraničný ROAS', '286 %'], ['Najvyššie výdavky na reklamu pri týchto tržbách', '3 500 €'], ['Ostáva po tovare a reklame', '1 500 €']]]);
         remove_filter('pre_wp_mail', $cap, 10);
         header('Content-Type: text/html; charset=UTF-8');
         echo $html;
