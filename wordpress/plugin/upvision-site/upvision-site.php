@@ -35,7 +35,7 @@ require UPV_DIR . 'includes/favicon.php';
 require UPV_DIR . 'includes/links.php';
 require UPV_DIR . 'includes/faq-auto.php';
 require UPV_DIR . 'includes/boost.php';
-require UPV_DIR . 'includes/ai-setup.php';
+// includes/ai-setup.php sa nenacitava: obsah bol 23 Dec 2026 nahraty priamo cez REST.
 
 register_activation_hook(__FILE__, function () {
     upv_register_content_types();
