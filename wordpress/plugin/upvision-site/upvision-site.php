@@ -2,7 +2,7 @@
 /**
  * Plugin Name: UPVISION web
  * Description: Obsahové sekcie (Články, Referencie, Videá, Kariéra), šablóny článkov a referencií, štýly a skripty webu, import obsahu z pôvodného webu.
- * Version: 1.5.5
+ * Version: 1.5.6
  * Author: upvision.s.r.o.
  * Text Domain: upvision
  * Requires PHP: 8.0

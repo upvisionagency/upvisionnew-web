@@ -179,6 +179,9 @@ return [
         'Súhlasím so spracovaním osobných údajov na účely odpovede na dopyt.' => 'Ich stimme der Verarbeitung meiner personenbezogenen Daten zum Zweck der Beantwortung meiner Anfrage zu.',
         'Zavolať' => 'Anrufen',
         'Zistite, kde váš marketing stráca zákazníkov' => 'Finden Sie heraus, wo Ihr Marketing Kunden verliert',
+        'Skôr než odídete, nechajte si zadarmo skontrolovať marketing' => 'Bevor Sie gehen: Lassen Sie Ihr Marketing kostenlos prüfen',
+        'Nie, ďakujem' => 'Nein, danke',
+        'Zavrieť' => 'Schließen',
     ],
     'js' => [
         'Analytika, poskytuje Google' => 'Analytics, bereitgestellt von Google',
