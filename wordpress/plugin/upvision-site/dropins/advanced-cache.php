@@ -19,7 +19,13 @@ if (preg_match('#^/ua(?=/|\?|$)#', $GLOBALS['upv_req_uri'])) { $_SERVER['REQUEST
     if ($method !== 'GET' && $method !== 'HEAD') return;
     $uri = $GLOBALS['upv_req_uri'] ?? ($_SERVER['REQUEST_URI'] ?? '/');
     $path = (string) parse_url($uri, PHP_URL_PATH);
-    if ($path === '' || preg_match('#^/(wp-admin|wp-json|wp-login|wp-cron|xmlrpc|wp-content|wp-includes)|\.(php|xml|xsl|txt)$|/feed/?$#', $path)) return;
+    if ($path === '' || preg_match('#^/(wp-admin|wp-json|wp-login|wp-cron|xmlrpc|wp-content|wp-includes)|\.php$#', $path)) return;
+    // Sitemaps, llms.txt and the feed are built by WordPress on every request; crawlers ask for them all the time, so they get a stored copy too.
+    $kind = 'html';
+    if (preg_match('#sitemap[^/]*\.xml$#', $path)) $kind = 'xml';
+    elseif (preg_match('#/llms(-full)?\.txt$#', $path)) $kind = 'txt';
+    elseif (preg_match('#/feed/?$#', $path)) $kind = 'feed';
+    elseif (preg_match('#\.(xml|xsl|txt)$#', $path)) return;
     $anon = false;
     parse_str((string) ($_SERVER['QUERY_STRING'] ?? ''), $q);
     if (isset($q['upv_anon'])) { $anon = true; unset($q['upv_anon']); }
@@ -33,29 +39,46 @@ if (preg_match('#^/ua(?=/|\?|$)#', $GLOBALS['upv_req_uri'])) { $_SERVER['REQUEST
     }
     $host = strtolower(preg_replace('/[^a-z0-9.\-]/i', '', $_SERVER['HTTP_HOST'] ?? ''));
     $dir = WP_CONTENT_DIR . '/cache/upv-pages';
-    $file = $dir . '/' . md5($host . $path) . '.html';
-    $ttl = 12 * 3600;
-    if (is_file($file) && (time() - filemtime($file)) < $ttl) {
-        header('Content-Type: text/html; charset=UTF-8');
+    $file = $dir . '/' . md5($host . $path) . '.' . $kind;
+    $ttl = 7 * 86400; // content changes mark every copy as outdated (see upv_cache_purge), so a copy may live long
+    $mtime = is_file($file) ? (int) filemtime($file) : 0;
+    $purged = is_file($dir . '/.purged') ? (int) filemtime($dir . '/.purged') : 0;
+    $warm = isset($_SERVER['HTTP_X_UPV_WARM']);
+    $serve = $mtime && (time() - $mtime) < $ttl && !$warm;
+    $stale = $serve && $mtime <= $purged;
+    // An outdated copy is still handed to search and AI crawlers (they must never wait for WordPress); the warmer rebuilds it
+    // within minutes. People always get a freshly built page after a change.
+    if ($stale && !preg_match('/bot|crawl|spider|slurp|GoogleOther|Google-|lighthouse|facebookexternalhit/i', (string) ($_SERVER['HTTP_USER_AGENT'] ?? ''))) $serve = false;
+    if ($serve) {
+        $types = ['html' => 'text/html; charset=UTF-8', 'xml' => 'text/xml; charset=UTF-8', 'txt' => 'text/plain; charset=UTF-8', 'feed' => 'application/rss+xml; charset=UTF-8'];
+        header('Content-Type: ' . $types[$kind]);
         header('Cache-Control: no-cache, must-revalidate, max-age=0');
-        header('X-Upv-Cache: HIT');
+        header('X-Upv-Cache: ' . ($stale ? 'STALE' : 'HIT'));
         header('Vary: Accept-Encoding');
+        header('Last-Modified: ' . gmdate('D, d M Y H:i:s', $mtime) . ' GMT');
+        if ($kind === 'xml') header('X-Robots-Tag: noindex, follow');
+        $ims = isset($_SERVER['HTTP_IF_MODIFIED_SINCE']) ? strtotime((string) $_SERVER['HTTP_IF_MODIFIED_SINCE']) : false;
+        if ($ims && $ims >= $mtime) { http_response_code(304); exit; }
         if ($method === 'GET') readfile($file);
         exit;
     }
     header('X-Upv-Cache: MISS');
-    ob_start(function ($html) use ($dir, $file, $host) {
-        if (defined('DONOTCACHEPAGE') || http_response_code() !== 200 || strlen($html) < 2000 || stripos($html, '</html>') === false) return $html;
+    ob_start(function ($html) use ($dir, $file, $host, $kind) {
+        if (defined('DONOTCACHEPAGE') || http_response_code() !== 200) return $html;
         if (function_exists('is_user_logged_in') && is_user_logged_in()) return $html;
-        // Never keep a copy that links the site's own files over plain http: browsers on https block them.
-        if ($host !== '' && function_exists('get_option') && stripos((string) get_option('home'), 'https://') === 0 && strpos($html, 'http://' . $host . '/wp-') !== false) return $html;
+        if ($kind === 'html') {
+            if (strlen($html) < 2000 || stripos($html, '</html>') === false) return $html;
+            // Never keep a copy that links the site's own files over plain http: browsers on https block them.
+            if ($host !== '' && function_exists('get_option') && stripos((string) get_option('home'), 'https://') === 0 && strpos($html, 'http://' . $host . '/wp-') !== false) return $html;
+        } elseif (strlen($html) < 100 || ($kind !== 'txt' && stripos($html, '<?xml') === false) || ($kind === 'txt' && stripos($html, '<html') !== false)) return $html;
+        $want = ['html' => 'text/html', 'xml' => 'xml', 'txt' => 'text/plain', 'feed' => 'xml'][$kind];
         foreach (headers_list() as $h) {
-            if (stripos($h, 'Content-Type:') === 0 && stripos($h, 'text/html') === false) return $html;
+            if (stripos($h, 'Content-Type:') === 0 && stripos($h, $want) === false) return $html;
             if (stripos($h, 'Set-Cookie:') === 0) return $html;
         }
         if (!is_dir($dir)) @mkdir($dir, 0755, true);
         $tmp = $file . '.' . getmypid() . '.tmp';
-        if (@file_put_contents($tmp, $html . "\n<!-- upv-cache " . gmdate('c') . " -->")) @rename($tmp, $file);
+        if (@file_put_contents($tmp, $kind === 'html' ? $html . "\n<!-- upv-cache " . gmdate('c') . " -->" : $html)) @rename($tmp, $file);
         return $html;
     });
 })();

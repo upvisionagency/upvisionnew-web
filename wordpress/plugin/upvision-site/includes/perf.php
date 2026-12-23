@@ -156,17 +156,107 @@ add_action('rest_api_init', function () {
     }]);
 });
 
-/* Page cache: install/remove the drop-in, and empty it whenever content changes. */
-function upv_cache_purge(): int {
-    $n = 0;
-    foreach ((array) glob(WP_CONTENT_DIR . '/cache/upv-pages/*.html') as $f) { if (@unlink($f)) $n++; }
-    return $n;
+/* Page cache: install/remove the drop-in, and mark every stored copy as outdated whenever content changes.
+   Copies are not deleted: the drop-in keeps handing the outdated one to crawlers (people get a fresh page) until the
+   warmer below has rebuilt it, so Google never has to wait for WordPress to build a page. */
+function upv_cache_purge(bool $hard = false): int {
+    $dir = WP_CONTENT_DIR . '/cache/upv-pages';
+    $files = array_filter((array) glob($dir . '/*.{html,xml,txt,feed}', GLOB_BRACE));
+    if ($hard) { $n = 0; foreach ($files as $f) { if (@unlink($f)) $n++; } return $n; }
+    if (!is_dir($dir)) @mkdir($dir, 0755, true);
+    @touch($dir . '/.purged');
+    clearstatcache();
+    if (!wp_next_scheduled('upv_cache_warm')) wp_schedule_single_event(time() + 20, 'upv_cache_warm');
+    return count($files);
 }
-foreach (['save_post', 'deleted_post', 'trashed_post', 'edited_term', 'switch_theme', 'customize_save_after', 'upgrader_process_complete', 'activated_plugin', 'deactivated_plugin', 'update_option_upv_settings', 'elementor/core/files/clear_cache', 'wp_update_nav_menu'] as $hook) {
+foreach (['deleted_post', 'trashed_post', 'edited_term', 'switch_theme', 'customize_save_after', 'upgrader_process_complete', 'activated_plugin', 'deactivated_plugin', 'update_option_upv_settings', 'elementor/core/files/clear_cache', 'wp_update_nav_menu'] as $hook) {
     add_action($hook, function () { upv_cache_purge(); });
 }
+/* Saving a revision, an autosave or an enquiry from a form changes nothing a visitor sees. */
+add_action('save_post', function ($id, $post) {
+    if (wp_is_post_revision($id) || wp_is_post_autosave($id) || ($post && in_array($post->post_type, ['upv_dopyt', 'revision'], true))) return;
+    upv_cache_purge();
+}, 10, 2);
 add_action('init', function () {
-    if (get_option('upv_cache_ver') !== UPV_VER) { update_option('upv_cache_ver', UPV_VER, true); upv_cache_purge(); }
+    if (get_option('upv_cache_ver') !== UPV_VER) {
+        update_option('upv_cache_ver', UPV_VER, true);
+        // The drop-in must be the one this version ships before copies are only marked as outdated; otherwise empty the cache.
+        $drop = WP_CONTENT_DIR . '/advanced-cache.php';
+        $src = UPV_DIR . 'dropins/advanced-cache.php';
+        $ours = is_file($drop) && strpos((string) file_get_contents($drop), 'UPVISION page cache') !== false;
+        if ($ours && md5_file($drop) !== md5_file($src)) { @copy($src, $drop); if (function_exists('opcache_invalidate')) @opcache_invalidate($drop, true); }
+        upv_cache_purge(!($ours && md5_file($drop) === md5_file($src)));
+        if (!wp_next_scheduled('upv_cache_warm')) wp_schedule_single_event(time() + 20, 'upv_cache_warm');
+    }
+    if (!wp_next_scheduled('upv_cache_warm_daily')) wp_schedule_event(time() + 600, 'daily', 'upv_cache_warm_daily');
+});
+add_action('upv_cache_warm_daily', function () { if (!wp_next_scheduled('upv_cache_warm')) wp_schedule_single_event(time() + 5, 'upv_cache_warm'); });
+
+/* Warmer: rebuilds outdated or missing copies one page at a time (never in parallel, a few seconds per run), so the
+   whole site, all languages, sitemaps and llms.txt, is always ready. The list of addresses comes from the sitemap. */
+function upv_cache_file(string $url): string {
+    $host = strtolower((string) parse_url($url, PHP_URL_HOST));
+    $path = (string) parse_url($url, PHP_URL_PATH);
+    $kind = preg_match('#sitemap[^/]*\.xml$#', $path) ? 'xml' : (preg_match('#/llms(-full)?\.txt$#', $path) ? 'txt' : (preg_match('#/feed/?$#', $path) ? 'feed' : 'html'));
+    return WP_CONTENT_DIR . '/cache/upv-pages/' . md5($host . $path) . '.' . $kind;
+}
+function upv_cache_is_fresh(string $url, int $min_left = 86400): bool {
+    $f = upv_cache_file($url);
+    if (!is_file($f)) return false;
+    $m = (int) filemtime($f);
+    $p = WP_CONTENT_DIR . '/cache/upv-pages/.purged';
+    return $m > (is_file($p) ? (int) filemtime($p) : 0) && (time() - $m) < (7 * 86400 - $min_left);
+}
+function upv_warm_get(string $url) {
+    return wp_remote_get($url, ['timeout' => 20, 'redirection' => 0, 'headers' => ['X-Upv-Warm' => '1'], 'user-agent' => 'Mozilla/5.0 (compatible; UPVISION cache warmer)']);
+}
+function upv_cache_warm_urls(): array {
+    $home = home_url('/');
+    $urls = [$home, home_url('/llms.txt'), home_url('/llms-full.txt'), home_url('/sitemap_index.xml')];
+    $r = upv_warm_get(home_url('/sitemap_index.xml'));
+    if (is_wp_error($r) || wp_remote_retrieve_response_code($r) !== 200) return [];
+    preg_match_all('#<loc>\s*([^<\s]+)\s*</loc>#', (string) wp_remote_retrieve_body($r), $m);
+    $host = parse_url($home, PHP_URL_HOST);
+    foreach (array_slice($m[1], 0, 60) as $sm) {
+        $sm = html_entity_decode($sm);
+        if (parse_url($sm, PHP_URL_HOST) !== $host) continue;
+        $urls[] = $sm;
+        $r = upv_warm_get($sm);
+        if (is_wp_error($r) || wp_remote_retrieve_response_code($r) !== 200) continue;
+        preg_match_all('#<loc>\s*([^<\s]+)\s*</loc>#', (string) wp_remote_retrieve_body($r), $mm);
+        foreach ($mm[1] as $u) {
+            $u = html_entity_decode($u);
+            if (parse_url($u, PHP_URL_HOST) === $host && !parse_url($u, PHP_URL_QUERY) && !preg_match('#\.(jpe?g|png|webp|gif|svg|mp4|pdf)$#i', (string) parse_url($u, PHP_URL_PATH))) $urls[] = $u;
+        }
+    }
+    return array_values(array_unique($urls));
+}
+add_action('upv_cache_warm', function () {
+    if (!file_exists(WP_CONTENT_DIR . '/advanced-cache.php') || get_transient('upv_warm_lock')) return;
+    set_transient('upv_warm_lock', 1, 120);
+    @set_time_limit(120);
+    $start = time();
+    $st = get_option('upv_warm_state');
+    $marker = WP_CONTENT_DIR . '/cache/upv-pages/.purged';
+    $purged = is_file($marker) ? (int) filemtime($marker) : 0;
+    if (!is_array($st) || empty($st['queue']) || (int) ($st['purged'] ?? 0) !== $purged) {
+        $st = ['queue' => upv_cache_warm_urls(), 'purged' => $purged, 'started' => $start, 'built' => 0, 'failed' => 0, 'total' => 0];
+        $st['total'] = count($st['queue']);
+    }
+    $fails = 0;
+    while ($st['queue'] && (time() - $start) < 20 && $fails < 3) {
+        $u = array_shift($st['queue']);
+        if (upv_cache_is_fresh($u)) continue;
+        $r = upv_warm_get($u);
+        $code = is_wp_error($r) ? 0 : (int) wp_remote_retrieve_response_code($r);
+        if ($code === 200) { $st['built']++; $fails = 0; }
+        else { $st['failed']++; $st['last_error'] = $u . ' ' . (is_wp_error($r) ? $r->get_error_message() : $code); if ($code === 0 || $code === 429 || $code >= 500) { $fails++; sleep(2); } }
+    }
+    $st['updated'] = time();
+    // Three failures in a row (server busy or refusing): stop for now and try again in ten minutes.
+    update_option('upv_warm_state', $st, false);
+    delete_transient('upv_warm_lock');
+    if ($st['queue'] && !wp_next_scheduled('upv_cache_warm')) wp_schedule_single_event(time() + ($fails >= 3 ? 600 : 30), 'upv_cache_warm');
 });
 function upv_wpconfig_cache(bool $on): bool {
     $p = ABSPATH . 'wp-config.php';
@@ -186,9 +276,16 @@ add_action('rest_api_init', function () {
         if ($r->get_param('opcache') && is_file($ini) && strpos((string) file_get_contents($ini), 'opcache.enable') === false) {
             file_put_contents($ini, rtrim((string) file_get_contents($ini)) . "\nopcache.enable = 1\nopcache.memory_consumption = 128\nopcache.max_accelerated_files = 10000\nopcache.validate_timestamps = 1\nopcache.revalidate_freq = 60\n");
         }
-        return ['enabled' => $on, 'dropin' => $ok, 'wpconfig' => $cfg, 'purged' => upv_cache_purge()];
+        return ['enabled' => $on, 'dropin' => $ok, 'wpconfig' => $cfg, 'purged' => upv_cache_purge(true)];
     }]);
-    register_rest_route('upv/v1', '/cache-purge', ['methods' => 'POST', 'permission_callback' => fn() => current_user_can('manage_options'), 'callback' => fn() => ['purged' => upv_cache_purge()]]);
+    register_rest_route('upv/v1', '/cache-purge', ['methods' => 'POST', 'permission_callback' => fn() => current_user_can('manage_options'), 'callback' => fn(WP_REST_Request $r) => ['purged' => upv_cache_purge((bool) $r->get_param('hard'))]]);
+    register_rest_route('upv/v1', '/cache-warm', ['methods' => ['GET', 'POST'], 'permission_callback' => fn() => current_user_can('manage_options'), 'callback' => function (WP_REST_Request $r) {
+        if ($r->get_method() === 'POST') do_action('upv_cache_warm');
+        $st = (array) get_option('upv_warm_state', []);
+        $st['left'] = count($st['queue'] ?? []); unset($st['queue']);
+        $st['next'] = wp_next_scheduled('upv_cache_warm');
+        return $st;
+    }]);
 });
 /* Keep the drop-in in step with the plugin version. */
 add_action('admin_init', function () {
