@@ -136,7 +136,7 @@ TR = {
 "de": {
  "slug": "roas-kur-rechner",
  "L": {
-  "locale": "de-AT", "pct": "\u00a0%", "thou": ".", "d_spend": "2.000", "d_rev": "10.000", "u_orders": "",
+  "locale": "de-DE", "pct": "\u00a0%", "thou": ".", "d_spend": "2.000", "d_rev": "10.000", "u_orders": "",
   "in_h": "Ihre Zahlen", "in_note": "Geben Sie alle Beträge ohne USt. und für denselben Zeitraum ein, zum Beispiel für den letzten Monat.",
   "spend": "Werbeausgaben", "spend_h": "Was Sie an Google, Meta und andere Plattformen bezahlt haben.",
   "rev": "Umsatz aus der Werbung", "rev_h": "Der Wert der Bestellungen, die die Werbung gebracht hat.",
