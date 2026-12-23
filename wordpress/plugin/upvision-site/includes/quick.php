@@ -64,3 +64,31 @@ add_action('wp_footer', function () {
         . '<a class="upv-bar-a" href="' . esc_url(upv_url('/kontakt/')) . '">' . esc_html(upv_t('Audit zadarmo')) . '</a>'
         . '<a class="upv-bar-c" href="tel:+421918995516">' . $phone . esc_html(upv_t('Zavolať')) . '</a></nav>';
 }, 5);
+
+/*
+ * Exit popup with the free audit offer. Printed closed on every page except the contact, legal, career and training pages;
+ * upv.js opens it once when the mouse leaves through the top of the window on a desktop (see the conditions there).
+ */
+add_action('wp_footer', function () {
+    if (is_admin() || is_404() || is_feed() || is_preview()) return;
+    if (is_page() && in_array(upv_sk_slug((int) get_queried_object_id(), 'page'), ['kontakt', 'cookies', 'informacna-povinnost-gdpr', 'kariera', 'skolenie-tvorba-webu'], true)) return;
+    $t = 'upv_t';
+    $x = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>';
+    echo '<dialog class="upv-exit" id="upv-exit" aria-labelledby="upv-exit-h" aria-describedby="upv-exit-d"><div class="upv-exit-in">'
+        . '<button type="button" class="upv-exit-x" data-exit-close aria-label="' . esc_attr($t('Zavrieť')) . '">' . $x . '</button>'
+        . '<div class="upv-exit-txt"><span class="upv-quick-k">' . esc_html($t('Bezplatný audit')) . '</span>'
+        . '<h2 id="upv-exit-h">' . esc_html($t('Skôr než odídete, nechajte si zadarmo skontrolovať marketing')) . '</h2>'
+        . '<p id="upv-exit-d">' . esc_html($t('Nechajte nám kontakt. Do 24 hodín v pracovný deň sa ozveme a povieme vám, čo by sme zmenili ako prvé.')) . '</p>'
+        . '<ul class="upv-quick-pts"><li>' . esc_html($t('Nezáväzne a zadarmo')) . '</li><li>' . esc_html($t('Odpoveď do 24 hodín')) . '</li><li>' . esc_html($t('Od roku 2015')) . '</li></ul></div>'
+        . '<div class="upv-exit-form upv-form-light"><form class="upv-form" method="post" novalidate data-ga="exit_popup">'
+        . '<input type="hidden" name="formType" value="audit"><input type="hidden" name="goal" value="Okno pri odchode z webu (exit popup)">'
+        . '<input type="text" name="fax" class="upv-hp" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="' . esc_attr($t('Toto pole nevypĺňajte')) . '">'
+        . '<label><span class="upv-lbl">' . esc_html($t('Meno')) . '</span><input required name="name" autocomplete="name" type="text"></label>'
+        . '<label><span class="upv-lbl">' . esc_html($t('Telefón')) . '</span><input type="tel" name="phone" autocomplete="tel"></label>'
+        . '<label><span class="upv-lbl">E-mail</span><input required type="email" name="email" autocomplete="email"></label>'
+        . '<label class="upv-consent"><input type="checkbox" required name="privacyConsent"><span><a href="' . esc_url(upv_url('/informacna-povinnost-gdpr/')) . '" target="_blank">' . esc_html($t('Súhlasím so spracovaním osobných údajov na účely odpovede na dopyt.')) . '</a></span></label>'
+        . '<button type="submit">' . esc_html($t('Chcem bezplatný audit')) . '</button>'
+        . '<p class="upv-msg" role="status"></p>'
+        . '</form><button type="button" class="upv-exit-no" data-exit-close>' . esc_html($t('Nie, ďakujem')) . '</button></div>'
+        . '</div></dialog>';
+}, 6);

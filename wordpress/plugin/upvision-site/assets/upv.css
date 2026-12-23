@@ -535,3 +535,33 @@ body:has(.upv-bar) .upvf-top-btn{bottom:calc(76px + env(safe-area-inset-bottom,0
 @media(max-width:359px){.upv-bar a{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.upv-bar{transition:none}}
 @media print{.upv-bar{display:none!important}}
+
+/* Exit popup with the free audit offer (desktop only; opened by upv.js) */
+.upv-exit{width:min(920px,calc(100vw - 48px));max-width:none;max-height:calc(100vh - 48px);margin:auto;padding:0;border:0;background:#fff;color:#161616;font-family:Poppins,sans-serif;overflow:auto;overscroll-behavior:contain;box-shadow:0 32px 80px rgba(0,0,0,.45)}
+.upv-exit:not([open]){display:none}
+.upv-exit::backdrop{background:rgba(17,17,17,.62)}
+.upv-exit[open]{animation:upv-exit-in .25s ease both}
+@keyframes upv-exit-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.upv-exit-in{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.upv-exit-txt{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:48px 40px;background:#171717;color:#fff}
+.upv-exit-txt h2{margin:0 0 14px;font-size:30px;line-height:1.2;font-weight:600;letter-spacing:-.01em;color:#fff;text-wrap:balance}
+.upv-exit-txt p{margin:0 0 24px;font-size:15px;line-height:1.6;color:#C9C9C9}
+.upv-exit-txt .upv-quick-pts{flex-direction:column;gap:8px;margin:0;font-size:14px;color:#fff}
+.upv-exit-form{padding:56px 40px 32px}
+.upv-exit .upv-form{display:grid;grid-template-columns:1fr;gap:14px}
+.upv-exit .upv-form>*{grid-column:1/-1;min-width:0}
+.upv-exit .upv-form .upv-lbl{margin-bottom:6px;font-size:13px;line-height:1.4}
+.upv-exit .upv-form input[type=text],.upv-exit .upv-form input[type=email],.upv-exit .upv-form input[type=tel]{height:50px;font-size:16px;border-color:#CFCFCF}
+.upv-exit .upv-form .upv-consent{gap:10px;font-size:13px;line-height:1.45}
+.upv-exit .upv-form .upv-consent input{flex:none;width:18px;height:18px;margin-top:1px}
+.upv-exit .upv-form button[type=submit]{justify-content:center;width:100%;min-height:54px;padding:10px 16px;font-size:16px;line-height:1.2;text-align:center;white-space:normal}
+.upv-exit .upv-form .upv-msg{margin:0}
+.upv-exit .upv-form .upv-msg:empty{display:none}
+.upv-exit-x{position:absolute;top:10px;right:10px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:#161616;cursor:pointer}
+.upv-exit-x:hover,.upv-exit-x:focus{background:#F1F1F1;color:#161616}
+.upv-exit-no{display:block;margin:14px auto 0;padding:8px 12px;border:0;background:transparent;font:500 14px/1.4 Poppins,sans-serif;color:#5B5B5B;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.upv-exit-no:hover,.upv-exit-no:focus{background:transparent;color:#161616}
+.upv-exit-x:focus-visible,.upv-exit-no:focus-visible{outline:2px solid var(--upv-red,#EC1B35);outline-offset:2px}
+.upv-exit:has(.upv-sent) .upv-exit-no{display:none}
+@media(prefers-reduced-motion:reduce){.upv-exit[open]{animation:none}}
+@media print{.upv-exit{display:none!important}}
