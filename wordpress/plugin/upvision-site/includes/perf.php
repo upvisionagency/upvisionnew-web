@@ -342,6 +342,7 @@ function upv_force_https(string $html): string {
 }
 function upv_optimize_html(string $html): string {
     if (strlen($html) < 2000 || stripos($html, '</head>') === false) return $html;
+    if (function_exists('upv_boost_fallback')) $html = upv_boost_fallback($html);
     $html = upv_force_https($html);
     $html = upv_combine_css($html);
     $html = upv_delay_js($html);
