@@ -710,7 +710,7 @@ def city_bratislava():
         "place":("UPVISION Bratislava","Nivy Tower, Mlynské nivy 5","821 09","Bratislava"),
         "office":{"title":"Kde nás v Bratislave nájdete?","text":"V Bratislave sa s klientmi stretávame v Nivy Tower pri autobusovej stanici Nivy. Stretnutie si dohodnite vopred telefonicky alebo e-mailom.",
                   "addr":["UPVISION – marketingová agentúra","Nivy Tower, Mlynské nivy 5","821 09 Bratislava"],"maps":"https://maps.google.com/?q=Nivy+Tower,+Mlynsk%C3%A9+nivy+5,+821+09+Bratislava"},
-        "svc_title":"Online marketing pre bratislavské firmy","svc_lead":"Celý marketing od jedného tímu. Vyberiete si jednu službu alebo nám zveríte všetko.",
+        "svc_title":"Online marketing pre bratislavské firmy","svc_lead":"Ako digitálna agentúra v Bratislave pokryjeme celý váš marketing jedným tímom. Vyberiete si jednu službu alebo nám zveríte všetko.",
         "why_title":"Prečo si firmy z Bratislavy vyberajú UPVISION","why":WHY,
         "local_eb":"Bratislavský trh","local_title":"V Bratislave je najsilnejšia konkurencia na Slovensku",
         "local":["V Bratislave sídli najviac firiem na Slovensku, preto je tu drahšia reklama aj ťažší boj o prvé miesta vo vyhľadávaní. Kampane preto staviame na presnom cielení a meraní, nie na veľkom rozpočte.",
