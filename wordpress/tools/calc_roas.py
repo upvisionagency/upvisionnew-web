@@ -30,9 +30,10 @@ SK = {
     "v_target_ok": "Cieľové PNO {t} spĺňate.", "v_target_no": "Na cieľové PNO {t} treba pri týchto tržbách znížiť výdavky o {d} alebo zvýšiť tržby o {r}.",
     "v_keep_bad": "Podiel, ktorý si chcete ponechať, je vyšší ako marža. Cieľové PNO sa nedá vypočítať.",
     "f_h": "Pošlite si výsledok e-mailom",
-    "f_p": "Výpočet vám príde do schránky. Pri bezplatnom audite sa k nemu pozrieme na vaše kampane a meranie a povieme, kde reklama zarába a kde nie.",
+    "f_p": "Výpočet vám príde do schránky v prehľadnom e-maile. Pri bezplatnom audite sa k nemu pozrieme na vaše kampane a meranie a povieme, kde reklama zarába a kde nie.",
     "f_name": "Meno", "f_mail": "E-mail", "f_web": "Adresa webu (nepovinné)", "f_web_ph": "www.vasafirma.sk",
     "f_consent": "Súhlasím so spracovaním osobných údajov na účely odpovede na dopyt.", "f_btn": "Poslať výsledok e-mailom",
+    "f_tips": "Chcem dostávať aj marketingové tipy e-mailom (nepovinné).",
     "f_trap": "Toto pole nevypĺňajte", "f_goal": "Kalkulačka ROAS a PNO",
     "thx_t": "Ďakujeme, výsledok je na ceste", "thx_d": "Poslali sme vám ho e-mailom. Do 24 hodín v pracovný deň sa ozveme s ponukou bezplatného auditu. Ak to ponáhľa, zavolajte na",
     "privacy": "Čísla ostávajú vo vašom prehliadači. K nám sa dostanú, až keď si výsledok sami pošlete.",
@@ -84,7 +85,7 @@ CSS = """
 .upv-rp-rows span{color:#A4A4A4}.upv-rp-rows b{flex:none;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap;color:#FAFAFA}
 .upv-rp-mail{grid-column:1/-1;background:#F9F9F9;border:1px solid #DEDEDE}
 .upv-rp-mail>p{margin-top:10px;max-width:720px;font-size:16px;line-height:1.625;color:#5B5B5B}
-.upv-rp-mail .upv-form{margin-top:28px}
+.upv-rp-mail .upv-form{margin-top:28px}.upv-rp-mail .upv-rp-tips{margin-top:-8px}
 @media(min-width:900px){.upv-rp-mail .upv-form{grid-template-columns:1fr 1fr 1fr}.upv-rp-mail .upv-form .upv-span{grid-column:1/-1}}
 .upv-rp-tw{overflow-x:auto}
 .upv-page table.upv-rp-tbl{width:100%;min-width:520px;margin:0;border-collapse:collapse;border:0;background:#fff;font-size:16px}
@@ -110,17 +111,17 @@ function nf(v,d){return new Intl.NumberFormat(L.locale,{minimumFractionDigits:d,
 function eur(v,d){var r=Math.abs(v)>=100&&d===undefined?0:(d===undefined?2:d);return (v<0?'\u2212':'')+nf(Math.abs(v),r)+'\u00a0€'}
 function pct(v){return nf(v,v>=100||Math.abs(v-Math.round(v))<0.05?0:1)+'\u00a0%'}
 function set(k,t){var el=q('[data-o='+k+']');if(el)el.textContent=t}
-function row(k,t){var el=q('[data-r='+k+']');if(!el)return;if(t===null){el.hidden=true}else{el.hidden=false;el.querySelector('b').textContent=t}}
+var out=[];function row(k,t){var el=q('[data-r='+k+']');if(!el)return;if(t===null){el.hidden=true}else{el.hidden=false;el.querySelector('b').textContent=t;out.push([el.querySelector('span').textContent,t])}}
+function clean(t){return String(t).replace(/\u00a0/g,' ')}
 function fill(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k]})}
 var used=false;
 function calc(){
  var S=num('spend'),R=num('rev'),M=num('margin'),N=num('orders'),F=num('fee'),K=num('keep');
- var v=q('.upv-rp-v'),msg=[],ok=S>0&&R>0;
- ['be_pno','be_roas','be_spend','left','t_pno','t_roas','t_spend','aov','cpo','cpo_max'].forEach(function(k){row(k,null)});
- if(!ok){set('roas','–');set('pno','–');set('roas_d','');set('pno_d','');v.setAttribute('data-s','none');set('vt',L.v_empty);set('vd',L.v_empty_d);q('[name=message]').value='';return}
+ var v=q('.upv-rp-v'),ok=S>0&&R>0,X=q('[name=calc]');
+ ['be_pno','be_roas','be_spend','left','t_pno','t_roas','t_spend','aov','cpo','cpo_max'].forEach(function(k){row(k,null)});out=[];
+ if(!ok){set('roas','–');set('pno','–');set('roas_d','');set('pno_d','');v.setAttribute('data-s','none');set('vt',L.v_empty);set('vd',L.v_empty_d);X.value='';return}
  var roas=R/S*100,pno=S/R*100;
  set('roas',pct(roas));set('pno',pct(pno));set('roas_d',fill(L.roas_d,{v:eur(R/S,2)}));set('pno_d',fill(L.pno_d,{v:eur(S/R,2)}));
- msg.push(L.spend+': '+eur(S),L.rev+': '+eur(R),'ROAS: '+pct(roas),'PNO: '+pct(pno));
  var hasM=M>0&&M<=100,fee=F>0?F:0;
  if(!hasM){v.setAttribute('data-s','none');set('vt',L.v_nomargin);set('vd',L.v_nomargin_d)}
  else{
@@ -131,20 +132,19 @@ function calc(){
   v.setAttribute('data-s',st);set('vt',L['v_'+st]);
   d.push(fill(L['v_'+st+'_d'],{pno:pct(pno),m:pct(M),left:eur(left),loss:eur(pno-M,2)}));
   if(fee&&st!=='bad')d.push(fill(L.v_fee,{left:eur(left-fee)}));
-  msg.push(L.margin+': '+pct(M),L.be_pno+': '+pct(M),L.be_roas+': '+pct(10000/M),(fee?L.left_fee:L.left)+': '+eur(left-fee));
   if(K>0){
    if(K>=M)d.push(L.v_keep_bad);
    else{var tp=M-K;row('t_pno',pct(tp));row('t_roas',pct(10000/tp));row('t_spend',eur(R*tp/100));
-    d.push(pno<=tp+0.05?fill(L.v_target_ok,{t:pct(tp)}):fill(L.v_target_no,{t:pct(tp),d:eur(S-R*tp/100),r:eur(S/tp*100-R)}));
-    msg.push(L.t_pno+': '+pct(tp),L.t_roas+': '+pct(10000/tp));}
+    d.push(pno<=tp+0.05?fill(L.v_target_ok,{t:pct(tp)}):fill(L.v_target_no,{t:pct(tp),d:eur(S-R*tp/100),r:eur(S/tp*100-R)}));}
   }
   set('vd',d.join(' '));
  }
- if(N>0){row('aov',eur(R/N,2));row('cpo',eur(S/N,2));msg.push(L.aov+': '+eur(R/N,2),L.cpo+': '+eur(S/N,2));if(hasM){row('cpo_max',eur(R/N*M/100,2));msg.push(L.cpo_max+': '+eur(R/N*M/100,2))}}
- q('[name=message]').value=L.m_prefix+' – '+msg.join('; ').replace(/\u00a0/g,' ')+'.'+(hasM?' '+q('[data-o=vt]').textContent:'');
+ if(N>0){row('aov',eur(R/N,2));row('cpo',eur(S/N,2));if(hasM)row('cpo_max',eur(R/N*M/100,2))}
+ var rows=[[L.spend,eur(S)],[L.rev,eur(R)]];if(hasM)rows.push([L.margin,pct(M)]);if(fee)rows.push([L.fee,eur(fee)]);rows=rows.concat(out).map(function(r){return[clean(r[0]),clean(r[1])]});
+ X.value=JSON.stringify({roas:clean(pct(roas)),pno:clean(pct(pno)),lr:L.roas,lp:L.pno,state:v.getAttribute('data-s'),vt:hasM?q('[data-o=vt]').textContent:'',vd:hasM?clean(q('[data-o=vd]').textContent):'',rows:rows});
 }
 root.addEventListener('input',function(e){if(!e.target.closest('.upv-rp-in'))return;calc();if(!used){used=true;(window.dataLayer=window.dataLayer||[]).push({event:'calculator_use',calculator:'roas_pno',page_language:(document.documentElement.lang||'sk').slice(0,2)})}});
-var form=q('form');if(form)form.addEventListener('submit',calc,true);
+var form=q('form');if(form)form.addEventListener('submit',function(){calc();q('[name=newsletter]').value=form.elements.tips.checked?'1':''},true);
 calc();
 })();
 """
@@ -161,12 +161,13 @@ def calc_html(L=SK):
                    ("be_pno", "be_roas", "be_spend", "left", "t_pno", "t_roas", "t_spend", "aov", "cpo", "cpo_max"))
     data = json.dumps(L, ensure_ascii=False, separators=(",", ":")).replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
     form = (f'<form class="upv-form" id="vysledok-emailom" method="post" novalidate data-thx-t="{L["thx_t"]}" data-thx-d="{L["thx_d"]}">'
-            f'<input type="hidden" name="formType" value="audit"><input type="hidden" name="goal" value="{L["f_goal"]}"><input type="hidden" name="message" value="">'
+            f'<input type="hidden" name="formType" value="calc"><input type="hidden" name="goal" value="{L["f_goal"]}"><input type="hidden" name="calc" data-x value=""><input type="hidden" name="newsletter" data-x value="">'
             f'<input type="text" name="fax" class="upv-hp" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="{L["f_trap"]}">'
             f'<label><span class="upv-lbl">{L["f_name"]}</span><input required name="name" autocomplete="name" type="text"></label>'
             f'<label><span class="upv-lbl">{L["f_mail"]}</span><input required type="email" name="email" autocomplete="email"></label>'
             f'<label><span class="upv-lbl">{L["f_web"]}</span><input name="web" type="text" placeholder="{L["f_web_ph"]}"></label>'
             f'<label class="upv-consent upv-span"><input type="checkbox" required name="privacyConsent"><span><a href="{L["gdpr"]}" target="_blank">{L["f_consent"]}</a></span></label>'
+            f'<label class="upv-consent upv-span upv-rp-tips"><input type="checkbox" name="tips"><span>{L["f_tips"]}</span></label>'
             f'<div class="upv-span" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px"><button type="submit">{L["f_btn"]}</button><p class="upv-msg" role="status" style="margin:0"></p></div>'
             '</form>')
     return (f'<div class="upv-rp-w"><style>{CSS.strip()}</style><div class="upv-rp" data-l="{data}">'
