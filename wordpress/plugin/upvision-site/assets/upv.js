@@ -218,7 +218,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 /* Exit popup with the free audit offer (markup from includes/quick.php). Desktop with a mouse only: it opens once when the pointer
    leaves through the top edge, after 3 s on the page, never over the cookie settings, another dialog or a form being filled in.
    Closed without sending it stays away for 7 days, after any sent enquiry for 90 days.
-   Adding ?upv_exit_test=1 to any address opens it right away, on any device, and remembers nothing (for checking). */
+   With ?upv_exit_test=1 in the address it ignores the memory and the 3 s wait and sends no analytics (for checking); the exit itself still has to happen. */
 (function(){var d=document.getElementById('upv-exit');if(!d||!d.showModal)return;
  var DAY=864e5,t0=Date.now(),shown=false,sent=false,test=/[?&]upv_exit_test=1\b/.test(location.search);
  function quiet(){try{var v=localStorage.getItem('upv_exit')||'';if(!v)return false;return Date.now()-(+v.slice(1)||0)<(v.charAt(0)==='s'?90:7)*DAY;}catch(_){return false;}}
@@ -234,8 +234,9 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
  d.addEventListener('click',function(e){if(e.target===d||(e.target.closest&&e.target.closest('[data-exit-close]')))d.close();});
  d.addEventListener('close',function(){if(!sent)dl('close');});
  var f=d.querySelector('form');if(f)new MutationObserver(function(){if(f.classList.contains('upv-sent'))sent=true;}).observe(f,{attributes:true,attributeFilter:['class']});
- if(test){setTimeout(show,600);return;}
- if(!matchMedia('(hover:hover) and (pointer:fine)').matches||quiet())return;
- function out(e){if(e.clientY<=0&&!e.relatedTarget&&innerWidth>=1024)open();}
- document.documentElement.addEventListener('mouseleave',out);document.addEventListener('mouseout',out);
+ if(!matchMedia('(hover:hover) and (pointer:fine)').matches||(!test&&quiet()))return;
+ /* Only a real exit counts: the pointer was first seen well inside the page, then left the window through its top edge. */
+ var inside=false;
+ document.addEventListener('mousemove',function(e){if(e.clientY>120)inside=true;},{passive:true});
+ document.documentElement.addEventListener('mouseleave',function(e){if(e.target!==document.documentElement||e.relatedTarget||e.clientY>0||!inside||innerWidth<1024)return;inside=false;if(test){if(!shown&&!d.open)show();}else open();});
 })();
