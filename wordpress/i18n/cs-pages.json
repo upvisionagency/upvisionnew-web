@@ -398,5 +398,45 @@
   "seo_title": "Náborový marketing: kampaně a kariérní weby | UPVISION",
   "seo_desc": "Náborový marketing pro firmy a personální agentury: kariérní weby napojené na HR systém a náborové kampaně na sociálních sítích.",
   "focuskw": "náborový marketing"
+ },
+ {
+  "sk": "/marketing-pre-realitne-kancelarie",
+  "file": "page-marketing-pre-realitne-kancelarie.json",
+  "cs": "/marketing-pro-realitni-kancelare/",
+  "slug": "marketing-pro-realitni-kancelare",
+  "title": "Marketing pro realitní kanceláře",
+  "seo_title": "Marketing pro realitní kanceláře a makléře | UPVISION",
+  "seo_desc": "Realitní marketing: sociální sítě, Meta Ads a videoprohlídky pro realitní kanceláře, makléře a developery. Reference RE/MAX Vista. Audit zdarma.",
+  "focuskw": "marketing pro realitní kanceláře"
+ },
+ {
+  "sk": "/marketing-pre-financne-sluzby",
+  "file": "page-marketing-pre-financne-sluzby.json",
+  "cs": "/marketing-pro-financni-sluzby/",
+  "slug": "marketing-pro-financni-sluzby",
+  "title": "Marketing pro finanční služby",
+  "seo_title": "Marketing pro finanční služby a fintech | UPVISION",
+  "seo_desc": "Marketing pro finanční zprostředkovatele, fintech, účetní a advokáty: weby, aplikace, Google Ads a SEO. Reference Finanzpartner. Audit zdarma.",
+  "focuskw": "marketing pro finanční služby"
+ },
+ {
+  "sk": "/marketing-pre-polnohospodarstvo",
+  "file": "page-marketing-pre-polnohospodarstvo.json",
+  "cs": "/marketing-pro-zemedelstvi/",
+  "slug": "marketing-pro-zemedelstvi",
+  "title": "Marketing pro zemědělství",
+  "seo_title": "Marketing pro zemědělství a agro firmy | UPVISION",
+  "seo_desc": "Marketing pro agro firmy: sociální sítě, weby a kampaně podle sezóny. Pro Syngentu 6,5 mil.+ impresí ročně na Slovensku a v Česku. Audit zdarma.",
+  "focuskw": "marketing pro zemědělství"
+ },
+ {
+  "sk": "/marketing-pre-hotely-a-gastro",
+  "file": "page-marketing-pre-hotely-a-gastro.json",
+  "cs": "/marketing-pro-hotely-a-gastro/",
+  "slug": "marketing-pro-hotely-a-gastro",
+  "title": "Marketing pro hotely, gastro a nápojové značky",
+  "seo_title": "Marketing pro hotely, restaurace a gastro | UPVISION",
+  "seo_desc": "Marketing pro hotely, restaurace a nápojové značky: sociální sítě, weby s rezervací a kampaně v provozovnách. Reference Schweppes. Audit zdarma.",
+  "focuskw": "marketing pro hotely a restaurace"
  }
 ]

@@ -398,5 +398,45 @@
   "seo_title": "Recruitment Marketing: Campaigns and Career Sites | UPVISION",
   "seo_desc": "Recruitment marketing for companies and staffing agencies: career websites connected to your HR system and recruitment campaigns on social media.",
   "focuskw": "recruitment marketing"
+ },
+ {
+  "sk": "/marketing-pre-realitne-kancelarie",
+  "file": "page-marketing-pre-realitne-kancelarie.json",
+  "en": "/marketing-for-real-estate-agencies/",
+  "slug": "marketing-for-real-estate-agencies",
+  "title": "Marketing for real estate agencies",
+  "seo_title": "Marketing for real estate agencies and agents | UPVISION",
+  "seo_desc": "Real estate marketing: social media, Meta Ads and video tours for agencies, agents and developers. RE/MAX Vista case study. Free audit.",
+  "focuskw": "marketing for real estate agencies"
+ },
+ {
+  "sk": "/marketing-pre-financne-sluzby",
+  "file": "page-marketing-pre-financne-sluzby.json",
+  "en": "/marketing-for-financial-services/",
+  "slug": "marketing-for-financial-services",
+  "title": "Marketing for financial services",
+  "seo_title": "Marketing for financial services and fintech | UPVISION",
+  "seo_desc": "Marketing for financial brokers, fintech, accountants and law firms: websites, applications, Google Ads and SEO. Finanzpartner case study.",
+  "focuskw": "marketing for financial services"
+ },
+ {
+  "sk": "/marketing-pre-polnohospodarstvo",
+  "file": "page-marketing-pre-polnohospodarstvo.json",
+  "en": "/marketing-for-agriculture/",
+  "slug": "marketing-for-agriculture",
+  "title": "Marketing for agriculture",
+  "seo_title": "Marketing for agriculture and agribusiness | UPVISION",
+  "seo_desc": "Marketing for agribusiness: social media, websites and campaigns that follow the season. 6.5M+ impressions a year for Syngenta. Free audit.",
+  "focuskw": "marketing for agriculture"
+ },
+ {
+  "sk": "/marketing-pre-hotely-a-gastro",
+  "file": "page-marketing-pre-hotely-a-gastro.json",
+  "en": "/marketing-for-hotels-and-restaurants/",
+  "slug": "marketing-for-hotels-and-restaurants",
+  "title": "Marketing for hotels, restaurants and drinks brands",
+  "seo_title": "Marketing for hotels and restaurants | UPVISION",
+  "seo_desc": "Marketing for hotels, restaurants and drinks brands: social media, websites with booking and in-venue campaigns. Schweppes case study. Free audit.",
+  "focuskw": "marketing for hotels and restaurants"
  }
 ]

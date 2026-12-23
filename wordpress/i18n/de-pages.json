@@ -398,5 +398,45 @@
   "seo_title": "Recruiting-Marketing: Kampagnen und Karriereseiten | UPVISION",
   "seo_desc": "Recruiting-Marketing für Unternehmen und Personalagenturen: Karriere-Websites mit HR-System-Anbindung und Recruiting-Kampagnen in sozialen Netzwerken.",
   "focuskw": "Recruiting-Marketing"
+ },
+ {
+  "sk": "/marketing-pre-realitne-kancelarie",
+  "file": "page-marketing-pre-realitne-kancelarie.json",
+  "de": "/marketing-fuer-immobilienmakler/",
+  "slug": "marketing-fuer-immobilienmakler",
+  "title": "Marketing für Immobilienmakler",
+  "seo_title": "Marketing für Immobilienmakler und -büros | UPVISION",
+  "seo_desc": "Immobilienmarketing: Social Media, Meta Ads und Videorundgänge für Makler, Immobilienbüros und Bauträger. Fallstudie RE/MAX Vista. Kostenloser Audit.",
+  "focuskw": "Marketing für Immobilienmakler"
+ },
+ {
+  "sk": "/marketing-pre-financne-sluzby",
+  "file": "page-marketing-pre-financne-sluzby.json",
+  "de": "/marketing-fuer-finanzdienstleister/",
+  "slug": "marketing-fuer-finanzdienstleister",
+  "title": "Marketing für Finanzdienstleister",
+  "seo_title": "Marketing für Finanzdienstleister und Fintech | UPVISION",
+  "seo_desc": "Marketing für Finanzvermittler, Fintech, Buchhalter und Kanzleien: Websites, Anwendungen, Google Ads und SEO. Fallstudie Finanzpartner.",
+  "focuskw": "Marketing für Finanzdienstleister"
+ },
+ {
+  "sk": "/marketing-pre-polnohospodarstvo",
+  "file": "page-marketing-pre-polnohospodarstvo.json",
+  "de": "/marketing-fuer-landwirtschaft/",
+  "slug": "marketing-fuer-landwirtschaft",
+  "title": "Marketing für die Landwirtschaft",
+  "seo_title": "Marketing für Landwirtschaft und Agrarfirmen | UPVISION",
+  "seo_desc": "Marketing für Agrarfirmen: Social Media, Websites und Kampagnen nach der Saison. Für Syngenta 6,5 Mio.+ Impressionen pro Jahr. Kostenloser Audit.",
+  "focuskw": "Marketing für Landwirtschaft"
+ },
+ {
+  "sk": "/marketing-pre-hotely-a-gastro",
+  "file": "page-marketing-pre-hotely-a-gastro.json",
+  "de": "/marketing-fuer-hotels-und-gastronomie/",
+  "slug": "marketing-fuer-hotels-und-gastronomie",
+  "title": "Marketing für Hotels, Gastronomie und Getränkemarken",
+  "seo_title": "Marketing für Hotels und Gastronomie | UPVISION",
+  "seo_desc": "Marketing für Hotels, Restaurants und Getränkemarken: Social Media, Websites mit Buchung und Kampagnen im Lokal. Fallstudie Schweppes. Kostenloser Audit.",
+  "focuskw": "Marketing für Hotels und Gastronomie"
  }
 ]

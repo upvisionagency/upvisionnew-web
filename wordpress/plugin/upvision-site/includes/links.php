@@ -96,6 +96,10 @@ const UPV_INDUSTRIES = [
     'marketing-pre-salony-a-kliniky' => [['ppc-reklamy-pre-kozmeticky-salon', 'ppc-reklama-pre-chirurgicke-centrum', 'instagram-reklama-a-sprava-social-media', 'webova-stranka-pre-chirurgicke-centrum'], ['google-ads', 'meta-ads', 'socialne-siete', 'seo', 'weby-a-eshopy']],
     'marketing-pre-vyrobne-a-b2b-firmy' => [['lead-generation-kampane-pre-ziza-sk', 'sprava-socials-pre-svetoveho-producenta-pripravkov-na-ochranu-rastlin', 'sprava-socialnych-sieti-facebook-a-instagram', 'vytvorenie-webovej-stranky'], ['weby-a-eshopy', 'socialne-siete', 'google-ads', 'seo', 'ai-riesenia']],
     'naborovy-marketing' => [['webova-platforma-s-integraciou-hr-systemu-pre-dtse', 'tvorba-webstranky-pre-lugera-chorvatsko-efektivny-job-portal', 'webova-stranka-pre-personalnu-agenturu-talent-solutions', 'webova-stranka-pre-personalnu-agenturu-storadis-hr'], ['weby-a-eshopy', 'meta-ads', 'video-reklamy', 'socialne-siete', 'analytika']],
+    'marketing-pre-realitne-kancelarie' => [['digitalny-marketing-pre-realitnu-kancelariu-re-max-vista'], ['socialne-siete', 'meta-ads', 'video-reklamy', 'google-ads', 'weby-a-eshopy']],
+    'marketing-pre-financne-sluzby' => [['webova-aplikacia-epodpis-pre-finanzpartner', 'google-ads-pre-gepard-finance', 'prezentacny-web-pre-fintech-platformu-digfin', 'webova-stranka-fintech-startup-pre-hypoteka-z-mobilu', 'webova-stranka-pre-uctovnu-firmu-bps-group', 'webova-stranka-pre-advokatsku-kancelariu-devens'], ['weby-a-eshopy', 'google-ads', 'seo', 'analytika', 'ai-riesenia']],
+    'marketing-pre-polnohospodarstvo' => [['obsahova-sprava-webu-pre-syngenta'], ['socialne-siete', 'meta-ads', 'weby-a-eshopy', 'seo', 'video-reklamy']],
+    'marketing-pre-hotely-a-gastro' => [['namiesali-sme-zazitok-pre-schweppes-behind-the-tma-campaign', 'webova-stranka-segment-hotelierstvo', 'tma-campaign-pre-poctivu-limonadu'], ['socialne-siete', 'meta-ads', 'weby-a-eshopy', 'video-reklamy', 'branding']],
 ];
 
 /** Slovak slug of a post or page, whatever language it is shown in. */

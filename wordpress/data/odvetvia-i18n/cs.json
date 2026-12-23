@@ -782,6 +782,535 @@
     "Náborový marketing pro firmy a personální agentury: kariérní weby napojené na HR systém a náborové kampaně na sociálních sítích.",
     "náborový marketing"
    ]
+  },
+  "marketing-pre-realitne-kancelarie": {
+   "slug": "marketing-pro-realitni-kancelare",
+   "title": "Marketing pro realitní kanceláře",
+   "eyebrow": "Odvětví: realitní kanceláře, makléři a developeři",
+   "h1": [
+    "Marketing pro realitní kanceláře,"
+   ],
+   "hl": "který přivádí prodávající i kupce.",
+   "lead": "Realitním kancelářím, makléřům a developerům spravujeme sociální sítě a reklamu, které prodávají konkrétní nemovitosti a zároveň budují jméno v regionu. Obsah, kampaně i měření dělá jeden tým.",
+   "stat_values": [
+    "3 sítě",
+    "Meta Ads",
+    "Reels"
+   ],
+   "stats": [
+    "Instagram, Facebook a TikTok spravujeme pro RE/MAX Vista",
+    "kampaně rozdělené podle lokality a typu nemovitosti",
+    "videoprohlídky nemovitostí a krátké vstupy makléřů"
+   ],
+   "intro": [
+    "Inzerát na portálu má každý,",
+    "důvěru v regionu jen někdo.",
+    "Lidé si makléře vybírají dávno předtím, než jdou prodávat. Proto vás ukazujeme pravidelně: nemovitosti, rady k prodeji a koupi i lidi, kteří za kanceláří stojí."
+   ],
+   "bens": [
+    [
+     "Poptávky z vaší lokality",
+     "Reklamu cílíme na město a okolí, kde nemovitosti prodáváte, a na lidi, kteří o koupi nebo prodeji uvažují."
+    ],
+    [
+     "Nemovitosti ve videu",
+     "Krátké videoprohlídky a vstupy makléřů, které si lidé pustí do konce a pošlou dál."
+    ],
+    [
+     "Značka, které prodávající věří",
+     "Rady, zákulisí a zkušenosti klientů budují jméno, díky kterému se prodávající ozvou vám."
+    ]
+   ],
+   "how": [
+    "Od prvního videa po prohlídku",
+    "Postup, kterým vedeme marketing pro realitní kancelář RE/MAX Vista."
+   ],
+   "steps": [
+    [
+     "Ukážeme nemovitosti i makléře",
+     "Pravidelný obsah na Instagramu, Facebooku a TikToku: nabídky, rady a zákulisí práce.",
+     "Sociální sítě · Reels · TikTok"
+    ],
+    [
+     "Podpoříme konkrétní nabídky",
+     "Reklama na vybrané nemovitosti pro lidi z lokality, kteří hledají bydlení nebo investici.",
+     "Meta Ads · Video"
+    ],
+    [
+     "Připomeneme se zájemcům",
+     "Lidem, kteří si nabídku prohlédli, ji připomeneme a pozveme je na prohlídku.",
+     "Remarketing"
+    ],
+    [
+     "Změříme poptávky",
+     "Víte, ze které kampaně přišel zájemce o koupi a ze které majitel, který chce prodat.",
+     "GA4 · Formuláře · Report"
+    ]
+   ],
+   "refs_title": "Z praxe v realitách a pronájmu prostor",
+   "svc": [
+    [
+     "Sociální sítě",
+     "Pravidelný obsah, který buduje jméno kanceláře a makléřů."
+    ],
+    [
+     "Meta Ads",
+     "Kampaně na konkrétní nemovitosti a na získávání prodávajících."
+    ],
+    [
+     "Video reklamy a Reels",
+     "Videoprohlídky a krátká videa s makléři."
+    ],
+    [
+     "Google Ads",
+     "Reklama pro lidi, kteří hledají realitní kancelář ve vašem městě."
+    ],
+    [
+     "Weby a vstupní stránky",
+     "Web kanceláře nebo stránka developerského projektu s formulářem."
+    ]
+   ],
+   "faq_title": "Otázky realitních kanceláří a makléřů",
+   "faq": [
+    {
+     "q": "Jaké zkušenosti máte s realitním marketingem?",
+     "a": [
+      "Pro realitní kancelář RE/MAX Vista dlouhodobě spravujeme Instagram, Facebook a TikTok a vedeme Meta Ads kampaně na konkrétní nemovitosti, získávání poptávek a budování značky.",
+      "Podívejte se na <a href=\"/referencia/digitalny-marketing-pre-realitnu-kancelariu-re-max-vista/\">případovou studii RE/MAX Vista</a>."
+     ]
+    },
+    {
+     "q": "Kolik stojí marketing pro realitní kancelář?",
+     "a": [
+      "Správa sociálních sítí stojí od 390 € měsíčně, správa Meta Ads od 249 € měsíčně a krátké video od 119 € za kus, vše bez DPH. Samotný rozpočet na reklamu platíte přímo reklamním platformám.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Umíme reklamou získat i majitele, kteří chtějí prodat?",
+     "a": [
+      "Ano. Vedle reklamy na nabídky vedeme kampaně pro majitele nemovitostí, například s nabídkou ocenění nebo konzultace k prodeji. Měříme je odděleně, abyste viděli cenu za poptávku od prodávajícího."
+     ]
+    },
+    {
+     "q": "Stačí nám inzerce na realitních portálech?",
+     "a": [
+      "Portály osloví lidi, kteří už aktivně hledají. Sociální sítě a reklama vás ukážou i těm, kteří o koupi nebo prodeji teprve začínají uvažovat, a budují jméno, podle kterého si makléře vyberou."
+     ]
+    },
+    {
+     "q": "Natočíte nám i videoprohlídky?",
+     "a": [
+      "Ano. Scénář, natáčení i střih dělá náš vlastní tým. Krátké video stojí od 119 € za kus a den foto a video produkce od 490 €, bez DPH."
+     ]
+    }
+   ],
+   "cta": [
+    "Chcete více poptávek od prodávajících i kupců?",
+    "Napište nám, ve kterém městě působíte a co prodáváte. Ozveme se do 24 hodin a připravíme bezplatný audit vašich sociálních sítí, reklam a webu."
+   ],
+   "seo": [
+    "Marketing pro realitní kanceláře a makléře | UPVISION",
+    "Realitní marketing: sociální sítě, Meta Ads a videoprohlídky pro realitní kanceláře, makléře a developery. Reference RE/MAX Vista. Audit zdarma.",
+    "marketing pro realitní kanceláře"
+   ]
+  },
+  "marketing-pre-financne-sluzby": {
+   "slug": "marketing-pro-financni-sluzby",
+   "title": "Marketing pro finanční služby",
+   "eyebrow": "Odvětví: finanční zprostředkování, fintech, účetnictví a právo",
+   "h1": [
+    "Marketing pro finanční služby,"
+   ],
+   "hl": "který buduje důvěru a přivádí klienty.",
+   "lead": "Finančním zprostředkovatelům, fintech firmám, účetním a advokátním kancelářím stavíme weby a aplikace a vedeme kampaně, které přinášejí poptávky. Ve financích rozhoduje důvěra, proto dbáme na přesné texty, bezpečnost a měření.",
+   "stat_values": [
+    "6",
+    "ePodpis",
+    "Google Ads"
+   ],
+   "stats": [
+    "referencí z financí, účetnictví a práva",
+    "webová aplikace pro online podpis smluv pro Finanzpartner",
+    "kampaně na poptávky pro Gepard Finance"
+   ],
+   "intro": [
+    "Peníze lidé nesvěří jen tak někomu,",
+    "proto nejdřív budujeme důvěru.",
+    "Klient si o vás udělá názor dřív, než se ozve. Postaráme se, aby na webu našel jasné odpovědi, na Googlu vás viděl ve chvíli, kdy hledá hypotéku nebo účetního, a aby se mohl ozvat na pár kliknutí."
+   ],
+   "bens": [
+    [
+     "Web, který působí důvěryhodně",
+     "Srozumitelně vysvětlené služby, tým a reference, s jazykovými verzemi a rychlým načítáním."
+    ],
+    [
+     "Poptávky od lidí, kteří právě hledají",
+     "Reklama ve vyhledávání pro lidi, kteří řeší hypotéku, pojištění, účetnictví nebo právní pomoc."
+    ],
+    [
+     "Méně papírů, více smluv",
+     "Kalkulačky, online formuláře a aplikace, které zkracují cestu od zájmu po podpis."
+    ]
+   ],
+   "how": [
+    "Od vyhledání po podpis",
+    "Vycházíme ze zkušeností s Finanzpartner, Gepard Finance, DigFin a Hypotéka z mobilu."
+   ],
+   "steps": [
+    [
+     "Zachytíme aktivní zájem",
+     "Vyhledávací kampaně rozdělené podle služeb, s měřením každé poptávky.",
+     "Google Ads · Vyhledávání"
+    ],
+    [
+     "Přesvědčíme na webu",
+     "Stránka služby, která vysvětlí postup, odpoví na otázky a ukáže, kdo za firmou stojí.",
+     "Web · Obsah · SEO"
+    ],
+    [
+     "Usnadníme první krok",
+     "Kalkulačka nebo krátký formulář, který zájemce vyplní z mobilu.",
+     "Kalkulačka · Formulář"
+    ],
+    [
+     "Zkrátíme cestu ke smlouvě",
+     "Poptávka přijde přímo vašemu týmu a papírové kroky nahradíme online procesem.",
+     "CRM · Webová aplikace"
+    ]
+   ],
+   "refs_title": "Výsledky z financí a poradenství",
+   "svc": [
+    [
+     "Weby a webové aplikace",
+     "Prezentační web, kalkulačka nebo aplikace na míru."
+    ],
+    [
+     "Google Ads",
+     "Reklama pro lidi, kteří finanční službu právě hledají."
+    ],
+    [
+     "SEO a AI vyhledávání",
+     "Odborný obsah, který vás dostane do Googlu i do odpovědí AI."
+    ],
+    [
+     "Analytika a měření",
+     "Přehled o ceně a kvalitě každé poptávky."
+    ],
+    [
+     "AI a automatizace",
+     "Zpracování poptávek a dokumentů bez ruční práce."
+    ]
+   ],
+   "faq_title": "Otázky finančních a poradenských firem",
+   "faq": [
+    {
+     "q": "Jaké zkušenosti máte s finančním sektorem?",
+     "a": [
+      "Pro Finanzpartner jsme vyvinuli webovou aplikaci ePodpis pro online uzavírání smluv. Pro Gepard Finance jsme od nuly nastavili Google Ads. Weby jsme vytvořili pro fintech platformu DigFin, startup Hypotéka z mobilu, účetní firmu BPS Group a advokátní kancelář DEVENS.",
+      "Podívejte se na <a href=\"/referencia/webova-aplikacia-epodpis-pre-finanzpartner/\">případovou studii Finanzpartner</a>."
+     ]
+    },
+    {
+     "q": "Kolik stojí marketing pro finanční firmu?",
+     "a": [
+      "Správa Google Ads stojí od 290 € měsíčně a prezentační web od 1 190 €, bez DPH. Samotný rozpočet na reklamu platíte přímo Googlu. Webové aplikace a kalkulačky naceníme podle rozsahu.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Dá se na finanční služby dělat reklama na Googlu a sociálních sítích?",
+     "a": [
+      "Ano, platformy ale mají pro finanční produkty vlastní pravidla a u některých vyžadují ověření inzerenta. Kampaně a texty připravujeme tak, aby jim vyhověly a reklamy nebyly zamítány."
+     ]
+    },
+    {
+     "q": "Vyvinete nám i kalkulačku nebo klientskou aplikaci?",
+     "a": [
+      "Ano. Vývoj dělá náš vlastní tým. Pro Hypotéku z mobilu jsme připravili web s online kalkulačkou a pro Finanzpartner aplikaci s rolemi pro zprostředkovatele, tipaře a klienty."
+     ]
+    },
+    {
+     "q": "Kdo schvaluje texty a reklamy?",
+     "a": [
+      "Každý text, reklamu i stránku před zveřejněním schvalujete vy. U regulovaných služeb počítáme se schvalováním u vašeho právníka nebo oddělení compliance a harmonogram tomu přizpůsobíme."
+     ]
+    }
+   ],
+   "cta": [
+    "Chcete více klientů pro finanční služby?",
+    "Napište nám, jaké služby nabízíte a odkud dnes klienti přicházejí. Ozveme se do 24 hodin a připravíme bezplatný audit vašeho webu, reklam a měření."
+   ],
+   "seo": [
+    "Marketing pro finanční služby a fintech | UPVISION",
+    "Marketing pro finanční zprostředkovatele, fintech, účetní a advokáty: weby, aplikace, Google Ads a SEO. Reference Finanzpartner. Audit zdarma.",
+    "marketing pro finanční služby"
+   ]
+  },
+  "marketing-pre-polnohospodarstvo": {
+   "slug": "marketing-pro-zemedelstvi",
+   "title": "Marketing pro zemědělství",
+   "eyebrow": "Odvětví: zemědělství, agro firmy a prodejci techniky",
+   "h1": [
+    "Marketing pro agro firmy,"
+   ],
+   "hl": "který mluví jazykem pěstitelů.",
+   "lead": "Výrobcům a prodejcům osiv, přípravků, hnojiv a techniky spravujeme sociální sítě a weby a vedeme kampaně podle sezóny na poli. Pro Syngentu to děláme na slovenském i českém trhu.",
+   "stat_values": [
+    "6,5 mil.+",
+    "400k+",
+    "SK + CZ"
+   ],
+   "stats": [
+    "impresí ročně na sociálních sítích Syngenty",
+    "zobrazení ročně pro Syngentu",
+    "obsah a weby pro slovenský a český trh"
+   ],
+   "intro": [
+    "Agronom nemá čas na reklamu,",
+    "ale na dobrou radu si ho najde.",
+    "V zemědělství prodává odbornost a správné načasování. Obsah proto plánujeme podle agrotechnických termínů a píšeme ho tak, aby pěstiteli pomohl rozhodnout se."
+   ],
+   "bens": [
+    [
+     "Obsah podle sezóny na poli",
+     "Témata a kampaně plánujeme podle termínů setí, ošetřování a sklizně, ne podle marketingového kalendáře."
+    ],
+    [
+     "Oslovíme pěstitele i agronomy",
+     "Cílíme podle regionu a zájmů, aby se reklama dostala k lidem z oboru."
+    ],
+    [
+     "Lokální obsah v souladu s centrálou",
+     "Texty přizpůsobíme slovenskému a českému trhu a technické požadavky vyřešíme s centrálou v angličtině."
+    ]
+   ],
+   "how": [
+    "Od sezónního plánu po vyhodnocení",
+    "Postup, kterým spravujeme sociální sítě a weby pro Syngentu."
+   ],
+   "steps": [
+    [
+     "Naplánujeme sezónu",
+     "Obsahový plán podle plodin, produktů a termínů prací na poli.",
+     "Strategie · Obsahový plán"
+    ],
+    [
+     "Připravíme odborný obsah",
+     "Grafika, příspěvky a videa, která vysvětlí přínos produktu srozumitelně a přesně.",
+     "Sociální sítě · Video"
+    ],
+    [
+     "Podpoříme klíčové kampaně",
+     "Reklama na Facebooku cílená na pěstitele ve správný čas.",
+     "Meta Ads"
+    ],
+    [
+     "Udržíme web aktuální",
+     "Produktové stránky a vstupní stránky kampaní upravujeme průběžně během sezóny.",
+     "Web · SEO · Vstupní stránky"
+    ]
+   ],
+   "refs_title": "Výsledky ze zemědělství",
+   "svc": [
+    [
+     "Sociální sítě",
+     "Pravidelný odborný obsah pro pěstitele."
+    ],
+    [
+     "Meta Ads",
+     "Kampaně načasované podle sezóny."
+    ],
+    [
+     "Weby a vstupní stránky",
+     "Produktové stránky a stránky sezónních kampaní."
+    ],
+    [
+     "SEO a AI vyhledávání",
+     "Aby vás pěstitelé našli, když hledají řešení."
+    ],
+    [
+     "Video reklamy a Reels",
+     "Videa z pole a odborná vysvětlení."
+    ]
+   ],
+   "faq_title": "Otázky agro firem",
+   "faq": [
+    {
+     "q": "Jaké zkušenosti máte se zemědělstvím?",
+     "a": [
+      "Pro Syngentu, světového producenta přípravků na ochranu rostlin a osiv, spravujeme sociální sítě na slovenském a českém trhu s dosahem více než 6,5 milionu impresí ročně. Staráme se i o obsah a technickou správu jejích webů.",
+      "Podívejte se na <a href=\"/referencia/sprava-socials-pre-svetoveho-producenta-pripravkov-na-ochranu-rastlin/\">případovou studii Syngenta</a>."
+     ]
+    },
+    {
+     "q": "Kolik stojí marketing pro agro firmu?",
+     "a": [
+      "Správa sociálních sítí stojí od 390 € měsíčně, správa Meta Ads od 249 € měsíčně a vstupní stránka kampaně od 490 €, vše bez DPH. Samotný rozpočet na reklamu platíte přímo reklamním platformám.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Jsou zemědělci vůbec na sociálních sítích?",
+     "a": [
+      "Ano. Sociální sítě Syngenty osloví na Slovensku a v Česku více než 6,5 milionu zobrazení ročně. Rozhoduje odborný a praktický obsah, ne reklamní hesla."
+     ]
+    },
+    {
+     "q": "Umíte pracovat podle pravidel mezinárodní centrály?",
+     "a": [
+      "Ano. Obsah připravujeme v souladu s globálními standardy značky a s centrálou komunikujeme v angličtině.",
+      "Více na stránce <a href=\"/spolupraca-pre-korporacie/\">Spolupráce pro korporace</a>."
+     ]
+    },
+    {
+     "q": "Připravíte obsah i pro slovenský trh?",
+     "a": [
+      "Ano. Obsah a kampaně připravujeme v češtině i ve slovenštině, na požádání také v angličtině, němčině a ukrajinštině."
+     ]
+    }
+   ],
+   "cta": [
+    "Chcete oslovit pěstitele?",
+    "Napište nám, co vyrábíte nebo prodáváte a pro které plodiny. Ozveme se do 24 hodin a připravíme bezplatný audit vašich sociálních sítí, webu a reklam."
+   ],
+   "seo": [
+    "Marketing pro zemědělství a agro firmy | UPVISION",
+    "Marketing pro agro firmy: sociální sítě, weby a kampaně podle sezóny. Pro Syngentu 6,5 mil.+ impresí ročně na Slovensku a v Česku. Audit zdarma.",
+    "marketing pro zemědělství"
+   ]
+  },
+  "marketing-pre-hotely-a-gastro": {
+   "slug": "marketing-pro-hotely-a-gastro",
+   "title": "Marketing pro hotely, gastro a nápojové značky",
+   "eyebrow": "Odvětví: hotely, gastro provozy a nápojové značky",
+   "h1": [
+    "Marketing pro hotely a gastro,"
+   ],
+   "hl": "který plní pokoje i stoly.",
+   "lead": "Hotelům, restauracím, kavárnám a nápojovým značkám stavíme weby s rezervací, spravujeme sociální sítě a připravujeme kampaně přímo v provozovnách. Pro Schweppes jsme připravili soutěžní kampaň v gastro provozech, pro hotel Grand Castle web napojený na rezervační systém.",
+   "stat_values": [
+    "2",
+    "QR",
+    "Online"
+   ],
+   "stats": [
+    "soutěžní kampaně v provozovnách: Schweppes a Poctivá limonáda",
+    "zapojení do soutěže přes QR kód přímo u stolu",
+    "rezervace ubytování na webu hotelu Grand Castle"
+   ],
+   "intro": [
+    "Host se rozhoduje očima,",
+    "rezervuje tam, kde je to jednoduché.",
+    "Fotky, videa a recenze rozhodnou, jestli si vás host vybere. Jednoduchá rezervace rozhodne, jestli to i dokončí. Staráme se o obojí."
+   ],
+   "bens": [
+    [
+     "Obsah, na který dostanete chuť",
+     "Fotky a krátká videa jídel, pokojů a atmosféry natočí náš vlastní tým."
+    ],
+    [
+     "Rezervace na pár kliknutí",
+     "Web napojený na rezervační systém, aby host nemusel volat ani psát."
+    ],
+    [
+     "Kampaně přímo v provozovně",
+     "Soutěže a akce, které podpoří prodej u stolu a propojí ho s webem a sociálními sítěmi."
+    ]
+   ],
+   "how": [
+    "Od prvního dojmu po rezervaci",
+    "Postup, který spojuje sociální sítě, reklamu a web provozovny."
+   ],
+   "steps": [
+    [
+     "Ukážeme atmosféru",
+     "Pravidelný obsah na Instagramu a Facebooku: jídla, pokoje, akce a lidé z týmu.",
+     "Sociální sítě · Reels"
+    ],
+    [
+     "Oslovíme hosty z okolí i z dálky",
+     "Reklama cílená na město u restaurace, na celou zemi či zahraničí u hotelu.",
+     "Meta Ads · Google Ads"
+    ],
+    [
+     "Usnadníme rezervaci",
+     "Web s nabídkou, cenami a rezervací, která funguje i z mobilu.",
+     "Web · Rezervační systém"
+    ],
+    [
+     "Podpoříme prodej na místě",
+     "Soutěž nebo akce v provozovně, do které se host zapojí přes QR kód.",
+     "Kampaň v provozovně · Web soutěže"
+    ]
+   ],
+   "refs_title": "Z praxe v hotelech, gastru a nápojích",
+   "svc": [
+    [
+     "Sociální sítě",
+     "Obsah, který ukáže provozovnu tak, jak ji zažije host."
+    ],
+    [
+     "Meta Ads",
+     "Reklama na Instagramu a Facebooku pro hosty z okolí."
+    ],
+    [
+     "Weby a e-shopy",
+     "Web s rezervací, menu a nabídkou akcí."
+    ],
+    [
+     "Video reklamy a Reels",
+     "Krátká videa z kuchyně, baru a pokojů."
+    ],
+    [
+     "Branding",
+     "Vizuál značky, menu a materiály do provozovny."
+    ]
+   ],
+   "faq_title": "Otázky hotelů, gastro provozů a nápojových značek",
+   "faq": [
+    {
+     "q": "Jaké zkušenosti máte s hotely a gastrem?",
+     "a": [
+      "Pro Schweppes jsme připravili soutěžní kampaň v gastro provozech, do které se hosté zapojovali přes QR kód, a podobnou kampaň pro Poctivou limonádu. Pro hotel v historickém zámečku Grand Castle jsme vytvořili web napojený na rezervační systém a pro Solo Spirits značku, web i kampaně.",
+      "Podívejte se na <a href=\"/referencia/namiesali-sme-zazitok-pre-schweppes-behind-the-tma-campaign/\">případovou studii Schweppes</a>."
+     ]
+    },
+    {
+     "q": "Kolik stojí marketing pro hotel nebo restauraci?",
+     "a": [
+      "Správa sociálních sítí stojí od 390 € měsíčně, správa Meta Ads od 249 € měsíčně a prezentační web od 1 190 €, vše bez DPH. Samotný rozpočet na reklamu platíte přímo reklamním platformám.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Propojíte web s naším rezervačním systémem?",
+     "a": [
+      "Ano. Web hotelu Grand Castle jsme napojili na externí rezervační modul pro ubytování. Integrace stojí od 390 € bez DPH, přesnou cenu určíme podle systému, který používáte."
+     ]
+    },
+    {
+     "q": "Vyplatí se reklama i menší restauraci nebo kavárně?",
+     "a": [
+      "Ano. Reklamu zobrazujeme jen lidem ve vašem okolí, takže i menší rozpočet stačí na to, aby o vás ve městě věděli. Začít se dá správou profilu a jednou kampaní."
+     ]
+    },
+    {
+     "q": "Natočíte nám fotky a videa jídel a prostor?",
+     "a": [
+      "Ano. Scénář, natáčení i střih dělá náš vlastní tým. Krátké video stojí od 119 € za kus a den foto a video produkce od 490 €, bez DPH."
+     ]
+    }
+   ],
+   "cta": [
+    "Chcete více hostů?",
+    "Napište nám, jakou provozovnu máte a ve kterém městě. Ozveme se do 24 hodin a připravíme bezplatný audit vašich sociálních sítí, webu a reklam."
+   ],
+   "seo": [
+    "Marketing pro hotely, restaurace a gastro | UPVISION",
+    "Marketing pro hotely, restaurace a nápojové značky: sociální sítě, weby s rezervací a kampaně v provozovnách. Reference Schweppes. Audit zdarma.",
+    "marketing pro hotely a restaurace"
+   ]
   }
  },
  "urls": {

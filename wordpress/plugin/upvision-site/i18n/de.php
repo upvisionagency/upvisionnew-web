@@ -258,6 +258,10 @@ return [
         '/marketing-pre-salony-a-kliniky' => '/marketing-fuer-salons-und-kliniken/',
         '/marketing-pre-vyrobne-a-b2b-firmy' => '/b2b-marketing-fuer-produktionsbetriebe/',
         '/naborovy-marketing' => '/recruiting-marketing/',
+        '/marketing-pre-realitne-kancelarie' => '/marketing-fuer-immobilienmakler/',
+        '/marketing-pre-financne-sluzby' => '/marketing-fuer-finanzdienstleister/',
+        '/marketing-pre-polnohospodarstvo' => '/marketing-fuer-landwirtschaft/',
+        '/marketing-pre-hotely-a-gastro' => '/marketing-fuer-hotels-und-gastronomie/',
     ],
     'refs' => [
         'generovanie-leadov-pre-slnco-sk' => 'leadgenerierung-fuer-slnco',

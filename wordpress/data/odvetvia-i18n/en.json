@@ -802,6 +802,535 @@
     "Recruitment marketing for companies and staffing agencies: career websites connected to your HR system and recruitment campaigns on social media.",
     "recruitment marketing"
    ]
+  },
+  "marketing-pre-realitne-kancelarie": {
+   "slug": "marketing-for-real-estate-agencies",
+   "title": "Marketing for real estate agencies",
+   "eyebrow": "Industry: real estate agencies, agents and developers",
+   "h1": [
+    "Marketing for real estate agencies"
+   ],
+   "hl": "that brings sellers and buyers.",
+   "lead": "For real estate agencies, agents and developers we manage social media and advertising that sell specific properties and build a name in the region at the same time. Content, campaigns and measurement are handled by one team.",
+   "stat_values": [
+    "3 networks",
+    "Meta Ads",
+    "Reels"
+   ],
+   "stats": [
+    "Instagram, Facebook and TikTok managed for RE/MAX Vista",
+    "campaigns split by location and property type",
+    "video tours of properties and short clips with agents"
+   ],
+   "intro": [
+    "Everyone has a listing on a portal,",
+    "only some have trust in the region.",
+    "People choose their agent long before they decide to sell. So we show you regularly: properties, advice on selling and buying, and the people behind the agency."
+   ],
+   "bens": [
+    [
+     "Enquiries from your location",
+     "We target the town and surroundings where you sell properties, and people who are thinking about buying or selling."
+    ],
+    [
+     "Properties on video",
+     "Short video tours and clips with agents that people watch to the end and share."
+    ],
+    [
+     "A brand sellers trust",
+     "Advice, behind the scenes and client stories build the name that makes sellers call you."
+    ]
+   ],
+   "how": [
+    "From the first video to the viewing",
+    "The approach we use in marketing for the RE/MAX Vista real estate agency."
+   ],
+   "steps": [
+    [
+     "We show properties and agents",
+     "Regular content on Instagram, Facebook and TikTok: listings, advice and behind the scenes.",
+     "Social media · Reels · TikTok"
+    ],
+    [
+     "We promote specific listings",
+     "Ads for selected properties aimed at local people looking for a home or an investment.",
+     "Meta Ads · Video"
+    ],
+    [
+     "We remind interested people",
+     "We remind people who viewed a listing and invite them to a viewing.",
+     "Remarketing"
+    ],
+    [
+     "We measure enquiries",
+     "You know which campaign brought a buyer and which brought an owner who wants to sell.",
+     "GA4 · Forms · Report"
+    ]
+   ],
+   "refs_title": "Our work in real estate and space rental",
+   "svc": [
+    [
+     "Social media",
+     "Regular content that builds the name of the agency and its agents."
+    ],
+    [
+     "Meta Ads",
+     "Campaigns for specific properties and for winning sellers."
+    ],
+    [
+     "Video ads and Reels",
+     "Video tours and short videos with agents."
+    ],
+    [
+     "Google Ads",
+     "Ads for people looking for a real estate agency in your town."
+    ],
+    [
+     "Websites and landing pages",
+     "An agency website or a development project page with a form."
+    ]
+   ],
+   "faq_title": "Questions from real estate agencies and agents",
+   "faq": [
+    {
+     "q": "What experience do you have with real estate marketing?",
+     "a": [
+      "For the RE/MAX Vista real estate agency we manage Instagram, Facebook and TikTok long term and run Meta Ads campaigns for specific properties, lead generation and brand building.",
+      "See the <a href=\"/referencia/digitalny-marketing-pre-realitnu-kancelariu-re-max-vista/\">RE/MAX Vista case study</a>."
+     ]
+    },
+    {
+     "q": "How much does marketing for a real estate agency cost?",
+     "a": [
+      "Social media management costs from 390 € a month, Meta Ads management from 249 € a month and a short video from 119 € each, all excl. VAT. You pay the advertising budget itself directly to the ad platforms.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Can ads also bring owners who want to sell?",
+     "a": [
+      "Yes. Alongside ads for listings we run campaigns for property owners, for example offering a valuation or a consultation about selling. We measure them separately so you see the cost per seller enquiry."
+     ]
+    },
+    {
+     "q": "Is advertising on property portals enough?",
+     "a": [
+      "Portals reach people who are already actively searching. Social media and ads also show you to those who are only starting to think about buying or selling, and build the name by which they choose an agent."
+     ]
+    },
+    {
+     "q": "Will you also shoot video tours for us?",
+     "a": [
+      "Yes. Script, shooting and editing are done by our own team. A short video costs from 119 € each and a day of photo and video production from 490 €, excl. VAT."
+     ]
+    }
+   ],
+   "cta": [
+    "Want more enquiries from sellers and buyers?",
+    "Tell us which town you work in and what you sell. We get back to you within 24 hours and prepare a free audit of your social media, ads and website."
+   ],
+   "seo": [
+    "Marketing for real estate agencies and agents | UPVISION",
+    "Real estate marketing: social media, Meta Ads and video tours for agencies, agents and developers. RE/MAX Vista case study. Free audit.",
+    "marketing for real estate agencies"
+   ]
+  },
+  "marketing-pre-financne-sluzby": {
+   "slug": "marketing-for-financial-services",
+   "title": "Marketing for financial services",
+   "eyebrow": "Industry: financial brokerage, fintech, accounting and law",
+   "h1": [
+    "Marketing for financial services"
+   ],
+   "hl": "that builds trust and brings clients.",
+   "lead": "For financial brokers, fintech companies, accounting and law firms we build websites and applications and run campaigns that bring enquiries. In finance trust decides, so we take care with accurate copy, security and measurement.",
+   "stat_values": [
+    "6",
+    "ePodpis",
+    "Google Ads"
+   ],
+   "stats": [
+    "case studies from finance, accounting and law",
+    "web application for signing contracts online for Finanzpartner",
+    "lead campaigns for Gepard Finance"
+   ],
+   "intro": [
+    "People do not entrust money to just anyone,",
+    "so we build trust first.",
+    "A client forms an opinion of you before getting in touch. We make sure they find clear answers on your website, see you on Google when they are looking for a mortgage or an accountant, and can contact you in a few clicks."
+   ],
+   "bens": [
+    [
+     "A website that looks trustworthy",
+     "Clearly explained services, team and references, with language versions and fast loading."
+    ],
+    [
+     "Enquiries from people searching right now",
+     "Search ads for people dealing with a mortgage, insurance, accounting or legal help."
+    ],
+    [
+     "Less paperwork, more contracts",
+     "Calculators, online forms and applications that shorten the path from interest to signature."
+    ]
+   ],
+   "how": [
+    "From search to signature",
+    "We draw on our experience with Finanzpartner, Gepard Finance, DigFin and Hypotéka z mobilu."
+   ],
+   "steps": [
+    [
+     "We catch active interest",
+     "Search campaigns split by service, with every enquiry measured.",
+     "Google Ads · Search"
+    ],
+    [
+     "We convince on the website",
+     "A service page that explains the process, answers questions and shows who is behind the company.",
+     "Website · Content · SEO"
+    ],
+    [
+     "We make the first step easy",
+     "A calculator or a short form the prospect fills in on a phone.",
+     "Calculator · Form"
+    ],
+    [
+     "We shorten the path to a contract",
+     "The enquiry goes straight to your team and paper steps are replaced by an online process.",
+     "CRM · Web application"
+    ]
+   ],
+   "refs_title": "Results from finance and advisory",
+   "svc": [
+    [
+     "Websites and web applications",
+     "A presentation website, a calculator or a custom application."
+    ],
+    [
+     "Google Ads",
+     "Ads for people who are looking for a financial service right now."
+    ],
+    [
+     "SEO and AI search",
+     "Expert content that gets you into Google and into AI answers."
+    ],
+    [
+     "Analytics and measurement",
+     "An overview of the cost and quality of every enquiry."
+    ],
+    [
+     "AI and automation",
+     "Processing enquiries and documents without manual work."
+    ]
+   ],
+   "faq_title": "Questions from financial and advisory firms",
+   "faq": [
+    {
+     "q": "What experience do you have with the financial sector?",
+     "a": [
+      "For Finanzpartner we developed the ePodpis web application for concluding contracts online. For Gepard Finance we set up Google Ads from scratch. We built websites for the fintech platform DigFin, the startup Hypotéka z mobilu, the accounting firm BPS Group and the law firm DEVENS.",
+      "See the <a href=\"/referencia/webova-aplikacia-epodpis-pre-finanzpartner/\">Finanzpartner case study</a>."
+     ]
+    },
+    {
+     "q": "How much does marketing for a financial firm cost?",
+     "a": [
+      "Google Ads management costs from 290 € a month and a presentation website from 1,190 €, excl. VAT. You pay the advertising budget itself directly to Google. Web applications and calculators are priced by scope.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Can financial services be advertised on Google and social media?",
+     "a": [
+      "Yes, but the platforms have their own rules for financial products and for some they require advertiser verification. We prepare campaigns and copy to comply with them so that ads are not rejected."
+     ]
+    },
+    {
+     "q": "Will you also develop a calculator or a client application for us?",
+     "a": [
+      "Yes. Development is done by our own team. For Hypotéka z mobilu we prepared a website with an online calculator, and for Finanzpartner an application with roles for brokers, referrers and clients."
+     ]
+    },
+    {
+     "q": "Who approves the copy and ads?",
+     "a": [
+      "You approve every text, ad and page before it is published. For regulated services we allow for approval by your lawyer or compliance department and adjust the schedule accordingly."
+     ]
+    }
+   ],
+   "cta": [
+    "Want more clients for your financial services?",
+    "Tell us which services you offer and where your clients come from today. We get back to you within 24 hours and prepare a free audit of your website, ads and measurement."
+   ],
+   "seo": [
+    "Marketing for financial services and fintech | UPVISION",
+    "Marketing for financial brokers, fintech, accountants and law firms: websites, applications, Google Ads and SEO. Finanzpartner case study.",
+    "marketing for financial services"
+   ]
+  },
+  "marketing-pre-polnohospodarstvo": {
+   "slug": "marketing-for-agriculture",
+   "title": "Marketing for agriculture",
+   "eyebrow": "Industry: agriculture, agribusiness and machinery dealers",
+   "h1": [
+    "Marketing for agriculture"
+   ],
+   "hl": "that speaks the growers' language.",
+   "lead": "For producers and sellers of seeds, crop protection, fertilisers and machinery we manage social media and websites and run campaigns that follow the season in the field. For Syngenta we do this on the Slovak and Czech markets.",
+   "stat_values": [
+    "6.5 million+",
+    "400k+",
+    "SK + CZ"
+   ],
+   "stats": [
+    "impressions a year on Syngenta's social media",
+    "views a year for Syngenta",
+    "content and websites for the Slovak and Czech markets"
+   ],
+   "intro": [
+    "An agronomist has no time for ads,",
+    "but will find time for good advice.",
+    "In agriculture, expertise and the right timing sell. So we plan content around agronomic deadlines and write it to help the grower decide."
+   ],
+   "bens": [
+    [
+     "Content that follows the season in the field",
+     "We plan topics and campaigns around sowing, treatment and harvest dates, not around the marketing calendar."
+    ],
+    [
+     "We reach growers and agronomists",
+     "We target by region and interests so the ad reaches people in the field."
+    ],
+    [
+     "Local content in line with headquarters",
+     "We adapt copy to the Slovak and Czech markets and handle technical requests with headquarters in English."
+    ]
+   ],
+   "how": [
+    "From the season plan to evaluation",
+    "The approach we use to manage social media and websites for Syngenta."
+   ],
+   "steps": [
+    [
+     "We plan the season",
+     "A content plan by crops, products and dates of field work.",
+     "Strategy · Content plan"
+    ],
+    [
+     "We prepare expert content",
+     "Graphics, posts and videos that explain the benefit of a product clearly and accurately.",
+     "Social media · Video"
+    ],
+    [
+     "We support key campaigns",
+     "Facebook ads aimed at growers at the right time.",
+     "Meta Ads"
+    ],
+    [
+     "We keep the website up to date",
+     "We update product pages and campaign landing pages throughout the season.",
+     "Website · SEO · Landing pages"
+    ]
+   ],
+   "refs_title": "Results from agriculture",
+   "svc": [
+    [
+     "Social media",
+     "Regular expert content for growers."
+    ],
+    [
+     "Meta Ads",
+     "Campaigns timed to the season."
+    ],
+    [
+     "Websites and landing pages",
+     "Product pages and seasonal campaign pages."
+    ],
+    [
+     "SEO and AI search",
+     "So growers find you when they look for a solution."
+    ],
+    [
+     "Video ads and Reels",
+     "Videos from the field and expert explanations."
+    ]
+   ],
+   "faq_title": "Questions from agribusinesses",
+   "faq": [
+    {
+     "q": "What experience do you have with agriculture?",
+     "a": [
+      "For Syngenta, a global producer of crop protection products and seeds, we manage social media on the Slovak and Czech markets with a reach of more than 6.5 million impressions a year. We also look after the content and technical maintenance of its websites.",
+      "See the <a href=\"/referencia/sprava-socials-pre-svetoveho-producenta-pripravkov-na-ochranu-rastlin/\">Syngenta case study</a>."
+     ]
+    },
+    {
+     "q": "How much does marketing for an agribusiness cost?",
+     "a": [
+      "Social media management costs from 390 € a month, Meta Ads management from 249 € a month and a campaign landing page from 490 €, all excl. VAT. You pay the advertising budget itself directly to the ad platforms.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Are farmers even on social media?",
+     "a": [
+      "Yes. Syngenta's social media reach more than 6.5 million impressions a year in Slovakia and Czechia. What matters is expert, practical content, not advertising slogans."
+     ]
+    },
+    {
+     "q": "Can you work to the rules of an international headquarters?",
+     "a": [
+      "Yes. We prepare content in line with the brand's global standards and communicate with headquarters in English.",
+      "More on the <a href=\"/spolupraca-pre-korporacie/\">Cooperation for corporations</a> page."
+     ]
+    },
+    {
+     "q": "Will you also prepare content for the Czech market?",
+     "a": [
+      "Yes. We prepare content and campaigns in Slovak and Czech, and on request in English, German and Ukrainian."
+     ]
+    }
+   ],
+   "cta": [
+    "Want to reach growers?",
+    "Tell us what you produce or sell and for which crops. We get back to you within 24 hours and prepare a free audit of your social media, website and ads."
+   ],
+   "seo": [
+    "Marketing for agriculture and agribusiness | UPVISION",
+    "Marketing for agribusiness: social media, websites and campaigns that follow the season. 6.5M+ impressions a year for Syngenta. Free audit.",
+    "marketing for agriculture"
+   ]
+  },
+  "marketing-pre-hotely-a-gastro": {
+   "slug": "marketing-for-hotels-and-restaurants",
+   "title": "Marketing for hotels, restaurants and drinks brands",
+   "eyebrow": "Industry: hotels, restaurants and drinks brands",
+   "h1": [
+    "Marketing for hotels and restaurants"
+   ],
+   "hl": "that fills rooms and tables.",
+   "lead": "For hotels, restaurants, cafés and drinks brands we build websites with booking, manage social media and prepare campaigns right in the venues. For Schweppes we prepared a competition campaign in bars and restaurants, and for the Grand Castle hotel a website connected to a booking system.",
+   "stat_values": [
+    "2",
+    "QR",
+    "Online"
+   ],
+   "stats": [
+    "in-venue competition campaigns: Schweppes and Poctivá limonáda",
+    "entering the competition via a QR code right at the table",
+    "accommodation booking on the Grand Castle hotel website"
+   ],
+   "intro": [
+    "Guests decide with their eyes,",
+    "and book where it is easy.",
+    "Photos, videos and reviews decide whether a guest chooses you. Simple booking decides whether they finish. We take care of both."
+   ],
+   "bens": [
+    [
+     "Content that whets the appetite",
+     "Photos and short videos of dishes, rooms and atmosphere are shot by our own team."
+    ],
+    [
+     "Booking in a few clicks",
+     "A website connected to a booking system, so the guest does not have to call or write."
+    ],
+    [
+     "Campaigns right in the venue",
+     "Competitions and promotions that support sales at the table and link them to the website and social media."
+    ]
+   ],
+   "how": [
+    "From first impression to booking",
+    "An approach that connects social media, advertising and the venue's website."
+   ],
+   "steps": [
+    [
+     "We show the atmosphere",
+     "Regular content on Instagram and Facebook: dishes, rooms, events and people from the team.",
+     "Social media · Reels"
+    ],
+    [
+     "We reach guests near and far",
+     "Ads aimed at the town for a restaurant, or at the whole country and abroad for a hotel.",
+     "Meta Ads · Google Ads"
+    ],
+    [
+     "We make booking easy",
+     "A website with the offer, prices and booking that also works on a phone.",
+     "Website · Booking system"
+    ],
+    [
+     "We support sales on site",
+     "A competition or promotion in the venue that the guest enters via a QR code.",
+     "In-venue campaign · Competition website"
+    ]
+   ],
+   "refs_title": "Our work for hotels, restaurants and drinks",
+   "svc": [
+    [
+     "Social media",
+     "Content that shows the venue the way a guest experiences it."
+    ],
+    [
+     "Meta Ads",
+     "Instagram and Facebook ads for guests nearby."
+    ],
+    [
+     "Websites and e-shops",
+     "A website with booking, menu and events."
+    ],
+    [
+     "Video ads and Reels",
+     "Short videos from the kitchen, bar and rooms."
+    ],
+    [
+     "Branding",
+     "Brand visuals, menus and materials for the venue."
+    ]
+   ],
+   "faq_title": "Questions from hotels, restaurants and drinks brands",
+   "faq": [
+    {
+     "q": "What experience do you have with hotels and restaurants?",
+     "a": [
+      "For Schweppes we prepared a competition campaign in bars and restaurants that guests entered via a QR code, and a similar campaign for Poctivá limonáda. For a hotel in the historic Grand Castle manor we built a website connected to a booking system, and for Solo Spirits a brand, website and campaigns.",
+      "See the <a href=\"/referencia/namiesali-sme-zazitok-pre-schweppes-behind-the-tma-campaign/\">Schweppes case study</a>."
+     ]
+    },
+    {
+     "q": "How much does marketing for a hotel or restaurant cost?",
+     "a": [
+      "Social media management costs from 390 € a month, Meta Ads management from 249 € a month and a presentation website from 1,190 €, all excl. VAT. You pay the advertising budget itself directly to the ad platforms.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Will you connect the website to our booking system?",
+     "a": [
+      "Yes. We connected the Grand Castle hotel website to an external booking module for accommodation. Integrations cost from 390 € excl. VAT; we set the exact price by the system you use."
+     ]
+    },
+    {
+     "q": "Is advertising worth it for a small restaurant or café?",
+     "a": [
+      "Yes. We show ads only to people in your area, so even a smaller budget is enough for the town to know about you. You can start with profile management and one campaign."
+     ]
+    },
+    {
+     "q": "Will you shoot photos and videos of our dishes and spaces?",
+     "a": [
+      "Yes. Script, shooting and editing are done by our own team. A short video costs from 119 € each and a day of photo and video production from 490 €, excl. VAT."
+     ]
+    }
+   ],
+   "cta": [
+    "Want more guests?",
+    "Tell us what kind of venue you run and in which town. We get back to you within 24 hours and prepare a free audit of your social media, website and ads."
+   ],
+   "seo": [
+    "Marketing for hotels and restaurants | UPVISION",
+    "Marketing for hotels, restaurants and drinks brands: social media, websites with booking and in-venue campaigns. Schweppes case study. Free audit.",
+    "marketing for hotels and restaurants"
+   ]
   }
  },
  "urls": {

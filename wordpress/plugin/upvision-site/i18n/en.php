@@ -258,6 +258,10 @@ return [
         '/marketing-pre-vyrobne-a-b2b-firmy' => '/b2b-marketing-for-manufacturers/',
         '/naborovy-marketing' => '/recruitment-marketing/',
         '/kolko-stoji-e-shop' => '/how-much-does-an-online-shop-cost/',
+        '/marketing-pre-realitne-kancelarie' => '/marketing-for-real-estate-agencies/',
+        '/marketing-pre-financne-sluzby' => '/marketing-for-financial-services/',
+        '/marketing-pre-polnohospodarstvo' => '/marketing-for-agriculture/',
+        '/marketing-pre-hotely-a-gastro' => '/marketing-for-hotels-and-restaurants/',
     ],
     'refs' => [
         'generovanie-leadov-pre-slnco-sk' => 'lead-generation-for-slnco',

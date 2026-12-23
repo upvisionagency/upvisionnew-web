@@ -258,6 +258,10 @@ return [
         '/marketing-pre-salony-a-kliniky' => '/marketynh-dlia-saloniv-i-klinik/',
         '/marketing-pre-vyrobne-a-b2b-firmy' => '/b2b-marketynh-dlia-vyrobnykiv/',
         '/naborovy-marketing' => '/rekrutynhovyi-marketynh/',
+        '/marketing-pre-realitne-kancelarie' => '/marketynh-dlia-ahentstv-nerukhomosti/',
+        '/marketing-pre-financne-sluzby' => '/marketynh-dlia-finansovykh-posluh/',
+        '/marketing-pre-polnohospodarstvo' => '/marketynh-dlia-silskoho-hospodarstva/',
+        '/marketing-pre-hotely-a-gastro' => '/marketynh-dlia-hoteliv-i-restoraniv/',
     ],
     'refs' => [
         'generovanie-leadov-pre-slnco-sk' => 'lidoheneratsiia-dlia-slnco',

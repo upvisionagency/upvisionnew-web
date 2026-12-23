@@ -1,5 +1,7 @@
 {
- "urls": {"/kolko-stoji-e-shop": "/was-kostet-ein-onlineshop/"},
+ "urls": {
+  "/kolko-stoji-e-shop": "/was-kostet-ein-onlineshop/"
+ },
  "common": {
   "more": "Weitere Branchen, die wir gut kennen",
   "corp": "Marketing für Konzerne",
@@ -9,252 +11,1324 @@
   "start_q": "Wie schnell können wir starten?",
   "start_a": "Wir melden uns innerhalb von 24 Stunden und vereinbaren einen kostenlosen Audit. Die ersten Kampagnen starten wir in der Regel zwei bis drei Wochen nach Freigabe des Konzepts.",
   "doc": "UPVISION – ",
-  "extra": {"Cenník služieb": "Preisliste"}
+  "extra": {
+   "Cenník služieb": "Preisliste"
+  }
  },
  "pages": {
   "marketing-pre-fotovoltiku": {
    "slug": "marketing-fuer-photovoltaik",
    "title": "Marketing für Photovoltaik",
    "eyebrow": "Branche: Photovoltaik und Solarlösungen",
-   "h1": ["Marketing für Photovoltaik"],
+   "h1": [
+    "Marketing für Photovoltaik"
+   ],
    "hl": "das Anfragen bringt.",
    "lead": "Unternehmen, die Photovoltaik, Speicher und Wärmepumpen installieren, bringen wir jeden Monat Anfragen von Menschen, die eine Anlage wirklich planen. Werbung, Landingpage und Tracking betreut ein Team.",
-   "stat_values": ["160+", "1.340+", "SK + HU"],
-   "stats": ["qualifizierte Anfragen pro Monat für SLNCO", "Anfragen seit Beginn der Zusammenarbeit mit SLNCO", "zweisprachige Kampagnen für die Südslowakei"],
-   "intro": ["Photovoltaik-Anfragen", "überlassen wir nicht dem Zufall.", "Photovoltaik ist eine große Anschaffung und die Entscheidung dauert Wochen. Deshalb sprechen wir Interessenten mehrmals an, beantworten ihre Fragen und messen, aus welcher Anzeige der Auftrag kam."],
-   "bens": [
-    ["Anfragen von Menschen, die eine Anlage planen", "Wir sprechen Besitzer von Einfamilienhäusern und Betrieben in Ihrer Region an, nicht das ganze Land."],
-    ["Kosten pro Anfrage unter Kontrolle", "Jede Woche verschieben wir Budget in die Kampagnen, die hochwertige Interessenten bringen."],
-    ["Sie wissen, was Aufträge bringt", "Wir verbinden die Anfragen mit Ihrer E-Mail oder Ihrem CRM und der Report zeigt, was jede einzelne gekostet hat."]
+   "stat_values": [
+    "160+",
+    "1.340+",
+    "SK + HU"
    ],
-   "how": ["Von der ersten Anzeige bis zur Besichtigung", "Vier Schritte, auf denen auch die Kampagnen für SLNCO aufbauen."],
+   "stats": [
+    "qualifizierte Anfragen pro Monat für SLNCO",
+    "Anfragen seit Beginn der Zusammenarbeit mit SLNCO",
+    "zweisprachige Kampagnen für die Südslowakei"
+   ],
+   "intro": [
+    "Photovoltaik-Anfragen",
+    "überlassen wir nicht dem Zufall.",
+    "Photovoltaik ist eine große Anschaffung und die Entscheidung dauert Wochen. Deshalb sprechen wir Interessenten mehrmals an, beantworten ihre Fragen und messen, aus welcher Anzeige der Auftrag kam."
+   ],
+   "bens": [
+    [
+     "Anfragen von Menschen, die eine Anlage planen",
+     "Wir sprechen Besitzer von Einfamilienhäusern und Betrieben in Ihrer Region an, nicht das ganze Land."
+    ],
+    [
+     "Kosten pro Anfrage unter Kontrolle",
+     "Jede Woche verschieben wir Budget in die Kampagnen, die hochwertige Interessenten bringen."
+    ],
+    [
+     "Sie wissen, was Aufträge bringt",
+     "Wir verbinden die Anfragen mit Ihrer E-Mail oder Ihrem CRM und der Report zeigt, was jede einzelne gekostet hat."
+    ]
+   ],
+   "how": [
+    "Von der ersten Anzeige bis zur Besichtigung",
+    "Vier Schritte, auf denen auch die Kampagnen für SLNCO aufbauen."
+   ],
    "steps": [
-    ["Wir erreichen Haus- und Betriebsbesitzer", "Anzeigen auf Facebook und Instagram mit einem Formular, das in wenigen Sekunden ausgefüllt ist.", "Meta Ads · Lead-Formulare"],
-    ["Wir erreichen alle, die schon suchen", "Wer in Ihrer Umgebung nach Photovoltaik sucht, sieht Sie unter den ersten Ergebnissen.", "Google Ads · Suche"],
-    ["Wir überzeugen auf der Landingpage", "Referenzen, eine Amortisationsrechnung und Antworten auf Fragen zu Förderungen und Garantien.", "Landingpage · Rechner"],
-    ["Wir messen jede Anfrage", "Sie wissen, woher die Anfrage kam, was sie gekostet hat und ob daraus ein Auftrag wurde.", "GA4 · CRM · Report"]
+    [
+     "Wir erreichen Haus- und Betriebsbesitzer",
+     "Anzeigen auf Facebook und Instagram mit einem Formular, das in wenigen Sekunden ausgefüllt ist.",
+     "Meta Ads · Lead-Formulare"
+    ],
+    [
+     "Wir erreichen alle, die schon suchen",
+     "Wer in Ihrer Umgebung nach Photovoltaik sucht, sieht Sie unter den ersten Ergebnissen.",
+     "Google Ads · Suche"
+    ],
+    [
+     "Wir überzeugen auf der Landingpage",
+     "Referenzen, eine Amortisationsrechnung und Antworten auf Fragen zu Förderungen und Garantien.",
+     "Landingpage · Rechner"
+    ],
+    [
+     "Wir messen jede Anfrage",
+     "Sie wissen, woher die Anfrage kam, was sie gekostet hat und ob daraus ein Auftrag wurde.",
+     "GA4 · CRM · Report"
+    ]
    ],
    "refs_title": "Ergebnisse aus Photovoltaik und Beschattung",
    "svc": [
-    ["Meta Ads", "Kampagnen mit Lead-Formularen auf Facebook und Instagram."],
-    ["Google Ads", "Anzeigen für Menschen, die gerade nach Photovoltaik suchen."],
-    ["Websites und Landingpages", "Eine Seite, die aus einem Besuch eine Anfrage macht."],
-    ["Videowerbung und Reels", "Projekte und Kundenerfahrungen im Video."],
-    ["Analytics und Tracking", "Überblick über Kosten und Qualität jeder Anfrage."]
+    [
+     "Meta Ads",
+     "Kampagnen mit Lead-Formularen auf Facebook und Instagram."
+    ],
+    [
+     "Google Ads",
+     "Anzeigen für Menschen, die gerade nach Photovoltaik suchen."
+    ],
+    [
+     "Websites und Landingpages",
+     "Eine Seite, die aus einem Besuch eine Anfrage macht."
+    ],
+    [
+     "Videowerbung und Reels",
+     "Projekte und Kundenerfahrungen im Video."
+    ],
+    [
+     "Analytics und Tracking",
+     "Überblick über Kosten und Qualität jeder Anfrage."
+    ]
    ],
    "faq_title": "Fragen von Photovoltaik-Unternehmen",
    "faq": [
-    {"q": "Wie viele Photovoltaik-Anfragen können wir gewinnen?", "a": ["Das hängt von Region, Budget und Angebot ab. Für SLNCO bringen wir mehr als 160 qualifizierte Anfragen pro Monat, seit Beginn der Zusammenarbeit waren es mehr als 1.340.", "Den gesamten Ablauf finden Sie in der <a href=\"/referencia/generovanie-leadov-pre-slnco-sk/\">Fallstudie SLNCO</a>."]},
-    {"q": "Was kostet Marketing für ein Photovoltaik-Unternehmen?", "a": ["Die Betreuung von Meta Ads kostet ab 249 € pro Monat, die Betreuung von Google Ads ab 290 € pro Monat und eine Landingpage ab 490 €, jeweils exkl. USt. Das Werbebudget selbst zahlen Sie direkt an Google und Meta.", "{PRICE}"]},
-    {"q": "Wie stellen Sie sicher, dass die Anfragen hochwertig sind?", "a": ["Wir ergänzen das Formular um Fragen zu Dachtyp, Verbrauch und Standort, damit Ihr Vertrieb weiß, wen er anruft. Die Kampagnen optimieren wir dann auf Anfragen, aus denen Besichtigungen wurden, nicht auf den billigsten Kontakt."]},
-    {"q": "Was, wenn sich Förderungen oder Energiepreise ändern?", "a": ["Die Nachfrage nach Photovoltaik ändert sich mit Förderungen und Energiepreisen. Deshalb passen wir Kampagnen, Texte und Landingpage innerhalb weniger Tage an und verschieben das Budget dorthin, wo Interesse besteht."]},
-    {"q": "Betreuen Sie Kampagnen für mehrere Regionen oder Sprachen?", "a": ["Ja. Für SLNCO führen wir Kampagnen auf Slowakisch und Ungarisch für die Südslowakei. Kampagnen erstellen wir auch für Österreich und Tschechien."]}
+    {
+     "q": "Wie viele Photovoltaik-Anfragen können wir gewinnen?",
+     "a": [
+      "Das hängt von Region, Budget und Angebot ab. Für SLNCO bringen wir mehr als 160 qualifizierte Anfragen pro Monat, seit Beginn der Zusammenarbeit waren es mehr als 1.340.",
+      "Den gesamten Ablauf finden Sie in der <a href=\"/referencia/generovanie-leadov-pre-slnco-sk/\">Fallstudie SLNCO</a>."
+     ]
+    },
+    {
+     "q": "Was kostet Marketing für ein Photovoltaik-Unternehmen?",
+     "a": [
+      "Die Betreuung von Meta Ads kostet ab 249 € pro Monat, die Betreuung von Google Ads ab 290 € pro Monat und eine Landingpage ab 490 €, jeweils exkl. USt. Das Werbebudget selbst zahlen Sie direkt an Google und Meta.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Wie stellen Sie sicher, dass die Anfragen hochwertig sind?",
+     "a": [
+      "Wir ergänzen das Formular um Fragen zu Dachtyp, Verbrauch und Standort, damit Ihr Vertrieb weiß, wen er anruft. Die Kampagnen optimieren wir dann auf Anfragen, aus denen Besichtigungen wurden, nicht auf den billigsten Kontakt."
+     ]
+    },
+    {
+     "q": "Was, wenn sich Förderungen oder Energiepreise ändern?",
+     "a": [
+      "Die Nachfrage nach Photovoltaik ändert sich mit Förderungen und Energiepreisen. Deshalb passen wir Kampagnen, Texte und Landingpage innerhalb weniger Tage an und verschieben das Budget dorthin, wo Interesse besteht."
+     ]
+    },
+    {
+     "q": "Betreuen Sie Kampagnen für mehrere Regionen oder Sprachen?",
+     "a": [
+      "Ja. Für SLNCO führen wir Kampagnen auf Slowakisch und Ungarisch für die Südslowakei. Kampagnen erstellen wir auch für Österreich und Tschechien."
+     ]
+    }
    ],
-   "cta": ["Möchten Sie mehr Photovoltaik-Anfragen?", "Schreiben Sie uns, in welcher Region Sie installieren und wie viele Aufträge pro Monat Sie schaffen. Wir melden uns innerhalb von 24 Stunden und erstellen einen kostenlosen Audit Ihrer Anzeigen und Ihrer Website."],
-   "seo": ["Marketing für Photovoltaik: Anfragen jeden Monat | UPVISION", "Marketing für Photovoltaik-Unternehmen: Meta Ads, Google Ads, Landingpage und Tracking. Für SLNCO bringen wir 160+ Anfragen pro Monat. Kostenloser Audit.", "Marketing für Photovoltaik"]
+   "cta": [
+    "Möchten Sie mehr Photovoltaik-Anfragen?",
+    "Schreiben Sie uns, in welcher Region Sie installieren und wie viele Aufträge pro Monat Sie schaffen. Wir melden uns innerhalb von 24 Stunden und erstellen einen kostenlosen Audit Ihrer Anzeigen und Ihrer Website."
+   ],
+   "seo": [
+    "Marketing für Photovoltaik: Anfragen jeden Monat | UPVISION",
+    "Marketing für Photovoltaik-Unternehmen: Meta Ads, Google Ads, Landingpage und Tracking. Für SLNCO bringen wir 160+ Anfragen pro Monat. Kostenloser Audit.",
+    "Marketing für Photovoltaik"
+   ]
   },
   "marketing-pre-zimne-zahrady-a-pergoly": {
    "slug": "marketing-fuer-wintergaerten-und-pergolen",
    "title": "Marketing für Wintergärten und Pergolen",
    "eyebrow": "Branche: Wintergärten, Pergolen und Beschattung",
-   "h1": ["Marketing für Wintergärten und Pergolen"],
+   "h1": [
+    "Marketing für Wintergärten und Pergolen"
+   ],
    "hl": "das Ihren Kalender mit Terminen füllt.",
    "lead": "Herstellern und Montagebetrieben von Wintergärten, Pergolen, Verglasungen und Beschattung bringen wir Anfragen über die ganze Saison. Die Kampagnen bereiten wir im Voraus vor, damit Sie genau dann sichtbar sind, wenn Menschen auswählen.",
-   "stats": ["qualifizierte Anfragen pro Monat für OKMONT", "Anfragen pro Monat für Markízy", "Kontakte pro Monat aus Google Ads für OKMONT"],
-   "intro": ["Die Saison beginnt nicht im Frühling,", "sie beginnt mit der Kampagne davor.", "Einen Wintergarten oder eine Pergola planen Menschen Monate im Voraus. Deshalb verschieben wir das Budget mit der Saison und bleiben mit Interessenten in Kontakt, bis sie sich entscheiden."],
-   "bens": [
-    ["Kampagnen fertig vor der Saison", "Kreation, Texte und Landingpages stehen, bevor die Hauptnachfrage beginnt."],
-    ["Projekte, die verkaufen", "Fotos und Videos fertiger Projekte sind das stärkste Argument. Unser eigenes Team dreht sie."],
-    ["Keine Anfrage geht verloren", "Wir verbinden Formulare mit E-Mail oder CRM, damit Ihr Vertrieb noch am selben Tag antwortet."]
+   "stats": [
+    "qualifizierte Anfragen pro Monat für OKMONT",
+    "Anfragen pro Monat für Markízy",
+    "Kontakte pro Monat aus Google Ads für OKMONT"
    ],
-   "how": ["Von der Inspiration bis zum Angebot", "Der Ablauf, mit dem wir Anfragen für Hersteller von Verglasungen und Beschattung gewinnen."],
+   "intro": [
+    "Die Saison beginnt nicht im Frühling,",
+    "sie beginnt mit der Kampagne davor.",
+    "Einen Wintergarten oder eine Pergola planen Menschen Monate im Voraus. Deshalb verschieben wir das Budget mit der Saison und bleiben mit Interessenten in Kontakt, bis sie sich entscheiden."
+   ],
+   "bens": [
+    [
+     "Kampagnen fertig vor der Saison",
+     "Kreation, Texte und Landingpages stehen, bevor die Hauptnachfrage beginnt."
+    ],
+    [
+     "Projekte, die verkaufen",
+     "Fotos und Videos fertiger Projekte sind das stärkste Argument. Unser eigenes Team dreht sie."
+    ],
+    [
+     "Keine Anfrage geht verloren",
+     "Wir verbinden Formulare mit E-Mail oder CRM, damit Ihr Vertrieb noch am selben Tag antwortet."
+    ]
+   ],
+   "how": [
+    "Von der Inspiration bis zum Angebot",
+    "Der Ablauf, mit dem wir Anfragen für Hersteller von Verglasungen und Beschattung gewinnen."
+   ],
    "steps": [
-    ["Wir zeigen fertige Projekte", "Anzeigen auf Facebook und Instagram mit Fotos und Videos von Projekten bei Kunden zu Hause.", "Meta Ads · Video"],
-    ["Wir erreichen aktive Suchen", "Wer nach Wintergarten, Pergola oder Markise sucht, findet Sie auf Google.", "Google Ads · Suche"],
-    ["Wir bleiben im Blick", "Menschen, die Ihr Angebot angesehen haben, erinnern wir mit Anzeigen, während sie sich entscheiden.", "Remarketing"],
-    ["Wir werten die Saison aus", "Sie sehen, wie viele Anfragen kamen, was sie gekostet haben und welches Produkt die meisten Aufträge brachte.", "GA4 · Report"]
+    [
+     "Wir zeigen fertige Projekte",
+     "Anzeigen auf Facebook und Instagram mit Fotos und Videos von Projekten bei Kunden zu Hause.",
+     "Meta Ads · Video"
+    ],
+    [
+     "Wir erreichen aktive Suchen",
+     "Wer nach Wintergarten, Pergola oder Markise sucht, findet Sie auf Google.",
+     "Google Ads · Suche"
+    ],
+    [
+     "Wir bleiben im Blick",
+     "Menschen, die Ihr Angebot angesehen haben, erinnern wir mit Anzeigen, während sie sich entscheiden.",
+     "Remarketing"
+    ],
+    [
+     "Wir werten die Saison aus",
+     "Sie sehen, wie viele Anfragen kamen, was sie gekostet haben und welches Produkt die meisten Aufträge brachte.",
+     "GA4 · Report"
+    ]
    ],
    "refs_title": "Ergebnisse aus Verglasung und Beschattung",
    "svc": [
-    ["Meta Ads", "Ihre Projekte vor Menschen, die bauen wollen."],
-    ["Google Ads", "Anzeigen für Menschen, die gerade einen Anbieter auswählen."],
-    ["Websites und Landingpages", "Eine Website mit Portfolio und Angebotsformular."],
-    ["Videowerbung und Reels", "Kurze Videos von Montage und fertigen Projekten."],
-    ["SEO und KI-Suche", "Top-Positionen für Suchen mit Produkt und Ortsname."]
+    [
+     "Meta Ads",
+     "Ihre Projekte vor Menschen, die bauen wollen."
+    ],
+    [
+     "Google Ads",
+     "Anzeigen für Menschen, die gerade einen Anbieter auswählen."
+    ],
+    [
+     "Websites und Landingpages",
+     "Eine Website mit Portfolio und Angebotsformular."
+    ],
+    [
+     "Videowerbung und Reels",
+     "Kurze Videos von Montage und fertigen Projekten."
+    ],
+    [
+     "SEO und KI-Suche",
+     "Top-Positionen für Suchen mit Produkt und Ortsname."
+    ]
    ],
    "faq_title": "Fragen von Herstellern von Wintergärten und Pergolen",
    "faq": [
-    {"q": "Wie viele Anfragen können wir gewinnen?", "a": ["Für OKMONT, einen Hersteller von Wintergärten und Aluminiumsystemen, bringen Kampagnen auf Facebook und Instagram mehr als 150 qualifizierte Anfragen pro Monat und Google Ads weitere 30+ Kontakte pro Monat.", "Sehen Sie sich die <a href=\"/referencia/online-reklama-na-socialnych-sietach/\">Fallstudie OKMONT</a> an."]},
-    {"q": "Wann sollten wir mit Werbung für Pergolen und Wintergärten beginnen?", "a": ["Am besten einige Wochen vor der Saison, wenn Menschen Ideen und Angebote sammeln. Außerhalb der Saison lohnt sich ein kleineres Budget für den Aufbau einer Interessentenliste und für Produkte, die das ganze Jahr verkauft werden."]},
-    {"q": "Was kostet Marketing für einen Wintergarten-Betrieb?", "a": ["Die Betreuung von Meta Ads kostet ab 249 € pro Monat, die Betreuung von Google Ads ab 290 € pro Monat und eine Unternehmenswebsite ab 1.190 €, jeweils exkl. USt. Das Werbebudget selbst zahlen Sie direkt an Google und Meta.", "{PRICE}"]},
-    {"q": "Helfen Sie auch mit Fotos und Videos unserer Projekte?", "a": ["Ja. Drehbuch, Dreh und Schnitt übernimmt unser eigenes Team. Ein kurzes Video kostet ab 119 € pro Stück und ein Tag Foto- und Videoproduktion ab 490 €, exkl. USt."]},
-    {"q": "Können wir nur die Regionen ansprechen, in denen wir montieren?", "a": ["Ja. Wir zeigen Anzeigen nur in den Bezirken und Regionen, in die Sie fahren. So zahlen Sie nicht für Anfragen, die Sie ablehnen würden."]}
+    {
+     "q": "Wie viele Anfragen können wir gewinnen?",
+     "a": [
+      "Für OKMONT, einen Hersteller von Wintergärten und Aluminiumsystemen, bringen Kampagnen auf Facebook und Instagram mehr als 150 qualifizierte Anfragen pro Monat und Google Ads weitere 30+ Kontakte pro Monat.",
+      "Sehen Sie sich die <a href=\"/referencia/online-reklama-na-socialnych-sietach/\">Fallstudie OKMONT</a> an."
+     ]
+    },
+    {
+     "q": "Wann sollten wir mit Werbung für Pergolen und Wintergärten beginnen?",
+     "a": [
+      "Am besten einige Wochen vor der Saison, wenn Menschen Ideen und Angebote sammeln. Außerhalb der Saison lohnt sich ein kleineres Budget für den Aufbau einer Interessentenliste und für Produkte, die das ganze Jahr verkauft werden."
+     ]
+    },
+    {
+     "q": "Was kostet Marketing für einen Wintergarten-Betrieb?",
+     "a": [
+      "Die Betreuung von Meta Ads kostet ab 249 € pro Monat, die Betreuung von Google Ads ab 290 € pro Monat und eine Unternehmenswebsite ab 1.190 €, jeweils exkl. USt. Das Werbebudget selbst zahlen Sie direkt an Google und Meta.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Helfen Sie auch mit Fotos und Videos unserer Projekte?",
+     "a": [
+      "Ja. Drehbuch, Dreh und Schnitt übernimmt unser eigenes Team. Ein kurzes Video kostet ab 119 € pro Stück und ein Tag Foto- und Videoproduktion ab 490 €, exkl. USt."
+     ]
+    },
+    {
+     "q": "Können wir nur die Regionen ansprechen, in denen wir montieren?",
+     "a": [
+      "Ja. Wir zeigen Anzeigen nur in den Bezirken und Regionen, in die Sie fahren. So zahlen Sie nicht für Anfragen, die Sie ablehnen würden."
+     ]
+    }
    ],
-   "cta": ["Möchten Sie einen vollen Terminkalender?", "Schreiben Sie uns, was Sie herstellen und wo Sie montieren. Wir melden uns innerhalb von 24 Stunden und erstellen einen kostenlosen Audit Ihrer Anzeigen und Ihrer Website."],
-   "seo": ["Marketing für Wintergärten und Pergolen | UPVISION", "Marketing für Hersteller von Wintergärten, Pergolen und Beschattung. Für OKMONT bringen wir 150+ Anfragen pro Monat aus Meta Ads. Kostenloser Audit.", "Marketing für Wintergärten und Pergolen"]
+   "cta": [
+    "Möchten Sie einen vollen Terminkalender?",
+    "Schreiben Sie uns, was Sie herstellen und wo Sie montieren. Wir melden uns innerhalb von 24 Stunden und erstellen einen kostenlosen Audit Ihrer Anzeigen und Ihrer Website."
+   ],
+   "seo": [
+    "Marketing für Wintergärten und Pergolen | UPVISION",
+    "Marketing für Hersteller von Wintergärten, Pergolen und Beschattung. Für OKMONT bringen wir 150+ Anfragen pro Monat aus Meta Ads. Kostenloser Audit.",
+    "Marketing für Wintergärten und Pergolen"
+   ]
   },
   "marketing-pre-e-shopy": {
    "slug": "marketing-fuer-onlineshops",
    "title": "Marketing für Onlineshops",
    "eyebrow": "Branche: Onlineshops und E-Commerce",
-   "h1": ["Marketing für Onlineshops"],
+   "h1": [
+    "Marketing für Onlineshops"
+   ],
    "hl": "das Bestellungen steigert.",
    "lead": "Für Onlineshops betreuen wir Google Ads und Meta Ads, Produktkampagnen, SEO und den Shop selbst. Kampagnen steuern wir nach Marge und Rentabilität, nicht nach der Zahl der Klicks.",
-   "stat_values": ["440 %", "1.166 %", "21.500+"],
-   "stats": ["mehr Käufe für X-BIONIC", "durchschnittlicher monatlicher ROAS eines Onlineshops für Naturkosmetik", "Kundenbestellungen im selben Onlineshop"],
-   "intro": ["Werbung, die in Bestellungen", "gemessen wird.", "Besucher allein bringen kein Geld. Wir verfolgen Umsatz, Marge und das Kosten-Umsatz-Verhältnis und entscheiden danach, wohin das Budget geht."],
-   "bens": [
-    ["Produktkampagnen nach Marge", "Mehr Budget bekommen Produkte, die Gewinn bringen, nicht jene, die nur oft geklickt werden."],
-    ["Ein Shop, der besser verkauft", "Wir verbessern Kategorien, Produktseiten und Warenkorb, damit mehr Besucher kaufen."],
-    ["Zahlen, die Sie verstehen", "Jeden Monat ein Report mit Umsatz, ROAS und Kosten-Umsatz-Verhältnis."]
+   "stat_values": [
+    "440 %",
+    "1.166 %",
+    "21.500+"
    ],
-   "how": ["Vom ersten Klick bis zum Wiederkauf", "Werbung, Shop und Tracking betreut ein Team, daher greift alles ineinander."],
+   "stats": [
+    "mehr Käufe für X-BIONIC",
+    "durchschnittlicher monatlicher ROAS eines Onlineshops für Naturkosmetik",
+    "Kundenbestellungen im selben Onlineshop"
+   ],
+   "intro": [
+    "Werbung, die in Bestellungen",
+    "gemessen wird.",
+    "Besucher allein bringen kein Geld. Wir verfolgen Umsatz, Marge und das Kosten-Umsatz-Verhältnis und entscheiden danach, wohin das Budget geht."
+   ],
+   "bens": [
+    [
+     "Produktkampagnen nach Marge",
+     "Mehr Budget bekommen Produkte, die Gewinn bringen, nicht jene, die nur oft geklickt werden."
+    ],
+    [
+     "Ein Shop, der besser verkauft",
+     "Wir verbessern Kategorien, Produktseiten und Warenkorb, damit mehr Besucher kaufen."
+    ],
+    [
+     "Zahlen, die Sie verstehen",
+     "Jeden Monat ein Report mit Umsatz, ROAS und Kosten-Umsatz-Verhältnis."
+    ]
+   ],
+   "how": [
+    "Vom ersten Klick bis zum Wiederkauf",
+    "Werbung, Shop und Tracking betreut ein Team, daher greift alles ineinander."
+   ],
    "steps": [
-    ["Wir bringen Käufer", "Produktkampagnen auf Google für Menschen, die konkrete Ware suchen.", "Google Ads · Shopping · Performance Max"],
-    ["Wir erreichen neue Kunden", "Anzeigen auf Facebook und Instagram mit Ihrem Produktkatalog.", "Meta Ads · Katalog"],
-    ["Wir schließen den Kauf ab", "Menschen, die den Warenkorb verlassen haben, erinnern wir mit Anzeigen und E-Mail an die Ware.", "Remarketing · E-Mail-Marketing"],
-    ["Wir messen die Rentabilität", "Sie wissen, welche Kampagne Bestellungen gebracht hat und was sie gekostet hat.", "GA4 · Conversion-Tracking"]
+    [
+     "Wir bringen Käufer",
+     "Produktkampagnen auf Google für Menschen, die konkrete Ware suchen.",
+     "Google Ads · Shopping · Performance Max"
+    ],
+    [
+     "Wir erreichen neue Kunden",
+     "Anzeigen auf Facebook und Instagram mit Ihrem Produktkatalog.",
+     "Meta Ads · Katalog"
+    ],
+    [
+     "Wir schließen den Kauf ab",
+     "Menschen, die den Warenkorb verlassen haben, erinnern wir mit Anzeigen und E-Mail an die Ware.",
+     "Remarketing · E-Mail-Marketing"
+    ],
+    [
+     "Wir messen die Rentabilität",
+     "Sie wissen, welche Kampagne Bestellungen gebracht hat und was sie gekostet hat.",
+     "GA4 · Conversion-Tracking"
+    ]
    ],
    "refs_title": "Ergebnisse von Onlineshops",
    "svc": [
-    ["Google Ads", "Shopping- und Performance-Max-Kampagnen mit Fokus auf Verkauf."],
-    ["Meta Ads", "Katalogkampagnen auf Facebook und Instagram."],
-    ["Websites und Onlineshops", "Ein neuer Onlineshop oder die Verbesserung des bestehenden."],
-    ["SEO und KI-Suche", "Kategorien und Produkte auf Top-Positionen bei Google."],
-    ["Analytics und Tracking", "Genaue Umsatzdaten auch bei Cookie-Einschränkungen."]
+    [
+     "Google Ads",
+     "Shopping- und Performance-Max-Kampagnen mit Fokus auf Verkauf."
+    ],
+    [
+     "Meta Ads",
+     "Katalogkampagnen auf Facebook und Instagram."
+    ],
+    [
+     "Websites und Onlineshops",
+     "Ein neuer Onlineshop oder die Verbesserung des bestehenden."
+    ],
+    [
+     "SEO und KI-Suche",
+     "Kategorien und Produkte auf Top-Positionen bei Google."
+    ],
+    [
+     "Analytics und Tracking",
+     "Genaue Umsatzdaten auch bei Cookie-Einschränkungen."
+    ]
    ],
    "faq_title": "Fragen von Onlineshop-Betreibern",
    "faq": [
-    {"q": "Welche Ergebnisse erzielen Sie für Onlineshops?", "a": ["Für X-BIONIC haben wir die Zahl der Käufe um 440 % gesteigert. Ein Onlineshop für Naturkosmetik erreicht einen durchschnittlichen monatlichen ROAS von 1.166 % und hat mehr als 21.500 Bestellungen erhalten.", "Details finden Sie in der <a href=\"/referencia/ppc-reklamy-pre-x-bionic/\">Fallstudie X-BIONIC</a>."]},
-    {"q": "Was kostet Marketing für einen Onlineshop?", "a": ["Die Betreuung von Google Ads kostet ab 290 € pro Monat und die Betreuung von Meta Ads ab 249 € pro Monat, exkl. USt. Das Werbebudget selbst zahlen Sie direkt an Google und Meta. Die Erstellung eines Onlineshops kostet ab 2.790 € exkl. USt.", "{PRICE}"]},
-    {"q": "Mit welchen Plattformen arbeiten Sie?", "a": ["Kampagnen und Tracking richten wir auf jeder gängigen Plattform ein, darunter Shoptet, Shopify und WooCommerce. Neue Shops bauen wir so, dass sie von Anfang an mit Werbung und Analytics verbunden sind.", "Einen Vergleich der Plattformen finden Sie im Artikel <a href=\"/kolko-stoji-e-shop/\">Was kostet ein Onlineshop</a>."]},
-    {"q": "Wie werten Sie Kampagnen aus?", "a": ["Nach Umsatz, Return on Ad Spend (ROAS) und Kosten-Umsatz-Verhältnis. Wenn Sie uns Ihre Margen nennen, optimieren wir die Kampagnen auf Gewinn, nicht nur auf Umsatz."]},
-    {"q": "Helfen Sie auch beim Verkauf ins Ausland?", "a": ["Ja. Kampagnen und Texte erstellen wir auf Deutsch, Slowakisch, Tschechisch, Englisch und Ukrainisch und betreuen Kunden auch in Tschechien und Kroatien."]}
+    {
+     "q": "Welche Ergebnisse erzielen Sie für Onlineshops?",
+     "a": [
+      "Für X-BIONIC haben wir die Zahl der Käufe um 440 % gesteigert. Ein Onlineshop für Naturkosmetik erreicht einen durchschnittlichen monatlichen ROAS von 1.166 % und hat mehr als 21.500 Bestellungen erhalten.",
+      "Details finden Sie in der <a href=\"/referencia/ppc-reklamy-pre-x-bionic/\">Fallstudie X-BIONIC</a>."
+     ]
+    },
+    {
+     "q": "Was kostet Marketing für einen Onlineshop?",
+     "a": [
+      "Die Betreuung von Google Ads kostet ab 290 € pro Monat und die Betreuung von Meta Ads ab 249 € pro Monat, exkl. USt. Das Werbebudget selbst zahlen Sie direkt an Google und Meta. Die Erstellung eines Onlineshops kostet ab 2.790 € exkl. USt.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Mit welchen Plattformen arbeiten Sie?",
+     "a": [
+      "Kampagnen und Tracking richten wir auf jeder gängigen Plattform ein, darunter Shoptet, Shopify und WooCommerce. Neue Shops bauen wir so, dass sie von Anfang an mit Werbung und Analytics verbunden sind.",
+      "Einen Vergleich der Plattformen finden Sie im Artikel <a href=\"/kolko-stoji-e-shop/\">Was kostet ein Onlineshop</a>."
+     ]
+    },
+    {
+     "q": "Wie werten Sie Kampagnen aus?",
+     "a": [
+      "Nach Umsatz, Return on Ad Spend (ROAS) und Kosten-Umsatz-Verhältnis. Wenn Sie uns Ihre Margen nennen, optimieren wir die Kampagnen auf Gewinn, nicht nur auf Umsatz."
+     ]
+    },
+    {
+     "q": "Helfen Sie auch beim Verkauf ins Ausland?",
+     "a": [
+      "Ja. Kampagnen und Texte erstellen wir auf Deutsch, Slowakisch, Tschechisch, Englisch und Ukrainisch und betreuen Kunden auch in Tschechien und Kroatien."
+     ]
+    }
    ],
-   "cta": ["Möchten Sie mehr Bestellungen in Ihrem Onlineshop?", "Senden Sie uns die Adresse Ihres Shops und was Sie verbessern möchten. Wir melden uns innerhalb von 24 Stunden und erstellen einen kostenlosen Audit von Kampagnen, Shop und Tracking."],
-   "seo": ["Marketing für Onlineshops: mehr Bestellungen | UPVISION", "Marketing für Onlineshops: Google Ads, Meta Ads, SEO und Shop-Optimierung, gesteuert nach Marge und ROAS. X-BIONIC: +440 % Käufe. Kostenloser Audit.", "Marketing für Onlineshops"]
+   "cta": [
+    "Möchten Sie mehr Bestellungen in Ihrem Onlineshop?",
+    "Senden Sie uns die Adresse Ihres Shops und was Sie verbessern möchten. Wir melden uns innerhalb von 24 Stunden und erstellen einen kostenlosen Audit von Kampagnen, Shop und Tracking."
+   ],
+   "seo": [
+    "Marketing für Onlineshops: mehr Bestellungen | UPVISION",
+    "Marketing für Onlineshops: Google Ads, Meta Ads, SEO und Shop-Optimierung, gesteuert nach Marge und ROAS. X-BIONIC: +440 % Käufe. Kostenloser Audit.",
+    "Marketing für Onlineshops"
+   ]
   },
   "marketing-pre-salony-a-kliniky": {
    "slug": "marketing-fuer-salons-und-kliniken",
    "title": "Marketing für Salons und Kliniken",
    "eyebrow": "Branche: Salons, Kliniken und lokale Dienstleister",
-   "h1": ["Marketing für Salons und Kliniken"],
+   "h1": [
+    "Marketing für Salons und Kliniken"
+   ],
    "hl": "das Ihren Terminkalender füllt.",
    "lead": "Kosmetikstudios, Ordinationen, Kliniken und lokalen Dienstleistern bringen wir neue Kunden aus der Umgebung. Lokale Kampagnen auf Google und Instagram, das Profil in Google Maps und eine Website mit Online-Terminbuchung betreut ein Team.",
-   "stats": ["neue Website-Nutzer für das Chirurgiezentrum Proktovena", "Impressionen pro Monat für Akupiercing", "geschaltete Anzeigen für das Kosmetikstudio Henima"],
-   "intro": ["Menschen vor Ort wählen den,", "den sie finden und dem sie vertrauen.", "Bei Dienstleistungen entscheiden Entfernung, Bewertungen und der erste Eindruck. Wir sorgen dafür, dass Menschen in Ihrer Stadt Sie finden, die Ergebnisse Ihrer Arbeit sehen und mit wenigen Klicks einen Termin buchen."],
-   "bens": [
-    ["Werbung nur in Ihrer Umgebung", "Wir sprechen die Stadt und die Bezirke an, aus denen Ihre Kunden wirklich kommen."],
-    ["Ein Profil, das überzeugt", "Beiträge, Reels und Vorher-Nachher-Beispiele, durch die sich Menschen für Sie entscheiden."],
-    ["Termine ohne Telefonieren", "Eine Website mit Online-Buchung und Messung, aus welcher Anzeige der Kunde kam."]
+   "stats": [
+    "neue Website-Nutzer für das Chirurgiezentrum Proktovena",
+    "Impressionen pro Monat für Akupiercing",
+    "geschaltete Anzeigen für das Kosmetikstudio Henima"
    ],
-   "how": ["Von der Suche bis zur Buchung", "Der Ablauf, den wir für Salons ebenso wie für Gesundheitsdienstleister nutzen."],
+   "intro": [
+    "Menschen vor Ort wählen den,",
+    "den sie finden und dem sie vertrauen.",
+    "Bei Dienstleistungen entscheiden Entfernung, Bewertungen und der erste Eindruck. Wir sorgen dafür, dass Menschen in Ihrer Stadt Sie finden, die Ergebnisse Ihrer Arbeit sehen und mit wenigen Klicks einen Termin buchen."
+   ],
+   "bens": [
+    [
+     "Werbung nur in Ihrer Umgebung",
+     "Wir sprechen die Stadt und die Bezirke an, aus denen Ihre Kunden wirklich kommen."
+    ],
+    [
+     "Ein Profil, das überzeugt",
+     "Beiträge, Reels und Vorher-Nachher-Beispiele, durch die sich Menschen für Sie entscheiden."
+    ],
+    [
+     "Termine ohne Telefonieren",
+     "Eine Website mit Online-Buchung und Messung, aus welcher Anzeige der Kunde kam."
+    ]
+   ],
+   "how": [
+    "Von der Suche bis zur Buchung",
+    "Der Ablauf, den wir für Salons ebenso wie für Gesundheitsdienstleister nutzen."
+   ],
    "steps": [
-    ["Sie sind auf Google und in Maps sichtbar", "Google-Unternehmensprofil, Bewertungen und Anzeigen für Suchen mit dem Namen Ihrer Stadt.", "Google Ads · Lokales SEO"],
-    ["Wir erreichen Menschen in der Nähe", "Anzeigen auf Instagram und Facebook für Menschen in Ihrer Stadt.", "Meta Ads · Reels"],
-    ["Wir machen die Buchung einfach", "Eine Leistungsseite mit Preis, Beispielen und Buchungsbutton.", "Website · Buchungssystem"],
-    ["Wir messen die Buchungen", "Sie wissen, wie viele Buchungen und Anrufe jede Kampagne gebracht hat.", "GA4 · Conversion-Tracking"]
+    [
+     "Sie sind auf Google und in Maps sichtbar",
+     "Google-Unternehmensprofil, Bewertungen und Anzeigen für Suchen mit dem Namen Ihrer Stadt.",
+     "Google Ads · Lokales SEO"
+    ],
+    [
+     "Wir erreichen Menschen in der Nähe",
+     "Anzeigen auf Instagram und Facebook für Menschen in Ihrer Stadt.",
+     "Meta Ads · Reels"
+    ],
+    [
+     "Wir machen die Buchung einfach",
+     "Eine Leistungsseite mit Preis, Beispielen und Buchungsbutton.",
+     "Website · Buchungssystem"
+    ],
+    [
+     "Wir messen die Buchungen",
+     "Sie wissen, wie viele Buchungen und Anrufe jede Kampagne gebracht hat.",
+     "GA4 · Conversion-Tracking"
+    ]
    ],
    "refs_title": "Ergebnisse von Salons und Kliniken",
    "svc": [
-    ["Google Ads", "Anzeigen für Menschen, die eine Leistung in Ihrer Stadt suchen."],
-    ["Meta Ads", "Kampagnen auf Instagram und Facebook für Ihre Umgebung."],
-    ["Social Media", "Regelmäßiger Content, der Vertrauen aufbaut."],
-    ["SEO und KI-Suche", "Lokales SEO, Google-Unternehmensprofil und Bewertungen."],
-    ["Websites und Onlineshops", "Eine Website mit Online-Terminbuchung."]
+    [
+     "Google Ads",
+     "Anzeigen für Menschen, die eine Leistung in Ihrer Stadt suchen."
+    ],
+    [
+     "Meta Ads",
+     "Kampagnen auf Instagram und Facebook für Ihre Umgebung."
+    ],
+    [
+     "Social Media",
+     "Regelmäßiger Content, der Vertrauen aufbaut."
+    ],
+    [
+     "SEO und KI-Suche",
+     "Lokales SEO, Google-Unternehmensprofil und Bewertungen."
+    ],
+    [
+     "Websites und Onlineshops",
+     "Eine Website mit Online-Terminbuchung."
+    ]
    ],
    "faq_title": "Fragen von Salons und Kliniken",
    "faq": [
-    {"q": "Welche Ergebnisse haben Sie mit Salons und Kliniken?", "a": ["Für das Kosmetikstudio Henima haben wir mehr als 500 Anzeigen mit Fokus auf Online-Buchungen geschaltet. Das Chirurgiezentrum Proktovena gewann im Jahresvergleich 50 % mehr neue Website-Nutzer und Akupiercing erreicht auf Instagram mehr als 500.000 Impressionen pro Monat.", "Sehen Sie sich die <a href=\"/referencia/ppc-reklamy-pre-kozmeticky-salon/\">Fallstudie des Studios Henima</a> an."]},
-    {"q": "Was kostet Marketing für einen Salon oder eine Klinik?", "a": ["Die Betreuung von Meta Ads kostet ab 249 € pro Monat, die Betreuung von Google Ads ab 290 € pro Monat, Social-Media-Betreuung ab 390 € pro Monat und laufendes lokales SEO ab 119 € pro Monat, jeweils exkl. USt. Das Werbebudget selbst zahlen Sie direkt an Google und Meta.", "{PRICE}"]},
-    {"q": "Kümmern Sie sich auch um das Google-Unternehmensprofil und Bewertungen?", "a": ["Ja. Wir erstellen oder verbessern das Profil, aktualisieren es regelmäßig und helfen Ihnen, Bewertungen zufriedener Kunden zu sammeln. Die Einrichtung von lokalem SEO kostet ab 149 € exkl. USt."]},
-    {"q": "Können Sie medizinische und ästhetische Behandlungen bewerben?", "a": ["Ja. Google und Meta haben für medizinische und ästhetische Leistungen eigene Regeln, zum Beispiel für Vorher-Nachher-Fotos. Wir bereiten Kampagnen so vor, dass sie diese erfüllen und die Anzeigen nicht abgelehnt werden."]},
-    {"q": "Lohnt sich Werbung auch für einen kleinen Betrieb?", "a": ["Ja. Wir zeigen Anzeigen nur Menschen in Ihrer Umgebung, daher reicht auch ein kleineres Budget für einen stetigen Zustrom neuer Kunden. Sie können mit einer einzigen Leistung beginnen."]}
+    {
+     "q": "Welche Ergebnisse haben Sie mit Salons und Kliniken?",
+     "a": [
+      "Für das Kosmetikstudio Henima haben wir mehr als 500 Anzeigen mit Fokus auf Online-Buchungen geschaltet. Das Chirurgiezentrum Proktovena gewann im Jahresvergleich 50 % mehr neue Website-Nutzer und Akupiercing erreicht auf Instagram mehr als 500.000 Impressionen pro Monat.",
+      "Sehen Sie sich die <a href=\"/referencia/ppc-reklamy-pre-kozmeticky-salon/\">Fallstudie des Studios Henima</a> an."
+     ]
+    },
+    {
+     "q": "Was kostet Marketing für einen Salon oder eine Klinik?",
+     "a": [
+      "Die Betreuung von Meta Ads kostet ab 249 € pro Monat, die Betreuung von Google Ads ab 290 € pro Monat, Social-Media-Betreuung ab 390 € pro Monat und laufendes lokales SEO ab 119 € pro Monat, jeweils exkl. USt. Das Werbebudget selbst zahlen Sie direkt an Google und Meta.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Kümmern Sie sich auch um das Google-Unternehmensprofil und Bewertungen?",
+     "a": [
+      "Ja. Wir erstellen oder verbessern das Profil, aktualisieren es regelmäßig und helfen Ihnen, Bewertungen zufriedener Kunden zu sammeln. Die Einrichtung von lokalem SEO kostet ab 149 € exkl. USt."
+     ]
+    },
+    {
+     "q": "Können Sie medizinische und ästhetische Behandlungen bewerben?",
+     "a": [
+      "Ja. Google und Meta haben für medizinische und ästhetische Leistungen eigene Regeln, zum Beispiel für Vorher-Nachher-Fotos. Wir bereiten Kampagnen so vor, dass sie diese erfüllen und die Anzeigen nicht abgelehnt werden."
+     ]
+    },
+    {
+     "q": "Lohnt sich Werbung auch für einen kleinen Betrieb?",
+     "a": [
+      "Ja. Wir zeigen Anzeigen nur Menschen in Ihrer Umgebung, daher reicht auch ein kleineres Budget für einen stetigen Zustrom neuer Kunden. Sie können mit einer einzigen Leistung beginnen."
+     ]
+    }
    ],
-   "cta": ["Möchten Sie mehr Buchungen?", "Schreiben Sie uns, welchen Betrieb Sie führen und in welcher Stadt. Wir melden uns innerhalb von 24 Stunden und erstellen einen kostenlosen Audit Ihres Profils, Ihrer Anzeigen und Ihrer Website."],
-   "seo": ["Marketing für Salons und Kliniken: mehr Buchungen | UPVISION", "Marketing für Kosmetikstudios, Kliniken und Ordinationen: lokale Kampagnen auf Google und Instagram, Maps-Profil und Website mit Buchung. Kostenloser Audit.", "Marketing für Salons und Kliniken"]
+   "cta": [
+    "Möchten Sie mehr Buchungen?",
+    "Schreiben Sie uns, welchen Betrieb Sie führen und in welcher Stadt. Wir melden uns innerhalb von 24 Stunden und erstellen einen kostenlosen Audit Ihres Profils, Ihrer Anzeigen und Ihrer Website."
+   ],
+   "seo": [
+    "Marketing für Salons und Kliniken: mehr Buchungen | UPVISION",
+    "Marketing für Kosmetikstudios, Kliniken und Ordinationen: lokale Kampagnen auf Google und Instagram, Maps-Profil und Website mit Buchung. Kostenloser Audit.",
+    "Marketing für Salons und Kliniken"
+   ]
   },
   "marketing-pre-vyrobne-a-b2b-firmy": {
    "slug": "b2b-marketing-fuer-produktionsbetriebe",
    "title": "Marketing für Produktions- und B2B-Unternehmen",
    "eyebrow": "Branche: Produktions- und B2B-Unternehmen",
-   "h1": ["B2B-Marketing für Hersteller"],
+   "h1": [
+    "B2B-Marketing für Hersteller"
+   ],
    "hl": "das Anfragen bringt.",
    "lead": "Herstellern, Großhändlern und Anbietern von Leistungen für Unternehmen helfen wir, die Menschen zu erreichen, die über den Einkauf entscheiden. Website, Content, Social Media und Werbung arbeiten zusammen, bis aus einem Kontakt eine Anfrage wird.",
-   "stat_values": ["764", "6,5 Mio.+", "5 Sprachen"],
-   "stats": ["B2B-Anfragen aus Kampagnen für ZIZA.sk", "Impressionen pro Jahr auf den Social-Media-Kanälen von Syngenta", "Websites und Kampagnen auf Deutsch, Slowakisch, Tschechisch, Englisch und Ukrainisch"],
-   "intro": ["Im B2B fällt die Entscheidung nicht an einem Tag,", "deshalb bauen wir Vertrauen Schritt für Schritt auf.", "Ein Firmeneinkauf wird von mehreren Personen freigegeben und dauert Wochen bis Monate. Wir erreichen die richtigen, zeigen ihnen Referenzen und Fachinhalte und bleiben bis zur Anfrage in Kontakt."],
-   "bens": [
-    ["Wir erreichen die Entscheider", "Wir zielen nach Branche, Unternehmensgröße und Position, nicht auf die breite Öffentlichkeit."],
-    ["Content, der Vertrauen aufbaut", "Fallstudien, Fachartikel und Videos aus der Produktion statt allgemeiner Slogans."],
-    ["Anfragen direkt in den Vertrieb", "Wir verbinden Formulare mit Ihrem CRM, damit der Vertrieb rechtzeitig reagiert und kein Kontakt verloren geht."]
+   "stat_values": [
+    "764",
+    "6,5 Mio.+",
+    "5 Sprachen"
    ],
-   "how": ["Vom ersten Kontakt bis zur Anfrage", "Ein Ablauf für Unternehmen mit längerem Verkaufszyklus."],
+   "stats": [
+    "B2B-Anfragen aus Kampagnen für ZIZA.sk",
+    "Impressionen pro Jahr auf den Social-Media-Kanälen von Syngenta",
+    "Websites und Kampagnen auf Deutsch, Slowakisch, Tschechisch, Englisch und Ukrainisch"
+   ],
+   "intro": [
+    "Im B2B fällt die Entscheidung nicht an einem Tag,",
+    "deshalb bauen wir Vertrauen Schritt für Schritt auf.",
+    "Ein Firmeneinkauf wird von mehreren Personen freigegeben und dauert Wochen bis Monate. Wir erreichen die richtigen, zeigen ihnen Referenzen und Fachinhalte und bleiben bis zur Anfrage in Kontakt."
+   ],
+   "bens": [
+    [
+     "Wir erreichen die Entscheider",
+     "Wir zielen nach Branche, Unternehmensgröße und Position, nicht auf die breite Öffentlichkeit."
+    ],
+    [
+     "Content, der Vertrauen aufbaut",
+     "Fallstudien, Fachartikel und Videos aus der Produktion statt allgemeiner Slogans."
+    ],
+    [
+     "Anfragen direkt in den Vertrieb",
+     "Wir verbinden Formulare mit Ihrem CRM, damit der Vertrieb rechtzeitig reagiert und kein Kontakt verloren geht."
+    ]
+   ],
+   "how": [
+    "Vom ersten Kontakt bis zur Anfrage",
+    "Ein Ablauf für Unternehmen mit längerem Verkaufszyklus."
+   ],
    "steps": [
-    ["Wir finden die Entscheider", "Anzeigen auf Google und in sozialen Netzwerken, ausgerichtet auf Unternehmen Ihrer Branche.", "Google Ads · Meta Ads"],
-    ["Wir zeigen, was Sie können", "Website und Content, die Ihre Produkte verständlich erklären und Referenzen zeigen.", "Website · Fallstudien · SEO"],
-    ["Wir bleiben in Kontakt", "Remarketing und E-Mail-Marketing halten Ihr Unternehmen während der gesamten Entscheidung präsent.", "Remarketing · E-Mail-Marketing"],
-    ["Wir übergeben die Anfrage dem Vertrieb", "Die Anfrage kommt in Ihrem CRM an, mit der Information, aus welcher Kampagne sie stammt.", "CRM · Automatisierung"]
+    [
+     "Wir finden die Entscheider",
+     "Anzeigen auf Google und in sozialen Netzwerken, ausgerichtet auf Unternehmen Ihrer Branche.",
+     "Google Ads · Meta Ads"
+    ],
+    [
+     "Wir zeigen, was Sie können",
+     "Website und Content, die Ihre Produkte verständlich erklären und Referenzen zeigen.",
+     "Website · Fallstudien · SEO"
+    ],
+    [
+     "Wir bleiben in Kontakt",
+     "Remarketing und E-Mail-Marketing halten Ihr Unternehmen während der gesamten Entscheidung präsent.",
+     "Remarketing · E-Mail-Marketing"
+    ],
+    [
+     "Wir übergeben die Anfrage dem Vertrieb",
+     "Die Anfrage kommt in Ihrem CRM an, mit der Information, aus welcher Kampagne sie stammt.",
+     "CRM · Automatisierung"
+    ]
    ],
    "refs_title": "Ergebnisse aus B2B und Produktion",
    "svc": [
-    ["Websites und Onlineshops", "Eine Unternehmenswebsite mit Sprachversionen und CRM-Anbindung."],
-    ["Social Media", "LinkedIn, Facebook und Instagram für Ihre Unternehmensmarke."],
-    ["Google Ads", "Anzeigen für Unternehmen, die einen Lieferanten suchen."],
-    ["SEO und KI-Suche", "Damit Sie bei Google und in KI-Antworten gefunden werden."],
-    ["KI und Automatisierung", "Bearbeitung von Anfragen ohne Handarbeit."]
+    [
+     "Websites und Onlineshops",
+     "Eine Unternehmenswebsite mit Sprachversionen und CRM-Anbindung."
+    ],
+    [
+     "Social Media",
+     "LinkedIn, Facebook und Instagram für Ihre Unternehmensmarke."
+    ],
+    [
+     "Google Ads",
+     "Anzeigen für Unternehmen, die einen Lieferanten suchen."
+    ],
+    [
+     "SEO und KI-Suche",
+     "Damit Sie bei Google und in KI-Antworten gefunden werden."
+    ],
+    [
+     "KI und Automatisierung",
+     "Bearbeitung von Anfragen ohne Handarbeit."
+    ]
    ],
    "faq_title": "Fragen von Produktions- und B2B-Unternehmen",
    "faq": [
-    {"q": "Funktioniert Online-Marketing auch im B2B?", "a": ["Ja, es wird nur anders gemessen als im Onlineshop. Ziel ist eine hochwertige Anfrage vom richtigen Unternehmen, kein sofortiger Kauf. Für ZIZA.sk brachten Content und Kampagnen auf Facebook und Instagram 764 B2B-Anfragen.", "Sehen Sie sich die <a href=\"/referencia/lead-generation-kampane-pre-ziza-sk/\">Fallstudie ZIZA.sk</a> an."]},
-    {"q": "Was kostet Marketing für ein Produktions- oder B2B-Unternehmen?", "a": ["Eine Unternehmenswebsite kostet ab 1.190 €, Social-Media-Betreuung ab 390 € pro Monat und die Betreuung von Google Ads ab 290 € pro Monat, jeweils exkl. USt. Das Werbebudget selbst zahlen Sie direkt an die Werbeplattformen.", "{PRICE}"]},
-    {"q": "Arbeiten Sie auch für große Unternehmen und Konzerne?", "a": ["Ja. Zu unseren Kunden gehören Deutsche Telekom, Syngenta und Schweppes. Wir kennen Freigabeprozesse und die Zusammenarbeit mit der Zentrale.", "Mehr auf der Seite <a href=\"/spolupraca-pre-korporacie/\">Zusammenarbeit für Konzerne</a>."]},
-    {"q": "Helfen Sie uns, ins Ausland zu verkaufen?", "a": ["Ja. Websites und Kampagnen erstellen wir auf Deutsch, Slowakisch, Tschechisch, Englisch und Ukrainisch und betreuen Kunden auch in Tschechien und Kroatien."]},
-    {"q": "Können wir mit Marketing auch Mitarbeiter finden?", "a": ["Ja. Für Produktionsbetriebe erstellen wir Karriereseiten und Recruiting-Kampagnen.", "Mehr auf der Seite <a href=\"/naborovy-marketing/\">Recruiting-Marketing</a>."]}
+    {
+     "q": "Funktioniert Online-Marketing auch im B2B?",
+     "a": [
+      "Ja, es wird nur anders gemessen als im Onlineshop. Ziel ist eine hochwertige Anfrage vom richtigen Unternehmen, kein sofortiger Kauf. Für ZIZA.sk brachten Content und Kampagnen auf Facebook und Instagram 764 B2B-Anfragen.",
+      "Sehen Sie sich die <a href=\"/referencia/lead-generation-kampane-pre-ziza-sk/\">Fallstudie ZIZA.sk</a> an."
+     ]
+    },
+    {
+     "q": "Was kostet Marketing für ein Produktions- oder B2B-Unternehmen?",
+     "a": [
+      "Eine Unternehmenswebsite kostet ab 1.190 €, Social-Media-Betreuung ab 390 € pro Monat und die Betreuung von Google Ads ab 290 € pro Monat, jeweils exkl. USt. Das Werbebudget selbst zahlen Sie direkt an die Werbeplattformen.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Arbeiten Sie auch für große Unternehmen und Konzerne?",
+     "a": [
+      "Ja. Zu unseren Kunden gehören Deutsche Telekom, Syngenta und Schweppes. Wir kennen Freigabeprozesse und die Zusammenarbeit mit der Zentrale.",
+      "Mehr auf der Seite <a href=\"/spolupraca-pre-korporacie/\">Zusammenarbeit für Konzerne</a>."
+     ]
+    },
+    {
+     "q": "Helfen Sie uns, ins Ausland zu verkaufen?",
+     "a": [
+      "Ja. Websites und Kampagnen erstellen wir auf Deutsch, Slowakisch, Tschechisch, Englisch und Ukrainisch und betreuen Kunden auch in Tschechien und Kroatien."
+     ]
+    },
+    {
+     "q": "Können wir mit Marketing auch Mitarbeiter finden?",
+     "a": [
+      "Ja. Für Produktionsbetriebe erstellen wir Karriereseiten und Recruiting-Kampagnen.",
+      "Mehr auf der Seite <a href=\"/naborovy-marketing/\">Recruiting-Marketing</a>."
+     ]
+    }
    ],
-   "cta": ["Möchten Sie mehr Anfragen von Unternehmen?", "Schreiben Sie uns, was Sie herstellen oder liefern und an wen. Wir melden uns innerhalb von 24 Stunden und erstellen einen kostenlosen Audit Ihrer Website und Ihres Marketings."],
-   "seo": ["B2B-Marketing für Produktionsbetriebe | UPVISION", "B2B-Marketing für Hersteller und Lieferanten: Website, Content, Social Media und Werbung, die Entscheider im Einkauf erreichen. Kostenloser Audit.", "B2B-Marketing"]
+   "cta": [
+    "Möchten Sie mehr Anfragen von Unternehmen?",
+    "Schreiben Sie uns, was Sie herstellen oder liefern und an wen. Wir melden uns innerhalb von 24 Stunden und erstellen einen kostenlosen Audit Ihrer Website und Ihres Marketings."
+   ],
+   "seo": [
+    "B2B-Marketing für Produktionsbetriebe | UPVISION",
+    "B2B-Marketing für Hersteller und Lieferanten: Website, Content, Social Media und Werbung, die Entscheider im Einkauf erreichen. Kostenloser Audit.",
+    "B2B-Marketing"
+   ]
   },
   "naborovy-marketing": {
    "slug": "recruiting-marketing",
    "title": "Recruiting-Marketing",
    "eyebrow": "Branche: große Unternehmen und Recruiting",
-   "h1": ["Recruiting-Marketing"],
+   "h1": [
+    "Recruiting-Marketing"
+   ],
    "hl": "das Bewerber bringt.",
    "lead": "Für Unternehmen und Personalagenturen bauen wir Karriere-Websites und führen Recruiting-Kampagnen in sozialen Netzwerken. Wir erreichen auch Menschen, die nicht aktiv nach Arbeit suchen, und senden Bewerbungen direkt in Ihr HR-System.",
-   "stat_values": ["53.295", "964", "100.000"],
-   "stats": ["Bewerbungen von Kandidaten auf dem Jobportal LUGERA", "Stellenangebote, die auf demselben Portal veröffentlicht wurden", "Portalbesuche pro Jahr"],
-   "intro": ["Gute Leute lesen keine Stellenanzeigen,", "deshalb gehen wir zu ihnen.", "Die meisten passenden Kandidaten haben Arbeit und suchen keine Angebote. Wir erreichen sie dort, wo sie Zeit verbringen, zeigen ihnen Ihr Unternehmen von innen und lassen sie in wenigen Sekunden reagieren."],
-   "bens": [
-    ["Bewerber, die nicht auf Jobsuche sind", "Kampagnen auf Facebook, Instagram und TikTok, ausgerichtet nach Region und Beruf."],
-    ["Eine Karriere-Website, die überzeugt", "Offene Stellen, Benefits und Menschen aus dem Unternehmen an einem Ort, mit einfacher Bewerbung vom Handy."],
-    ["Bewerbungen direkt in Ihrem HR-System", "Wir verbinden die Karriere-Website per API mit Ihrem Recruiting-System, ohne Abtippen."]
+   "stat_values": [
+    "53.295",
+    "964",
+    "100.000"
    ],
-   "how": ["Von der Anzeige bis zum Gespräch", "Wir bauen auf unserer Erfahrung mit Karriere-Websites für DTSE aus der Deutsche Telekom Gruppe und für LUGERA auf."],
+   "stats": [
+    "Bewerbungen von Kandidaten auf dem Jobportal LUGERA",
+    "Stellenangebote, die auf demselben Portal veröffentlicht wurden",
+    "Portalbesuche pro Jahr"
+   ],
+   "intro": [
+    "Gute Leute lesen keine Stellenanzeigen,",
+    "deshalb gehen wir zu ihnen.",
+    "Die meisten passenden Kandidaten haben Arbeit und suchen keine Angebote. Wir erreichen sie dort, wo sie Zeit verbringen, zeigen ihnen Ihr Unternehmen von innen und lassen sie in wenigen Sekunden reagieren."
+   ],
+   "bens": [
+    [
+     "Bewerber, die nicht auf Jobsuche sind",
+     "Kampagnen auf Facebook, Instagram und TikTok, ausgerichtet nach Region und Beruf."
+    ],
+    [
+     "Eine Karriere-Website, die überzeugt",
+     "Offene Stellen, Benefits und Menschen aus dem Unternehmen an einem Ort, mit einfacher Bewerbung vom Handy."
+    ],
+    [
+     "Bewerbungen direkt in Ihrem HR-System",
+     "Wir verbinden die Karriere-Website per API mit Ihrem Recruiting-System, ohne Abtippen."
+    ]
+   ],
+   "how": [
+    "Von der Anzeige bis zum Gespräch",
+    "Wir bauen auf unserer Erfahrung mit Karriere-Websites für DTSE aus der Deutsche Telekom Gruppe und für LUGERA auf."
+   ],
    "steps": [
-    ["Wir erreichen passende Menschen", "Social-Media-Anzeigen für Menschen aus der Region und dem Fachbereich, den Sie brauchen.", "Meta Ads · TikTok Ads"],
-    ["Wir zeigen das Unternehmen von innen", "Kurze Videos mit Teammitgliedern und vom Arbeitsplatz, die Fragen der Bewerber beantworten.", "Video · Reels"],
-    ["Wir machen die Bewerbung einfach", "Ein Formular, das Bewerber vom Handy auch ohne Lebenslauf ausfüllen.", "Karriere-Website · Formular"],
-    ["Wir senden den Kandidaten in Ihr HR-System", "Jede Bewerbung wird in Ihrem System gespeichert und Sie sehen, aus welcher Kampagne sie kam.", "API · Tracking"]
+    [
+     "Wir erreichen passende Menschen",
+     "Social-Media-Anzeigen für Menschen aus der Region und dem Fachbereich, den Sie brauchen.",
+     "Meta Ads · TikTok Ads"
+    ],
+    [
+     "Wir zeigen das Unternehmen von innen",
+     "Kurze Videos mit Teammitgliedern und vom Arbeitsplatz, die Fragen der Bewerber beantworten.",
+     "Video · Reels"
+    ],
+    [
+     "Wir machen die Bewerbung einfach",
+     "Ein Formular, das Bewerber vom Handy auch ohne Lebenslauf ausfüllen.",
+     "Karriere-Website · Formular"
+    ],
+    [
+     "Wir senden den Kandidaten in Ihr HR-System",
+     "Jede Bewerbung wird in Ihrem System gespeichert und Sie sehen, aus welcher Kampagne sie kam.",
+     "API · Tracking"
+    ]
    ],
    "refs_title": "Karriere-Websites und Jobportale",
    "svc": [
-    ["Websites und Onlineshops", "Eine Karriere-Website oder ein Jobportal mit Anbindung an Ihr HR-System."],
-    ["Meta Ads", "Recruiting-Kampagnen auf Facebook und Instagram."],
-    ["Videowerbung und Reels", "Videos, die das Unternehmen aus Sicht der Mitarbeiter zeigen."],
-    ["Social Media", "Eine Arbeitgebermarke, die langfristig aufgebaut wird."],
-    ["Analytics und Tracking", "Kosten pro Bewerber nach Kampagne und Position."]
+    [
+     "Websites und Onlineshops",
+     "Eine Karriere-Website oder ein Jobportal mit Anbindung an Ihr HR-System."
+    ],
+    [
+     "Meta Ads",
+     "Recruiting-Kampagnen auf Facebook und Instagram."
+    ],
+    [
+     "Videowerbung und Reels",
+     "Videos, die das Unternehmen aus Sicht der Mitarbeiter zeigen."
+    ],
+    [
+     "Social Media",
+     "Eine Arbeitgebermarke, die langfristig aufgebaut wird."
+    ],
+    [
+     "Analytics und Tracking",
+     "Kosten pro Bewerber nach Kampagne und Position."
+    ]
    ],
    "faq_title": "Fragen zum Recruiting-Marketing",
    "faq": [
-    {"q": "Was ist Recruiting-Marketing?", "a": ["Recruiting-Marketing nutzt Werbung, Content und eine Karriere-Website, um Bewerber für ein Unternehmen zu gewinnen. Anders als eine Stellenanzeige erreicht es auch Menschen, die nicht aktiv nach Arbeit suchen."]},
-    {"q": "Welche Erfahrung haben Sie mit Recruiting?", "a": ["Für DTSE aus der Deutsche Telekom Gruppe haben wir eine Karriere-Website mit Anbindung an das HR-System Datacruit erstellt. Das Jobportal für die Personalagentur LUGERA in Kroatien verzeichnete 53.295 Bewerbungen von Kandidaten auf 964 Stellenangebote.", "Sehen Sie sich die <a href=\"/referencia/tvorba-webstranky-pre-lugera-chorvatsko-efektivny-job-portal/\">Fallstudie LUGERA</a> an."]},
-    {"q": "Was kostet eine Recruiting-Kampagne?", "a": ["Die Betreuung von Meta Ads kostet ab 249 € pro Monat und ein kurzes Recruiting-Video ab 119 € pro Stück, exkl. USt. Das Werbebudget selbst zahlen Sie direkt an die Werbeplattformen. Karriere-Website und Anbindung an das HR-System kalkulieren wir nach Umfang; Integrationen kosten ab 390 € exkl. USt.", "{PRICE}"]},
-    {"q": "Können Sie eine Karriere-Website mit unserem HR-System verbinden?", "a": ["Ja. Wir binden Karriere-Websites per API an Recruiting-Systeme an. So aktualisieren sich die Stellen auf der Website von selbst und Bewerbungen kommen direkt im System an."]},
-    {"q": "Funktioniert das auch für gewerbliche Stellen und Produktion?", "a": ["Ja. Gerade für diese Stellen funktionieren Kampagnen auf Facebook, Instagram und TikTok mit einem einfachen Formular gut, weil Bewerber oft keinen Lebenslauf bereit haben und vom Handy reagieren."]}
+    {
+     "q": "Was ist Recruiting-Marketing?",
+     "a": [
+      "Recruiting-Marketing nutzt Werbung, Content und eine Karriere-Website, um Bewerber für ein Unternehmen zu gewinnen. Anders als eine Stellenanzeige erreicht es auch Menschen, die nicht aktiv nach Arbeit suchen."
+     ]
+    },
+    {
+     "q": "Welche Erfahrung haben Sie mit Recruiting?",
+     "a": [
+      "Für DTSE aus der Deutsche Telekom Gruppe haben wir eine Karriere-Website mit Anbindung an das HR-System Datacruit erstellt. Das Jobportal für die Personalagentur LUGERA in Kroatien verzeichnete 53.295 Bewerbungen von Kandidaten auf 964 Stellenangebote.",
+      "Sehen Sie sich die <a href=\"/referencia/tvorba-webstranky-pre-lugera-chorvatsko-efektivny-job-portal/\">Fallstudie LUGERA</a> an."
+     ]
+    },
+    {
+     "q": "Was kostet eine Recruiting-Kampagne?",
+     "a": [
+      "Die Betreuung von Meta Ads kostet ab 249 € pro Monat und ein kurzes Recruiting-Video ab 119 € pro Stück, exkl. USt. Das Werbebudget selbst zahlen Sie direkt an die Werbeplattformen. Karriere-Website und Anbindung an das HR-System kalkulieren wir nach Umfang; Integrationen kosten ab 390 € exkl. USt.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Können Sie eine Karriere-Website mit unserem HR-System verbinden?",
+     "a": [
+      "Ja. Wir binden Karriere-Websites per API an Recruiting-Systeme an. So aktualisieren sich die Stellen auf der Website von selbst und Bewerbungen kommen direkt im System an."
+     ]
+    },
+    {
+     "q": "Funktioniert das auch für gewerbliche Stellen und Produktion?",
+     "a": [
+      "Ja. Gerade für diese Stellen funktionieren Kampagnen auf Facebook, Instagram und TikTok mit einem einfachen Formular gut, weil Bewerber oft keinen Lebenslauf bereit haben und vom Handy reagieren."
+     ]
+    }
    ],
-   "cta": ["Müssen Sie Stellen besetzen?", "Schreiben Sie uns, wen Sie suchen und in welcher Region. Wir melden uns innerhalb von 24 Stunden und schlagen eine Recruiting-Kampagne oder Verbesserungen Ihrer Karriere-Website vor."],
-   "seo": ["Recruiting-Marketing: Kampagnen und Karriereseiten | UPVISION", "Recruiting-Marketing für Unternehmen und Personalagenturen: Karriere-Websites mit HR-System-Anbindung und Recruiting-Kampagnen in sozialen Netzwerken.", "Recruiting-Marketing"]
+   "cta": [
+    "Müssen Sie Stellen besetzen?",
+    "Schreiben Sie uns, wen Sie suchen und in welcher Region. Wir melden uns innerhalb von 24 Stunden und schlagen eine Recruiting-Kampagne oder Verbesserungen Ihrer Karriere-Website vor."
+   ],
+   "seo": [
+    "Recruiting-Marketing: Kampagnen und Karriereseiten | UPVISION",
+    "Recruiting-Marketing für Unternehmen und Personalagenturen: Karriere-Websites mit HR-System-Anbindung und Recruiting-Kampagnen in sozialen Netzwerken.",
+    "Recruiting-Marketing"
+   ]
+  },
+  "marketing-pre-realitne-kancelarie": {
+   "slug": "marketing-fuer-immobilienmakler",
+   "title": "Marketing für Immobilienmakler",
+   "eyebrow": "Branche: Immobilienbüros, Makler und Bauträger",
+   "h1": [
+    "Marketing für Makler,"
+   ],
+   "hl": "das Verkäufer und Käufer bringt.",
+   "lead": "Für Immobilienbüros, Makler und Bauträger betreuen wir Social Media und Werbung, die konkrete Objekte verkaufen und zugleich einen Namen in der Region aufbauen. Content, Kampagnen und Messung macht ein Team.",
+   "stat_values": [
+    "3 Kanäle",
+    "Meta Ads",
+    "Reels"
+   ],
+   "stats": [
+    "Instagram, Facebook und TikTok betreuen wir für RE/MAX Vista",
+    "Kampagnen nach Lage und Objektart getrennt",
+    "Videorundgänge durch Objekte und kurze Clips mit Maklern"
+   ],
+   "intro": [
+    "Ein Inserat im Portal hat jeder,",
+    "Vertrauen in der Region nur wenige.",
+    "Menschen wählen ihren Makler lange, bevor sie verkaufen. Deshalb zeigen wir Sie regelmäßig: Objekte, Tipps zu Verkauf und Kauf und die Menschen hinter dem Büro."
+   ],
+   "bens": [
+    [
+     "Anfragen aus Ihrer Lage",
+     "Wir richten Werbung auf die Stadt und Umgebung aus, in der Sie Objekte verkaufen, und auf Menschen, die Kauf oder Verkauf erwägen."
+    ],
+    [
+     "Objekte im Video",
+     "Kurze Videorundgänge und Clips mit Maklern, die man bis zum Ende ansieht und weiterschickt."
+    ],
+    [
+     "Eine Marke, der Verkäufer vertrauen",
+     "Tipps, Einblicke und Kundenstimmen bauen den Namen auf, wegen dem sich Verkäufer bei Ihnen melden."
+    ]
+   ],
+   "how": [
+    "Vom ersten Video bis zur Besichtigung",
+    "So führen wir das Marketing für das Immobilienbüro RE/MAX Vista."
+   ],
+   "steps": [
+    [
+     "Wir zeigen Objekte und Makler",
+     "Regelmäßiger Content auf Instagram, Facebook und TikTok: Angebote, Tipps und Einblicke in die Arbeit.",
+     "Social Media · Reels · TikTok"
+    ],
+    [
+     "Wir bewerben konkrete Angebote",
+     "Werbung für ausgewählte Objekte für Menschen vor Ort, die ein Zuhause oder eine Anlage suchen.",
+     "Meta Ads · Video"
+    ],
+    [
+     "Wir erinnern Interessenten",
+     "Wer ein Angebot angesehen hat, wird daran erinnert und zur Besichtigung eingeladen.",
+     "Remarketing"
+    ],
+    [
+     "Wir messen Anfragen",
+     "Sie wissen, welche Kampagne einen Kaufinteressenten und welche einen verkaufswilligen Eigentümer gebracht hat.",
+     "GA4 · Formulare · Report"
+    ]
+   ],
+   "refs_title": "Aus der Praxis: Immobilien und Raumvermietung",
+   "svc": [
+    [
+     "Social Media",
+     "Regelmäßiger Content, der den Namen des Büros und der Makler aufbaut."
+    ],
+    [
+     "Meta Ads",
+     "Kampagnen für konkrete Objekte und zur Gewinnung von Verkäufern."
+    ],
+    [
+     "Videowerbung und Reels",
+     "Videorundgänge und kurze Videos mit Maklern."
+    ],
+    [
+     "Google Ads",
+     "Anzeigen für Menschen, die ein Immobilienbüro in Ihrer Stadt suchen."
+    ],
+    [
+     "Websites und Landingpages",
+     "Die Website des Büros oder die Seite eines Bauprojekts mit Formular."
+    ]
+   ],
+   "faq_title": "Fragen von Immobilienbüros und Maklern",
+   "faq": [
+    {
+     "q": "Welche Erfahrung haben Sie mit Immobilienmarketing?",
+     "a": [
+      "Für das Immobilienbüro RE/MAX Vista betreuen wir langfristig Instagram, Facebook und TikTok und führen Meta-Ads-Kampagnen für konkrete Objekte, zur Gewinnung von Anfragen und zum Markenaufbau.",
+      "Sehen Sie sich die <a href=\"/referencia/digitalny-marketing-pre-realitnu-kancelariu-re-max-vista/\">Fallstudie RE/MAX Vista</a> an."
+     ]
+    },
+    {
+     "q": "Was kostet Marketing für ein Immobilienbüro?",
+     "a": [
+      "Social-Media-Betreuung kostet ab 390 € pro Monat, die Betreuung von Meta Ads ab 249 € pro Monat und ein kurzes Video ab 119 € pro Stück, jeweils exkl. USt. Das Werbebudget selbst zahlen Sie direkt an die Werbeplattformen.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Lassen sich mit Werbung auch Eigentümer gewinnen, die verkaufen wollen?",
+     "a": [
+      "Ja. Neben Werbung für Angebote führen wir Kampagnen für Eigentümer, etwa mit dem Angebot einer Bewertung oder einer Verkaufsberatung. Wir messen sie getrennt, damit Sie die Kosten pro Verkäuferanfrage sehen."
+     ]
+    },
+    {
+     "q": "Reichen Inserate auf Immobilienportalen nicht aus?",
+     "a": [
+      "Portale erreichen Menschen, die bereits aktiv suchen. Social Media und Werbung zeigen Sie auch jenen, die über Kauf oder Verkauf erst nachdenken, und bauen den Namen auf, nach dem man einen Makler auswählt."
+     ]
+    },
+    {
+     "q": "Drehen Sie für uns auch Videorundgänge?",
+     "a": [
+      "Ja. Drehbuch, Dreh und Schnitt macht unser eigenes Team. Ein kurzes Video kostet ab 119 € pro Stück und ein Tag Foto- und Videoproduktion ab 490 €, exkl. USt."
+     ]
+    }
+   ],
+   "cta": [
+    "Möchten Sie mehr Anfragen von Verkäufern und Käufern?",
+    "Schreiben Sie uns, in welcher Stadt Sie tätig sind und was Sie verkaufen. Wir melden uns innerhalb von 24 Stunden und erstellen einen kostenlosen Audit Ihrer Social-Media-Kanäle, Ihrer Anzeigen und Ihrer Website."
+   ],
+   "seo": [
+    "Marketing für Immobilienmakler und -büros | UPVISION",
+    "Immobilienmarketing: Social Media, Meta Ads und Videorundgänge für Makler, Immobilienbüros und Bauträger. Fallstudie RE/MAX Vista. Kostenloser Audit.",
+    "Marketing für Immobilienmakler"
+   ]
+  },
+  "marketing-pre-financne-sluzby": {
+   "slug": "marketing-fuer-finanzdienstleister",
+   "title": "Marketing für Finanzdienstleister",
+   "eyebrow": "Branche: Finanzvermittlung, Fintech, Buchhaltung und Recht",
+   "h1": [
+    "Marketing für Finanzfirmen,"
+   ],
+   "hl": "das Vertrauen schafft und Kunden bringt.",
+   "lead": "Für Finanzvermittler, Fintech-Unternehmen, Steuer- und Anwaltskanzleien bauen wir Websites und Anwendungen und führen Kampagnen, die Anfragen bringen. Bei Finanzen entscheidet Vertrauen, deshalb achten wir auf genaue Texte, Sicherheit und Messung.",
+   "stat_values": [
+    "6",
+    "ePodpis",
+    "Google Ads"
+   ],
+   "stats": [
+    "Referenzen aus Finanzen, Buchhaltung und Recht",
+    "Webanwendung für die Online-Unterzeichnung von Verträgen für Finanzpartner",
+    "Kampagnen für Anfragen für Gepard Finance"
+   ],
+   "intro": [
+    "Geld vertraut man nicht jedem an,",
+    "deshalb bauen wir zuerst Vertrauen auf.",
+    "Ein Kunde bildet sich eine Meinung, bevor er sich meldet. Wir sorgen dafür, dass er auf der Website klare Antworten findet, Sie bei Google sieht, wenn er eine Hypothek oder einen Buchhalter sucht, und sich mit wenigen Klicks melden kann."
+   ],
+   "bens": [
+    [
+     "Eine Website, die Vertrauen weckt",
+     "Verständlich erklärte Leistungen, Team und Referenzen, mit Sprachversionen und kurzer Ladezeit."
+    ],
+    [
+     "Anfragen von Menschen, die gerade suchen",
+     "Suchanzeigen für Menschen, die sich mit Hypothek, Versicherung, Buchhaltung oder Rechtshilfe befassen."
+    ],
+    [
+     "Weniger Papier, mehr Verträge",
+     "Rechner, Online-Formulare und Anwendungen, die den Weg vom Interesse zur Unterschrift verkürzen."
+    ]
+   ],
+   "how": [
+    "Von der Suche bis zur Unterschrift",
+    "Wir stützen uns auf unsere Erfahrung mit Finanzpartner, Gepard Finance, DigFin und Hypotéka z mobilu."
+   ],
+   "steps": [
+    [
+     "Wir fangen aktives Interesse ab",
+     "Suchkampagnen nach Leistungen getrennt, mit Messung jeder Anfrage.",
+     "Google Ads · Suche"
+    ],
+    [
+     "Wir überzeugen auf der Website",
+     "Eine Leistungsseite, die den Ablauf erklärt, Fragen beantwortet und zeigt, wer hinter dem Unternehmen steht.",
+     "Website · Content · SEO"
+    ],
+    [
+     "Wir erleichtern den ersten Schritt",
+     "Ein Rechner oder ein kurzes Formular, das der Interessent am Handy ausfüllt.",
+     "Rechner · Formular"
+    ],
+    [
+     "Wir verkürzen den Weg zum Vertrag",
+     "Die Anfrage geht direkt an Ihr Team und Papierschritte ersetzen wir durch einen Online-Prozess.",
+     "CRM · Webanwendung"
+    ]
+   ],
+   "refs_title": "Ergebnisse aus Finanzen und Beratung",
+   "svc": [
+    [
+     "Websites und Webanwendungen",
+     "Eine Präsentationswebsite, ein Rechner oder eine Anwendung nach Maß."
+    ],
+    [
+     "Google Ads",
+     "Anzeigen für Menschen, die gerade eine Finanzleistung suchen."
+    ],
+    [
+     "SEO und KI-Suche",
+     "Fachlicher Content, der Sie zu Google und in KI-Antworten bringt."
+    ],
+    [
+     "Analytics und Messung",
+     "Überblick über Kosten und Qualität jeder Anfrage."
+    ],
+    [
+     "KI und Automatisierung",
+     "Bearbeitung von Anfragen und Dokumenten ohne Handarbeit."
+    ]
+   ],
+   "faq_title": "Fragen von Finanz- und Beratungsfirmen",
+   "faq": [
+    {
+     "q": "Welche Erfahrung haben Sie mit der Finanzbranche?",
+     "a": [
+      "Für Finanzpartner haben wir die Webanwendung ePodpis für den Online-Abschluss von Verträgen entwickelt. Für Gepard Finance haben wir Google Ads von Grund auf eingerichtet. Websites haben wir für die Fintech-Plattform DigFin, das Start-up Hypotéka z mobilu, die Buchhaltungsfirma BPS Group und die Anwaltskanzlei DEVENS erstellt.",
+      "Sehen Sie sich die <a href=\"/referencia/webova-aplikacia-epodpis-pre-finanzpartner/\">Fallstudie Finanzpartner</a> an."
+     ]
+    },
+    {
+     "q": "Was kostet Marketing für ein Finanzunternehmen?",
+     "a": [
+      "Die Betreuung von Google Ads kostet ab 290 € pro Monat und eine Präsentationswebsite ab 1.190 €, exkl. USt. Das Werbebudget selbst zahlen Sie direkt an Google. Webanwendungen und Rechner kalkulieren wir nach Umfang.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Darf man Finanzleistungen bei Google und in sozialen Netzwerken bewerben?",
+     "a": [
+      "Ja, die Plattformen haben für Finanzprodukte jedoch eigene Regeln und verlangen bei manchen eine Verifizierung des Werbetreibenden. Wir bereiten Kampagnen und Texte so vor, dass sie diese erfüllen und Anzeigen nicht abgelehnt werden."
+     ]
+    },
+    {
+     "q": "Entwickeln Sie für uns auch einen Rechner oder eine Kundenanwendung?",
+     "a": [
+      "Ja. Die Entwicklung macht unser eigenes Team. Für Hypotéka z mobilu haben wir eine Website mit Online-Rechner erstellt und für Finanzpartner eine Anwendung mit Rollen für Vermittler, Tippgeber und Kunden."
+     ]
+    },
+    {
+     "q": "Wer gibt Texte und Anzeigen frei?",
+     "a": [
+      "Jeden Text, jede Anzeige und jede Seite geben Sie vor der Veröffentlichung frei. Bei regulierten Leistungen planen wir die Freigabe durch Ihren Juristen oder Ihre Compliance-Abteilung ein und passen den Zeitplan daran an."
+     ]
+    }
+   ],
+   "cta": [
+    "Möchten Sie mehr Kunden für Ihre Finanzleistungen?",
+    "Schreiben Sie uns, welche Leistungen Sie anbieten und woher Ihre Kunden heute kommen. Wir melden uns innerhalb von 24 Stunden und erstellen einen kostenlosen Audit Ihrer Website, Ihrer Anzeigen und Ihrer Messung."
+   ],
+   "seo": [
+    "Marketing für Finanzdienstleister und Fintech | UPVISION",
+    "Marketing für Finanzvermittler, Fintech, Buchhalter und Kanzleien: Websites, Anwendungen, Google Ads und SEO. Fallstudie Finanzpartner.",
+    "Marketing für Finanzdienstleister"
+   ]
+  },
+  "marketing-pre-polnohospodarstvo": {
+   "slug": "marketing-fuer-landwirtschaft",
+   "title": "Marketing für die Landwirtschaft",
+   "eyebrow": "Branche: Landwirtschaft, Agrarfirmen und Technikhändler",
+   "h1": [
+    "Marketing für Agrarfirmen,"
+   ],
+   "hl": "das die Sprache der Landwirte spricht.",
+   "lead": "Für Hersteller und Händler von Saatgut, Pflanzenschutz, Dünger und Technik betreuen wir Social Media und Websites und führen Kampagnen nach der Saison auf dem Feld. Für Syngenta tun wir das auf dem slowakischen und tschechischen Markt.",
+   "stat_values": [
+    "6,5 Mio.+",
+    "400k+",
+    "SK + CZ"
+   ],
+   "stats": [
+    "Impressionen pro Jahr auf den Social-Media-Kanälen von Syngenta",
+    "Aufrufe pro Jahr für Syngenta",
+    "Content und Websites für den slowakischen und tschechischen Markt"
+   ],
+   "intro": [
+    "Ein Agronom hat keine Zeit für Werbung,",
+    "für einen guten Rat aber schon.",
+    "In der Landwirtschaft verkaufen Fachwissen und der richtige Zeitpunkt. Deshalb planen wir Content nach den Terminen im Ackerbau und schreiben ihn so, dass er dem Landwirt bei der Entscheidung hilft."
+   ],
+   "bens": [
+    [
+     "Content nach der Saison auf dem Feld",
+     "Themen und Kampagnen planen wir nach den Terminen für Aussaat, Behandlung und Ernte, nicht nach dem Marketingkalender."
+    ],
+    [
+     "Wir erreichen Landwirte und Agronomen",
+     "Wir richten Werbung nach Region und Interessen aus, damit sie bei Fachleuten ankommt."
+    ],
+    [
+     "Lokaler Content im Einklang mit der Zentrale",
+     "Texte passen wir an den slowakischen und tschechischen Markt an und klären technische Anforderungen mit der Zentrale auf Englisch."
+    ]
+   ],
+   "how": [
+    "Vom Saisonplan bis zur Auswertung",
+    "So betreuen wir Social Media und Websites für Syngenta."
+   ],
+   "steps": [
+    [
+     "Wir planen die Saison",
+     "Ein Contentplan nach Kulturen, Produkten und Terminen der Feldarbeit.",
+     "Strategie · Contentplan"
+    ],
+    [
+     "Wir erstellen fachlichen Content",
+     "Grafiken, Beiträge und Videos, die den Nutzen eines Produkts verständlich und genau erklären.",
+     "Social Media · Video"
+    ],
+    [
+     "Wir unterstützen wichtige Kampagnen",
+     "Facebook-Werbung für Landwirte zum richtigen Zeitpunkt.",
+     "Meta Ads"
+    ],
+    [
+     "Wir halten die Website aktuell",
+     "Produktseiten und Landingpages der Kampagnen passen wir während der Saison laufend an.",
+     "Website · SEO · Landingpages"
+    ]
+   ],
+   "refs_title": "Ergebnisse aus der Landwirtschaft",
+   "svc": [
+    [
+     "Social Media",
+     "Regelmäßiger fachlicher Content für Landwirte."
+    ],
+    [
+     "Meta Ads",
+     "Kampagnen, auf die Saison abgestimmt."
+    ],
+    [
+     "Websites und Landingpages",
+     "Produktseiten und Seiten für Saisonkampagnen."
+    ],
+    [
+     "SEO und KI-Suche",
+     "Damit Landwirte Sie finden, wenn sie eine Lösung suchen."
+    ],
+    [
+     "Videowerbung und Reels",
+     "Videos vom Feld und fachliche Erklärungen."
+    ]
+   ],
+   "faq_title": "Fragen von Agrarfirmen",
+   "faq": [
+    {
+     "q": "Welche Erfahrung haben Sie mit der Landwirtschaft?",
+     "a": [
+      "Für Syngenta, einen weltweiten Hersteller von Pflanzenschutzmitteln und Saatgut, betreuen wir Social Media auf dem slowakischen und tschechischen Markt mit einer Reichweite von mehr als 6,5 Millionen Impressionen pro Jahr. Wir kümmern uns auch um Inhalt und technische Betreuung der Websites.",
+      "Sehen Sie sich die <a href=\"/referencia/sprava-socials-pre-svetoveho-producenta-pripravkov-na-ochranu-rastlin/\">Fallstudie Syngenta</a> an."
+     ]
+    },
+    {
+     "q": "Was kostet Marketing für eine Agrarfirma?",
+     "a": [
+      "Social-Media-Betreuung kostet ab 390 € pro Monat, die Betreuung von Meta Ads ab 249 € pro Monat und eine Kampagnen-Landingpage ab 490 €, jeweils exkl. USt. Das Werbebudget selbst zahlen Sie direkt an die Werbeplattformen.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Sind Landwirte überhaupt in sozialen Netzwerken?",
+     "a": [
+      "Ja. Die Social-Media-Kanäle von Syngenta erreichen in der Slowakei und in Tschechien mehr als 6,5 Millionen Impressionen pro Jahr. Entscheidend ist fachlicher, praktischer Content, keine Werbesprüche."
+     ]
+    },
+    {
+     "q": "Können Sie nach den Vorgaben einer internationalen Zentrale arbeiten?",
+     "a": [
+      "Ja. Content erstellen wir im Einklang mit den globalen Standards der Marke und mit der Zentrale kommunizieren wir auf Englisch.",
+      "Mehr auf der Seite <a href=\"/spolupraca-pre-korporacie/\">Zusammenarbeit für Konzerne</a>."
+     ]
+    },
+    {
+     "q": "Erstellen Sie Content auch auf Deutsch?",
+     "a": [
+      "Ja. Content und Kampagnen erstellen wir auf Slowakisch und Tschechisch, auf Wunsch auch auf Deutsch, Englisch und Ukrainisch."
+     ]
+    }
+   ],
+   "cta": [
+    "Möchten Sie Landwirte erreichen?",
+    "Schreiben Sie uns, was Sie herstellen oder verkaufen und für welche Kulturen. Wir melden uns innerhalb von 24 Stunden und erstellen einen kostenlosen Audit Ihrer Social-Media-Kanäle, Ihrer Website und Ihrer Anzeigen."
+   ],
+   "seo": [
+    "Marketing für Landwirtschaft und Agrarfirmen | UPVISION",
+    "Marketing für Agrarfirmen: Social Media, Websites und Kampagnen nach der Saison. Für Syngenta 6,5 Mio.+ Impressionen pro Jahr. Kostenloser Audit.",
+    "Marketing für Landwirtschaft"
+   ]
+  },
+  "marketing-pre-hotely-a-gastro": {
+   "slug": "marketing-fuer-hotels-und-gastronomie",
+   "title": "Marketing für Hotels, Gastronomie und Getränkemarken",
+   "eyebrow": "Branche: Hotels, Gastronomie und Getränkemarken",
+   "h1": [
+    "Marketing für Hotels und Gastro,"
+   ],
+   "hl": "das Zimmer und Tische füllt.",
+   "lead": "Für Hotels, Restaurants, Cafés und Getränkemarken bauen wir Websites mit Buchung, betreuen Social Media und entwickeln Kampagnen direkt in den Lokalen. Für Schweppes haben wir eine Gewinnspielkampagne in Gastronomiebetrieben umgesetzt, für das Hotel Grand Castle eine Website mit Anbindung an das Buchungssystem.",
+   "stat_values": [
+    "2",
+    "QR",
+    "Online"
+   ],
+   "stats": [
+    "Gewinnspielkampagnen in Lokalen: Schweppes und Poctivá limonáda",
+    "Teilnahme am Gewinnspiel per QR-Code direkt am Tisch",
+    "Zimmerbuchung auf der Website des Hotels Grand Castle"
+   ],
+   "intro": [
+    "Der Gast entscheidet mit den Augen",
+    "und bucht dort, wo es einfach ist.",
+    "Fotos, Videos und Bewertungen entscheiden, ob ein Gast Sie auswählt. Eine einfache Buchung entscheidet, ob er sie auch abschließt. Wir kümmern uns um beides."
+   ],
+   "bens": [
+    [
+     "Content, der Appetit macht",
+     "Fotos und kurze Videos von Speisen, Zimmern und Atmosphäre dreht unser eigenes Team."
+    ],
+    [
+     "Buchung mit wenigen Klicks",
+     "Eine Website mit Anbindung an das Buchungssystem, damit der Gast weder anrufen noch schreiben muss."
+    ],
+    [
+     "Kampagnen direkt im Lokal",
+     "Gewinnspiele und Aktionen, die den Verkauf am Tisch fördern und mit Website und Social Media verbinden."
+    ]
+   ],
+   "how": [
+    "Vom ersten Eindruck bis zur Buchung",
+    "Ein Vorgehen, das Social Media, Werbung und die Website des Betriebs verbindet."
+   ],
+   "steps": [
+    [
+     "Wir zeigen die Atmosphäre",
+     "Regelmäßiger Content auf Instagram und Facebook: Speisen, Zimmer, Veranstaltungen und Menschen aus dem Team.",
+     "Social Media · Reels"
+    ],
+    [
+     "Wir erreichen Gäste aus Nähe und Ferne",
+     "Werbung für die Stadt beim Restaurant, für das ganze Land oder das Ausland beim Hotel.",
+     "Meta Ads · Google Ads"
+    ],
+    [
+     "Wir erleichtern die Buchung",
+     "Eine Website mit Angebot, Preisen und Buchung, die auch am Handy funktioniert.",
+     "Website · Buchungssystem"
+    ],
+    [
+     "Wir fördern den Verkauf vor Ort",
+     "Ein Gewinnspiel oder eine Aktion im Lokal, an der der Gast per QR-Code teilnimmt.",
+     "Kampagne im Lokal · Gewinnspiel-Website"
+    ]
+   ],
+   "refs_title": "Aus der Praxis: Hotels, Gastronomie und Getränke",
+   "svc": [
+    [
+     "Social Media",
+     "Content, der den Betrieb so zeigt, wie ihn der Gast erlebt."
+    ],
+    [
+     "Meta Ads",
+     "Werbung auf Instagram und Facebook für Gäste aus der Umgebung."
+    ],
+    [
+     "Websites und Onlineshops",
+     "Eine Website mit Buchung, Speisekarte und Veranstaltungen."
+    ],
+    [
+     "Videowerbung und Reels",
+     "Kurze Videos aus Küche, Bar und Zimmern."
+    ],
+    [
+     "Branding",
+     "Markenauftritt, Speisekarten und Materialien für das Lokal."
+    ]
+   ],
+   "faq_title": "Fragen von Hotels, Gastronomie und Getränkemarken",
+   "faq": [
+    {
+     "q": "Welche Erfahrung haben Sie mit Hotels und Gastronomie?",
+     "a": [
+      "Für Schweppes haben wir eine Gewinnspielkampagne in Gastronomiebetrieben umgesetzt, an der Gäste per QR-Code teilnahmen, und eine ähnliche Kampagne für Poctivá limonáda. Für ein Hotel im historischen Schloss Grand Castle haben wir eine Website mit Anbindung an das Buchungssystem erstellt und für Solo Spirits Marke, Website und Kampagnen.",
+      "Sehen Sie sich die <a href=\"/referencia/namiesali-sme-zazitok-pre-schweppes-behind-the-tma-campaign/\">Fallstudie Schweppes</a> an."
+     ]
+    },
+    {
+     "q": "Was kostet Marketing für ein Hotel oder Restaurant?",
+     "a": [
+      "Social-Media-Betreuung kostet ab 390 € pro Monat, die Betreuung von Meta Ads ab 249 € pro Monat und eine Präsentationswebsite ab 1.190 €, jeweils exkl. USt. Das Werbebudget selbst zahlen Sie direkt an die Werbeplattformen.",
+      "{PRICE}"
+     ]
+    },
+    {
+     "q": "Verbinden Sie die Website mit unserem Buchungssystem?",
+     "a": [
+      "Ja. Die Website des Hotels Grand Castle haben wir an ein externes Buchungsmodul für Unterkünfte angebunden. Integrationen kosten ab 390 € exkl. USt., den genauen Preis bestimmen wir nach dem System, das Sie nutzen."
+     ]
+    },
+    {
+     "q": "Lohnt sich Werbung auch für ein kleines Restaurant oder Café?",
+     "a": [
+      "Ja. Wir zeigen Werbung nur Menschen in Ihrer Umgebung, sodass auch ein kleineres Budget reicht, damit man Sie in der Stadt kennt. Starten lässt sich mit der Profilbetreuung und einer Kampagne."
+     ]
+    },
+    {
+     "q": "Drehen Sie für uns Fotos und Videos von Speisen und Räumen?",
+     "a": [
+      "Ja. Drehbuch, Dreh und Schnitt macht unser eigenes Team. Ein kurzes Video kostet ab 119 € pro Stück und ein Tag Foto- und Videoproduktion ab 490 €, exkl. USt."
+     ]
+    }
+   ],
+   "cta": [
+    "Möchten Sie mehr Gäste?",
+    "Schreiben Sie uns, welchen Betrieb Sie führen und in welcher Stadt. Wir melden uns innerhalb von 24 Stunden und erstellen einen kostenlosen Audit Ihrer Social-Media-Kanäle, Ihrer Website und Ihrer Anzeigen."
+   ],
+   "seo": [
+    "Marketing für Hotels und Gastronomie | UPVISION",
+    "Marketing für Hotels, Restaurants und Getränkemarken: Social Media, Websites mit Buchung und Kampagnen im Lokal. Fallstudie Schweppes. Kostenloser Audit.",
+    "Marketing für Hotels und Gastronomie"
+   ]
   }
  }
 }
