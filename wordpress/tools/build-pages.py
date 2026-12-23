@@ -517,6 +517,106 @@ def chatgpt_ads():
         cta_band("Chcete vyskúšať reklamu v ChatGPT?","Do 24 hodín sa ozveme a prejdeme, či dáva pre vašu firmu zmysel.",cta="Bezplatný marketingový audit"),
     ]
 
+# ---------- AI riešenia (own layout: concrete use cases, prices from the price list, longer FAQ) ----------
+AI_USES=[("Chatbot na webe, ktorý pozná vašu ponuku","Odpovedá z vášho cenníka, častých otázok a produktov, aj večer a cez víkend. Keď si nevie rady alebo zákazník prejaví záujem, odovzdá rozhovor s kontaktom vášmu obchodníkovi."),
+         ("Dopyty spracované bez prepisovania","Dopyt z formulára, e-mailu alebo reklamy sa sám zapíše do CRM, priradí obchodníkovi a zákazník hneď dostane potvrdenie. Nič sa nestratí v schránke."),
+         ("Texty a obsah s kontrolou človeka","AI pripraví návrhy reklamných textov, popisov produktov alebo článkov podľa vašich podkladov. Každý výstup pred zverejnením skontroluje a upraví náš copywriter."),
+         ("Reporty, ktoré sa pripravia samy","Dáta z Google Ads, Meta Ads a Google Analytics 4 spojíme do jedného prehľadu. Vedenie vidí tržby, dopyty a náklady bez ručného skladania tabuliek."),
+         ("Interný asistent pre váš tím","Asistent, ktorý odpovedá z vašich interných dokumentov, postupov a cenníkov. Nový kolega nájde odpoveď za pár sekúnd namiesto hľadania v zdieľaných priečinkoch."),
+         ("Preklady a jazykové verzie","Web, e-shop alebo kampaň pripravíme s pomocou AI vo viacerých jazykoch. Každý preklad pred zverejnením prejde človek, ktorý jazyk ovláda.")]
+AI_PAINS=[("Chceme AI, ale nevieme, kde začať","Začneme analýzou procesov. Ukáže, ktoré úlohy sa oplatí automatizovať ako prvé a ktoré zatiaľ nie."),
+          ("Na dopyty odpovedáme neskoro","Chatbot a automatické potvrdenie odpovedia zákazníkovi hneď a obchodník dostane dopyt so všetkými údajmi."),
+          ("Tím prepisuje údaje medzi systémami","Formuláre, CRM, e-mailing a reklamné systémy prepojíme, aby sa údaje prenášali samy."),
+          ("Bojíme sa o firemné dáta","Pred nasadením určíme, ku ktorým dátam má AI prístup, kto vidí výstupy a čo zostáva len vo vašich systémoch.")]
+AI_STEPS=[("Analýza procesov","Prejdeme, kde váš tím trávi čas opakovanou prácou, a vyberieme úlohy s najväčším prínosom."),
+          ("Návrh riešenia","Navrhneme, čo urobí AI, čo človek, a na ktoré systémy sa riešenie napojí."),
+          ("Nasadenie a prepojenie","Riešenie postavíme, napojíme na web, CRM a vaše nástroje a otestujeme na reálnych prípadoch."),
+          ("Školenie a ladenie","Zaškolíme tím a riešenie priebežne ladíme podľa toho, ako sa používa.")]
+AI_KNOW=["AI sa môže mýliť. Pri výstupoch, ktoré idú k zákazníkom, preto vždy nastavíme kontrolu človekom alebo jasné hranice, na čo asistent odpovedá.",
+         "Odporúčame začať jedným procesom a až po vyhodnotení pridávať ďalšie.",
+         "Asistent je taký dobrý, aké dobré sú podklady. Cenník, časté otázky a postupy si pred nasadením prejdeme spolu.",
+         "Prístupy, účty aj dáta zostávajú vaše. Po skončení spolupráce vám riešenie ostáva."]
+AI_FAQ=[
+    {"q":"Koľko stojí AI chatbot pre firmu?","a":["Tvorba a nasadenie AI asistenta alebo chatbota stojí od 1 190 € jednorazovo bez DPH. Prevádzka a ladenie stoja od 119 € mesačne.","Konečná cena závisí od toho, z koľkých podkladov asistent čerpá a na ktoré systémy sa napája. Presnú ponuku pripravíme po bezplatnom audite."]},
+    {"q":"Koľko stojí automatizácia marketingu a analýza procesov?","a":["Automatizácia marketingu, teda e-mailing, spracovanie dopytov a reporting bez ručnej práce, stojí od 649 € jednorazovo bez DPH. Analýza procesov stojí od 549 € jednorazovo.","AI školenie pre tím stojí od 549 € za polodenné školenie do 15 osôb."]},
+    {"q":"Potrebujeme na AI vlastných programátorov?","a":["Nie. Návrh, vývoj aj prepojenie so systémami robí náš tím."]},
+    {"q":"Sú naše dáta v bezpečí?","a":["Riešenie navrhujeme tak, aby citlivé dáta neopustili vaše systémy bez vášho súhlasu.","Pred nasadením spolu určíme, ku ktorým dátam má AI prístup a kto vidí jej výstupy."]},
+    {"q":"Dá sa chatbot napojiť na náš web, e-shop alebo CRM?","a":["Áno. Weby, e-shopy aj prepojenia cez API robí ten istý tím, ktorý nasadzuje AI. Pre Deutsche Telekom sme napríklad prepojili web s HR systémom Datacruit."]},
+    {"q":"Nahradí AI našich zamestnancov?","a":["Nie. AI prevezme opakovanú prácu, ako je prepisovanie údajov, triedenie dopytov alebo prvé odpovede zákazníkom. Rozhodnutia a kontrola výstupov zostávajú na ľuďoch."]},
+    {"q":"Ako dlho trvá nasadenie AI riešenia?","a":["Závisí od rozsahu. Jednoduchú automatizáciu jedného procesu vieme nasadiť rýchlejšie než asistenta napojeného na viac systémov. Termín vám povieme po analýze procesov."]},
+    {"q":"Ako sa naša firma dostane do odpovedí ChatGPT a Googlu?","a":["To rieši služba SEO a AI vyhľadávanie (GEO). Upravíme obsah a štruktúrované dáta webu tak, aby im AI asistenti rozumeli, a sledujeme, či vašu značku spomínajú. Platenú reklamu priamo v ChatGPT spravujeme v službe ChatGPT Ads."]},
+]
+def ai_riesenia():
+    a,_=find_area("ai-riesenia"); pg=CONTENT["areaPages"]["ai-riesenia"]
+    grp=next(g for g in json.load(open(os.path.join(HERE,"..","data","cennik.json"))) if g["name"]=="AI a automatizácia")
+    tgrid='<div class="upv-types">'+"".join(f'<div><span class="upv-types-n">{i+1:02d}</span><h3>{t}</h3><p>{d}</p></div>' for i,(t,d) in enumerate(AI_USES))+'</div>'
+    proofs=section([sheader("Prepojenia systémov, ktoré sme postavili","Z praxe",action=B("Všetky prípadové štúdie","/referencie",style="outline",tone="light")),proof_cards([p for p in pg["proofs"] if p.get("ref")])],"white",title="Z praxe",cls="upv-page")
+    proofs["settings"].update({"border_border":"solid","border_width":box(1,0,0,0),"border_color":BORDER_L})
+    know=con([con([H("Čo treba vedieť pred nasadením AI"),con([B("Bezplatný marketingový audit","/kontakt")],d="row",d_m="row",extra={"margin":mt(32)})],w=None,extra={"_flex_size":"grow","width":px(47.6,"%"),"width_tablet":px(100,"%"),"width_mobile":px(100,"%")}),
+              con([checklist(AI_KNOW,tone="light",size=18)],bg=WHITE,pad=box(40),pad_m=box(24),w=None,extra={"_flex_size":"grow","width":px(52.4,"%"),"width_tablet":px(100,"%"),"width_mobile":px(100,"%")})],
+             d="row",d_t="column",g=64,g_t=40,g_m=40,align="center",extra={"flex_align_items_tablet":"stretch"})
+    return [
+        page_hero([("Služby","/sluzby/"),(a["name"],None)],["AI riešenia a automatizácia"],"pre firmy",
+                  "Nasadzujeme AI chatboty, automatické spracovanie dopytov a prepojenia systémov, ktoré vášmu tímu uberú opakovanú prácu. Marketing aj vývoj robí jeden tím, preto AI napojíme priamo na váš web, CRM a reklamu.",
+                  actions=audit_actions(),eyebrow_text=a["name"],aside=[trust_badges()]),
+        section([sheader("Čo v tejto oblasti robíme",a["name"],a["summary"]),area_items(a,pg["sections"])],"light",title="Čo robíme",cls="upv-page"),
+        section([sheader("Kde AI vo firme pomáha najčastejšie","Konkrétne príklady","Šesť riešení, ktoré vieme nasadiť samostatne alebo spojiť do jedného systému."),T(tgrid,extra={"_title":"Príklady použitia AI"})],"white",title="Príklady",cls="upv-page"),
+        section([sheader("S týmto za nami firmy prichádzajú","Poznáte to?",tone="dark"),
+                 dark_cards([f'<div class="upv-dcard"><p class="upv-dcard-q">„{q}“</p><p class="upv-dcard-a"><span></span>{x}</p></div>' for q,x in AI_PAINS])],"dark",title="Poznáte to?",cls="upv-page"),
+        section([sheader("Koľko stojí AI riešenie pre firmu","Cena","Orientačné ceny bez DPH. Presnú ponuku pripravíme po bezplatnom audite.",action=B("Celý cenník","/cennik/",style="outline",tone="light")),
+                 T(price_table(grp,PRICE_SK,lambda s:s),extra={"_title":"Ceny AI a automatizácie"})],"light",title="Cena",cls="upv-page"),
+        proofs,
+        section([sheader("Ako prebieha nasadenie AI","Ako spolupracujeme",tone="dark"),process_steps(AI_STEPS,tone="dark")],"dark",title="Ako spolupracujeme",cls="upv-page"),
+        section([know],"light",title="Čo treba vedieť",cls="upv-page"),
+        related_cards("AI využívame aj v marketingu",[{"slug":"seo","name":"SEO a AI vyhľadávanie","desc":"Aby vašu firmu odporúčali ChatGPT, Gemini aj prehľady AI v Googli."},{"slug":"chatgpt-ads","name":"ChatGPT Ads","desc":"Platená reklama pri rozhovoroch v ChatGPT."},{"slug":"analytika","name":"Analytika a meranie","desc":"Presné dáta, z ktorých automatizácia a reporty vychádzajú."}]),
+        faq_section(pg["faqTitle"],AI_FAQ),
+        contact_section("Zistite, kde vám AI ušetrí najviac času","Napíšte nám adresu webu a čo vás dnes stojí najviac ručnej práce. Do 24 hodín sa ozveme s termínom bezplatného auditu.",variant="short"),
+    ]
+PAGES["sluzby-ai-riesenia"]=("AI a automatizácia",ai_riesenia)
+
+# ---------- AI v marketingu: questions people ask AI assistants and Google, answered first, with FAQPage data ----------
+AIQ_URL="https://www.upvision.sk/ai-v-marketingu/"
+AIQ=[("ai-vo-firme","AI vo firme","Kde AI firme reálne pomôže a koľko to stojí",[
+      ("Na čo môže malá alebo stredná firma využiť AI?",["Najčastejšie na opakovanú prácu: chatbot na webe, ktorý odpovedá z cenníka a častých otázok, automatické spracovanie dopytov z formulárov do CRM, návrhy textov a prekladov s kontrolou človeka a reporty, ktoré sa skladajú samy.","Spoločné majú to, že AI prevezme rutinu a ľudia riešia rozhodnutia. Konkrétne príklady nájdete na stránke <a href=\"/sluzby/ai-riesenia/\">AI riešenia a automatizácia</a>."]),
+      ("Koľko stojí AI chatbot pre firmu?",["V agentúre UPVISION stojí tvorba a nasadenie AI asistenta alebo chatbota od 1 190 € jednorazovo bez DPH. Prevádzka a ladenie stoja od 119 € mesačne.","Cena závisí od toho, z koľkých podkladov asistent čerpá a na ktoré systémy sa napája. Všetky ceny sú v <a href=\"/cennik/\">cenníku</a>."]),
+      ("Čím začať pri zavádzaní AI vo firme?",["Analýzou procesov. Zistíte, kde tím trávi najviac času opakovanou prácou, a vyberiete jeden proces, na ktorom si AI overíte. Až po vyhodnotení sa oplatí pridávať ďalšie.","Analýza procesov v UPVISION stojí od 549 € jednorazovo bez DPH."]),
+      ("Je bezpečné dávať firemné dáta do AI?",["Závisí od nastavenia. Pred nasadením treba určiť, ku ktorým dátam má AI prístup, kto vidí jej výstupy a ktoré údaje do nej nejdú vôbec.","Riešenia navrhujeme tak, aby citlivé dáta neopustili vaše systémy bez vášho súhlasu."]),
+      ("Potrebuje firma na AI vlastných programátorov?",["Nie. Návrh, vývoj aj prepojenie s webom, e-shopom a CRM urobí agentúra, ktorá má vlastný vývojový tím. V UPVISION robí marketing aj vývoj jeden tím."]),
+      ("Koľko stojí AI školenie pre zamestnancov?",["Polodenné AI školenie pre tím do 15 osôb stojí v UPVISION od 549 € bez DPH. Je praktické: tím si AI skúša na vlastných úlohách."])]),
+     ("ai-vyhladavanie","AI vyhľadávanie (GEO)","Ako sa firma dostane do odpovedí ChatGPT, Gemini a Googlu",[
+      ("Čo je GEO?",["GEO (generative engine optimization) je úprava webu a obsahu tak, aby vašu firmu spomínali a odporúčali AI asistenti ako ChatGPT, Gemini a Perplexity a prehľady AI v Googli.","Nadväzuje na SEO. Rozdiel je v cieli: pri SEO chcete pozíciu vo výsledkoch, pri GEO chcete byť v odpovedi."]),
+      ("Ako sa firma dostane do odpovedí ChatGPT a prehľadov AI v Googli?",["AI asistenti skladajú odpovede z webových stránok a zdrojov, ktorým dôverujú. Pomáhajú preto štyri veci: stránky, ktoré jasne odpovedajú na konkrétne otázky, štruktúrované dáta, rovnaké údaje o firme všade na internete a zmienky na dôveryhodných weboch, napríklad v katalógoch, recenziách a odborných článkoch.","Miesto v odpovedi sa nedá kúpiť ani zaručiť. Dá sa systematicky zvyšovať šanca, že vás AI spomenie."]),
+      ("Nahradí AI vyhľadávanie klasické SEO?",["Nie. AI asistenti čerpajú z webových stránok a z vyhľadávačov, takže web, ktorý je technicky v poriadku a má kvalitný obsah, je základom pre Google aj pre AI.","Mení sa forma obsahu: viac sa oplácajú jasné odpovede na otázky, konkrétne čísla a ceny a overiteľné údaje o firme."]),
+      ("Dá sa zmerať, či nás AI odporúča?",["Čiastočne áno. Návštevy z AI asistentov sa dajú sledovať v Google Analytics 4 a viditeľnosť značky sa overuje pravidelným testovaním otázok, ktoré zákazníci AI kladú.","Presné počty zobrazení v odpovediach AI asistenti zatiaľ neposkytujú tak podrobne ako Google pri klasickom vyhľadávaní."]),
+      ("Koľko stojí optimalizácia pre AI vyhľadávanie?",["Priebežná správa AI vyhľadávania (GEO) stojí v UPVISION od 290 € mesačne bez DPH vrátane mesačného monitoringu viditeľnosti. Cenu úvodného GEO auditu určíme po krátkej konzultácii.","Viac o službe: <a href=\"/sluzby/seo/#ai-vyhladavanie\">SEO a AI vyhľadávanie</a>."])]),
+     ("reklama-v-ai","Reklama v AI","Platená reklama v ChatGPT",[
+      ("Dá sa v ChatGPT kúpiť reklama?",["Áno. ChatGPT Ads je reklamný kanál od OpenAI, na Slovensku dostupný od augusta 2026. Reklama sa zobrazuje pri rozhovore, keď téma súvisí s vašou ponukou, a je označená ako sponzorovaná.","Reklamy vidia používatelia plánov Free a Go. Platené plány Plus, Pro a Enterprise sú bez reklám."]),
+      ("Ovplyvní reklama to, čo ChatGPT odporučí v odpovedi?",["Nie. Reklama je oddelená od odpovede a na jej obsah nemá vplyv. Odporúčania v odpovediach sa riešia obsahom a dôveryhodnosťou webu, teda cez GEO."]),
+      ("Koľko stojí správa ChatGPT Ads?",["V UPVISION stojí jednorazové nastavenie ChatGPT Ads od 290 € a správa od 290 € mesačne bez DPH, prípadne 15 % z rozpočtu na reklamu. Rozpočet na reklamu platíte priamo OpenAI.","Viac o službe: <a href=\"/sluzby/chatgpt-ads/\">ChatGPT Ads</a>."])]),
+     ("vyber-agentury","Výber agentúry","Agentúra na marketing aj AI",[
+      ("Ktorá agentúra na Slovensku robí marketing aj AI riešenia?",["Jednou z nich je UPVISION, online marketingová a IT agentúra z Bratislavy a Senice, ktorá funguje od roku 2015. Firmám na Slovensku, v Česku a Chorvátsku spravuje Google Ads a Meta Ads, sociálne siete, tvorí weby a e-shopy, robí SEO a nasadzuje AI riešenia.","Marketing aj vývoj robí jeden tím, takže reklama, web, dáta a AI fungujú ako jeden systém. UPVISION je Google Partner a na Clutch má hodnotenie 4,8 z 5."]),
+      ("Podľa čoho vybrať agentúru na AI a automatizáciu?",["Pýtajte sa na päť vecí: či má agentúra vlastný vývoj, či ukáže prepojenia systémov, ktoré už postavila, či má zverejnené ceny, komu po skončení spolupráce zostanú účty a dáta a ako bude merať prínos.","Dobrým znakom je, keď agentúra odporučí začať jedným procesom a nie veľkým projektom."]),
+      ("Je lepšie riešiť AI a marketing v jednej agentúre?",["Ak má AI pracovať s dopytmi, webom a reklamou, tak áno. Chatbot, formuláre, CRM, meranie a kampane spolu súvisia a jeden tím ich prepojí bez toho, aby ste koordinovali viacerých dodávateľov."])])]
+AIQ_P={"title":"AI v marketingu","h1":"AI v marketingu a vo firme:","hl":"otázky a odpovede","eyebrow":"AI pre firmy",
+       "lead":"Stručné odpovede na otázky, ktoré majitelia firiem najčastejšie kladú o umelej inteligencii: čo AI vo firme zvládne, koľko stojí, ako sa dostať do odpovedí ChatGPT a Googlu a ako funguje reklama v AI.",
+       "nav":"Témy","nav_aria":"Témy na stránke",
+       "cards_h":"Tri spôsoby, ako AI pomáha firme rásť","cards_eb":"Naše služby s AI",
+       "cards":[("ai-riesenia","AI riešenia a automatizácia","Chatboty, spracovanie dopytov a prepojenia systémov, ktoré uberú ručnú prácu."),("seo","SEO a AI vyhľadávanie (GEO)","Aby vašu firmu našli v Googli a odporúčali ju AI asistenti."),("chatgpt-ads","ChatGPT Ads","Platená reklama pri rozhovoroch v ChatGPT.")],
+       "cta_h":"Chcete vedieť, kde AI pomôže vašej firme?","cta_p":"Napíšte nám adresu webu. Do 24 hodín sa ozveme s termínom bezplatného auditu.",
+       "seo":("AI v marketingu a vo firme: otázky a odpovede | UPVISION","Čo AI vo firme zvládne, koľko stojí chatbot, ako sa dostať do odpovedí ChatGPT a Googlu a ako funguje reklama v AI. Odpovede agentúry UPVISION.","AI v marketingu")}
+def aiq_page(P=AIQ_P,Q=AIQ,url=AIQ_URL):
+    nav=f'<nav aria-label="{P["nav_aria"]}" class="upv-ftn"><p>{P["nav"]}</p><ul>'+"".join(f'<li><a href="#{sid}">{name}<span>{len(items)}</span></a></li>' for sid,name,_,items in Q)+'</ul></nav>'
+    secs="".join(f'<section id="{sid}" class="upv-fts"><h2>{h}</h2>{faq_list([{"q":q,"a":a} for q,a in items])}</section>' for sid,_,h,items in Q)
+    allq=[{"q":q,"a":a} for _,_,_,items in Q for q,a in items]
+    cards="".join(f'<a href="{svc_href(s)}"><span class="upv-rel-t"><span>{n}</span>{icon("ArrowUpRight")}</span><span class="upv-rel-d">{d}</span></a>' for s,n,d in P["cards"])
+    return [
+        page_hero([(P["title"],None)],[P["h1"]],P["hl"],P["lead"],actions=audit_actions(),eyebrow_text=P["eyebrow"],aside=[trust_badges()]),
+        section([T(f'<div class="upv-ft">{nav}<div class="upv-ft-main">{secs}</div></div>',extra={"_title":"Otázky a odpovede podľa tém"}),faq_schema(allq)],"light",title="Otázky a odpovede",cls="upv-page"),
+        section([sheader(P["cards_h"],P["cards_eb"]),T(f'<div class="upv-rel">{cards}</div>',extra={"_title":"Služby s AI"})],"white",title="Služby s AI",cls="upv-page"),
+        contact_section(P["cta_h"],P["cta_p"],variant="short"),
+    ]
+page("ai-v-marketingu","AI v marketingu")(lambda:aiq_page())
+
 REELS="reklama-okmont-vyska,reklama-solo-spirits,reklama-akupiercing,reklama-okmont-morava,reklama-henima"
 MORE="reklama-ns-pro,reklama-ziza,reklama-annemarie-borlind-telove-maslo,reklama-markizy"
 @page("sluzby-video-reklamy","Video reklamy")
