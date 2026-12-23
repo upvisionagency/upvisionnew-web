@@ -270,6 +270,7 @@ return [
         '/marketing-pre-financne-sluzby' => '/marketing-for-financial-services/',
         '/marketing-pre-polnohospodarstvo' => '/marketing-for-agriculture/',
         '/marketing-pre-hotely-a-gastro' => '/marketing-for-hotels-and-restaurants/',
+        '/kalkulacka-roas-pno' => '/roas-acos-calculator/',
     ],
     'refs' => [
         'generovanie-leadov-pre-slnco-sk' => 'lead-generation-for-slnco',

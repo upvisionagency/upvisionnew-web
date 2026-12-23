@@ -270,6 +270,7 @@ return [
         '/marketing-pre-financne-sluzby' => '/marketynh-dlia-finansovykh-posluh/',
         '/marketing-pre-polnohospodarstvo' => '/marketynh-dlia-silskoho-hospodarstva/',
         '/marketing-pre-hotely-a-gastro' => '/marketynh-dlia-hoteliv-i-restoraniv/',
+        '/kalkulacka-roas-pno' => '/kalkuliator-roas-drv/',
     ],
     'refs' => [
         'generovanie-leadov-pre-slnco-sk' => 'lidoheneratsiia-dlia-slnco',
