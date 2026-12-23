@@ -18,7 +18,7 @@ var box=null,view=null,lastFocus=null,prevOverflow='';
 var policy=/^(\/en)?\/(cookies|informacna-povinnost-gdpr|privacy-policy)\/?$/.test(location.pathname);
 function sw(id,label,text,on,dis){return'<div class="upvc-row"><div class="upvc-row-h"><label for="'+id+'">'+label+'</label><span class="upvc-sw"><input type="checkbox" role="switch" id="'+id+'"'+(on?' checked':'')+(dis?' disabled':'')+'><span aria-hidden="true"></span></span></div><p>'+text+'</p></div>';}
 function html(v){
- if(v==='banner')return'<div class="upvc-banner"><div><h2 id="upvc-title">'+T('Cookies a meranie návštevnosti')+'</h2><p>'+T('Používame cookies na meranie návštevnosti a vyhodnocovanie reklamy. Zapneme ich iba s vaším súhlasom. Pomáha nám to zlepšovať web.')+' <a href="'+U('/cookies/')+'">'+T('Viac o cookies')+'</a> · <a href="'+U('/informacna-povinnost-gdpr/')+'">'+T('Ochrana osobných údajov')+'</a></p></div>'
+ if(v==='banner')return'<div class="upvc-banner"><div><h2 id="upvc-title">'+T('Cookies a meranie návštevnosti')+'</h2><p>'+T('Cookies používame na meranie návštevnosti a reklamy, len s vaším súhlasom.')+' <a href="'+U('/cookies/')+'">'+T('Viac o cookies')+'</a> · <a href="'+U('/informacna-povinnost-gdpr/')+'">'+T('Ochrana osobných údajov')+'</a></p></div>'
   +'<div class="upvc-acts"><div class="upvc-two"><button type="button" class="upvc-btn" data-a="deny">'+T('Odmietnuť všetko')+'</button><button type="button" class="upvc-btn" data-a="accept">'+T('Prijať všetko')+'</button></div><button type="button" class="upvc-ghost" data-a="settings">'+T('Nastavenia cookies')+'</button></div></div>';
  var g=gpc();
  return'<h2 id="upvc-title">'+T('Nastavenia cookies')+'</h2>'+(g?'<p class="upvc-note">'+T('Váš prehliadač posiela signál ochrany súkromia (Global Privacy Control), preto meranie ani reklamné cookies nezapíname a súhlas nemožno zapnúť.')+'</p>':'')
@@ -34,12 +34,12 @@ function close(){if(!box)return;var modal=box.classList.contains('upvc-modal');b
 function show(v){
  if(box)close();
  view=v;lastFocus=document.activeElement;
- var modal=!policy;
+ var modal=!policy&&v!=='banner';
  box=document.createElement('div');box.className='upvc '+(modal?'upvc-modal ':'upvc-panel ')+'upvc-'+v;
  box.innerHTML='<div class="upvc-box" tabindex="-1" role="'+(modal?'dialog':'region')+'"'+(modal?' aria-modal="true"':'')+' aria-labelledby="upvc-title"><div class="upvc-in">'+html(v)+'</div></div>';
  document.body.appendChild(box);
  var panel=box.firstChild;
- if(modal){lock(true);panel.focus();}else{var pad=function(){if(box)document.body.style.paddingBottom=panel.offsetHeight+'px';};pad();if('ResizeObserver'in window)new ResizeObserver(pad).observe(panel);}
+ if(modal){lock(true);panel.focus();}else{var pad=function(){if(!box)return;var bar=document.querySelector('.upv-bar');document.body.style.paddingBottom=(panel.offsetHeight+(bar&&getComputedStyle(bar).display!=='none'?bar.offsetHeight:0))+'px';};pad();if('ResizeObserver'in window)new ResizeObserver(pad).observe(panel);}
  box.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a');
   if(a==='accept'||a==='deny'){var c=a==='accept'?'granted':'denied';close();save({analytics:c,advertising:c});}
   else if(a==='settings')show('settings');

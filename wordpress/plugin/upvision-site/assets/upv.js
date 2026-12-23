@@ -200,3 +200,17 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
     if(a.matches('.elementor-button,.upv-btn,.upv-cta,[class*="button"]')||/#audit|kontakt|contact|kontakty|kontaktieren/i.test(h))dl({event:'cta_click',link_text:t,link_url:a.href});
   },true);
 })();
+
+/* Bottom bar on phones: "free audit" scrolls to the form of the current page (else it opens the contact page); the bar steps aside while a form is on screen or being filled in. */
+(function(){var b=document.querySelector('.upv-bar');if(!b)return;var a=b.querySelector('.upv-bar-a');
+ var fs=Array.prototype.filter.call(document.querySelectorAll('form.upv-form'),function(f){var t=(f.elements.formType||{}).value;return t!=='newsletter'&&t!=='career';});
+ var q=document.getElementById('upv-quick'),f=q?q.querySelector('form'):fs[0],box=q||(f&&(f.closest('[id]')||f));
+ if(f&&a){var sb=f.querySelector('button[type=submit]'),st=sb?(sb.textContent||'').replace(/\s+/g,' ').trim():'';
+  if(f.dataset.thxT&&!q&&st&&st.length<=22)a.textContent=st;
+  a.setAttribute('href','#'+(box.id||''));
+  a.addEventListener('click',function(e){e.preventDefault();var y=box.getBoundingClientRect().top+window.scrollY-88;window.scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});var i=f.querySelector('input:not([type=hidden]):not(.upv-hp)');if(i)setTimeout(function(){try{i.focus({preventScroll:true});}catch(_){}} ,450);});}
+ var typing=false;
+ function u(){var seen=fs.some(function(x){var r=x.getBoundingClientRect();return r.top<innerHeight-80&&r.bottom>80;});b.classList.toggle('upv-bar-off',seen||typing);}
+ document.addEventListener('focusin',function(e){typing=!!(e.target.matches&&e.target.matches('input:not([type=checkbox]):not([type=radio]),textarea,select'));u();});
+ document.addEventListener('focusout',function(){typing=false;setTimeout(u,60);});
+ addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();})();

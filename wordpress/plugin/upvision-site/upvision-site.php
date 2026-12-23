@@ -2,7 +2,7 @@
 /**
  * Plugin Name: UPVISION web
  * Description: Obsahové sekcie (Články, Referencie, Videá, Kariéra), šablóny článkov a referencií, štýly a skripty webu, import obsahu z pôvodného webu.
- * Version: 1.5.2
+ * Version: 1.5.3
  * Author: upvision.s.r.o.
  * Text Domain: upvision
  * Requires PHP: 8.0
@@ -25,6 +25,7 @@ require UPV_DIR . 'includes/geo.php';
 require UPV_DIR . 'includes/consent.php';
 require UPV_DIR . 'includes/typography.php';
 require UPV_DIR . 'includes/thanks.php';
+require UPV_DIR . 'includes/quick.php';
 require UPV_DIR . 'includes/forms.php';
 require UPV_DIR . 'includes/mailchimp.php';
 require UPV_DIR . 'includes/jobs.php';

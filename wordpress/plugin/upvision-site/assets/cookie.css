@@ -24,3 +24,14 @@
 .upvc-sw span{position:absolute;inset:0;border-radius:999px;background:#DEDEDE;transition:background-color .2s}.upvc-sw span::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
 .upvc-sw input:checked+span{background:#EC1B35}.upvc-sw input:checked+span::after{transform:translateX(20px)}.upvc-sw input:focus-visible+span{outline:2px solid #161616;outline-offset:2px}.upvc-sw input:disabled+span{opacity:.5}
 .upvc-foot{display:flex;flex-direction:column;gap:8px;margin-top:24px}@media(min-width:640px){.upvc-foot{flex-direction:row}}
+
+/* The first-visit banner is a slim strip that never blocks the page; only the settings dialog is modal. */
+.upvc-panel.upvc-banner .upvc-box{padding:14px 20px;box-shadow:0 -8px 24px rgba(0,0,0,.12)}
+.upvc-panel.upvc-banner h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.upvc-panel.upvc-banner .upvc-banner{gap:10px}
+.upvc-panel.upvc-banner p{margin-top:0!important;font-size:13px;line-height:1.45}
+.upvc-panel.upvc-banner .upvc-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;align-items:center;width:auto}
+.upvc-panel.upvc-banner .upvc-two{display:contents}
+.upvc-panel.upvc-banner .upvc-btn{min-height:40px;padding:8px 10px;font-size:13px}
+.upvc-panel.upvc-banner .upvc-ghost{grid-column:1/-1;min-height:0;margin:0;padding:2px 4px;font-size:12px}
+@media(min-width:1024px){.upvc-panel.upvc-banner .upvc-box{padding:14px 32px}.upvc-panel.upvc-banner .upvc-banner{grid-template-columns:minmax(0,1fr) auto;gap:32px}.upvc-panel.upvc-banner .upvc-acts{grid-template-columns:auto auto auto}.upvc-panel.upvc-banner .upvc-btn{padding:8px 20px;white-space:nowrap}.upvc-panel.upvc-banner .upvc-ghost{grid-column:auto;white-space:nowrap}}
