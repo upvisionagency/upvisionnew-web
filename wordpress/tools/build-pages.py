@@ -652,7 +652,7 @@ CITY_SVC=[("PPC reklama","Google Ads, Meta Ads aj reklama v ChatGPT. Kampane ria
           ("SEO a AI vyhľadávanie","Technické a obsahové SEO, lokálne SEO a optimalizácia pre odpovede ChatGPT, Gemini a Perplexity.","seo"),
           ("Sociálne siete","Stratégia, obsah a správa Facebooku, Instagramu a LinkedInu vrátane reklamy.","socialne-siete"),
           ("Weby a e-shopy","Rýchle weby a e-shopy na mieru, pripravené na reklamu a meranie.","weby-a-eshopy"),
-          ("Video reklamy a Reels","Scenár, natáčanie a strih vlastným tímom. Celkový dosah 9 videí: 826 425.","video-reklamy"),
+          ("Video reklamy a Reels","Scenár, natáčanie a strih vlastným tímom. Celkový dosah 20 videí: 1 384 364.","video-reklamy"),
           ("AI riešenia","AI asistenti a automatizácia opakovanej práce v marketingu aj v obchode.","ai-riesenia"),
           ("Analytika a meranie","GA4, Google Tag Manager a reporty, z ktorých vidíte, ktorá reklama zarába.","analytika"),
           ("Branding a kreatíva","Logo, vizuálna identita a kampaňová kreatíva podľa vašej značky.","branding")]
@@ -1046,7 +1046,7 @@ IND_PAGES={
   cta=("Chcete viac klientov pre finančné služby?","Napíšte nám, aké služby ponúkate a odkiaľ dnes prichádzajú klienti. Do 24 hodín sa ozveme a pripravíme bezplatný audit vášho webu, reklamy a merania."),
   seo=("Marketing pre finančné služby a fintech | UPVISION","Marketing pre finančných sprostredkovateľov, fintech, účtovníkov a advokátov: weby, aplikácie, Google Ads a SEO. Referencie Finanzpartner, Gepard Finance.","marketing pre finančné služby")),
  "marketing-pre-polnohospodarstvo":dict(name="Poľnohospodárstvo",title="Marketing pre poľnohospodárstvo",eyebrow="Odvetvie: poľnohospodárstvo, agro firmy a predajcovia techniky",
-  h1=["Marketing pre poľnohospodárstvo,"],hl="ktorý hovorí jazykom pestovateľov.",
+  h1=["Marketing pre agro firmy,"],hl="ktorý hovorí jazykom pestovateľov.",
   lead="Výrobcom a predajcom osív, prípravkov, hnojív a techniky spravujeme sociálne siete a weby a vedieme kampane podľa sezóny na poli. Pre Syngentu to robíme na slovenskom aj českom trhu.",
   stats=[("6,5 mil.+","impresií ročne na sociálnych sieťach Syngenty"),("400k+","zobrazení ročne pre Syngentu"),("SK + CZ","obsah a weby pre slovenský a český trh")],
   intro=("Agronóm nemá čas na reklamu,","ale na dobrú radu si ho nájde.","V poľnohospodárstve predáva odbornosť a správne načasovanie. Obsah preto plánujeme podľa agrotechnických termínov a píšeme ho tak, aby pestovateľovi pomohol rozhodnúť sa."),
