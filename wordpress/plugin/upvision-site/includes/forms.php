@@ -18,7 +18,29 @@ add_action('init', function () {
 });
 
 function upv_form_types(): array {
-    return ['contact' => 'Kontakt', 'audit' => 'Bezplatný audit', 'full' => 'Dopyt', 'short' => 'Krátky dopyt', 'newsletter' => 'Newsletter', 'career' => 'Kariéra', 'training' => 'Prihláška na školenie'];
+    return ['contact' => 'Kontakt', 'audit' => 'Bezplatný audit', 'full' => 'Dopyt', 'short' => 'Krátky dopyt', 'newsletter' => 'Newsletter', 'career' => 'Kariéra', 'training' => 'Prihláška na školenie', 'calc' => 'Kalkulačka ROAS a PNO'];
+}
+/** Result of the ROAS and PNO calculator as sent by its page (JSON in x.calc): two headline numbers, a verdict and detail rows. */
+function upv_calc_result($raw): array {
+    $j = is_string($raw) ? json_decode($raw, true) : null;
+    if (!is_array($j)) return [];
+    $c = fn($v, int $max) => mb_substr(trim(sanitize_text_field((string) (is_scalar($v) ? $v : ''))), 0, $max);
+    $out = ['roas' => $c($j['roas'] ?? '', 20), 'pno' => $c($j['pno'] ?? '', 20), 'state' => in_array($j['state'] ?? '', ['good', 'edge', 'bad'], true) ? $j['state'] : 'none',
+        'lr' => $c($j['lr'] ?? '', 20) ?: 'ROAS', 'lp' => $c($j['lp'] ?? '', 20) ?: 'PNO', 'title' => $c($j['vt'] ?? '', 120), 'text' => $c($j['vd'] ?? '', 600), 'rows' => []];
+    foreach (array_slice((array) ($j['rows'] ?? []), 0, 16) as $r) {
+        if (!is_array($r) || count($r) < 2) continue;
+        [$k, $v] = [$c($r[0], 120), $c($r[1], 40)];
+        if ($k !== '' && $v !== '') $out['rows'][] = [$k, $v];
+    }
+    return $out['roas'] !== '' && $out['pno'] !== '' ? $out : [];
+}
+/** Mailchimp tag that says which form a contact came from. */
+function upv_form_source_tag(string $type, string $goal): string {
+    if ($type === 'calc') return 'kalkulacka';
+    if (str_contains($goal, 'exit popup')) return 'exit-popup';
+    if (str_starts_with($goal, 'Krátky formulár')) return 'kratky-formular';
+    if (str_starts_with($goal, 'Landing page')) return 'landing-page';
+    return ['audit' => 'audit', 'contact' => 'kontakt', 'full' => 'dopyt', 'short' => 'dopyt', 'training' => 'skolenie'][$type] ?? 'dopyt';
 }
 function upv_form_ts(): string {
     $t = (string) time();
@@ -90,10 +112,18 @@ add_action('rest_api_init', function () {
         set_transient($key, $n + 1, 10 * MINUTE_IN_SECONDS);
 
         $message = mb_substr(trim(sanitize_textarea_field((string) ($p['message'] ?? ''))), 0, 5000);
+        $calc = $type === 'calc' ? upv_calc_result($x['calc'] ?? '') : [];
+        $calcText = '';
+        if ($calc) {
+            $calcText = 'ROAS ' . $calc['roas'] . ', PNO ' . $calc['pno'];
+            foreach ($calc['rows'] as [$k, $v]) $calcText .= '; ' . $k . ': ' . $v;
+            $calcText .= '. ' . $calc['title'];
+        }
         $rows = array_filter([
             'Formulár' => $types[$type], 'Meno' => $s('name'), 'E-mail' => $email, 'Telefón' => $s('phone', 40), 'Web' => $s('web'),
             'Odvetvie' => $s('industry'), 'Cieľ' => $s('goal'), 'Pozícia' => $s('position'),
             'Školenie' => $xs('training'), 'Firma' => $xs('company'), 'IČO' => $xs('ico', 20), 'DIČ' => $xs('dic', 20), 'IČ DPH' => $xs('icdph', 20), 'Fakturačná adresa' => $xs('address', 300), 'Počet účastníkov' => $xs('seats', 5),
+            'Výsledok kalkulačky' => $calcText, 'Odber tipov' => $xs('newsletter') === '1' ? 'áno, chce dostávať tipy e-mailom' : '',
             'Správa' => $message,
             'Stránka' => $s('page', 300), 'Jazyk' => $s('lang', 5),
         ], fn($v) => $v !== '');
@@ -113,8 +143,11 @@ add_action('rest_api_init', function () {
         update_post_meta($id, '_upv_mailed', $sent ? '1' : '0');
         // Unverified senders get no automatic reply and no newsletter sign-up, so the form cannot be used to mail strangers.
         if ($doubt !== '') return ['ok' => true];
-        $thanked = upv_send_thanks($type, $s('lang', 5) ?: upv_lang(), $email, $s('name'), $rows);
+        $thanked = upv_send_thanks($type, $s('lang', 5) ?: upv_lang(), $email, $s('name'), $rows, $calc);
         update_post_meta($id, '_upv_thanked', $thanked ? '1' : '0');
+        // Enquiries are kept in the Mailchimp audience too, tagged by form. Without the newsletter box ticked the contact is stored
+        // as non-subscribed ("transactional"), so campaigns cannot be sent to it; job applications never go there.
+        if (!in_array($type, ['newsletter', 'career'], true) && function_exists('upv_mc_lead')) { $mc = upv_mc_lead($email, $s('name'), $fl ?: 'sk', upv_form_source_tag($type, $s('goal')), $xs('newsletter') === '1'); if ($mc !== '') update_post_meta($id, '_upv_mailchimp', $mc); }
         if ($type === 'newsletter' && function_exists('upv_mc_subscribe')) { $mc = upv_mc_subscribe($email, $s('name'), $fl ?: 'sk'); if ($mc !== '') update_post_meta($id, '_upv_mailchimp', $mc); }
         return ['ok' => true];
     }]);
