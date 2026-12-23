@@ -35,6 +35,7 @@ require UPV_DIR . 'includes/favicon.php';
 require UPV_DIR . 'includes/links.php';
 require UPV_DIR . 'includes/faq-auto.php';
 require UPV_DIR . 'includes/boost.php';
+require UPV_DIR . 'includes/ai-setup.php';
 
 register_activation_hook(__FILE__, function () {
     upv_register_content_types();
