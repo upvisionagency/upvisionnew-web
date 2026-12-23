@@ -546,6 +546,12 @@ AI_FAQ=[
     {"q":"Ako dlho trvá nasadenie AI riešenia?","a":["Závisí od rozsahu. Jednoduchú automatizáciu jedného procesu vieme nasadiť rýchlejšie než asistenta napojeného na viac systémov. Termín vám povieme po analýze procesov."]},
     {"q":"Ako sa naša firma dostane do odpovedí ChatGPT a Googlu?","a":["To rieši služba SEO a AI vyhľadávanie (GEO). Upravíme obsah a štruktúrované dáta webu tak, aby im AI asistenti rozumeli, a sledujeme, či vašu značku spomínajú. Platenú reklamu priamo v ChatGPT spravujeme v službe ChatGPT Ads."]},
 ]
+def _dark_steps(steps):
+    g=process_steps(steps,tone="dark")
+    def fix(e):
+        if e.get("widgetType")=="text-editor": e["settings"]["text_color"]=MFG_D
+        for k in e.get("elements",[]): fix(k)
+    fix(g); return g
 def ai_riesenia():
     a,_=find_area("ai-riesenia"); pg=CONTENT["areaPages"]["ai-riesenia"]
     grp=next(g for g in json.load(open(os.path.join(HERE,"..","data","cennik.json"))) if g["name"]=="AI a automatizácia")
@@ -566,7 +572,7 @@ def ai_riesenia():
         section([sheader("Koľko stojí AI riešenie pre firmu","Cena","Orientačné ceny bez DPH. Presnú ponuku pripravíme po bezplatnom audite.",action=B("Celý cenník","/cennik/",style="outline",tone="light")),
                  T(price_table(grp,PRICE_SK,lambda s:s),extra={"_title":"Ceny AI a automatizácie"})],"light",title="Cena",cls="upv-page"),
         proofs,
-        section([sheader("Ako prebieha nasadenie AI","Ako spolupracujeme",tone="dark"),process_steps(AI_STEPS,tone="dark")],"dark",title="Ako spolupracujeme",cls="upv-page"),
+        section([sheader("Ako prebieha nasadenie AI","Ako spolupracujeme",tone="dark"),_dark_steps(AI_STEPS)],"dark",title="Ako spolupracujeme",cls="upv-page"),
         section([know],"light",title="Čo treba vedieť",cls="upv-page"),
         related_cards("AI využívame aj v marketingu",[{"slug":"seo","name":"SEO a AI vyhľadávanie","desc":"Aby vašu firmu odporúčali ChatGPT, Gemini aj prehľady AI v Googli."},{"slug":"chatgpt-ads","name":"ChatGPT Ads","desc":"Platená reklama pri rozhovoroch v ChatGPT."},{"slug":"analytika","name":"Analytika a meranie","desc":"Presné dáta, z ktorých automatizácia a reporty vychádzajú."}]),
         faq_section(pg["faqTitle"],AI_FAQ),
