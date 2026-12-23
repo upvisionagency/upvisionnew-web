@@ -172,7 +172,7 @@ $$('.upv-form').forEach(function(f){
   upvToken().then(function(t){data.ts=t?t.ts:'';return rc(t);}).then(function(k){data.recaptcha=k;
    return fetch('/wp-json/upv/v1/form',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});})
   .then(function(r){return r.json().then(function(j){return{s:r.status,j:j};});})
-  .then(function(x){if(x.s===200&&x.j&&x.j.ok){f.reset();say('');thanks();upvTok=null;(window.dataLayer=window.dataLayer||[]).push({event:'form_submit_success',form_type:type,form_language:(document.documentElement.lang||'sk').slice(0,2),page_path:location.pathname});}
+  .then(function(x){if(x.s===200&&x.j&&x.j.ok){f.reset();say('');thanks();upvTok=null;try{localStorage.setItem('upv_exit','s'+Date.now());}catch(_){}(window.dataLayer=window.dataLayer||[]).push({event:'form_submit_success',form_type:f.dataset.ga||type,form_language:(document.documentElement.lang||'sk').slice(0,2),page_path:location.pathname});}
    else if(x.s===422&&x.j.errors){var er=x.j.errors;if(er.name)bad(E.name,er.name);if(er.email)bad(E.email,er.email);if(er.consent)bad(c,er.consent);Object.keys(er).forEach(function(k){if(['name','email','consent'].indexOf(k)<0&&E[k])bad(E[k],er[k]);});say(T('Skontrolujte prosím označené polia.'),true);}
    else say((x.j&&x.j.message&&x.s!==500)?x.j.message:FAIL,true);})
   .catch(function(){say(FAIL,true);})
@@ -203,7 +203,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 
 /* Bottom bar on phones: "free audit" scrolls to the form of the current page (else it opens the contact page); the bar steps aside while a form is on screen or being filled in. */
 (function(){var b=document.querySelector('.upv-bar');if(!b)return;var a=b.querySelector('.upv-bar-a');
- var fs=Array.prototype.filter.call(document.querySelectorAll('form.upv-form'),function(f){var t=(f.elements.formType||{}).value;return t!=='newsletter'&&t!=='career';});
+ var fs=Array.prototype.filter.call(document.querySelectorAll('form.upv-form'),function(f){var t=(f.elements.formType||{}).value;return t!=='newsletter'&&t!=='career'&&!f.closest('.upv-exit');});
  var q=document.getElementById('upv-quick'),f=q?q.querySelector('form'):fs[0],box=q||(f&&(f.closest('[id]')||f));
  if(f&&a){var sb=f.querySelector('button[type=submit]'),st=sb?(sb.textContent||'').replace(/\s+/g,' ').trim():'';
   if(f.dataset.thxT&&!q&&st&&st.length<=22)a.textContent=st;
@@ -214,3 +214,24 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
  document.addEventListener('focusin',function(e){typing=!!(e.target.matches&&e.target.matches('input:not([type=checkbox]):not([type=radio]),textarea,select'));u();});
  document.addEventListener('focusout',function(){typing=false;setTimeout(u,60);});
  addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();})();
+
+/* Exit popup with the free audit offer (markup from includes/quick.php). Desktop with a mouse only: it opens once when the pointer
+   leaves through the top edge, after 6 s on the page, never over the cookie banner, another dialog or a form being filled in.
+   Closed without sending it stays away for 7 days, after any sent enquiry for 90 days. */
+(function(){var d=document.getElementById('upv-exit');if(!d||!d.showModal)return;
+ var DAY=864e5,t0=Date.now(),shown=false,sent=false;
+ function quiet(){try{var v=localStorage.getItem('upv_exit')||'';if(!v)return false;return Date.now()-(+v.slice(1)||0)<(v.charAt(0)==='s'?90:7)*DAY;}catch(_){return false;}}
+ function dl(a){(window.dataLayer=window.dataLayer||[]).push({event:'exit_popup_'+a,page_language:(document.documentElement.lang||'sk').slice(0,2),page_path:location.pathname});}
+ function busy(){if(document.querySelector('.upvc,dialog[open],[aria-modal=true]:not(#upv-exit),[data-mob],.upv-dd.upv-open'))return true;
+  var a=document.activeElement;if(a&&a.matches&&a.matches('input,textarea,select,[contenteditable]'))return true;
+  return Array.prototype.some.call(document.querySelectorAll('form.upv-form'),function(f){if(f.classList.contains('upv-sent'))return true;
+   return Array.prototype.some.call(f.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not(.upv-hp),textarea'),function(i){return !!i.value;});});}
+ function open(){if(shown||quiet()||busy()||Date.now()-t0<6000)return;shown=true;
+  try{localStorage.setItem('upv_exit','c'+Date.now());}catch(_){}
+  d.showModal();var n=d.querySelector('input[name=name]');if(n)n.focus();dl('view');}
+ if(!matchMedia('(hover:hover) and (pointer:fine)').matches||quiet())return;
+ document.documentElement.addEventListener('mouseleave',function(e){if(e.clientY<=0&&innerWidth>=1024)open();});
+ d.addEventListener('click',function(e){if(e.target===d||(e.target.closest&&e.target.closest('[data-exit-close]')))d.close();});
+ d.addEventListener('close',function(){if(!sent)dl('close');});
+ var f=d.querySelector('form');if(f)new MutationObserver(function(){if(f.classList.contains('upv-sent'))sent=true;}).observe(f,{attributes:true,attributeFilter:['class']});
+})();
