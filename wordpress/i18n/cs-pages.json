@@ -398,5 +398,15 @@
   "seo_title": "Náborový marketing: kampaně a kariérní weby | UPVISION",
   "seo_desc": "Náborový marketing pro firmy a personální agentury: kariérní weby napojené na HR systém a náborové kampaně na sociálních sítích.",
   "focuskw": "náborový marketing"
+ },
+ {
+  "sk": "/preco-upvision",
+  "file": "page-preco-upvision.json",
+  "cs": "/proc-upvision/",
+  "slug": "proc-upvision",
+  "title": "Proč UPVISION",
+  "seo_title": "Proč UPVISION: marketing, web i data v jednom týmu",
+  "seo_desc": "Proč si vybrat UPVISION: kromě reklamy řešíme i měření, server-side tracking, technické SEO, vývoj webů a AI. Marketing i vývoj dělá jeden tým.",
+  "focuskw": "proč UPVISION"
  }
 ]

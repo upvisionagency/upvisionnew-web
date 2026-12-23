@@ -398,5 +398,15 @@
   "seo_title": "Recruitment Marketing: Campaigns and Career Sites | UPVISION",
   "seo_desc": "Recruitment marketing for companies and staffing agencies: career websites connected to your HR system and recruitment campaigns on social media.",
   "focuskw": "recruitment marketing"
+ },
+ {
+  "sk": "/preco-upvision",
+  "file": "page-preco-upvision.json",
+  "en": "/why-upvision/",
+  "slug": "why-upvision",
+  "title": "Why UPVISION",
+  "seo_title": "Why UPVISION: marketing, website and data in one team",
+  "seo_desc": "Why choose UPVISION: beyond ads we handle tracking, server-side tracking, technical SEO, web development and AI. Marketing and development in one team.",
+  "focuskw": "why UPVISION"
  }
 ]
