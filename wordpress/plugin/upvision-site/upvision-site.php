@@ -9,7 +9,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('UPV_VER', '1.5.2');
+define('UPV_VER', '1.5.3');
 define('UPV_DIR', plugin_dir_path(__FILE__));
 define('UPV_URL', plugin_dir_url(__FILE__));
 
