@@ -303,3 +303,6 @@
 .upv-indl-lead{margin:24px 0 0!important;font-size:16px;line-height:1.625;color:#555}
 .upv-tiles{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start}@media(min-width:640px){.upv-tiles{grid-template-columns:1fr 1fr}}
 .upv-tiles li a{background:#fff}
+
+.upv-cat .upv-ref-eb a{color:inherit;text-decoration:none}.upv-cat .upv-ref-eb a:hover{text-decoration:underline}.upv-cat-count{margin:0 0 32px}.upv-cat .upvt-card{color:#161616;text-decoration:none}.upv-cat .upvt-pager{margin-top:56px}
+.single-post h3.wp-block-heading[id]{scroll-margin-top:112px}

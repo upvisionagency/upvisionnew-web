@@ -187,17 +187,26 @@ add_action('rest_api_init', function () {
 add_filter('wpseo_sitemap_exclude_post_type', fn($ex, $type) => in_array($type, ['elementor-hf', 'elementor_library'], true) ? true : $ex, 10, 2);
 add_filter('wpseo_robots', fn($r) => is_singular(['elementor-hf', 'elementor_library']) ? 'noindex, nofollow' : $r);
 
+/* Category archives: a title in the visitor's language instead of "AI Archives". */
+function upv_cat_title(string $t): string {
+    if (!is_category()) return $t;
+    $by = ['en' => '%s: articles and tips', 'cs' => '%s: články a tipy', 'de' => '%s: Artikel und Tipps', 'uk' => '%s: статті та поради'];
+    $paged = (int) get_query_var('paged');
+    return sprintf($by[upv_lang()] ?? '%s: články a tipy', single_cat_title('', false)) . ($paged > 1 ? ' (' . $paged . ')' : '') . ' | UPVISION';
+}
+add_filter('wpseo_title', 'upv_cat_title', 99);
+add_filter('wpseo_opengraph_title', 'upv_cat_title', 99);
+
 /* Category archives: a real description instead of none. */
-add_filter('wpseo_metadesc', function ($d) {
-    if ($d || !is_category()) return $d;
+function upv_cat_desc(): string {
     $c = single_cat_title('', false);
     $byLang = ['en' => 'Articles on %s: tips, guides and hands-on experience in online marketing from the UPVISION agency.',
         'cs' => 'Články na téma %s: tipy, návody a zkušenosti z online marketingu od agentury UPVISION.',
         'uk' => 'Статті на тему %s: поради, інструкції та практичний досвід в онлайн-маркетингу від агенції UPVISION.',
         'de' => 'Artikel zum Thema %s: Tipps, Anleitungen und Praxiswissen aus dem Online-Marketing von der Agentur UPVISION.'];
-    if (isset($byLang[upv_lang()])) return sprintf($byLang[upv_lang()], $c);
-    return 'Články o téme ' . $c . ': tipy, návody a skúsenosti z online marketingu od agentúry UPVISION.';
-});
+    return sprintf($byLang[upv_lang()] ?? 'Články o téme %s: tipy, návody a skúsenosti z online marketingu od agentúry UPVISION.', $c);
+}
+add_filter('wpseo_metadesc', fn($d) => ($d || !is_category()) ? $d : upv_cat_desc());
 
 /* Posts without their own meta description: a clean summary of at most 155 characters that ends on a sentence or a word, not a cut "...". */
 function upv_auto_desc(int $id): string {
