@@ -458,5 +458,15 @@
   "seo_title": "Test zdraví marketingu: 8 otázek, výsledek hned | UPVISION",
   "seo_desc": "Bezplatný test marketingu pro majitele firem. Odpovězte na 8 otázek a za 2 minuty uvidíte skóre, slabá místa a doporučení, co opravit jako první.",
   "focuskw": "test marketingu"
+ },
+ {
+  "sk": "/ai-v-marketingu",
+  "file": "page-ai-v-marketingu.json",
+  "cs": "/ai-v-marketingu/",
+  "slug": "ai-v-marketingu",
+  "title": "AI v marketingu",
+  "seo_title": "AI v marketingu a ve firmě: otázky a odpovědi | UPVISION",
+  "seo_desc": "Co AI ve firmě zvládne, kolik stojí chatbot, jak se dostat do odpovědí ChatGPT a Googlu a jak funguje reklama v AI. Odpovědi agentury UPVISION.",
+  "focuskw": "AI v marketingu"
  }
 ]
