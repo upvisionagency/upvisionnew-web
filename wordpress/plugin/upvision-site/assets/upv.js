@@ -216,22 +216,26 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
  addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();})();
 
 /* Exit popup with the free audit offer (markup from includes/quick.php). Desktop with a mouse only: it opens once when the pointer
-   leaves through the top edge, after 6 s on the page, never over the cookie banner, another dialog or a form being filled in.
-   Closed without sending it stays away for 7 days, after any sent enquiry for 90 days. */
+   leaves through the top edge, after 3 s on the page, never over the cookie settings, another dialog or a form being filled in.
+   Closed without sending it stays away for 7 days, after any sent enquiry for 90 days.
+   Adding ?upv_exit_test=1 to any address opens it right away, on any device, and remembers nothing (for checking). */
 (function(){var d=document.getElementById('upv-exit');if(!d||!d.showModal)return;
- var DAY=864e5,t0=Date.now(),shown=false,sent=false;
+ var DAY=864e5,t0=Date.now(),shown=false,sent=false,test=/[?&]upv_exit_test=1\b/.test(location.search);
  function quiet(){try{var v=localStorage.getItem('upv_exit')||'';if(!v)return false;return Date.now()-(+v.slice(1)||0)<(v.charAt(0)==='s'?90:7)*DAY;}catch(_){return false;}}
- function dl(a){(window.dataLayer=window.dataLayer||[]).push({event:'exit_popup_'+a,page_language:(document.documentElement.lang||'sk').slice(0,2),page_path:location.pathname});}
- function busy(){if(document.querySelector('.upvc,dialog[open],[aria-modal=true]:not(#upv-exit),[data-mob],.upv-dd.upv-open'))return true;
+ function dl(a){if(test)return;(window.dataLayer=window.dataLayer||[]).push({event:'exit_popup_'+a,page_language:(document.documentElement.lang||'sk').slice(0,2),page_path:location.pathname});}
+ function busy(){if(document.querySelector('.upvc-modal,dialog[open],[aria-modal=true]:not(#upv-exit),[data-mob],.upv-dd.upv-open'))return true;
   var a=document.activeElement;if(a&&a.matches&&a.matches('input,textarea,select,[contenteditable]'))return true;
   return Array.prototype.some.call(document.querySelectorAll('form.upv-form'),function(f){if(f.classList.contains('upv-sent'))return true;
    return Array.prototype.some.call(f.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not(.upv-hp),textarea'),function(i){return !!i.value;});});}
- function open(){if(shown||quiet()||busy()||Date.now()-t0<6000)return;shown=true;
+ function show(){shown=true;d.showModal();var n=d.querySelector('input[name=name]');if(n)n.focus();dl('view');}
+ function open(){if(shown||quiet()||busy()||Date.now()-t0<3000)return;
   try{localStorage.setItem('upv_exit','c'+Date.now());}catch(_){}
-  d.showModal();var n=d.querySelector('input[name=name]');if(n)n.focus();dl('view');}
- if(!matchMedia('(hover:hover) and (pointer:fine)').matches||quiet())return;
- document.documentElement.addEventListener('mouseleave',function(e){if(e.clientY<=0&&innerWidth>=1024)open();});
+  show();}
  d.addEventListener('click',function(e){if(e.target===d||(e.target.closest&&e.target.closest('[data-exit-close]')))d.close();});
  d.addEventListener('close',function(){if(!sent)dl('close');});
  var f=d.querySelector('form');if(f)new MutationObserver(function(){if(f.classList.contains('upv-sent'))sent=true;}).observe(f,{attributes:true,attributeFilter:['class']});
+ if(test){setTimeout(show,600);return;}
+ if(!matchMedia('(hover:hover) and (pointer:fine)').matches||quiet())return;
+ function out(e){if(e.clientY<=0&&!e.relatedTarget&&innerWidth>=1024)open();}
+ document.documentElement.addEventListener('mouseleave',out);document.addEventListener('mouseout',out);
 })();
