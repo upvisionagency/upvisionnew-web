@@ -100,7 +100,8 @@ CSS = """
 .upv-qz-big>div{background:#202020;border:1px solid rgba(255,255,255,.11);padding:20px 16px;min-width:0}
 @media(min-width:640px){.upv-qz-big>div{padding:24px}}
 .upv-qz-k{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#A4A4A4}
-.upv-qz-n{margin-top:8px!important;font-size:34px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.upv-qz-n{margin-top:8px!important;font-size:34px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap!important}
+.upv-qz-n small{font-size:16px;font-weight:500;color:#A4A4A4}
 @media(min-width:640px){.upv-qz-n{font-size:44px}}
 .upv-qz-v{margin-top:12px;padding:20px 16px;border-left:4px solid #5B5B5B;background:#202020}
 @media(min-width:640px){.upv-qz-v{padding:20px 24px}}
@@ -146,7 +147,7 @@ function top(el){var r=el.getBoundingClientRect();if(r.top<90||r.top>innerHeight
 function result(){
  var a=Q.map(function(_,i){return val(i)}),sum=0,ok=0;a.forEach(function(v){sum+=v;if(v===2)ok++});
  var score=Math.round(sum/(T*2)*100),li=score>=70?2:(score>=40?1:0),st=['bad','edge','good'][li];
- q('[data-o=score]').textContent=score+' / 100';q('[data-o=strong]').textContent=fill(L.of,{n:ok,t:T});
+ q('[data-o=score]').textContent=score;q('[data-o=strong]').textContent=fill(L.of,{n:ok,t:T});
  var v=q('.upv-qz-v');v.setAttribute('data-s',st);q('[data-o=vt]').textContent=L.lv[li].t;q('[data-o=vd]').textContent=L.lv[li].d;
  var rows=q('.upv-qz-rows');rows.textContent='';
  Q.forEach(function(x,i){var l=document.createElement('li'),s=document.createElement('span'),b=document.createElement('b');s.textContent=x.a;b.textContent=L.rate[a[i]];b.setAttribute('data-r',a[i]);l.appendChild(s);l.appendChild(b);rows.appendChild(l)});
@@ -200,7 +201,7 @@ def quiz_html(L=SK):
             f'<div class="upv-qz-card"><div class="upv-qz-top"><span class="upv-qz-step" aria-live="polite">{step}</span></div><div class="upv-qz-bar" aria-hidden="true"><i></i></div>'
             f'{sets}<div class="upv-qz-nav"><button type="button" class="upv-qz-back" hidden>&larr; {L["back"]}</button><p class="upv-qz-priv">{L["privacy"]}</p></div></div>'
             f'<div class="upv-qz-res" hidden><div class="upv-qz-out" aria-live="polite"><h2>{L["out_h"]}</h2>'
-            f'<div class="upv-qz-big"><div><p class="upv-qz-k">{L["score"]}</p><p class="upv-qz-n" data-o="score"></p></div>'
+            f'<div class="upv-qz-big"><div><p class="upv-qz-k">{L["score"]}</p><p class="upv-qz-n"><span data-o="score"></span><small> / 100</small></p></div>'
             f'<div><p class="upv-qz-k">{L["strong"]}</p><p class="upv-qz-n" data-o="strong"></p></div></div>'
             f'<div class="upv-qz-v" data-s="none"><p class="upv-qz-vt" data-o="vt"></p><p class="upv-qz-vd" data-o="vd"></p></div>'
             f'<ul class="upv-qz-rows"></ul><button type="button" class="upv-qz-again">{L["again"]}</button></div>'
