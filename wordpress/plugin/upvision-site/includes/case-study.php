@@ -109,6 +109,17 @@ function upv_case_study(string $html, string $opening): string {
     return $out;
 }
 
+/** Descriptive H1 of a case study (service, client, result): the post's own upv_h1 field wins, else the shared list keyed by the Slovak slug. */
+function upv_ref_h1(int $id): string {
+    $h1 = trim((string) get_post_meta($id, 'upv_h1', true));
+    if ($h1 !== '') return $h1;
+    static $map = null;
+    if ($map === null) $map = (array) require UPV_DIR . 'includes/ref-h1-data.php';
+    $sk_id = (int) apply_filters('wpml_object_id', $id, 'upv_referencia', true, 'sk');
+    $sk_slug = (string) get_post_field('post_name', $sk_id ?: $id);
+    return isset($map[$sk_slug]) ? upv_t($map[$sk_slug]) : '';
+}
+
 /** Expanding strips of the homepage projects, the current one replaced by the next catalog case. */
 function upv_ref_showcase(int $current): string {
     $ids = get_posts(['suppress_filters' => false, 'post_type' => 'upv_referencia', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC', 'fields' => 'ids']);

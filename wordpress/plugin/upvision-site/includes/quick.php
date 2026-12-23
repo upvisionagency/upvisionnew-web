@@ -6,14 +6,15 @@
  */
 if (!defined('ABSPATH')) exit;
 
-function upv_quick_form_html(): string {
+/** $title and $goal let other templates reuse the form: the case study pages print it under the story with the client's name as the goal. */
+function upv_quick_form_html(string $title = 'Zistite, kde váš marketing stráca zákazníkov', string $goal = 'Krátky formulár na úvodnej stránke'): string {
     $t = 'upv_t';
     return '<section class="upv-quick upv-form-light" id="upv-quick" aria-labelledby="upv-quick-h"><div class="upv-quick-in">'
         . '<div class="upv-quick-txt"><span class="upv-quick-k">' . esc_html($t('Bezplatný audit')) . '</span>'
-        . '<h2 id="upv-quick-h">' . esc_html($t('Zistite, kde váš marketing stráca zákazníkov')) . '</h2>'
+        . '<h2 id="upv-quick-h">' . esc_html($t($title)) . '</h2>'
         . '<p>' . esc_html($t('Nechajte nám kontakt. Do 24 hodín v pracovný deň sa ozveme a povieme vám, čo by sme zmenili ako prvé.')) . '</p></div>'
         . '<form class="upv-form" method="post" novalidate>'
-        . '<input type="hidden" name="formType" value="audit"><input type="hidden" name="goal" value="Krátky formulár na úvodnej stránke">'
+        . '<input type="hidden" name="formType" value="audit"><input type="hidden" name="goal" value="' . esc_attr($goal) . '">'
         . '<input type="text" name="fax" class="upv-hp" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="' . esc_attr($t('Toto pole nevypĺňajte')) . '">'
         . '<label><span class="upv-lbl">' . esc_html($t('Meno')) . '</span><input required name="name" autocomplete="name" type="text"></label>'
         . '<label><span class="upv-lbl">' . esc_html($t('Telefón')) . '</span><input type="tel" name="phone" autocomplete="tel"></label>'
