@@ -100,6 +100,14 @@ add_filter('wpseo_schema_article', function ($data) {
     return $data;
 });
 add_filter('wpseo_meta_author', fn($a) => is_singular('post') ? UPV_AUTHOR : $a);
+/* Case studies: the browser and share title is the descriptive H1 with the result, the brand is added while the whole stays short. */
+function upv_ref_title($t) {
+    if (!is_singular('upv_referencia')) return $t;
+    $h1 = upv_ref_h1((int) get_queried_object_id());
+    if ($h1 === '') return $t;
+    return mb_strlen($h1) <= 48 ? $h1 . ' | UPVISION' : $h1;
+}
+foreach (['wpseo_title', 'wpseo_opengraph_title', 'wpseo_twitter_title'] as $upv_f) add_filter($upv_f, 'upv_ref_title', 20);
 /* Page not found: title in the visitor's language instead of Yoast's English default. */
 add_filter('wpseo_title', fn($t) => is_404() ? upv_t('Stránka sa nenašla') . ' | UPVISION' : $t, 99);
 add_filter('pre_get_document_title', fn($t) => is_404() ? upv_t('Stránka sa nenašla') . ' | UPVISION' : $t, 99);

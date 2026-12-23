@@ -13,14 +13,7 @@ while (have_posts()) : the_post();
     $full = $slug === 'ppc-reklamy-pre-x-bionic';
     $lead = $full ? upv_t('Ako sme pre prémiovú športovú značku postavili výkonnostný systém na Meta Ads a Google Ads, riadený podľa reálnej návratnosti investície.') : get_the_excerpt();
     $content = apply_filters('the_content', get_the_content());
-    // Descriptive H1 (service, client, result): the post's own upv_h1 field wins, else the shared list keyed by the Slovak slug.
-    $h1 = trim((string) get_post_meta($id, 'upv_h1', true));
-    if ($h1 === '') {
-        $h1map = (array) require UPV_DIR . 'includes/ref-h1-data.php';
-        $sk_id = (int) apply_filters('wpml_object_id', $id, 'upv_referencia', true, 'sk');
-        $sk_slug = (string) get_post_field('post_name', $sk_id ?: $id);
-        if (isset($h1map[$sk_slug])) $h1 = upv_t($h1map[$sk_slug]);
-    }
+    $h1 = upv_ref_h1($id); // service, client and result
     [$h1a, $h1b] = array_pad(explode(': ', $h1, 2), 2, '');
     ?>
 <main id="content" class="upvt upv-page upv-ref">
@@ -47,6 +40,7 @@ while (have_posts()) : the_post();
     <?php if (!empty($quote['name'])) : ?><figcaption><p class="upv-ref-qn"><?php echo esc_html($quote['name']); ?></p><?php if (!empty($quote['role'])) : ?><p class="upv-ref-qr"><?php echo esc_html($quote['role']); ?></p><?php endif; ?></figcaption><?php endif; ?>
   </figure></div></section>
   <?php endif; ?>
+  <section class="upv-ref-audit upv-tone-soft"><div class="upv-ref-wrap"><?php echo upv_quick_form_html('Chcete podobný výsledok aj vo vašej firme?', 'Referencia: ' . $client); ?></div></section>
   <section class="upv-ref-more upv-tone-dark"><div class="upv-ref-wrap">
     <div class="upv-ref-more-h"><h2><?php echo upv_t('Ďalšie referencie'); ?></h2><a class="upv-obtn upv-obtn-dark" href="<?php echo esc_url(upv_url('/referencie/')); ?>"><?php echo upv_t('Všetky referencie'); ?><?php echo upv_icon('arrow-up-right', 16); ?></a></div>
     <?php echo upv_ref_showcase($id); ?>

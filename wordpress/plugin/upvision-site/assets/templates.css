@@ -319,3 +319,6 @@
 .upv-kw-txt p:last-child{margin-bottom:0}
 .upv-kw-txt a{color:#161616;text-decoration:underline;text-underline-offset:4px}
 .upv-kw-txt a:hover{color:#EC1B35}
+/* Case study: short audit form under the story */
+.upv-ref-audit{background:#F4F4F4;padding:56px 0}@media(min-width:640px){.upv-ref-audit{padding:88px 0}}
+.upv-ref-audit .upv-quick{margin-top:0}
