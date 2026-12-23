@@ -100,3 +100,6 @@ body.upvh-lock{overflow:hidden}
 .upvh-sol .upvh-card{height:clamp(112px,calc((100dvh - var(--wp-admin--admin-bar--height,0px) - 260px) / 4),160px)}
 .upvh-svc .upvh-card{height:clamp(100px,calc((100dvh - var(--wp-admin--admin-bar--height,0px) - 340px) / 3),160px)}
 @media(max-height:900px){.upvh-mega-in{padding-top:24px;padding-bottom:24px}.upvh-card{padding:10px 28px 10px 16px}.upvh-card>svg:first-child{margin-bottom:6px}.upvh-card-d{margin-top:4px;line-height:1.45}.upvh-sol .upvh-cat{margin-bottom:12px}.upvh-svc-l{gap:16px}.upvh-grid{margin-top:16px}.upvh-more{margin-top:16px}}
+
+/* AI strip under the services mega menu */
+.upvh-ai{margin-top:20px;padding-top:16px;border-top:1px solid #DEDEDE;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;font-size:14px;line-height:1.43}.upvh-ai-t{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#161616}.upvh-ai a{color:#161616!important;font-weight:500;text-decoration:none;border-bottom:1px solid #DEDEDE;padding-bottom:1px;transition:color .2s,border-color .2s}.upvh-ai a:hover{color:#EC1B35!important;border-color:#EC1B35}.upvh-svc .upvh-card{height:clamp(96px,calc((100dvh - var(--wp-admin--admin-bar--height,0px) - 400px) / 3),160px)}

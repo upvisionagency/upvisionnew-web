@@ -25,7 +25,10 @@ for a in areas:
     panes+=(f'<div class="upvh-pane" data-area="{a["slug"]}"{" data-active" if a is areas[0] else ""}><p class="upvh-pane-t">{e(a["name"])}</p><p class="upvh-pane-s">{e(a["short"])}</p><ul class="upvh-grid">'
             +"".join(card(i["href"],SVC_ICONS.get(i["slug"],"Globe"),e(i["name"])+(' <span class="upvh-new">Nové</span>' if i["isNew"] else ""),i.get("desc")) for i in items)
             +f'</ul><a class="upvh-more" href="/sluzby/{a["slug"]}">{e(more)} {ic("ArrowRight")}</a></div>')
-svc=f'<div class="upvh-svc"><div class="upvh-svc-l">{left}</div><div>{panes}</div></div>'
+AI_STRIP=('<div class="upvh-ai"><span class="upvh-ai-t"><span class="upvh-new">AI</span>Umelá inteligencia v našich službách</span>'
+          '<a href="/sluzby/ai-riesenia#ai-asistenti">AI asistenti a chatboty</a><a href="/sluzby/ai-riesenia#automatizacia-marketingu">Automatizácia marketingu</a>'
+          '<a href="/sluzby/seo#ai-vyhladavanie">AI vyhľadávanie (GEO)</a><a href="/sluzby/chatgpt-ads">ChatGPT Ads</a><a href="/sluzby/ai-riesenia#ai-skolenia">AI školenia</a></div>')
+svc=f'<div class="upvh-svc"><div class="upvh-svc-l">{left}</div><div>{panes}</div></div>'+AI_STRIP
 sol=('<div class="upvh-sol"><div><p class="upvh-cat">Podľa cieľa</p><ul class="upvh-grid">'
      +"".join(card(f'/riesenia/{s["slug"]}',SOL.get(s["slug"],("Target",""))[0],e(s["want"]),SOL.get(s["slug"],("",""))[1]) for s in D["solutions"])
      +card('/spolupraca-pre-korporacie','UsersRound','Spolupráca pre korporácie','Celý marketing aj report pre centrálu.')
