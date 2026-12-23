@@ -1,0 +1,267 @@
+{
+ "exportFormatVersion": 2,
+ "exportTime": "2026-12-23 16:20:00",
+ "containerVersion": {
+  "path": "accounts/1079304528/containers/6294294/versions/0",
+  "accountId": "1079304528",
+  "containerId": "6294294",
+  "containerVersionId": "0",
+  "container": {
+   "path": "accounts/1079304528/containers/6294294",
+   "accountId": "1079304528",
+   "containerId": "6294294",
+   "name": "upvision.sk",
+   "publicId": "GTM-W7QDC8B",
+   "usageContext": [
+    "WEB"
+   ]
+  },
+  "tag": [
+   {
+    "tagId": "710",
+    "name": "GA4 - Event - nástroje (test, kalkulačka)",
+    "type": "gaawe",
+    "parameter": [
+     {
+      "type": "BOOLEAN",
+      "key": "sendEcommerceData",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "eventName",
+      "value": "{{DLV - event}}"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "measurementIdOverride",
+      "value": "G-PMTM4NN6CH"
+     },
+     {
+      "type": "LIST",
+      "key": "eventSettingsTable",
+      "list": [
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "quiz"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - quiz}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "quiz_score"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - quiz_score}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "calculator"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - calculator}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "page_language"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - page_language}}"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "firingTriggerId": [
+     "810"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "consentSettings": {
+     "consentStatus": "NOT_SET"
+    },
+    "accountId": "1079304528",
+    "containerId": "6294294"
+   }
+  ],
+  "trigger": [
+   {
+    "triggerId": "810",
+    "name": "Event - nástroje (test, kalkulačka)",
+    "type": "CUSTOM_EVENT",
+    "customEventFilter": [
+     {
+      "type": "MATCH_REGEX",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{_event}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "^(quiz_start|quiz_complete|calculator_use)$"
+       }
+      ]
+     }
+    ],
+    "accountId": "1079304528",
+    "containerId": "6294294"
+   }
+  ],
+  "variable": [
+   {
+    "variableId": "901",
+    "name": "DLV - event",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "event"
+     }
+    ],
+    "accountId": "1079304528",
+    "containerId": "6294294"
+   },
+   {
+    "variableId": "909",
+    "name": "DLV - page_language",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "page_language"
+     }
+    ],
+    "accountId": "1079304528",
+    "containerId": "6294294"
+   },
+   {
+    "variableId": "910",
+    "name": "DLV - quiz",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "quiz"
+     }
+    ],
+    "accountId": "1079304528",
+    "containerId": "6294294"
+   },
+   {
+    "variableId": "911",
+    "name": "DLV - quiz_score",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "quiz_score"
+     }
+    ],
+    "accountId": "1079304528",
+    "containerId": "6294294"
+   },
+   {
+    "variableId": "912",
+    "name": "DLV - calculator",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "calculator"
+     }
+    ],
+    "accountId": "1079304528",
+    "containerId": "6294294"
+   }
+  ]
+ }
+}
