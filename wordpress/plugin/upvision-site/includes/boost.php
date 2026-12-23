@@ -4,9 +4,10 @@
  *  1. search titles and descriptions built around the phrase people type (set once, then editable in the Yoast box),
  *  2. a link from the body of every article to the service the topic belongs to (articles about agencies link to the home page),
  *  3. a short text block with the buying phrase on the home page and on the main service pages.
- * Slovak only; the other languages keep their current texts.
+ * The language versions (texts in boost-i18n.php) get the same three things, with the phrases searched in that language.
  */
 if (!defined('ABSPATH')) exit;
+require_once __DIR__ . '/boost-i18n.php';
 
 const UPV_BOOST_VER = '1';
 
@@ -63,6 +64,37 @@ add_action('admin_init', function () {
     if (function_exists('upv_cache_purge')) upv_cache_purge();
     set_transient('upv_boost_notice', $done, HOUR_IN_SECONDS);
 }, 30);
+/* The same for the language versions: the Slovak page is found first, then its translation by id, so no other language is touched. */
+add_action('admin_init', function () {
+    if (get_option('upv_boost_tr_ver') === UPV_BOOST_TR_VER || wp_doing_ajax() || !current_user_can('manage_options')) return;
+    update_option('upv_boost_tr_ver', UPV_BOOST_TR_VER, false);
+    $backup = (array) get_option('upv_boost_backup', []);
+    $done = 0;
+    foreach (UPV_BOOST_TR_SEO as $lang => $items) {
+        foreach ($items as $path => $it) {
+            $src = upv_post_by_path($path);
+            $sk = $src ? (int) apply_filters('wpml_object_id', $src->ID, 'page', false, 'sk') : 0;
+            $id = $sk ? (int) apply_filters('wpml_object_id', $sk, 'page', false, $lang) : 0;
+            $post = $id && $id !== $sk ? get_post($id) : null;
+            if (!$post || $post->post_type !== 'page' || $post->post_status !== 'publish') continue;
+            $info = apply_filters('wpml_post_language_details', null, $post->ID);
+            if (!is_array($info) || strtok((string) ($info['language_code'] ?? ''), '-_') !== $lang) continue;
+            if (!isset($backup[$post->ID])) $backup[$post->ID] = [
+                'title' => (string) get_post_meta($post->ID, '_yoast_wpseo_title', true),
+                'desc' => (string) get_post_meta($post->ID, '_yoast_wpseo_metadesc', true),
+                'post_title' => $post->post_title,
+            ];
+            update_post_meta($post->ID, '_yoast_wpseo_title', wp_slash($it[0]));
+            update_post_meta($post->ID, '_yoast_wpseo_metadesc', wp_slash($it[1]));
+            clean_post_cache($post->ID);
+            do_action('wp_insert_post', $post->ID, get_post($post->ID), true);
+            $done++;
+        }
+    }
+    update_option('upv_boost_backup', $backup, false);
+    update_option('upv_boost_tr_done', $done, false);
+    if (function_exists('upv_cache_purge')) upv_cache_purge();
+}, 31);
 add_action('admin_notices', function () {
     $n = get_transient('upv_boost_notice');
     if ($n === false) return;
@@ -72,29 +104,31 @@ add_action('admin_notices', function () {
 
 /* ---------- Links from the article body ---------- */
 
-/** Service key (see UPV_LINK_RULES) => link text in the sentence "Pozrite si službu …". */
-const UPV_BOOST_ANCHORS = [
-    'seo' => 'SEO optimalizácia', 'google-ads' => 'správa Google Ads', 'meta-ads' => 'reklama na Facebooku a Instagrame',
-    'video' => 'video reklamy', 'social' => 'správa sociálnych sietí', 'web' => 'tvorba webov a e‑shopov', 'ai' => 'AI riešenia',
-    'analytics' => 'analytika a meranie', 'brand' => 'branding', 'full' => 'kompletný marketing na kľúč',
+/** Slovak texts of the box; the other languages are in UPV_BOOST_TR_BOX. 'anchors': service key (see UPV_LINK_RULES) => link text. */
+const UPV_BOOST_BOX_SK = [
+    'agency' => '<strong>Hľadáte digitálnu agentúru?</strong> UPVISION je <a href="%1$s">online marketingová a digitálna agentúra</a> z Bratislavy a Senice. Reklamu, sociálne siete, weby, SEO aj AI u nás rieši jeden tím. Začať môžete <a href="%2$s">bezplatným auditom</a>.',
+    'service' => '<strong>Chcete to nechať na nás?</strong> Pozrite si službu <a href="%1$s">%3$s</a> alebo si vypýtajte <a href="%2$s">bezplatný audit</a>.',
+    'anchors' => ['seo' => 'SEO optimalizácia', 'google-ads' => 'správa Google Ads', 'meta-ads' => 'reklama na Facebooku a Instagrame', 'video' => 'video reklamy', 'social' => 'správa sociálnych sietí',
+        'web' => 'tvorba webov a e‑shopov', 'ai' => 'AI riešenia', 'analytics' => 'analytika a meranie', 'brand' => 'branding', 'full' => 'kompletný marketing na kľúč', 'ppc' => 'PPC reklama'],
 ];
 
-/** The box for one article: agency topics point to the home page, everything else to the matching service. */
+/** The box for one article: agency topics point to the home page, everything else to the matching service. The topic is read from the Slovak title. */
 function upv_boost_box(int $post_id): string {
-    $title = (string) get_post_field('post_title', $post_id);
-    if (preg_match('~agentúr~iu', $title)) {
-        return '<aside class="upvt-inline-cta"><p><strong>Hľadáte digitálnu agentúru?</strong> UPVISION je <a href="' . esc_url(home_url('/')) . '">online marketingová a digitálna agentúra</a> z Bratislavy a Senice. '
-            . 'Reklamu, sociálne siete, weby, SEO aj AI u nás rieši jeden tím. Začať môžete <a href="' . esc_url(home_url('/kontakt/')) . '">bezplatným auditom</a>.</p></aside>';
-    }
+    $lang = upv_lang();
+    $t = $lang === 'sk' ? UPV_BOOST_BOX_SK : (UPV_BOOST_TR_BOX[$lang] ?? null);
+    if (!$t) return '';
+    $sk = (int) apply_filters('wpml_object_id', $post_id, 'post', true, 'sk') ?: $post_id;
+    $title = (string) get_post_field('post_title', $sk);
+    $contact = esc_url(upv_url('/kontakt/'));
+    if (preg_match('~agentúr~iu', $title)) return '<aside class="upvt-inline-cta"><p>' . sprintf($t['agency'], esc_url(upv_url('/')), $contact) . '</p></aside>';
     $key = upv_link_services($post_id)[0] ?? 'full';
     if (preg_match('~moja firma|firemn\w+ profil|lokáln~iu', $title)) $key = 'seo'; // Google Business Profile is local SEO, not advertising
     $path = UPV_LINK_RULES[$key][0] ?? '';
-    $text = UPV_BOOST_ANCHORS[$key] ?? '';
-    if ($key === 'google-ads' && preg_match('~\bppc\b~iu', $title)) { $path = '/sluzby/ppc-reklama'; $text = 'PPC reklama'; }
-    $page = $path !== '' ? get_page_by_path(trim($path, '/')) : null;
+    if ($key === 'google-ads' && preg_match('~\bppc\b~iu', $title)) { $path = '/sluzby/ppc-reklama'; $key = 'ppc'; }
+    $text = $t['anchors'][$key] ?? '';
+    $page = $path !== '' ? upv_page(trim($path, '/')) : null;
     if (!$page || $page->post_status !== 'publish' || $text === '') return '';
-    return '<aside class="upvt-inline-cta"><p><strong>Chcete to nechať na nás?</strong> Pozrite si službu <a href="' . esc_url(get_permalink($page)) . '">' . esc_html($text) . '</a>'
-        . ' alebo si vypýtajte <a href="' . esc_url(home_url('/kontakt/')) . '">bezplatný audit</a>.</p></aside>';
+    return '<aside class="upvt-inline-cta"><p>' . sprintf($t['service'], esc_url(get_permalink($page)), $contact, esc_html($text)) . '</p></aside>';
 }
 
 /** Puts the box after the given top-level paragraph (not inside a list, quote or table); at the end when the text is shorter. */
@@ -114,14 +148,14 @@ function upv_boost_insert(string $html, string $box, int $after): string {
     return $html . $box;
 }
 add_filter('the_content', function ($html) {
-    if (!is_singular('post') || !in_the_loop() || !is_main_query() || is_admin() || upv_lang() !== 'sk') return $html;
+    if (!is_singular('post') || !in_the_loop() || !is_main_query() || is_admin()) return $html;
     if (str_contains($html, 'upvt-inline-cta')) return $html;
     return upv_boost_insert($html, upv_boost_box(get_the_ID()), 4);
 }, 35);
 
 /* ---------- Text block with the buying phrase on the home page and the service pages ---------- */
 
-/** Slovak page path => [text that marks the section the block goes in front of, heading, paragraphs]. Links are Slovak paths. */
+/** Slovak page path => [class that marks the section the block goes in front of, heading, paragraphs]. Links are Slovak paths. The other languages: UPV_BOOST_TR_BLOCKS. */
 const UPV_BOOST_BLOCKS = [
     '' => ['upv-faq', 'Digitálna marketingová agentúra, kde reklamu, web aj dáta rieši jeden tím', [
         'UPVISION je online marketingová a digitálna agentúra z Bratislavy a Senice. Od roku 2015 spravujeme firmám na Slovensku, v Česku a Chorvátsku <a href="/sluzby/google-ads/">Google Ads</a> a <a href="/sluzby/meta-ads/">Meta Ads</a>, staráme sa o <a href="/sluzby/socialne-siete/">sociálne siete</a>, tvoríme <a href="/sluzby/weby-a-eshopy/">weby a e‑shopy</a>, robíme <a href="/sluzby/seo/">SEO</a> a nasadzujeme <a href="/sluzby/ai-riesenia/">AI riešenia</a>.',
@@ -143,7 +177,7 @@ const UPV_BOOST_BLOCKS = [
         'Správa sociálnych sietí v UPVISION zahŕňa obsahový plán, tvorbu príspevkov a videí, komunikáciu so sledovateľmi aj platenú reklamu. Staráme sa o Facebook, Instagram a LinkedIn a obsah prepájame s <a href="/sluzby/meta-ads/">reklamou na Facebooku a Instagrame</a>.',
         'Cena správy sociálnych sietí je od 390 € mesačne bez DPH za 8 až 12 príspevkov na dvoch sieťach. Čo cena zahŕňa, rozoberáme v článku <a href="/sprava-socialnych-sieti-cena/">Správa sociálnych sietí: cena</a>, ostatné ceny sú v <a href="/cennik/">cenníku služieb</a>.',
     ]],
-    'sluzby/weby-a-eshopy' => ['Potrebujete web, ktorý predáva', 'Tvorba e‑shopov a web stránok na mieru', [
+    'sluzby/weby-a-eshopy' => ['upv-tone-red', 'Tvorba e‑shopov a web stránok na mieru', [
         'Tvorba e‑shopu na mieru aj tvorba web stránok u nás znamená celý proces: UX a dizajn, programovanie, integrácie, meranie a napojenie na reklamu. Web tak nie je len vizitka, ale miesto, ktoré z návštevy spraví dopyt alebo objednávku.',
         'Tvorba webových stránok stojí od 1 190 € a tvorba e‑shopu od 2 790 € bez DPH. Viac v článkoch <a href="/kolko-stoji-e-shop/">Koľko stojí e‑shop</a> a <a href="/kolko-stoji-webstranka/">Koľko stojí webstránka</a> a v <a href="/cennik/">cenníku služieb</a>.',
     ]],
@@ -151,19 +185,25 @@ const UPV_BOOST_BLOCKS = [
 
 function upv_boost_block_html(array $b): string {
     $ps = '';
-    foreach ($b[2] as $p) $ps .= '<p>' . preg_replace_callback('~href="(/[^"]*)"~', fn($m) => 'href="' . esc_url(home_url($m[1])) . '"', $p) . '</p>';
+    foreach ($b[2] as $p) $ps .= '<p>' . preg_replace_callback('~href="(/[^"]*)"~', fn($m) => 'href="' . esc_url(upv_url($m[1])) . '"', $p) . '</p>';
     return '<section class="upv-kw upv-tone-white"><div class="upvt-wrap"><div class="upv-kw-in"><h2 class="upvt-h2">' . esc_html($b[1]) . '</h2><div class="upv-kw-txt">' . $ps . '</div></div></div></section>';
 }
-/** The block of the page being shown (Slovak pages only), or null. */
+/** The block of the page being shown, in its language, or null. */
 function upv_boost_current(): ?array {
     static $b = false;
     if ($b !== false) return $b;
     $b = null;
-    if (is_admin() || !is_page() || upv_lang() !== 'sk') return $b;
+    if (is_admin() || !is_page()) return $b;
     $page = get_queried_object();
     if (!$page instanceof WP_Post) return $b;
-    $path = is_front_page() ? '' : trim((string) get_page_uri($page), '/');
-    return $b = UPV_BOOST_BLOCKS[$path] ?? null;
+    $lang = upv_lang();
+    $sk = $lang === 'sk' ? $page->ID : (int) apply_filters('wpml_object_id', $page->ID, 'page', false, 'sk');
+    if (!$sk) return $b;
+    $path = is_front_page() ? '' : trim((string) get_page_uri($sk), '/');
+    $base = UPV_BOOST_BLOCKS[$path] ?? null;
+    if (!$base || $lang === 'sk') return $b = $base;
+    $tr = UPV_BOOST_TR_BLOCKS[$lang][$path] ?? null;
+    return $b = $tr ? [$base[0], $tr[0], $tr[1]] : null;
 }
 /* Printed in front of the first top-level section that holds the marker text (the FAQ section on most pages). */
 add_action('elementor/frontend/container/before_render', function ($element) {
@@ -180,11 +220,12 @@ function upv_boost_fallback(string $html): string {
     if (!did_action('wp') || str_contains($html, 'class="upv-kw ')) return $html;
     $b = upv_boost_current();
     if (!$b) return $html;
-    $marker = $b[0] === 'upv-faq' ? '~class="[^"]*\bupv-faq~' : '~' . preg_quote($b[0], '~') . '~u';
+    $marker = '~<(?:section|div)\b[^>]*class="[^"]*\b' . preg_quote($b[0], '~') . '\b~';
     $body = (int) stripos($html, '<body');
     if (!preg_match($marker, $html, $m, PREG_OFFSET_CAPTURE, $body)) return $html;
-    if (!preg_match_all('~<(?:section|div)\b[^>]*\be-parent\b[^>]*>~', substr($html, 0, $m[0][1]), $tops, PREG_OFFSET_CAPTURE)) return $html;
-    $at = end($tops[0])[1];
+    if (!preg_match_all('~<(?:section|div)\b[^>]*\be-parent\b[^>]*>~', $html, $tops, PREG_OFFSET_CAPTURE)) return $html;
+    $at = -1;
+    foreach ($tops[0] as $top) if ($top[1] <= $m[0][1]) $at = $top[1]; // the marked section itself, or the top-level section around it
     if ($at < $body) return $html;
     return substr($html, 0, $at) . upv_boost_block_html($b) . substr($html, $at);
 }
