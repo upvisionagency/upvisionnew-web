@@ -41,6 +41,8 @@ add_action('admin_init', function () {
     $done = 0;
     foreach (UPV_BOOST_SEO as $path => $it) {
         $post = upv_post_by_path($path);
+        // the front page option can resolve to a translation in wp-admin: always take the Slovak page
+        if ($post && $path === '') $post = get_post((int) apply_filters('wpml_object_id', $post->ID, 'page', true, 'sk')) ?: $post;
         if (!$post || $post->post_status !== 'publish') continue;
         if (!isset($backup[$post->ID])) $backup[$post->ID] = [
             'title' => (string) get_post_meta($post->ID, '_yoast_wpseo_title', true),
@@ -85,6 +87,7 @@ function upv_boost_box(int $post_id): string {
             . 'Reklamu, sociálne siete, weby, SEO aj AI u nás rieši jeden tím. Začať môžete <a href="' . esc_url(home_url('/kontakt/')) . '">bezplatným auditom</a>.</p></aside>';
     }
     $key = upv_link_services($post_id)[0] ?? 'full';
+    if (preg_match('~moja firma|firemn\w+ profil|lokáln~iu', $title)) $key = 'seo'; // Google Business Profile is local SEO, not advertising
     $path = UPV_LINK_RULES[$key][0] ?? '';
     $text = UPV_BOOST_ANCHORS[$key] ?? '';
     if ($key === 'google-ads' && preg_match('~\bppc\b~iu', $title)) { $path = '/sluzby/ppc-reklama'; $text = 'PPC reklama'; }
