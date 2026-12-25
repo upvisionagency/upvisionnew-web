@@ -1,7 +1,7 @@
 <?php
 /**
  * More enquiries from phones:
- *  - a short audit form printed inside the home page hero, right after its intro block (text, buttons, badges);
+ *  - a short audit form (used under the case studies);
  *  - a bar fixed to the bottom of phone screens with "free audit" and "call" (styles and behaviour in assets/upv.css, upv.js).
  */
 if (!defined('ABSPATH')) exit;
@@ -26,36 +26,7 @@ function upv_quick_form_html(string $title = 'Zistite, kde váš marketing strá
         . '</form></div></section>';
 }
 
-/*
- * Placement. The hero is the top-level container with the class upv-hero; inside its boxed container the intro block is the
- * child container that holds the "#audit" button. Element ids differ between language copies, so the block is found by
- * position and content. When no such block is met, the form is printed right after the hero instead.
- */
-$GLOBALS['upv_quick'] = ['depth' => -1, 'done' => false];
-add_action('elementor/frontend/container/before_render', function ($el) {
-    $q = &$GLOBALS['upv_quick'];
-    if ($q['done'] || !did_action('wp') || !is_front_page()) return;
-    if ($q['depth'] < 0) {
-        if (!$el->get_data('isInner') && str_contains(' ' . (string) $el->get_settings('css_classes') . ' ', ' upv-hero ')) $q['depth'] = 0;
-        return;
-    }
-    $q['depth']++;
-}, 5);
-add_action('elementor/frontend/container/after_render', function ($el) {
-    $q = &$GLOBALS['upv_quick'];
-    if ($q['done'] || $q['depth'] < 0) return;
-    if ($q['depth'] === 0) { // the hero itself closes and nothing was printed
-        $q['done'] = true;
-        echo upv_quick_form_html();
-        return;
-    }
-    if ($q['depth'] === 2 && str_contains((string) wp_json_encode($el->get_raw_data(), JSON_UNESCAPED_SLASHES), '#audit')) {
-        $q['done'] = true;
-        echo upv_quick_form_html();
-        return;
-    }
-    $q['depth']--;
-}, 5);
+/* The form is no longer printed in the home page hero (removed on 25 Dec 2026 at the owner's request); the case study pages still use it. */
 
 /* Bottom bar for phones. The link goes to the contact page; upv.js points it at the form of the current page when there is one. */
 add_action('wp_footer', function () {
